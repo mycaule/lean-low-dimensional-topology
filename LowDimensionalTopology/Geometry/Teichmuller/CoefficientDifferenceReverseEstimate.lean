@@ -57,7 +57,7 @@ theorem norm_sub_le_twice_dilatationDiffNorm
   have hfrac : ∀ᵐ z ∂(volume.restrict upperHalf),
       ‖(a z - b z) / (1 - conj (b z) * a z)‖ ≤ E.toReal := by
     filter_upwards [ENNReal.ae_le_essSup q] with z hz
-    simpa only [q, ENNReal.coe_toReal, coe_nnnorm] using ENNReal.toReal_mono hE hz
+    simpa only [q, ENNReal.coe_toReal, coe_nnNorm] using ENNReal.toReal_mono hE hz
   have hdiff : ∀ᵐ z ∂(volume.restrict upperHalf), ‖a z - b z‖ ≤ 2 * E.toReal := by
     filter_upwards [ha, hb, hfrac] with z hza hzb hzq
     have hmul : ‖conj (b z) * a z‖ < 1 := by

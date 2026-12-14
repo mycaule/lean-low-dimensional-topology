@@ -36,7 +36,7 @@ private theorem toReal_eLpNorm_const_mul (c : ℂ) (h : ℂ → ℂ) (p : ℝ≥
     (eLpNorm (fun z => c * h z) p (volume : Measure ℂ)).toReal =
       ‖c‖ * (eLpNorm h p (volume : Measure ℂ)).toReal := by
   rw [show (fun z => c * h z) = c • h from rfl, eLpNorm_const_smul,
-    ENNReal.toReal_mul, toReal_enorm]
+    ENNReal.toReal_mul, toReal_eNorm]
 
 /-- A genuine normalized bump gives a smooth compact unit input in every
 finite Lp space with positive exponent. -/

@@ -848,9 +848,9 @@ theorem k24_c_mobiusSL_eq_or_neg {g g' : Matrix.SpecialLinearGroup (Fin 2) ℂ}
       Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
     rw [hE1, hE2, hE3]
     linear_combination hv'
-  have c2 := congrArg (Polynomial.coeff · 2) hP
-  have c1 := congrArg (Polynomial.coeff · 1) hP
-  have c0 := congrArg (Polynomial.coeff · 0) hP
+  have c2 := congrArg (fun q : Polynomial ℂ => q.coeff 2) hP
+  have c1 := congrArg (fun q : Polynomial ℂ => q.coeff 1) hP
+  have c0 := congrArg (fun q : Polynomial ℂ => q.coeff 0) hP
   simp [Polynomial.coeff_X, Polynomial.coeff_C] at c2 c1 c0
   rw [hE1] at c2
   rw [hE2] at c1

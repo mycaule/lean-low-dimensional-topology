@@ -58,7 +58,7 @@ theorem reference_marking_homotopy {m n : Marked.{u, v} R}
     ContinuousMap.Homotopic
       (((referenceMarked e he m).marking.trans f : R1.carrier ≃ₜ n.target.carrier) :
         C(R1.carrier, n.target.carrier))
-      (_root_.toContinuousMap
+      (ContinuousMap.ofClass
         ((referenceMarked e he n).marking : R1.carrier ≃ₜ n.target.carrier)) :=
   h.comp (ContinuousMap.Homotopic.refl (e.symm : C(R1.carrier, R.carrier)))
 

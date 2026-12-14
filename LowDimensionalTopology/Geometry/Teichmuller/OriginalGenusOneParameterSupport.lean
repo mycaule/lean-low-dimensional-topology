@@ -130,7 +130,7 @@ theorem original_mk_eq_iff_generator_marked {X : Type} [TopologicalSpace X]
     exact ⟨N.marking.toHomeomorph.symm.trans er⟩
   change (∃ h : M.carrier ≃ₜ N.carrier,
     RiemannAnalyticMap M.surface.toRiemannAtlas N.surface.toRiemannAtlas h ∧
-      ContinuousMap.Homotopic ((_root_.toContinuousMap h).comp M.markingMap) N.markingMap) ↔ _
+      ContinuousMap.Homotopic ((ContinuousMap.ofClass h).comp M.markingMap) N.markingMap) ↔ _
   unfold GeneratorMarkedTargetsEquivalent
   apply exists_congr
   intro h
@@ -138,7 +138,7 @@ theorem original_mk_eq_iff_generator_marked {X : Type} [TopologicalSpace X]
   intro _hh
   exact R.toRiemannSurface.torus_homotopic_iff_generator_transport
     N.surface.toRiemannSurface hR hN
-    ((_root_.toContinuousMap h).comp M.markingMap) N.markingMap x sigma hgen
+    ((ContinuousMap.ofClass h).comp M.markingMap) N.markingMap x sigma hgen
 
 /-- Pull the actual atlas Beltrami tensor to the original plane cover.
 The transition derivative is essential: the tensor is not a scalar on the torus. -/

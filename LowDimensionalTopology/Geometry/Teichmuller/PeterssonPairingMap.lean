@@ -62,8 +62,8 @@ theorem norm_liftL1 (q : Q) :
   have hq : Integrable (lift R P p hp F hF q) mF :=
     liftQuadratic_integrableOn_fundamental R P p hp hF
       (toQuadratic R P p hp F hF q)
-  rw [integral_norm_eq_lintegral_enorm hq.aestronglyMeasurable]
-  exact Integrable.norm_toL1_eq_lintegral_enorm (lift R P p hp F hF q) hq
+  rw [integral_norm_eq_lintegral_eNorm hq.aestronglyMeasurable]
+  exact Integrable.norm_toL1_eq_lintegral_eNorm (lift R P p hp F hF q) hq
 
 /-- The class's own norm bounds its representative for the actual flat area. -/
 theorem coefficient_norm_ae (μ : B) : ∀ᵐ z : ℍ ∂flatArea, ‖μ.val z‖ ≤ ‖μ‖ := by

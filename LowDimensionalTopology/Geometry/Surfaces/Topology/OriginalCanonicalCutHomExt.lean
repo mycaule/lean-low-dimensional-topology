@@ -39,6 +39,7 @@ theorem hom_ext {H : Type} [Group H] (D : OriginalOrientedCanonicalCut R g hg p)
       TauCeti.FundamentalGroup.homeomorphMulEquivOfEq (Homeomorph.refl X) h
           (pathClass l) = pathClass (l.cast h.symm h.symm) := by
     subst b
+    erw [TauCeti.FundamentalGroup.homeomorphMulEquivOfEq_apply]
     change FundamentalGroup.mapOfEq (ContinuousMap.id X)
       (show (ContinuousMap.id X) a = a from rfl) (pathClass l) = pathClass l
     exact TauCeti.FundamentalGroup.mapOfEq_id rfl (pathClass l)

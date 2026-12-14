@@ -1,6 +1,7 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.QuadraticSegmentEndpointInput
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticLocalGeodesic
+public import LowDimensionalTopology.Statements.Teichmuller.QuadraticSegmentEndpointInput
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeLiftedQuadraticIntervalLength
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticProjectionDistance
 public import Mathlib.Topology.Order.IntermediateValue
@@ -420,7 +421,7 @@ private theorem clock_of_injective_segment_image
         using hfact u hu
 
 private theorem native_lifted_coefficient_ne_zero
-    {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
+    {X : Type*} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
     letI := R.toRiemannAtlas.toChartedSpace
@@ -442,7 +443,7 @@ private theorem native_lifted_coefficient_ne_zero
   exact hψz heq
 
 private theorem native_model_neighborhood
-    {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
+    {X : Type*} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
     letI := R.toRiemannAtlas.toChartedSpace
@@ -842,7 +843,7 @@ theorem native_sourceSmooth_segment_isPhiGeodesic
       ∀ {a b : UpperHalfPlane} (L : Path a b),
         HasPiecewiseSmoothChartSubdivision upperHalfNativeSurface L →
         IsQuadraticSegment upperHalfNativeSurface qH L.toContinuousMap →
-        IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) L := by
+        IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) L := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   intro hp
@@ -850,7 +851,9 @@ theorem native_sourceSmooth_segment_isPhiGeodesic
     (utm_liftQD_differentiableOn q.property hp)
   let := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
   dsimp only
-  intro a b L hSmooth hSeg t₀ ht₀
+  intro a b L hSmooth hSeg
+  refine ⟨?_, Or.inr (nativePathHasNoPause_of_injective L hSeg.1)⟩
+  intro t₀ ht₀
   by_cases h0 : t₀ = 0
   · subst t₀
     exact native_segment_endpoint_local_minimum hordinary hzero R q hq hp L hSmooth hSeg true
@@ -914,7 +917,7 @@ theorem native_quadratic_lengthOn_eq_model_integral
 
 /-- A genuine normalized coordinate gives a native neighborhood and a lower bound for every actual path. -/
 theorem native_quadratic_model_neighborhood
-    {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
+    {X : Type*} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
     letI := R.toRiemannAtlas.toChartedSpace

@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Quasiconformal.CircularHilbertSmoothLpPrincipalValue
-public import LowDimensionalTopology.Unproved.Quasiconformal.RealDirectionalHilbert
+public import LowDimensionalTopology.Statements.Quasiconformal.RealDirectionalHilbert
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
 /-!

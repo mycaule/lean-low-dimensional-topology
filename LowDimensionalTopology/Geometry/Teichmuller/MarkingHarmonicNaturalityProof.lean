@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.GammaMarkingBersDerivative
-public import LowDimensionalTopology.Unproved.Teichmuller.MarkingPrecompositionHarmonicNaturality
+public import LowDimensionalTopology.Statements.Teichmuller.MarkingPrecompositionHarmonicNaturality
 public import LowDimensionalTopology.Geometry.Teichmuller.SourceFuchsianRegions
 
 /-! Actual target witnesses and the original marking harmonic naturality obligation. -/
@@ -14,7 +14,7 @@ open scoped UpperHalfPlane Manifold ContDiff
 namespace LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace
 open Surfaces GammaMeasurableBeltrami BersWeighted NormalizedCoefficientTransport
 
-private theorem region_realMobius_preimage {Δ Δ' : Subgroup Deck} (M : Deck)
+theorem region_realMobius_preimage {Δ Δ' : Subgroup Deck} (M : Deck)
     (P : Fuchsian.HalfPlaneFuchsianGroup (Δ.map Hyperbolic.realSLMobius))
     (P' : Fuchsian.HalfPlaneFuchsianGroup (Δ'.map Hyperbolic.realSLMobius))
     (hproj : (LiZhongQC.conjGroup Δ' M).map Hyperbolic.realSLMobius =

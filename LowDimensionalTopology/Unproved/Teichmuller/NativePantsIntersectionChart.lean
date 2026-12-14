@@ -3,7 +3,7 @@ module
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.GeodesicDecomposingSystem
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.Closed
 public import LowDimensionalTopology.Geometry.Teichmuller.MarkedLengthSpectrum
-public import LowDimensionalTopology.Unproved.Surfaces.WeightedIntersectionClosureSmallValues
+public import LowDimensionalTopology.Statements.Surfaces.WeightedIntersectionClosureSmallValues
 public import Mathlib.Topology.Homeomorph.Defs
 
 /-!

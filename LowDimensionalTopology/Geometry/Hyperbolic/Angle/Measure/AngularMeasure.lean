@@ -163,7 +163,7 @@ theorem finite_circle_orthogonal (n : ℂ) (hn : n ≠ 0) :
     intro u v huv
     apply Subtype.ext
     apply mul_right_cancel₀ (show conj n ≠ 0 by simpa using hn)
-    exact (div_left_inj' hnC).mp huv
+    exact (div_left_inj₀ hnC).mp huv
   apply ((Set.toFinite ({Complex.I, -Complex.I} : Set ℂ)).preimage hfi.injOn).subset
   intro u hu
   change f u = Complex.I ∨ f u = -Complex.I
@@ -466,7 +466,7 @@ theorem polygonAngleCircleMeasure_eq_scaled_volume :
     (ENNReal.inv_ne_zero.mpr ENNReal.ofReal_ne_top) (ENNReal.inv_ne_top.mpr hT)
   let : IsProbabilityMeasure ν := ⟨by
     change ((ENNReal.ofReal (2 * Real.pi))⁻¹ • (volume : Measure (AddCircle (2 * Real.pi)))) univ = 1
-    rw [Measure.smul_apply, smul_eq_mul, AddCircle.measure_univ, ENNReal.inv_mul_cancel hT ENNReal.ofReal_ne_top]⟩
+    rw [smul_apply, smul_eq_mul, AddCircle.measure_univ, ENNReal.inv_mul_cancel hT ENNReal.ofReal_ne_top]⟩
   exact isAddHaarMeasure_eq_of_isProbabilityMeasure polygonAngleCircleMeasure ν
 
 
@@ -480,7 +480,7 @@ theorem polygonDirectionMeasure_closedArc (a : AddCircle (2 * Real.pi)) (r : ℝ
       AddCircle.homeomorphCircle'.symm.measurableEmbedding.map_apply]
     congr 1
     exact (AddCircle.homeomorphCircle'.toEquiv.image_eq_preimage_symm _)
-  rw [he, polygonAngleCircleMeasure_eq_scaled_volume, Measure.smul_apply,
+  rw [he, polygonAngleCircleMeasure_eq_scaled_volume, smul_apply,
     smul_eq_mul, AddCircle.volume_closedBall]
 
 theorem polygonDirectionMeasure_closedArc_radians (a : AddCircle (2 * Real.pi))

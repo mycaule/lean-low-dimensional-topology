@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Surfaces.OriginalLegendreAlgebraicRealization
+public import LowDimensionalTopology.Statements.Surfaces.OriginalLegendreAlgebraicRealization
 public import LowDimensionalTopology.External.Jacobians.Monodromy.HolomorphicPrimitives
 public import LowDimensionalTopology.External.LiZhongQC.Ch06.S22_RiemannSurfaces
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic

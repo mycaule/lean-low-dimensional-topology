@@ -213,6 +213,6 @@ theorem fundamentalQuadratic_completeSpace :
     fundamentalQuadraticInnerProductSpace R P p hp hF
   let : FiniteDimensional ℂ (HolomorphicQuadraticDifferential R.toRiemannAtlas) :=
     R.finiteDimensional_holomorphicQuadraticDifferential
-  exact FiniteDimensional.complete ℂ (HolomorphicQuadraticDifferential R.toRiemannAtlas)
+  exact FiniteDimensional.completeSpace ℂ (HolomorphicQuadraticDifferential R.toRiemannAtlas)
 
 end LowDimensionalTopology.Geometry.Teichmuller.WeilPetersson

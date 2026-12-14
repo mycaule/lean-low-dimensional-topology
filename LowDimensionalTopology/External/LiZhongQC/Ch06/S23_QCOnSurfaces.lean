@@ -950,7 +950,7 @@ theorem h23l_dilatation_conj {F : UpperHalfPlane ≃ₜ UpperHalfPlane} {γ δ :
     rw [complexDilatation, complexDilatation, dz, dzbar, dz, dzbar, hev.fderiv_eq]
   rw [← h1, ← h3, h2, hTder]
   congr 1
-  rw [map_div₀, map_one, div_div_div_cancel_left' _ _ one_ne_zero]
+  rw [map_div₀, map_one, div_div_div_cancel_left₀ _ _ one_ne_zero]
 
 /-- **Q3** (deck correspondence; S36's `h36t_deck` for two universes): a lift `F` of `f` conjugates each `γ ∈ Γ₀` to
 some `δ ∈ Γ₁`, `F ∘ γ = δ ∘ F` (uniqueness of lifts through the covering `p₁`). -/

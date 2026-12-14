@@ -1,0 +1,188 @@
+/-
+Copyright (c) 2026 Wu Xiaobin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+
+The covering-sheet argument is adapted from Li-Zhong-QC-formalization,
+commit 1c0d5473c020b66ed5106331a38a61536760b9b2,
+LiZhongQC/Lemmas/StdGenLift.lean, s83sg_lift_cross.
+The actual native polygon chords and the radial-sector partition are used here.
+-/
+module
+
+public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalChordCoveringCrossing
+
+/-! Extract the actual local covering sheet and the complete two-ray
+preimage of a prescribed chord. Unlike an unsigned sector decomposition,
+this retains the sheet itself and the exact positive and negative clocks.
+The proof refines the credited local covering argument in
+CanonicalChordCoveringCrossing without changing its mathematical data. -/
+
+@[expose] public section
+noncomputable section
+set_option autoImplicit false
+open Set Metric Topology
+open scoped UpperHalfPlane
+
+namespace LowDimensionalTopology.Geometry.Teichmuller.CanonicalAxisSeparation
+
+/-- An actual sheet retains both literal radial germs and excludes every
+other part of the complete periodic lifted chord from its small chart. -/
+theorem exists_covering_chord_ray_sheet {X : Type*} [TopologicalSpace X]
+    {p₀ : ℍ → X} (hp : IsCoveringMap p₀)
+    {α : ℝ → X} {a : ℝ → ℍ}
+    (ha : Continuous a) (haα : ∀ t, p₀ (a t) = α t)
+    (hαper : Function.Periodic α 1)
+    (e : OpenPartialHomeomorph X ℂ) (ε θ₀ θ₂ : ℝ)
+    (hα0 : α 0 ∈ e.source) (he0 : e (α 0) = 0) (hε : 0 < ε)
+    (hαe : ∀ t : ℝ, α t ∈ e.source ↔ ∃ n : ℤ, |t - n| < ε)
+    (hαp : ∀ t, 0 < t → t < ε → e (α t) =
+      ((t / ε : ℝ) : ℂ) * Complex.exp ((θ₀ : ℂ) * Complex.I))
+    (hαm : ∀ t, -ε < t → t < 0 → e (α t) =
+      ((-t / ε : ℝ) : ℂ) * Complex.exp ((θ₂ : ℂ) * Complex.I)) :
+    ∃ q : OpenPartialHomeomorph ℍ X, a 0 ∈ q.source ∧
+      (∀ u, q u = p₀ u) ∧
+      let E := q.trans e
+      ∃ ρ > 0, ρ ≤ 1 ∧ ball (0 : ℂ) ρ ⊆ E.target ∧ E.symm 0 = a 0 ∧
+        (∀ r : ℝ, 0 < r → r < ρ →
+          E.symm ((r : ℂ) * Complex.exp ((θ₀ : ℂ) * Complex.I)) = a (ε * r) ∧
+          E.symm ((r : ℂ) * Complex.exp ((θ₂ : ℂ) * Complex.I)) = a (-(ε * r))) ∧
+        ∀ z ∈ ball (0 : ℂ) ρ, E.symm z ∈ range a ↔
+          (∃ r : ℝ, 0 ≤ r ∧ r < ρ ∧ z = (r : ℂ) * Complex.exp ((θ₀ : ℂ) * Complex.I)) ∨
+          (∃ r : ℝ, 0 ≤ r ∧ r < ρ ∧ z = (r : ℂ) * Complex.exp ((θ₂ : ℂ) * Complex.I)) := by
+  have hαz : ∀ (t : ℝ) (n : ℤ), α (t + n) = α t := by
+    intro t n
+    simpa using (hαper.int_mul n) t
+  -- the chart `E = e ∘ p₀` near `a 0`
+  obtain ⟨q, hxq, hpq⟩ := hp.isLocalHomeomorph (a 0)
+  let E : OpenPartialHomeomorph UpperHalfPlane ℂ := q.trans e
+  have hEx : ∀ x, E x = e (p₀ x) := fun x => by rw [hpq]; rfl
+  have hEsrc : ∀ x, x ∈ E.source ↔ x ∈ q.source ∧ q x ∈ e.source := fun x => by
+    show x ∈ (q.trans e).source ↔ _
+    rw [OpenPartialHomeomorph.trans_source]
+    rfl
+  have hx0 : a 0 ∈ E.source := by
+    rw [hEsrc]
+    refine ⟨hxq, ?_⟩
+    rw [← hpq]
+    rw [haα]
+    exact hα0
+  have hE0 : E (a 0) = 0 := by rw [hEx, haα, he0]
+  have hEsrc_e : ∀ x ∈ E.source, p₀ x ∈ e.source := by
+    intro x hx
+    have := ((hEsrc x).1 hx).2
+    rwa [← hpq] at this
+  have hEt : E (a 0) ∈ E.target := E.map_source hx0
+  obtain ⟨ρ0, hρ0, hρ0t⟩ : ∃ ρ0 > 0, Metric.ball (0 : ℂ) ρ0 ⊆ E.target := by
+    have : E.target ∈ 𝓝 (0 : ℂ) := E.open_target.mem_nhds (by rwa [hE0] at hEt)
+    obtain ⟨r, hr, hsub⟩ := Metric.mem_nhds_iff.1 this
+    exact ⟨r, hr, hsub⟩
+  obtain ⟨ε1, hε1, hε1a⟩ : ∃ ε1 > 0, ∀ t : ℝ, |t| < ε1 → a t ∈ E.source := by
+    have h1 : ∀ᶠ t in 𝓝 (0 : ℝ), a t ∈ E.source :=
+      ha.continuousAt.preimage_mem_nhds (E.open_source.mem_nhds hx0)
+    obtain ⟨r, hr, h⟩ := Metric.eventually_nhds_iff.1 h1
+    exact ⟨r, hr, fun t ht => h (by simpa [Real.dist_eq] using ht)⟩
+  obtain ⟨ρ, hρ, hρρ0, hρ1, hρε⟩ : ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ ρ0 ∧ ρ ≤ 1 ∧ ε * ρ ≤ ε1 := by
+    refine ⟨min ρ0 (min 1 (ε1 / ε)), lt_min hρ0 (lt_min one_pos (div_pos hε1 hε)), min_le_left _ _,
+      (min_le_right _ _).trans (min_le_left _ _), ?_⟩
+    have : min ρ0 (min 1 (ε1 / ε)) ≤ ε1 / ε := (min_le_right _ _).trans (min_le_right _ _)
+    calc ε * min ρ0 (min 1 (ε1 / ε)) ≤ ε * (ε1 / ε) := mul_le_mul_of_nonneg_left this hε.le
+      _ = ε1 := by field_simp
+  have hball_t : Metric.ball (0 : ℂ) ρ ⊆ E.target := fun z hz =>
+    hρ0t (Metric.ball_subset_ball hρρ0 hz)
+  have hEsymm : ∀ z ∈ E.target, E (E.symm z) = z := fun z hz => E.right_inv hz
+  have hsymm_src : ∀ z ∈ E.target, E.symm z ∈ E.source := fun z hz => E.map_target hz
+  have hasymm0 : E.symm 0 = a 0 := by
+    have := E.left_inv hx0
+    rwa [hE0] at this
+  -- the rays lie on the line `a`
+  have hray_a : ∀ z : ℂ,
+      ((∃ s : ℝ, 0 ≤ s ∧ s < ρ ∧ z = (s : ℂ) * Complex.exp ((θ₀ : ℂ) * Complex.I)) ∨
+        (∃ s : ℝ, 0 ≤ s ∧ s < ρ ∧ z = (s : ℂ) * Complex.exp ((θ₂ : ℂ) * Complex.I))) →
+      E.symm z ∈ range a := by
+    rintro z (⟨s, hs0, hsρ, rfl⟩ | ⟨s, hs0, hsρ, rfl⟩)
+    · rcases hs0.lt_or_eq with hs | hs
+      · have ht : |ε * s| < ε1 := by
+          rw [abs_of_pos (mul_pos hε hs)]
+          calc ε * s < ε * ρ := mul_lt_mul_of_pos_left hsρ hε
+            _ ≤ ε1 := hρε
+        have htε : ε * s < ε := by nlinarith [hρ1, hsρ, hε]
+        have hax := hε1a _ ht
+        have hE : E (a (ε * s)) = (s : ℂ) * Complex.exp ((θ₀ : ℂ) * Complex.I) := by
+          rw [hEx, haα, hαp _ (mul_pos hε hs) htε]
+          congr 2
+          field_simp
+        refine ⟨ε * s, ?_⟩
+        rw [← E.left_inv hax, hE]
+      · refine ⟨0, ?_⟩
+        rw [← hasymm0, ← hs]
+        simp
+    · rcases hs0.lt_or_eq with hs | hs
+      · have ht : |-(ε * s)| < ε1 := by
+          rw [abs_neg, abs_of_pos (mul_pos hε hs)]
+          calc ε * s < ε * ρ := mul_lt_mul_of_pos_left hsρ hε
+            _ ≤ ε1 := hρε
+        have htε : ε * s < ε := by nlinarith [hρ1, hsρ, hε]
+        have hax := hε1a _ ht
+        have hE : E (a (-(ε * s))) = (s : ℂ) * Complex.exp ((θ₂ : ℂ) * Complex.I) := by
+          rw [hEx, haα, hαm _ (by linarith) (by linarith [mul_pos hε hs])]
+          congr 2
+          field_simp
+        refine ⟨-(ε * s), ?_⟩
+        rw [← E.left_inv hax, hE]
+      · refine ⟨0, ?_⟩
+        rw [← hasymm0, ← hs]
+        simp
+  refine ⟨q, hxq, fun u => congrFun hpq.symm u, ρ, hρ, hρ1, hball_t, hasymm0, ?_, ?_⟩
+  · intro r hr hrρ
+    have ht : |ε * r| < ε1 := by
+      rw [abs_of_pos (mul_pos hε hr)]
+      exact (mul_lt_mul_of_pos_left hrρ hε).trans_le hρε
+    have htε : ε * r < ε := by nlinarith [hρ1, hrρ, hε]
+    have hap : a (ε * r) ∈ E.source := hε1a _ ht
+    have ham : a (-(ε * r)) ∈ E.source := hε1a _ (by simpa only [abs_neg] using ht)
+    constructor
+    · have he : E (a (ε * r)) = (r : ℂ) * Complex.exp ((θ₀ : ℂ) * Complex.I) := by
+        rw [hEx, haα, hαp _ (mul_pos hε hr) htε]
+        congr 2
+        field_simp
+      rw [← he, E.left_inv hap]
+    · have he : E (a (-(ε * r))) = (r : ℂ) * Complex.exp ((θ₂ : ℂ) * Complex.I) := by
+        rw [hEx, haα, hαm _ (by linarith) (by linarith [mul_pos hε hr])]
+        congr 2
+        field_simp
+      rw [← he, E.left_inv ham]
+  · intro z hz
+    constructor
+    · rintro ⟨t, ht⟩
+      have hzt : z ∈ E.target := hball_t hz
+      have hxs : a t ∈ E.source := ht ▸ hsymm_src z hzt
+      have hEz : E (a t) = z := by rw [ht]; exact hEsymm z hzt
+      rw [hEx, haα] at hEz
+      have hαt : α t ∈ e.source := haα t ▸ hEsrc_e _ hxs
+      obtain ⟨n, hn⟩ := (hαe t).1 hαt
+      have hαu : α (t - n) = α t := by
+        have := hαz (t - n) n
+        rw [sub_add_cancel] at this
+        exact this.symm
+      rw [← hαu] at hEz
+      have hzn : ‖z‖ < ρ := by simpa using hz
+      rcases lt_trichotomy (t - n) 0 with hu | hu | hu
+      · have hz2 := hαm (t - n) (by rw [abs_lt] at hn; linarith [hn.1]) hu
+        rw [hz2] at hEz
+        have hpos : 0 < -(t - n) / ε := div_pos (by linarith) hε
+        refine Or.inr ⟨-(t - n) / ε, hpos.le, ?_, hEz.symm⟩
+        rw [← hEz, radial_norm _ _ hpos.le] at hzn
+        exact hzn
+      · rw [hu, he0] at hEz
+        refine Or.inl ⟨0, le_rfl, hρ, ?_⟩
+        rw [← hEz]
+        simp
+      · have hz2 := hαp (t - n) hu (by rw [abs_lt] at hn; linarith [hn.2])
+        rw [hz2] at hEz
+        have hpos : 0 < (t - n) / ε := div_pos hu hε
+        refine Or.inl ⟨(t - n) / ε, hpos.le, ?_, hEz.symm⟩
+        rw [← hEz, radial_norm _ _ hpos.le] at hzn
+        exact hzn
+    · exact hray_a z
+
+end LowDimensionalTopology.Geometry.Teichmuller.CanonicalAxisSeparation

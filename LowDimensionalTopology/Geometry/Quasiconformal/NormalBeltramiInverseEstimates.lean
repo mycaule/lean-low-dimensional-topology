@@ -34,7 +34,7 @@ private theorem lintegral_enorm_rpow_eq_lp {v : ℂ → ℂ} {p : ℝ} (hp : 0 <
     (∫⁻ z, ‖v z‖ₑ ^ p) = eLpNorm v (ENNReal.ofReal p) volume ^ p := by
   rw [eLpNorm_eq_eLpNorm' (ne_of_gt (ENNReal.ofReal_pos.mpr hp))
     ENNReal.ofReal_ne_top hv, ENNReal.toReal_ofReal (le_of_lt hp)]
-  exact lintegral_rpow_enorm_eq_rpow_eLpNorm' hp
+  exact lintegral_rpow_eNorm_eq_rpow_eLpNorm' hp
 
 /-- The inverse coefficient's exact interpolation bound follows from its
 actual coefficient composition law and the actual Beltrami equation. The
@@ -62,7 +62,7 @@ theorem inverse_coefficient_lp_interpolation
   have hpb : p * b = 2 := by dsimp only [b]; field_simp [hp0.ne']
   have hνm : Measurable (complexDilatation e.symm) :=
     (measurable_dzbar e.symm).div (measurable_dz e.symm)
-  have harea := quasiconformal_homeomorph_lintegral e he (hνm.enorm.pow_const p)
+  have harea := quasiconformal_homeomorph_lintegral e he (hνm.eNorm.pow_const p)
   have hpoint : ∀ᵐ z ∂(volume : Measure ℂ),
       ENNReal.ofReal (jacobian e z) * ‖complexDilatation e.symm (e z)‖ₑ ^ p ≤
         (‖μ z‖ₑ ^ p) ^ a * (‖dzbar e z‖ₑ ^ p) ^ b := by
@@ -79,15 +79,15 @@ theorem inverse_coefficient_lp_interpolation
     have hid : (‖μ z‖ₑ ^ p) ^ a * (‖dzbar e z‖ₑ ^ p) ^ b =
         ‖dz e z‖ₑ ^ (2 : ℝ) * ‖μ z‖ₑ ^ p := by
       rw [← ENNReal.rpow_mul, hpa, ← ENNReal.rpow_mul, hpb,
-        hzbar, enorm_mul, ENNReal.mul_rpow_of_nonneg _ _ (by norm_num)]
+        hzbar, eNorm_mul, ENNReal.mul_rpow_of_nonneg _ _ (by norm_num)]
       rw [← mul_assoc,
         ← ENNReal.rpow_add_of_nonneg (p - 2) 2 (sub_nonneg.mpr hp.le) (by norm_num),
         sub_add_cancel]
       exact mul_comm _ _
     exact (mul_le_mul' hJ (ENNReal.rpow_le_rpow hnorm hp0.le)).trans_eq hid.symm
   have hholder := ENNReal.lintegral_mul_norm_pow_le
-    (hμLp.aestronglyMeasurable.enorm.pow_const p)
-    (hbarLp.aestronglyMeasurable.enorm.pow_const p) ha.le hb.le hab
+    (hμLp.aestronglyMeasurable.eNorm.pow_const p)
+    (hbarLp.aestronglyMeasurable.eNorm.pow_const p) ha.le hb.le hab
   have hpower :
       eLpNorm (complexDilatation e.symm) (ENNReal.ofReal p) volume ^ p ≤
         (eLpNorm μ (ENNReal.ofReal p) volume ^ p) ^ a *

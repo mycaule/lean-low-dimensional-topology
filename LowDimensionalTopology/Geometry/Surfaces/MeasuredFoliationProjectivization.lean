@@ -30,7 +30,7 @@ def scaleSingularMeasuredFoliation (a : Set.Ioi (0 : ℝ))
     { measure := fun α => ENNReal.ofReal a.val • F.transverse.measure α
       finite := by
         intro α
-        simpa only [Measure.smul_apply, smul_eq_mul] using
+        simpa only [smul_apply, smul_eq_mul] using
           ENNReal.mul_lt_top (show ENNReal.ofReal a.val < ∞ from ENNReal.ofReal_lt_top)
             (F.transverse.finite α)
       reparametrize := by
@@ -57,10 +57,10 @@ def scaleNondegenerateMeasuredFoliation (a : Set.Ioi (0 : ℝ))
   constructor
   · intro t
     change (ENNReal.ofReal a.val • F.val.transverse.measure α) {t} = 0
-    rw [Measure.smul_apply, (F.property α).1 t, smul_zero]
+    rw [smul_apply, (F.property α).1 t, smul_zero]
   · intro U hU hne
     change 0 < (ENNReal.ofReal a.val • F.val.transverse.measure α) U
-    rw [Measure.smul_apply]
+    rw [smul_apply]
     exact ENNReal.mul_pos_iff.mpr
       ⟨ENNReal.ofReal_pos.mpr a.property, (F.property α).2 U hU hne⟩
 

@@ -158,6 +158,15 @@ private theorem coordinate_on_isometric_line
     exact hUinj hs ht ((hpoint s).symm.trans ((congrArg γ he).trans (hpoint t)))
   exact ⟨κ, hκ, strictMono_or_strictAnti_of_continuous_locallyInjective_real hκ hκinj, hpoint⟩
 
+/-- The existing actual-coordinate theorem for any continuous locally
+injective curve supported on an isometric line, with either orientation. -/
+theorem exists_monotone_coordinate_on_isometric_line
+    {f γ : ℝ → ℍ} (hf : Continuous f) (hfinj : IsLocallyInjective f)
+    (hγ : Isometry γ) (hfrange : range f ⊆ range γ) :
+    ∃ κ : ℝ → ℝ, Continuous κ ∧ (StrictMono κ ∨ StrictAnti κ) ∧
+      ∀ t : ℝ, γ (κ t) = f t :=
+  coordinate_on_isometric_line hf hfinj hγ hfrange
+
 private theorem projection_ne_one_of_hyperbolic_trace
     (A : Matrix.SpecialLinearGroup (Fin 2) ℝ) (ht : 4 < (Matrix.trace A.val) ^ 2) :
     realSLMobius A ≠ 1 := by
@@ -425,7 +434,7 @@ theorem OriginalClosedGeodesic.exists_actual_hyperbolic_axis_lift
     rw [← hγaxis]
     rintro _ ⟨u, rfl⟩
     obtain ⟨t, hσt⟩ := periodLift.continuous_iff_surjective.mp hσcont (u / T)
-    have hκt : κ t = u := (div_left_inj' hT.ne').mp hσt
+    have hκt : κ t = u := (div_left_inj₀ hT.ne').mp hσt
     exact ⟨t, (hκpoint t).symm.trans (congrArg γ hκt)⟩
   exact ⟨A, hA, ht, hAΓ, hcov, f, hproj, hperiod, hfull⟩
 
@@ -476,5 +485,45 @@ theorem OriginalClosedGeodesic.exists_actual_matrix_length_trace
   refine ⟨A, (fun z => LiZhongQC.s30a_p_smul hp hAΓ z), hcov, hA, ht, hlength, ?_⟩
   rw [hlength, ENNReal.toReal_ofReal hT.le]
   exact hHyperbolic_translation_trace A hA ht
+
+/-- The actual original parametrization has a continuous strictly increasing
+arclength coordinate on an actual unit-speed covering axis. Its period is
+exactly the full original BV length; no regularity of its original clock is
+assumed. -/
+theorem OriginalClosedGeodesic.exists_actual_arclength_coordinate
+    {X : Type*} [TopologicalSpace X] {R : RiemannSurface X}
+    {M : HyperbolicSurfaceModel R} (q : OriginalClosedGeodesic M) :
+    ∃ (γ : ℝ → ℍ) (κ : ℝ → ℝ),
+      IsHGeodesicParam γ ∧ Continuous κ ∧ StrictMono κ ∧
+      (∀ t : ℝ, M.halfPlaneCover (γ (κ t)) = q.curve t) ∧
+      ∀ t : ℝ, κ (t + 1) = κ t + q.length.toReal := by
+  let := R.toRiemannAtlas.toChartedSpace
+  obtain ⟨Γ, _hΓ, hp⟩ := M.exists_halfPlaneCover_uniformization
+  obtain ⟨A, hA, ht, hAΓ, hcov, f, hproj, hperiod, hfull⟩ :=
+    q.exists_actual_hyperbolic_axis_lift hp
+  obtain ⟨γ, hγ, hγaxis, hT, hγperiod⟩ :=
+    exists_unitSpeed_axis_with_actual_period A hA ht
+  obtain ⟨κ, hκcont, hκorient, hκpoint⟩ := coordinate_on_isometric_line
+    f.continuous (locallyInjective_actual_curve_lift q f hproj) hγ.1
+    (by rw [hγaxis, hfull])
+  have hκperiod (t : ℝ) :
+      κ (t + 1) = κ t + hTranslationLength (hSLIsometry A) := by
+    apply hγ.1.injective
+    rw [hκpoint, hγperiod, hκpoint, hperiod]
+  have hκmono : StrictMono κ := hκorient.resolve_right (by
+    intro ha
+    have he := ha (show (0 : ℝ) < 1 by norm_num)
+    have hstep := hκperiod 0
+    simp only [zero_add] at hstep
+    linarith)
+  have hlength : q.length.toReal = hTranslationLength (hSLIsometry A) := by
+    rw [q.length_eq_translationLength_of_covers hp A hAΓ ht hcov,
+      ENNReal.toReal_ofReal hT.le]
+  refine ⟨γ, κ, hγ, hκcont, hκmono, ?_, ?_⟩
+  · intro t
+    rw [hκpoint, hproj]
+  · intro t
+    rw [hlength]
+    exact hκperiod t
 
 end LowDimensionalTopology.Geometry.Surfaces

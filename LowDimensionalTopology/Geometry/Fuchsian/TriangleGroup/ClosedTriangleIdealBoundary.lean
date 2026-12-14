@@ -43,7 +43,7 @@ theorem closedDiscTriangle_ideal_point_is_vertex
     change ‖(_root_.LowDimensionalTopology.Geometry.Hyperbolic.closedPoincareToKlein p:ℂ)‖=1
     rw [_root_.LowDimensionalTopology.Geometry.Hyperbolic.closedPoincareToKlein_ideal_fixed p hi,hi]
   have hE:_root_.LowDimensionalTopology.Geometry.Hyperbolic.closedKleinCoordinate p∈(Metric.closedBall (0:ℂ) 1).extremePoints ℝ:=
-    StrictConvexSpace.sphere_subset_extremePoints_closedBall (0:ℂ) one_ne_zero (mem_sphere_zero_iff_norm.mpr hNorm)
+    StrictConvexSpace.sphere_subset_extremePoints_closedBall (0:ℂ) 1 (mem_sphere_zero_iff_norm.mpr hNorm)
   have hEH:_root_.LowDimensionalTopology.Geometry.Hyperbolic.closedKleinCoordinate p∈(convexHull ℝ V).extremePoints ℝ:=
     ⟨hpH,fun _ hx _ hy he=>hE.2 (hHull hx) (hHull hy) he⟩
   have hMem:=extremePoints_convexHull_subset hEH

@@ -43,11 +43,13 @@ theorem upperRestriction_quasiMeasurePreserving (f : ℂ → ℂ)
     (hU : MapsTo f LiZhongQC.upperHalf LiZhongQC.upperHalf) :
     QuasiMeasurePreserving (upperRestriction f hU)
       (volume : Measure ℍ) volume := by
-  have hm : Measurable (upperRestriction f hU) := by
-    apply UpperHalfPlane.measurableEmbedding_coe.measurable_comp_iff.mp
-    exact hf.measurable.comp UpperHalfPlane.measurable_coe
+  have hm : AEMeasurable (upperRestriction f hU) (volume : Measure ℍ) := by
+    apply UpperHalfPlane.measurableEmbedding_coe.aemeasurable_comp_iff.mp
+    have hfU : AEStronglyMeasurable f ((volume : Measure ℂ).restrict LiZhongQC.upperHalf) :=
+      hf.aemeasurable.restrict.aestronglyMeasurable
+    exact (aestronglyMeasurable_plane_iff.mp hfU).aemeasurable
   refine ⟨hm, Measure.AbsolutelyContinuous.mk fun s hs hs0 => ?_⟩
-  rw [Measure.map_apply hm hs]
+  rw [Measure.map_apply_of_aemeasurable hm hs]
   apply measure_eq_zero_iff_ae_notMem.mpr
   let P : ℂ → Prop := fun z => ∀ hz : 0 < z.im, (⟨z, hz⟩ : ℍ) ∉ s
   have hn : ∀ᵐ z : ℍ ∂volume, P (z : ℂ) := by
@@ -132,7 +134,7 @@ theorem normalizedMap_quasiMeasurePreserving (ν : Ball Γ) :
   obtain ⟨_, hI, hleft, _, _⟩ := normalizedInverse_spec ν
   have hm : Measurable (normalizedMap ν) :=
     (continuousOn_univ.mp hK.2.2.1.1).measurable
-  refine ⟨hm, Measure.AbsolutelyContinuous.mk fun s hs hs0 => ?_⟩
+  refine ⟨hm.aemeasurable, Measure.AbsolutelyContinuous.mk fun s hs hs0 => ?_⟩
   rw [Measure.map_apply hm hs]
   have hsub : normalizedMap ν ⁻¹' s ⊆ normalizedInverse ν '' s := by
     intro z hz

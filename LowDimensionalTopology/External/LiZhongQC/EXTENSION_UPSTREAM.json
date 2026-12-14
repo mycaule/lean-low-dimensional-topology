@@ -1902,8 +1902,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -1915,8 +1915,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -1928,8 +1928,8 @@
           "evidence": {
             "old": "dif_pos",
             "new": "dite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -2726,8 +2726,8 @@
           "evidence": {
             "old": "dif_pos",
             "new": "dite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -2739,8 +2739,8 @@
           "evidence": {
             "old": "dif_pos",
             "new": "dite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -2752,8 +2752,8 @@
           "evidence": {
             "old": "dif_pos",
             "new": "dite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -2765,8 +2765,8 @@
           "evidence": {
             "old": "dif_pos",
             "new": "dite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -2923,8 +2923,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -2936,8 +2936,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -2949,8 +2949,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -2962,8 +2962,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -2975,8 +2975,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -2988,8 +2988,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3001,8 +3001,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3014,8 +3014,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3027,8 +3027,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3040,8 +3040,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3053,8 +3053,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3066,8 +3066,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3079,8 +3079,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3092,8 +3092,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3105,8 +3105,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3118,8 +3118,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3131,8 +3131,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3144,8 +3144,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3157,8 +3157,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3170,8 +3170,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3183,8 +3183,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3196,8 +3196,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3209,8 +3209,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3222,8 +3222,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3235,8 +3235,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3248,8 +3248,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3261,8 +3261,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3274,8 +3274,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3287,8 +3287,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3300,8 +3300,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3313,8 +3313,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3326,8 +3326,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3339,8 +3339,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3352,8 +3352,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3365,8 +3365,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3378,8 +3378,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3391,8 +3391,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3404,8 +3404,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3417,8 +3417,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3430,8 +3430,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3443,8 +3443,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3456,8 +3456,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3469,8 +3469,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3482,8 +3482,8 @@
           "evidence": {
             "old": "dif_neg",
             "new": "dite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3495,8 +3495,8 @@
           "evidence": {
             "old": "dif_neg",
             "new": "dite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3508,8 +3508,8 @@
           "evidence": {
             "old": "dif_neg",
             "new": "dite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3521,8 +3521,8 @@
           "evidence": {
             "old": "dif_neg",
             "new": "dite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3534,8 +3534,8 @@
           "evidence": {
             "old": "dif_neg",
             "new": "dite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3547,8 +3547,8 @@
           "evidence": {
             "old": "dif_pos",
             "new": "dite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3560,8 +3560,8 @@
           "evidence": {
             "old": "dif_pos",
             "new": "dite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3573,8 +3573,8 @@
           "evidence": {
             "old": "dif_pos",
             "new": "dite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3586,8 +3586,8 @@
           "evidence": {
             "old": "dif_pos",
             "new": "dite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3599,8 +3599,8 @@
           "evidence": {
             "old": "dif_pos",
             "new": "dite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3612,8 +3612,8 @@
           "evidence": {
             "old": "dif_pos",
             "new": "dite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3625,8 +3625,8 @@
           "evidence": {
             "old": "dif_pos",
             "new": "dite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3794,8 +3794,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3807,8 +3807,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3820,8 +3820,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3833,8 +3833,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3846,8 +3846,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3859,8 +3859,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3872,8 +3872,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3885,8 +3885,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3898,8 +3898,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3911,8 +3911,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3924,8 +3924,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3985,8 +3985,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -3998,8 +3998,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4011,8 +4011,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4024,8 +4024,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4037,8 +4037,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4050,8 +4050,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4063,8 +4063,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4076,8 +4076,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4089,8 +4089,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4102,8 +4102,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4115,8 +4115,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4128,8 +4128,8 @@
           "evidence": {
             "old": "if_pos",
             "new": "ite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4304,8 +4304,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4317,8 +4317,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4330,8 +4330,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4343,8 +4343,8 @@
           "evidence": {
             "old": "dif_neg",
             "new": "dite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4356,8 +4356,8 @@
           "evidence": {
             "old": "if_true",
             "new": "ite_true",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4369,8 +4369,8 @@
           "evidence": {
             "old": "if_true",
             "new": "ite_true",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4382,8 +4382,8 @@
           "evidence": {
             "old": "if_true",
             "new": "ite_true",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4395,8 +4395,8 @@
           "evidence": {
             "old": "dif_pos",
             "new": "dite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4628,8 +4628,8 @@
           "evidence": {
             "old": "if_neg",
             "new": "ite_eq_right",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },
@@ -4641,8 +4641,8 @@
           "evidence": {
             "old": "dif_pos",
             "new": "dite_eq_left",
-            "current_strict_base_build_diagnostic": "/workspace/.lean-onboarding/teichmuller/mrmt-first-build.log",
-            "existing_compatibility_record": "/workspace/.lean-onboarding/teichmuller/qc-api-adaptations.json",
+            "current_strict_base_build_diagnostic": "mrmt-first-build.log",
+            "existing_compatibility_record": "qc-api-adaptations.json",
             "authority": "Exact deprecation target already diagnosed in the same pinned current toolchain; applied only to the same public alias spelling. No Lean implementation was inspected or modified."
           }
         },

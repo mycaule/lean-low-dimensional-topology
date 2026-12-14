@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/Topology/CWComplex/Classical/CWType.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -7,6 +11,9 @@ module
 
 public import Mathlib.Topology.CWComplex.Classical.Basic
 public import Mathlib.Topology.Homotopy.Equiv
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # Spaces of CW type
@@ -67,7 +74,8 @@ theorem Homeomorph.cwType {X Y : Type u} [TopologicalSpace X] [TopologicalSpace 
     [TauCeti.CWType Y] (e : X ≃ₜ Y) : TauCeti.CWType X :=
   e.toHomotopyEquiv.cwType
 
-/-- Every discrete space has CW type, with its points as zero-cells. -/
-instance TauCeti.CWType.of_discreteTopology (X : Type u) [TopologicalSpace X]
-    [DiscreteTopology X] : TauCeti.CWType X :=
+/-- A Hausdorff space with a CW structure on the whole space has CW type. This covers every
+discrete space, with its points as zero-cells. -/
+instance TauCeti.CWType.of_cwComplex_univ (X : Type u) [TopologicalSpace X] [T2Space X]
+    [CWComplex (univ : Set X)] : TauCeti.CWType X :=
   (Homeomorph.Set.univ X).symm.cwType

@@ -420,7 +420,7 @@ theorem FuchsianDisc.exists_primitive_cusp_generator {H:Subgroup
     (D:FuchsianDisc H) (f:H) (hf:_root_.LowDimensionalTopology.Geometry.Mobius.MobiusParabolic f.val)
     (p:_root_.LowDimensionalTopology.Geometry.Mobius.ExtendedComplex) (hp:f.val.val p=p) :
     ∃g:H,_root_.LowDimensionalTopology.Geometry.Mobius.MobiusParabolic g.val ∧ IsPrimitive H g.val ∧ g.val.val p=p := by
-  obtain ⟨u,hu⟩:=(Subgroup.isCyclic_iff_exists_zpowers_eq_top
+  obtain ⟨u,hu⟩:=(Subgroup.isCyclic_iff_exists_zpowers_eq
     (_root_.LowDimensionalTopology.Geometry.DiscreteGroups.mobiusBoundaryStabilizer H p)).mp (D.stabilizer_isCyclic p)
   have hfm:f.val∈Subgroup.zpowers u:=by
     rw [hu]

@@ -35,7 +35,8 @@ theorem automorphicIntegralOperator_comp_ahlforsWeill (hΓ : LiZhongQC.IsFuchsia
       ContinuousLinearMap.id ℂ (Automorphic Γ) := by
   have hp : HasFDerivAt (automorphicProjection hΓ) (automorphicIntegralOperator hΓ)
       (ahlforsWeill (0 : Automorphic Γ)) := by
-    simpa only [map_zero] using hasFDerivAt_automorphicProjection hΓ
+    simpa only [(ahlforsWeill (Γ := Γ)).map_zero] using
+      hasFDerivAt_automorphicProjection hΓ
   have hc := hp.comp (0 : Automorphic Γ) (ahlforsWeill (Γ := Γ)).hasFDerivAt
   have hid : HasFDerivAt (id : Automorphic Γ → Automorphic Γ)
       ((automorphicIntegralOperator hΓ).comp (ahlforsWeill (Γ := Γ))) 0 := by

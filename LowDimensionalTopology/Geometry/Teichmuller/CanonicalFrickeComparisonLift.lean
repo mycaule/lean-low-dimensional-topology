@@ -45,7 +45,7 @@ theorem NormalizedCanonicalFuchsianModel.exists_comparison_lift
     let := n.surface.toRiemannAtlas.toChartedSpace
     LiZhongQC.IsKQCRS h K →
       ContinuousMap.Homotopic
-        ((_root_.toContinuousMap h).comp m.markingMap) n.markingMap →
+        ((ContinuousMap.ofClass h).comp m.markingMap) n.markingMap →
       ∃ B : ℍ ≃ₜ ℍ,
         LiZhongQC.IsLift P.model.halfPlaneCover Q.model.halfPlaneCover h B ∧
         LiZhongQC.IsKQC (LiZhongQC.liftToC B) LiZhongQC.upperHalf K ∧
@@ -74,15 +74,15 @@ theorem NormalizedCanonicalFuchsianModel.exists_comparison_lift
     LiZhongQC.exists_lift hpM hpN f P.liftBase Q.liftBase hab
   obtain ⟨c, hc⟩ := Q.model.halfPlaneCover_surjective (h (P.model.halfPlaneCover P.liftBase))
   obtain ⟨C, hC, _hCac⟩ := LiZhongQC.exists_lift hpM hpN h P.liftBase c hc
-  let invm := _root_.toContinuousMap m.marking.toHomeomorph.symm
-  have hhom' : ContinuousMap.Homotopic (_root_.toContinuousMap h)
-      (_root_.toContinuousMap f) := by
+  let invm := ContinuousMap.ofClass m.marking.toHomeomorph.symm
+  have hhom' : ContinuousMap.Homotopic (ContinuousMap.ofClass h)
+      (ContinuousMap.ofClass f) := by
     have ht := hhom.comp (ContinuousMap.Homotopic.refl invm)
-    have hl : ((_root_.toContinuousMap h).comp m.markingMap).comp invm =
-        _root_.toContinuousMap h := by
+    have hl : ((ContinuousMap.ofClass h).comp m.markingMap).comp invm =
+        ContinuousMap.ofClass h := by
       ext y
       exact congrArg h (m.marking.toHomeomorph.apply_symm_apply y)
-    have hr : n.markingMap.comp invm = _root_.toContinuousMap f := by
+    have hr : n.markingMap.comp invm = ContinuousMap.ofClass f := by
       ext y
       rfl
     rw [hl, hr] at ht

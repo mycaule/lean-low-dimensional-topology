@@ -5,7 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.OriginalDehnTwistAboutCore
 public import LowDimensionalTopology.Geometry.Teichmuller.FrickeGeodesicLength
 public import Mathlib.Order.Interval.Set.ProjIcc

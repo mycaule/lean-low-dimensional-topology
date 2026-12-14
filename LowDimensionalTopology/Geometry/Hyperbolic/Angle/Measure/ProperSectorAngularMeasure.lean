@@ -218,7 +218,8 @@ theorem ClosedDiscTriangle.subtendedAngle_at_zero (T : ClosedDiscTriangle)
       have hh : w ∈ Metric.ball 0 r ∩ properDiscAngleInterior R S := ⟨hw, ht⟩
       rw [← he] at hh
       exact hh.2
-  have hC := Auxiliary.Topology.angular_closure_germ hG
+  have hC := Auxiliary.Topology.angular_closure_germ
+    (A := T.interior) (B := properDiscAngleInterior R S) (x := (0 : 𝔻)) hG
   rw [← T.finiteCarrier_eq_closure] at hC
   have h0T : (0 : 𝔻) ∈ T.finiteCarrier := by
     change discToClosedModel 0 ∈ T.closedCarrier
@@ -331,11 +332,13 @@ theorem ClosedDiscTriangle.subtendedAngle_at_finite (T : ClosedDiscTriangle) (z 
   have hClosure : F '' closure (properDiscAngleInterior R S) =
       closure (properDiscAngleInterior R' S') :=
     (F.image_closure _).trans (congrArg closure hI)
-  have hgT := Auxiliary.Topology.angular_closure_germ (T.interior_corner_germ z ha)
+  have hgT := Auxiliary.Topology.angular_closure_germ
+    (A := T.interior) (B := properDiscAngleInterior R S) (x := z) (T.interior_corner_germ z ha)
   rw [← T.finiteCarrier_eq_closure] at hgT
   have hgF := Auxiliary.Topology.angular_homeomorph_germ F hgT
   rw [hFz, hClosure] at hgF
-  have hgU := Auxiliary.Topology.angular_closure_germ (U.interior_corner_germ 0 hU0)
+  have hgU := Auxiliary.Topology.angular_closure_germ
+    (A := U.interior) (B := properDiscAngleInterior R' S') (x := (0 : 𝔻)) (U.interior_corner_germ 0 hU0)
   rw [← U.finiteCarrier_eq_closure] at hgU
   have hg : ∀ᶠ w in 𝓝 (0 : 𝔻), w ∈ F '' T.finiteCarrier ↔ w ∈ U.finiteCarrier := by
     filter_upwards [hgF, hgU] with w hwF hwU

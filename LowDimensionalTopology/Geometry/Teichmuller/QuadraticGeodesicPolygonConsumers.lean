@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.ActualQuadraticGeodesicLift
-public import LowDimensionalTopology.Unproved.Teichmuller.QuadraticGeodesicPolygonInputs
+public import LowDimensionalTopology.Statements.Teichmuller.QuadraticGeodesicPolygonInputs
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticBigonUniqueness
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Data.Set.Card
@@ -40,7 +40,7 @@ theorem nativeQuadraticGeodesic_loop_constant_of_polygon_inputs
         (utm_liftQD_differentiableOn q.property hp)
       letI := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
       ∀ (z : UpperHalfPlane) (δ : Path z z),
-        IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) δ → ∀ u, δ u = z := by
+        IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) δ → ∀ u, δ u = z := by
   classical
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
@@ -101,8 +101,8 @@ theorem phiGeodesic_range_eq_of_homotopic_of_polygon_inputs
     letI := R.toRiemannAtlas.isManifold
     ∀ _hp : IsUniformization Γ p,
       ∀ {a b : X} (α β : Path a b),
-        IsPhiGeodesicRS (q : X → ℂ → ℂ) α →
-        IsPhiGeodesicRS (q : X → ℂ → ℂ) β →
+        IsNativeQuadraticLocalGeodesic (q : X → ℂ → ℂ) α →
+        IsNativeQuadraticLocalGeodesic (q : X → ℂ → ℂ) β →
         α.Homotopic β → Set.range α = Set.range β := by
   classical
   let := R.toRiemannAtlas.toChartedSpace
@@ -133,17 +133,17 @@ theorem phiGeodesic_range_eq_of_homotopic_of_polygon_inputs
   let δA : Path (A 0) (A 1) := ⟨A, rfl, rfl⟩
   let δB₀ : Path (B 0) (B 1) := ⟨B, rfl, rfl⟩
   let δB : Path (A 0) (A 1) := δB₀.cast (hA0.trans hB0.symm) hB1A1.symm
-  have hδA : IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) δA :=
-    isPhiGeodesicRS_actualLift R.toRiemannSurface q hp α A hAlift hα
-  have hδB₀ : IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) δB₀ :=
-    isPhiGeodesicRS_actualLift R.toRiemannSurface q hp β B hBlift hβ
-  have hδB : IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) δB := by
-    simpa only [δB, IsPhiGeodesicRS, phiLengthOn, Path.extend_cast] using hδB₀
+  have hδA : IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) δA :=
+    isNativeQuadraticLocalGeodesic_actualLift R.toRiemannSurface q hp α A hAlift hα
+  have hδB₀ : IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) δB₀ :=
+    isNativeQuadraticLocalGeodesic_actualLift R.toRiemannSurface q hp β B hBlift hβ
+  have hδB : IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) δB :=
+    hδB₀.cast (hA0.trans hB0.symm) hB1A1.symm
   by_cases hsame : A 0 = A 1
-  · have hδAloop : IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) (δA.cast rfl hsame) := by
-      simpa only [IsPhiGeodesicRS, phiLengthOn, Path.extend_cast] using hδA
-    have hδBloop : IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) (δB.cast rfl hsame) := by
-      simpa only [IsPhiGeodesicRS, phiLengthOn, Path.extend_cast] using hδB
+  · have hδAloop : IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) (δA.cast rfl hsame) :=
+      hδA.cast rfl hsame
+    have hδBloop : IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) (δB.cast rfl hsame) :=
+      hδB.cast rfl hsame
     have hloop := nativeQuadraticGeodesic_loop_constant_of_polygon_inputs R q hq hextract hangle hp
     have hAconst : ∀ u, A u = A 0 := hloop (A 0) (δA.cast rfl hsame) hδAloop
     have hBconst : ∀ u, B u = A 0 := hloop (A 0) (δB.cast rfl hsame) hδBloop

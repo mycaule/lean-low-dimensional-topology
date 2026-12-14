@@ -21,7 +21,7 @@ theorem complex_segment_real_parameter_injOn {a b : ℂ} (hab : a≠b) :
   have hz' := (polygonComplex_mem_segment_iff hab).mp hz
   have hw' := (polygonComplex_mem_segment_iff hab).mp hw
   have hcomplex : (z-a)/(b-a)=(w-a)/(b-a) := Complex.ext he (hz'.1.trans hw'.1.symm)
-  have hs : z-a=w-a := (div_left_inj' (sub_ne_zero.mpr hab.symm)).mp hcomplex
+  have hs : z-a=w-a := (div_left_inj₀ (sub_ne_zero.mpr hab.symm)).mp hcomplex
   linear_combination hs
 
 /-- A genuine Jordan curve cannot locally be contained in a single closed segment at

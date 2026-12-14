@@ -53,8 +53,8 @@ variable
       (deformedNativeSurface R hgenus hΓ hp ν).toRiemannSurface)
     (hF : PreservesComplexOrientation R.toRiemannAtlas
       (deformedNativeSurface R hgenus hΓ hp ν).toRiemannAtlas F.toHomeomorph)
-    (hmark : ContinuousMap.Homotopic (_root_.toContinuousMap F.toHomeomorph)
-      (_root_.toContinuousMap (deformedTargetMarking R hgenus hΓ hp ν)))
+    (hmark : ContinuousMap.Homotopic (ContinuousMap.ofClass F.toHomeomorph)
+      (ContinuousMap.ofClass (deformedTargetMarking R hgenus hΓ hp ν)))
 
 local notation "mν" =>
   (MarkedRiemannSurface.mk (R := R)

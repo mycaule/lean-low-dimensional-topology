@@ -687,7 +687,7 @@ theorem selQ_measure_sum_le (f : ℂ → ℂ) (hf : Integrable f volume) {lam : 
     exact ENNReal.ofReal_le_ofReal hlt
   have hsum : ∑' p : SelIdx f lam N, ENNReal.ofReal lam * volume (SelQ f lam N p) ≤
       ∑' p : SelIdx f lam N, ∫⁻ ζ in SelQ f lam N p, ‖f ζ‖ₑ :=
-    ENNReal.tsum_le_tsum hstep
+    tsum_le_tsum hstep
   rw [ENNReal.tsum_mul_left] at hsum
   calc ENNReal.ofReal lam * (∑' p : SelIdx f lam N, volume (SelQ f lam N p))
       ≤ ∑' p : SelIdx f lam N, ∫⁻ ζ in SelQ f lam N p, ‖f ζ‖ₑ := hsum

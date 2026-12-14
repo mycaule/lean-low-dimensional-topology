@@ -54,9 +54,9 @@ theorem finitePolygon_native_closed_germ_of_open_cut
       y∈_root_.LowDimensionalTopology.Geometry.Hyperbolic.kleinCoordinate '' Q.interior ↔ inner ℝ m y<t) :
     ∃r : ℝ,0<r ∧ ∀w : ℍ,dist w x<r →
       (w∈(_root_.LowDimensionalTopology.Geometry.Polygon.finiteDiscPoincarePolygon Q hf).carrier ↔ inner ℝ m (_root_.LowDimensionalTopology.Geometry.Hyperbolic.halfPlaneKleinCoordinate w)≤t) := by
-  have hClosed:=_root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ hOpen
-  change ∀ᶠy in 𝓝 (_root_.LowDimensionalTopology.Geometry.Hyperbolic.halfPlaneKleinCoordinate x),
-    y∈closure (_root_.LowDimensionalTopology.Geometry.Hyperbolic.kleinCoordinate '' Q.interior) ↔ y∈closure {y : ℂ|inner ℝ m y<t} at hClosed
+  have hClosed := _root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ
+    (A := kleinCoordinate '' Q.interior) (B := {y : ℂ | inner ℝ m y < t})
+    (x := halfPlaneKleinCoordinate x) hOpen
   rw [complex_support_cut_closure hm t] at hClosed
   have hbody : closure (_root_.LowDimensionalTopology.Geometry.Hyperbolic.kleinCoordinate '' Q.interior)=Q.kleinBody:=Q.closedKlein_image_closedCarrier.symm
   rw [hbody] at hClosed

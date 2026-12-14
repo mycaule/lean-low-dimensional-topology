@@ -1014,7 +1014,10 @@ theorem cofiniteTangential_corner_chart_germ {n:ℕ} (θ:Fin n→ℝ) (d:ℝ)
     filter_upwards [hF.eventually hm] with y hy
     change _root_.LowDimensionalTopology.Geometry.Hyperbolic.halfPlaneToDisc y∈Q.interior ↔_
     exact hy.trans _root_.LowDimensionalTopology.Geometry.Hyperbolic.cayleyHomeomorph.injective.mem_set_image
-  have hClosed:=_root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ hOpen
+  have hClosed := _root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ
+    (A := (_root_.LowDimensionalTopology.Geometry.Polygon.jordanDiscPoincarePolygon Q).interior)
+    (B := _root_.LowDimensionalTopology.Geometry.Hyperbolic.properHAngleInterior C.rayAB C.rayAC)
+    (x := _root_.LowDimensionalTopology.Geometry.Hyperbolic.discToHalfPlane z) hOpen
   obtain ⟨s,hs,hcone⟩:=cofiniteTangential_corner_chart θ d hθ hd hb i z hz
   refine ⟨s,hs,?_⟩
   filter_upwards [hClosed] with y hy
@@ -1533,7 +1536,10 @@ theorem cofiniteTangential_polygon_frame_exists {n:ℕ} (θ:Fin n→ℝ) (d:ℝ)
       filter_upwards [hF.eventually hm] with y hy
       change _root_.LowDimensionalTopology.Geometry.Hyperbolic.halfPlaneToDisc y∈Q.interior ↔_
       exact hy.trans _root_.LowDimensionalTopology.Geometry.Hyperbolic.cayleyHomeomorph.injective.mem_set_image
-    filter_upwards [_root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ hOpen] with y hy
+    filter_upwards [_root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ
+      (A := (_root_.LowDimensionalTopology.Geometry.Polygon.jordanDiscPoincarePolygon Q).interior)
+      (B := _root_.LowDimensionalTopology.Geometry.Hyperbolic.properHAngleInterior C.rayAB C.rayAC)
+      (x := _root_.LowDimensionalTopology.Geometry.Hyperbolic.discToHalfPlane z) hOpen] with y hy
     rw [_root_.LowDimensionalTopology.Geometry.Polygon.jordanDiscPoincarePolygon_carrier]
     exact hy.trans (hCone y)
 
@@ -6238,7 +6244,7 @@ theorem cofiniteConstruction_order_two_occurrence_card (ms:List ℕ) :
     Nat.card {j:Fin ms.length //ms[j]=2}=ms.count 2 := by
   classical
   rw [Nat.card_eq_fintype_card,Fintype.card_subtype]
-  exact Fin.card_filter_univ_eq_vector_get_eq_count 2 ⟨ms,rfl⟩
+  exact (List.Vector.count_toList 2 ⟨ms, rfl⟩).symm
 
 /-- Every admissible actual finite construction attains its exact refined original side count. -/
 theorem cofiniteConstruction_actual_refined_side_count (g:ℕ) (ms:List ℕ) (last:ℕ)
@@ -8616,7 +8622,7 @@ theorem cofiniteJordan_ideal_carrier_vertex {n:ℕ} (Q:_root_.LowDimensionalTopo
     apply convexHull_min ?_ (convex_closedBall (0:ℂ) 1)
     rintro q (rfl|rfl) <;> exact mem_closedBall_zero_iff.mpr (_root_.LowDimensionalTopology.Geometry.Hyperbolic.closedPoincareToKlein _).norm_le_one
   have hext:_root_.LowDimensionalTopology.Geometry.Hyperbolic.closedKleinCoordinate p∈(Metric.closedBall (0:ℂ) 1).extremePoints ℝ:=by
-    apply StrictConvexSpace.sphere_subset_extremePoints_closedBall (0:ℂ) one_ne_zero
+    apply StrictConvexSpace.sphere_subset_extremePoints_closedBall (0:ℂ) 1
     exact mem_sphere_zero_iff_norm.mpr ((_root_.LowDimensionalTopology.Geometry.Polygon.norm_closedKleinCoordinate_eq_one_iff p).mpr hn)
   have hh:=inter_extremePoints_subset_extremePoints_of_subset hSub ⟨hHull,hext⟩
   have hq:_root_.LowDimensionalTopology.Geometry.Hyperbolic.closedKleinCoordinate p∈
@@ -12193,7 +12199,7 @@ theorem cofiniteConstruction_mixed_cusp_classes_card (g : ℕ) (ms : List ℕ) (
   congr 1
   classical
   rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
-  exact Fin.card_filter_univ_eq_vector_get_eq_count 0 ⟨ms, rfl⟩
+  exact (List.Vector.count_toList 0 ⟨ms, rfl⟩).symm
 
 end LowDimensionalTopology.Geometry.Fuchsian
 
@@ -13312,7 +13318,7 @@ theorem cofinite_positive_order_occurrence_count (ms : List ℕ) (m : ℕ) :
         left_inv := fun j => Subtype.ext (Subtype.ext rfl)
         right_inv := fun j => rfl }
     rw [Nat.card_congr E, Nat.card_eq_fintype_card, Fintype.card_subtype]
-    exact (Fin.card_filter_univ_eq_vector_get_eq_count m ⟨ms, rfl⟩).symm
+    exact List.Vector.count_toList m ⟨ms, rfl⟩
 
 end LowDimensionalTopology.Geometry.Fuchsian
 

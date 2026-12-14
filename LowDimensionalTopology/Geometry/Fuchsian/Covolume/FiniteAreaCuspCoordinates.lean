@@ -158,7 +158,8 @@ theorem original_upper_chart_closed_model_im_bound {H : Subgroup
   have hpre : w∈((↑) : ℂ→_root_.LowDimensionalTopology.Geometry.Mobius.ExtendedComplex) ⁻¹' closure (((↑) :
     ℂ→_root_.LowDimensionalTopology.Geometry.Mobius.ExtendedComplex) '' {w : ℂ | h<w.im}):=him
   rw [_root_.LowDimensionalTopology.Geometry.Hyperbolic.onePoint_coe_preimage_closure_image] at hpre
-  exact closure_minimal (fun z hz=>hz.le)
+  exact closure_minimal
+    (show {z : ℂ | h < z.im} ⊆ {z : ℂ | h ≤ z.im} from fun ⦃z⦄ hz => (show h < z.im from hz).le)
     (isClosed_le continuous_const Complex.continuous_im) hpre
 
 /-- Every actual orbit cusp chart inherits uniform finite-coordinate bounds on a genuine original finite hyperbolic hull. No coordinate-bound hypothesis is supplied. -/

@@ -37,7 +37,7 @@ theorem vertical_distance_ratio_locus_two_lines :
   change 2*Real.sinh ((HalfPlaneLine.vertical 0).pointDist z)=
     1*Real.sinh ((HalfPlaneLine.vertical 1).pointDist z) ↔ _
   rw [verticalLine_pointDist_sinh,verticalLine_pointDist_sinh,sub_zero,one_mul,
-    ←mul_div_assoc,div_left_inj' z.im_ne_zero,twice_abs_eq_abs_sub_one_iff]
+    ←mul_div_assoc,div_left_inj₀ z.im_ne_zero,twice_abs_eq_abs_sub_one_iff]
   rfl
 
 theorem vertical_distance_ratio_locus_not_geodesic :

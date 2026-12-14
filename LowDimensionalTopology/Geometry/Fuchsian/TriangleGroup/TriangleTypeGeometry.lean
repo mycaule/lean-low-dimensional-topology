@@ -753,7 +753,7 @@ theorem exists_finite_triangle_with_angles (α β γ : ℝ)
     ⟨hγ.le, by linarith⟩
   have hRule := T.cosine_rule_II
   rw [hA, hB, angleConstructedTriangle_cosh_lengthC] at hRule
-  have he := (div_left_inj' (ne_of_gt (mul_pos hp hq))).mp (hRule.symm.trans hheight)
+  have he := (div_left_inj₀ (ne_of_gt (mul_pos hp hq))).mp (hRule.symm.trans hheight)
   linarith only [he]
 
 /-- The complete source angle-triple existence criterion, including any ideal vertices. -/

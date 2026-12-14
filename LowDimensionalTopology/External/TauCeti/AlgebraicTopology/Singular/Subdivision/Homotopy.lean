@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/AlgebraicTopology/Singular/Subdivision/Homotopy.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -6,7 +10,10 @@ Authors: The Tau Ceti contributors
 module
 
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Subdivision.AffineChain
-public import LowDimensionalTopology.External.TauCeti.Algebra.Homology.Homotopy
+import LowDimensionalTopology.External.TauCeti.Algebra.Homology.Homotopy
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # Barycentric subdivision is chain homotopic to the identity

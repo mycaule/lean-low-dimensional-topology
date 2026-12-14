@@ -38,11 +38,11 @@ private theorem integrableOn_fullPolar {f : ℂ → ℂ}
     intro v hv
     change ‖(v.1 : ℂ) * f (Complex.polarCoord.symm v)‖ₑ =
       ENNReal.ofReal v.1 * ‖f (Complex.polarCoord.symm v)‖ₑ
-    rw [enorm_mul]
+    rw [eNorm_mul]
     congr 1
     rw [← ofReal_norm (v.1 : ℂ), Complex.norm_real, Real.norm_eq_abs,
       abs_of_pos hv.1]
-  rw [hasFiniteIntegral_iff_enorm, heq]
+  rw [hasFiniteIntegral_iff_eNorm, heq]
   exact hi.hasFiniteIntegral
 
 private theorem integral_fullPolar {f : ℂ → ℂ}

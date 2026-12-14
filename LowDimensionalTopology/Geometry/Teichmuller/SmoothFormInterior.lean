@@ -84,16 +84,16 @@ def interior {n : ℕ} (X : SmoothVectorField I (M := M))
     (form : SmoothForm I (M := M) (n + 1)) : SmoothForm I (M := M) n := by
   refine ⟨fun p => insertFiber (form p) (X p), ?_⟩
   intro p₀
-  apply (Bundle.contMDiffAt_section p₀).mpr
+  apply (Bundle.contMDiffAt_section_iff p₀).mpr
   simp only [form_trivialization]
   let e := trivializationAt E (TangentSpace I) p₀
   have hform : ContMDiffAt I 𝓘(ℝ, E [⋀^Fin (n + 1)]→L[ℝ] ℝ) ∞
       (fun p => (form p).compContinuousLinearMap (e.symmL ℝ p)) p₀ := by
     simpa only [form_trivialization] using
-      ((Bundle.contMDiffAt_section p₀).mp (form.contMDiff p₀))
+      ((Bundle.contMDiffAt_section_iff p₀).mp (form.contMDiff p₀))
   have hX : ContMDiffAt I 𝓘(ℝ, E) ∞
       (fun p => e.continuousLinearMapAt ℝ p (X p)) p₀ := by
-    apply ((Bundle.contMDiffAt_section p₀).mp (X.contMDiff p₀)).congr_of_eventuallyEq
+    apply ((Bundle.contMDiffAt_section_iff p₀).mp (X.contMDiff p₀)).congr_of_eventuallyEq
     filter_upwards [e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt E (TangentSpace I) p₀)]
       with p hp
     exact e.continuousLinearMapAt_apply_of_mem ℝ hp (X p)

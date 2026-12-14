@@ -39,7 +39,7 @@ theorem exists_quasiconformal_map_of_distance_lt
        let := N.surface.toRiemannAtlas.toChartedSpace
        LiZhongQC.IsKQCRS f K) ∧ Real.log K < δ ∧
       ContinuousMap.Homotopic
-        ((_root_.toContinuousMap f).comp M.markingMap) N.markingMap := by
+        ((ContinuousMap.ofClass f).comp M.markingMap) N.markingMap := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   let := M.surface.toRiemannAtlas.toChartedSpace

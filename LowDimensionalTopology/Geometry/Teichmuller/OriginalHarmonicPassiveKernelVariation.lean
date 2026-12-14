@@ -4,7 +4,7 @@ public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHarmonicPassiv
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHarmonicPassiveL2Input
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHarmonicPassiveRegularL2Input
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonInnerL2Identification
-public import LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutator
+public import LowDimensionalTopology.Statements.Quasiconformal.ConformalCauchyCommutator
 public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 
 /-!
@@ -346,7 +346,9 @@ section Kernel
 universe w
 variable {Y : Type w} [TopologicalSpace Y] (S : ClosedRiemannSurface Y) (pS : ℍ → Y)
 
-private theorem line_parameter_derivative_exchange
+/-- A locally bounded holomorphic family of spatial derivatives permits
+exchange of its complex parameter derivative with a real spatial line derivative. -/
+theorem line_parameter_derivative_exchange
     {F D : ℂ → ℝ → ℂ} {V : ℝ → ℂ} {r ρ C : ℝ}
     (hr : 0 < r) (hρ : 0 < ρ)
     (hspatial : ∀ s ∈ ball (0 : ℂ) r, ∀ u ∈ ball (0 : ℝ) ρ,
@@ -595,7 +597,9 @@ private theorem actual_active_first_spatial_local_direction_bound
         exact hbound (conj t) (mem_ball_self hr) (conj s)
           (by simpa only [mem_ball_zero_iff, norm_conj] using hs) (conj w) (hconjball w hw)
 
-private theorem actual_active_directional_variation_at_passive
+/-- The actual active first variation differentiates along every spatial unit
+direction as the parameter derivative of the same directional spatial derivative. -/
+theorem actual_active_directional_variation_at_passive
     {Γ : Subgroup Deck}
     (hp : let := S.toRiemannAtlas.toChartedSpace; IsUniformization Γ pS)
     (q : HolomorphicQuadraticDifferential S.toRiemannAtlas) :
@@ -662,7 +666,9 @@ private theorem actual_active_directional_variation_at_passive
   simpa only [A, D, F, β, zero_smul, add_zero] using
     line_parameter_derivative_exchange hσ hρ hAs hDholo hDnorm hApoint
 
-private theorem actual_active_first_jet_variation_at_passive
+/-- The actual active parameter derivative commutes with every real spatial
+unit direction when its concrete first-variation integral is differentiable. -/
+theorem actual_active_real_spatial_first_derivative_at_passive
     {Γ : Subgroup Deck}
     (hp : let := S.toRiemannAtlas.toChartedSpace; IsUniformization Γ pS)
     (q : HolomorphicQuadraticDifferential S.toRiemannAtlas) :
@@ -671,8 +677,9 @@ private theorem actual_active_first_jet_variation_at_passive
       let β := ahT_dot (fun y : ℂ => if y.im < 0 then 0 else harmonicPlane S pS q y)
         (harmonicBiparameterCoefficient S pS q 0 t) F
       DifferentiableAt ℝ (fun y : ℂ => ahVar β (F y)) z →
-        HasDerivAt (fun s : ℂ => dz (canonicalBiparameterFamily S pS q s t) z)
-          (dz (fun y : ℂ => ahVar β (F y)) z) 0 := by
+        ∀ v : ℂ, ‖v‖ = 1 →
+          HasDerivAt (fun s : ℂ => fderiv ℝ (canonicalBiparameterFamily S pS q s t) z v)
+            (fderiv ℝ (fun y : ℂ => ahVar β (F y)) z v) 0 := by
   obtain ⟨εD, hεD, hdir⟩ := actual_active_directional_variation_at_passive S pS hp q
   obtain ⟨εP, hεP, hC1, hfirst, _, _⟩ :=
     canonicalBiparameterFamily_first_spatial_parameter_control S pS hp q
@@ -722,8 +729,28 @@ private theorem actual_active_first_jet_variation_at_passive
         ((hC1 s t (mem_ball_zero_iff.mp hs) htP).differentiableOn_one.differentiableAt
           ((isOpen_upperHalf.union isOpen_lowerHalf).mem_nhds hz)) v
     exact hf.hasDerivAt.congr_deriv (he v hv)
-  have h := ((hD 1 (by simp)).sub ((hD Complex.I (by simp)).const_mul Complex.I)).div_const 2
-  exact h
+  exact hD
+
+/-- The actual active parameter derivative commutes with the spatial z derivative
+when its concrete first-variation integral is differentiable at the point. -/
+theorem actual_active_first_jet_variation_at_passive
+    {Γ : Subgroup Deck}
+    (hp : let := S.toRiemannAtlas.toChartedSpace; IsUniformization Γ pS)
+    (q : HolomorphicQuadraticDifferential S.toRiemannAtlas) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ t : ℂ, ‖t‖ < ε → ∀ z ∈ upperHalf ∪ lowerHalf,
+      let F := canonicalBiparameterFamily S pS q 0 t
+      let β := ahT_dot (fun y : ℂ => if y.im < 0 then 0 else harmonicPlane S pS q y)
+        (harmonicBiparameterCoefficient S pS q 0 t) F
+      DifferentiableAt ℝ (fun y : ℂ => ahVar β (F y)) z →
+        HasDerivAt (fun s : ℂ => dz (canonicalBiparameterFamily S pS q s t) z)
+          (dz (fun y : ℂ => ahVar β (F y)) z) 0 := by
+  obtain ⟨ε, hε, hdata⟩ := actual_active_real_spatial_first_derivative_at_passive S pS hp q
+  refine ⟨ε, hε, ?_⟩
+  intro t ht z hz
+  dsimp only
+  intro hV
+  have hD := hdata t ht z hz hV
+  exact ((hD 1 (by simp)).sub ((hD Complex.I (by simp)).const_mul Complex.I)).div_const 2
 
 private theorem dz_add_at {f g : ℂ → ℂ} {x : ℂ}
     (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x) :

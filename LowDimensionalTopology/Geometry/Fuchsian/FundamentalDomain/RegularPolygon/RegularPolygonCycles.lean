@@ -816,7 +816,7 @@ theorem regular_interior_germ_of_germ {X : Type*} [TopologicalSpace X]
   filter_upwards [hOpen.mem_nhds hx] with y hy
   have hg : A =ᶠ[𝓝 y] B:=by
     filter_upwards [hOpen.mem_nhds hy] with z hz
-    exact propext (hU hz)
+    exact hU hz
   exact hg.mem_interior_iff
 
 theorem regular_sector_interior (n : ℕ) (hn : 2≤n) :
@@ -867,7 +867,8 @@ theorem regularPolygon_vertex_sector_germ (k : ℕ) (hk : 2≤k) :
   have hclosed : ∀ᶠz in 𝓝 p,z∈P.carrier ↔ (e z:ℂ)∈_root_.LowDimensionalTopology.Geometry.Euclidean.finiteRotationClosedPlaneSector (4*k):=by
     filter_upwards [Metric.ball_mem_nhds p hr] with z hz
     exact (hG z hz).trans (hCone z)
-  have hopen:=regular_interior_germ_of_germ hclosed
+  have hopen := regular_interior_germ_of_germ (A := P.carrier)
+    (B := {z : ℍ | (e z : ℂ) ∈ finiteRotationClosedPlaneSector (4 * k)}) (x := p) hclosed
   have heOpen : interior {z : ℍ | (e
     z:ℂ)∈_root_.LowDimensionalTopology.Geometry.Euclidean.finiteRotationClosedPlaneSector (4*k)}=
       {z : ℍ | (e z:ℂ)∈_root_.LowDimensionalTopology.Geometry.Euclidean.finiteRotationPlaneSector (4*k)}:=by

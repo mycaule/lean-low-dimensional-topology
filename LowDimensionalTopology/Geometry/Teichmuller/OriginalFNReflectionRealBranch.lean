@@ -1,8 +1,9 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalFNMarkedReflectionPhaseGeometry
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNMarkedReflectionPhaseGeometry
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNNativeCoordinates
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalNativeReflectionAntiSymplectic
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalNativeReflectionMarkedLength
 public import LowDimensionalTopology.Geometry.Teichmuller.ComplexTopologicalProperties
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
@@ -121,7 +122,8 @@ theorem originalFNReflection_real_value_law
       θ (rN q) j + θ q j = (n j : ℝ) * Real.pi :=
     Classical.choose_spec (hshift j) q
   have hlength (q : T) (j : Fin (3 * g - 3)) : (FN (rN q)).1 j = (FN q).1 j :=
-    (hGeom A hrep hchoices q j).1
+    originalNativeReflection_closedGeodesic_length R hg hgenus
+      (D₀.cuff j) (D₀.simple j) J hJ (hJcuffs j) q
   have htwist (q : T) (j : Fin (3 * g - 3)) :
       (FN q).2 j = (FN q).1 j / (2 * Real.pi) * θ q j := by
     have h := congrArg (fun z : (Fin (3 * g - 3) → ℝ) × (Fin (3 * g - 3) → ℝ) => z.1 j)

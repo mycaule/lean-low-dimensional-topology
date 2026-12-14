@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalClosedMetricTensorGreen
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalClosedMetricTensorGreen
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricAreaFullSupport
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Normed.Operator.Banach
@@ -43,7 +43,7 @@ theorem contMDiff_original_covector_vectorField_apply :
     ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ) ∞ (fun x => δ.toFun x (V.toFun x))
   intro δ V x₀
   have ht := (δ.contMDiff x₀).clm_bundle_apply (V.contMDiff x₀)
-  have hs := (Bundle.contMDiffAt_section x₀).mp ht
+  have hs := (Bundle.contMDiffAt_section_iff x₀).mp ht
   change ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ) ∞ (fun x => δ.toFun x (V.toFun x)) x₀ at hs
   exact hs
 
@@ -159,7 +159,7 @@ theorem exists_original_metric_dual_smoothVectorField
     have hmodel : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞
         (fun y => (G y).inverse (B y)) x₀ :=
       (hi.comp_contMDiffAt hG).clm_apply hB
-    apply (Bundle.contMDiffAt_section x₀).mpr
+    apply (Bundle.contMDiffAt_section_iff x₀).mpr
     apply hmodel.congr_of_eventuallyEq
     filter_upwards [t.open_baseSet.mem_nhds ht₀] with y hy
     change (t ⟨y, W y⟩).2 = (G y).inverse (B y)

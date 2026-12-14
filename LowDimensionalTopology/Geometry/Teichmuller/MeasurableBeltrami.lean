@@ -36,9 +36,9 @@ variable {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E] {m : Measure
 /-- An L-infinity representative is bounded by its class norm almost everywhere. -/
 theorem lpInfinity_norm_ae_le (f : Lp E (⊤ : ℝ≥0∞) m) :
     ∀ᵐ x ∂m, ‖f x‖ ≤ ‖f‖ := by
-  have h := enorm_ae_le_eLpNormEssSup f m
-  rw [← eLpNorm_exponent_top (Lp.aestronglyMeasurable f), ← Lp.enorm_def] at h
-  simpa only [enorm_le_iff_norm_le] using h
+  have h := eNorm_ae_le_eLpNormEssSup f m
+  rw [← eLpNorm_exponent_top (Lp.aestronglyMeasurable f), ← Lp.eNorm_def] at h
+  simpa only [eNorm_le_iff_norm_le] using h
 
 /-- A uniform almost-everywhere bound controls the L-infinity norm even when
 its domain has infinite measure. -/

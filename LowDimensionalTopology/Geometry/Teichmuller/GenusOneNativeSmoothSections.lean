@@ -128,10 +128,10 @@ theorem contMDiff_nativePeriodRealTensor_and_fundamentalForm :
     rw [← parameterTensor_eq_twist_wedge_length, hrot, hε]
   constructor
   · intro a
-    apply (Bundle.contMDiffAt_section a).mpr
+    apply (Bundle.contMDiffAt_section_iff a).mpr
     exact (hG a).congr_of_eventuallyEq (Filter.Eventually.of_forall (hg a))
   · intro a
-    apply (Bundle.contMDiffAt_section a).mpr
+    apply (Bundle.contMDiffAt_section_iff a).mpr
     exact (hA a).congr_of_eventuallyEq (Filter.Eventually.of_forall (ha a))
 
 end LowDimensionalTopology.Geometry.Teichmuller.GenusOne

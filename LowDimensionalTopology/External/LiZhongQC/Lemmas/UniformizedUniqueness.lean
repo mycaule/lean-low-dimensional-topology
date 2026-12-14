@@ -1624,7 +1624,7 @@ theorem utm_b_piece (ψ : ℂ → ℂ) {β c : ℝ → ℂ} {l r m k : ℝ} (hm 
     exact heq s hs
   have hder : deriv (fun t => c (m * t + k)) t = m • deriv c (m * t + k) := by
     rw [deriv_comp_mul_left m (fun y => c (y + k)) t, deriv_comp_add_const]
-  rw [hev.deriv_eq, hder, heq t ht, enorm_smul, Real.enorm_eq_ofReal_abs]
+  rw [hev.deriv_eq, hder, heq t ht, eNorm_smul, Real.eNorm_eq_ofReal_abs]
   ring
 
 /-- [P6, stub] **Concatenation.**  Three curves, Lipschitz on `[0, 1]`, with `c₁ 1 = c₂ 0` and `c₂ 1 = c₃ 1`, give an
@@ -1903,7 +1903,7 @@ theorem utm_surfaceIntegral_mono_off {S : Type u} [TopologicalSpace S] [ChartedS
     (huw : ∀ x : S, ∀ p ∈ (chartAt ℂ x).source, p ∉ E → u x (chartAt ℂ x p) ≤ w x (chartAt ℂ x p)) :
     surfaceIntegral q u ≤ surfaceIntegral q w := by
   unfold surfaceIntegral
-  refine iInf_mono fun x => iInf_mono fun P => iInf_mono fun hP => ENNReal.tsum_le_tsum fun i => ?_
+  refine iInf_mono fun x => iInf_mono fun P => iInf_mono fun hP => tsum_le_tsum fun i => ?_
   refine lintegral_mono_ae ?_
   have h1 : ∀ᵐ z ∂(volume.restrict (chartAt ℂ (x i) '' P i)), z ∈ chartAt ℂ (x i) '' P i :=
     ae_restrict_mem (hP.1 i).2
@@ -2074,8 +2074,8 @@ theorem utm_d_partition_sum_le {X : Type*} [TopologicalSpace X] [ChartedSpace �
         rw [hFA, hFA]
         exact Disjoint.mono inter_subset_right inter_subset_right ((hPd hii').preimage F.symm))
   simp only [htgt, hsrc]
-  rw [ENNReal.tsum_comm]
-  refine ENNReal.tsum_le_tsum fun i => ENNReal.tsum_le_tsum fun j => ?_
+  rw [tsum_comm]
+  refine tsum_le_tsum fun i => tsum_le_tsum fun j => ?_
   exact hloc (x i) (y j) (A i j) (hAs i j) (hFAs i j) (hAm i j) (hFAm i j)
 
 /-- The weighted surface integral on the target is at most any partition sum on the source, under the local
@@ -2146,9 +2146,12 @@ theorem utm_d_teich_deriv [IsManifold 𝓘(ℂ) ω S₀] [IsManifold 𝓘(ℂ) �
   set σ := chartTransition (f₀ p) y with hσ
   have hσd' : deriv σ b ≠ 0 := (s23_transition (f₀ p) y hbt hbs').2
   have hσb : σ b = chartAt ℂ (f₀ p) (f₀ p) := by simp only [hσ, chartTransition, hbs]
-  have hσan : AnalyticAt ℂ σ b :=
-    DifferentiableOn.analyticAt (fun w hw => (s23_transition (f₀ p) y hw.1 hw.2).1.differentiableWithinAt)
-      (((chartAt ℂ y).isOpen_inter_preimage_symm (chartAt ℂ (f₀ p)).open_source).mem_nhds ⟨hbt, hbs'⟩)
+  have hσan : AnalyticAt ℂ σ b := by
+    refine DifferentiableOn.analyticAt ?_
+      (((chartAt ℂ y).isOpen_inter_preimage_symm (chartAt ℂ (f₀ p)).open_source).mem_nhds
+        ⟨hbt, hbs'⟩)
+    intro w hw
+    exact (s23_transition (f₀ p) y hw.1 hw.2).1.differentiableWithinAt
   have hζ'an : AnalyticAt ℂ ζ' (σ b) := by rw [hσb]; exact hζ'.1
   set B := ζ' ∘ σ with hB
   have hBan : AnalyticAt ℂ B b := hζ'an.comp hσan
@@ -2740,8 +2743,8 @@ theorem utm_d_ineq_core [T2Space S₀] [ConnectedSpace S₀] [IsManifold 𝓘(�
       _ = ∑' i, 2 * ∫⁻ z in chartAt ℂ (x i) '' P i,
           ENNReal.ofReal (lambdaStretch q q' f (x i) z) * ENNReal.ofReal ‖q (x i) z‖ :=
           ENNReal.tsum_mul_left.symm
-      _ ≤ _ := ENNReal.tsum_le_tsum hpiece
-      _ = _ := by rw [ENNReal.tsum_add, ENNReal.tsum_mul_left, hC, hB]
+      _ ≤ _ := tsum_le_tsum hpiece
+      _ = _ := by rw [tsum_add, ENNReal.tsum_mul_left, hC, hB]
   have h3 : 1 * N ≤ ENNReal.ofReal (K / ((1 + k) / (1 - k))) * N := by
     rw [one_mul]
     exact ENNReal.le_of_add_le_add_right hNt h2
@@ -2899,14 +2902,14 @@ theorem utm_d_mu_eq [T2Space S₀] [ConnectedSpace S₀] [IsManifold 𝓘(ℂ) �
     (∫⁻ z in chartAt ℂ (xs i) '' P i, ENNReal.ofReal (jacobianQD q q' f (xs i) z) * ENNReal.ofReal ‖q (xs i) z‖) +
     ∫⁻ z in chartAt ℂ (xs i) '' P i, ENNReal.ofReal ((1 + k) / (1 - k)) * ENNReal.ofReal ‖q (xs i) z‖ with hb
   have hsb : ∑' i, b i = quadDiffNorm q' + quadDiffNorm q' := by
-    rw [hb, ENNReal.tsum_add, ENNReal.tsum_mul_left, hC, hB, hone, one_mul]
+    rw [hb, tsum_add, ENNReal.tsum_mul_left, hC, hB, hone, one_mul]
   have hsa : quadDiffNorm q' + quadDiffNorm q' ≤ ∑' i, a i := by
     rw [← two_mul, ha, ENNReal.tsum_mul_left]
     exact mul_le_mul' le_rfl hL
   have hfin : ∑' i, a i ≠ ⊤ :=
-    ne_top_of_le_ne_top (hsb ▸ ENNReal.add_ne_top.2 ⟨hNt, hNt⟩) (ENNReal.tsum_le_tsum hpiece)
+    ne_top_of_le_ne_top (hsb ▸ ENNReal.add_ne_top.2 ⟨hNt, hNt⟩) (tsum_le_tsum hpiece)
   have heq0 := utm_d_tsum_eq_of_le hpiece (hsb.trans_le hsa) hfin 0
-  have ha0 : a 0 ≠ ⊤ := ne_top_of_le_ne_top hfin (ENNReal.le_tsum 0)
+  have ha0 : a 0 ≠ ⊤ := ne_top_of_le_ne_top hfin (le_tsum a 0)
   simp only [ha, hx0, hP0, utm_d_image_eq_domain, hone, one_mul] at heq0 ha0
   -- the first piece is the domain `Ω` of `g = localMapExpr f x`
   set Ω := localMapDomain f x with hΩ

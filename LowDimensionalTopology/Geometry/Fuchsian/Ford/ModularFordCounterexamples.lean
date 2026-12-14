@@ -31,7 +31,7 @@ theorem modularIntegral_fix_infty_iff (A : Matrix.SpecialLinearGroup (Fin 2) ℤ
       (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ)
         A)):Equiv.Perm _root_.LowDimensionalTopology.Geometry.Mobius.ExtendedComplex) ∞=∞ ↔ _
   rw [_root_.LowDimensionalTopology.Geometry.Mobius.Classification.specialLinear_fixes_infty_iff]
-  simp [Matrix.SpecialLinearGroup.map_apply_coe,RingHom.mapMatrix_apply,Matrix.map_apply]
+  simp [Matrix.SpecialLinearGroup.map_apply_coe,Matrix.map_apply]
 
 /-- A literal unipotent integral matrix projects to the corresponding
 integer power of the actual unit translation. -/
@@ -41,7 +41,7 @@ theorem modularIntegral_upper_unit_projection (A : Matrix.SpecialLinearGroup (Fi
   have hR : Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ) A=_root_.LowDimensionalTopology.Geometry.Hyperbolic.hTranslationSL (A 0 1:ℝ):=by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.SpecialLinearGroup.map_apply_coe,RingHom.mapMatrix_apply,Matrix.map_apply,
+      simp [Matrix.SpecialLinearGroup.map_apply_coe,Matrix.map_apply,
         _root_.LowDimensionalTopology.Geometry.Hyperbolic.hTranslationSL,hc,ha,hd]
   change _root_.LowDimensionalTopology.Geometry.Hyperbolic.realSLMobius (Matrix.SpecialLinearGroup.map (Int.castRingHom
     ℝ) A)=_
@@ -55,7 +55,7 @@ theorem modularIntegral_neg_projection (A : Matrix.SpecialLinearGroup (Fin 2) �
   have hR : Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ) (-A)=
       -(Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ) A):=by
     ext i j
-    simp [Matrix.SpecialLinearGroup.map_apply_coe,RingHom.mapMatrix_apply,Matrix.map_apply]
+    simp [Matrix.SpecialLinearGroup.map_apply_coe,Matrix.map_apply]
   change _root_.LowDimensionalTopology.Geometry.Hyperbolic.realSLMobius (Matrix.SpecialLinearGroup.map (Int.castRingHom
     ℝ) (-A))=_
   rw [hR,_root_.LowDimensionalTopology.Geometry.Hyperbolic.realSLMobius_neg]

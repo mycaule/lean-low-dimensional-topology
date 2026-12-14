@@ -93,7 +93,7 @@ private theorem scaledProngBranch_isQuadraticNatural
     exact hregular y hy hqzero
 
 /-- The actual scaled ordinary center chart gives the exact positive-order prong model. -/
-theorem QuadraticNaturalCoordinateData.ordinaryNeighborhood_scaledProngModel
+theorem QuadraticNaturalCoordinateData.ordinaryNeighborhood_scaledProngBranches
     (D : QuadraticNaturalCoordinateData R q p) (hp : p ∈ quadraticZeroSet R q) :
     let C : Set (OpenPartialHomeomorph X ℂ) :=
       {e | IsQuadraticNaturalLeafChart R q e ∧ IsRealSmoothFoliationChart R e}
@@ -101,7 +101,9 @@ theorem QuadraticNaturalCoordinateData.ordinaryNeighborhood_scaledProngModel
       (Homeomorph.mulLeft₀ (quadraticZeroScaling D.order)
         (quadraticZeroScaling_ne_zero D.order))
     0 < D.order ∧ h.source ∩ quadraticZeroSet R q = {p} ∧
-      MatchesProngModel R C D.order 1 h p := by
+      IsRealSmoothFoliationChart R h ∧ p ∈ h.source ∧ h p = 0 ∧
+        ∀ x ∈ h.source, x ≠ p → ∃ a : OpenPartialHomeomorph ℂ ℂ,
+          IsProngNaturalChart D.order 1 a ∧ x ∈ (h.trans a).source ∧ h.trans a ∈ C := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   let k := quadraticZeroScaling D.order
@@ -160,9 +162,29 @@ theorem QuadraticNaturalCoordinateData.ordinaryNeighborhood_scaledProngModel
     ((hAia.contDiffOn (n := ∞) a.open_target.uniqueDiffOn).restrict_scalars ℝ).contMDiffOn
   have hEs : IsRealSmoothFoliationChart R E :=
     ⟨hAs.comp' hH.1, hH.2.comp' hAis⟩
-  have hEC : E ∈ C := ⟨hEnatural, hEs⟩
+  exact ⟨a, ha, hEx, hEnatural, hEs⟩
+
+/-- The actual scaled ordinary center chart gives the exact positive-order prong model. -/
+theorem QuadraticNaturalCoordinateData.ordinaryNeighborhood_scaledProngModel
+    (D : QuadraticNaturalCoordinateData R q p) (hp : p ∈ quadraticZeroSet R q) :
+    let C : Set (OpenPartialHomeomorph X ℂ) :=
+      {e | IsQuadraticNaturalLeafChart R q e ∧ IsRealSmoothFoliationChart R e}
+    let h := D.ordinaryNeighborhood.transHomeomorph
+      (Homeomorph.mulLeft₀ (quadraticZeroScaling D.order)
+        (quadraticZeroScaling_ne_zero D.order))
+    0 < D.order ∧ h.source ∩ quadraticZeroSet R q = {p} ∧
+      MatchesProngModel R C D.order 1 h p := by
+  obtain ⟨hm, hs, hH, hpH, hH0, hbranches⟩ := D.ordinaryNeighborhood_scaledProngBranches hp
+  refine ⟨hm, hs, hH, hpH, hH0, ?_⟩
+  intro x hx hxp
+  obtain ⟨a, ha, hEx, hEC⟩ := hbranches x hx hxp
+  let H := D.ordinaryNeighborhood.transHomeomorph
+    (Homeomorph.mulLeft₀ (quadraticZeroScaling D.order)
+      (quadraticZeroScaling_ne_zero D.order))
+  let E := H.trans a
   refine ⟨E, hEC, a, ha, E.source, E.open_source, hEx,
     fun y hy => ⟨hy, hy⟩, ?_⟩
   exact fun _ _ _ _ => Iff.rfl
+
 
 end LowDimensionalTopology.Geometry.Teichmuller

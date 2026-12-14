@@ -241,7 +241,7 @@ theorem measurable_pullback_density {f : ℂ → ℂ} {D : Set ℂ} (hD : IsOpen
     hfc.measurable_piecewise continuousOn_const hD.measurableSet
   have hm : Measurable
       (D.indicator fun z => ρ' (D.piecewise f (fun _ => 0) z) * ‖deriv f z‖ₑ) :=
-    ((hρ'.comp hpw).mul (measurable_deriv f).enorm).indicator hD.measurableSet
+    ((hρ'.comp hpw).mul (measurable_deriv f).eNorm).indicator hD.measurableSet
   convert hm using 1
   funext z
   by_cases hz : z ∈ D <;> simp [hz]
@@ -258,7 +258,7 @@ theorem LRCurve.rhoLength_image_conformal {f : ℂ → ℂ} {D D' : Set ℂ} (hD
   have hderiv : deriv γ'.toFun t = deriv (f ∘ γ.toFun) t :=
     Filter.EventuallyEq.deriv_eq (hev.mono fun s hs => heq hs)
   rw [heq ht, hderiv, hf.deriv_comp hD hγt]
-  simp only [indicator_of_mem (hγ (mem_image_of_mem _ ht)), Function.comp_apply, enorm_mul,
+  simp only [indicator_of_mem (hγ (mem_image_of_mem _ ht)), Function.comp_apply, eNorm_mul,
     mul_assoc]
 
 /-- The pull-back density `(ρ' ∘ f) |f'|` has the same area as `ρ'`. -/
@@ -602,14 +602,14 @@ theorem LRCurve.rhoLength_le_of_contains {γ₁ γ₂ : LRCurve} (h12 : γ₁.Co
       have hh0 : HasDerivAt h 0 t := by
         rw [← h0]
         exact hdh.hasDerivAt
-      rw [(hasDerivAt_comp_zero_of_lipschitzOnWith hU hKU hh0).deriv, enorm_zero, mul_zero]
+      rw [(hasDerivAt_comp_zero_of_lipschitzOnWith hU hKU hh0).deriv, eNorm_zero, mul_zero]
       exact zero_le
     · have htS : t ∈ S := ⟨⟨htI, hdh⟩, h0⟩
       rw [indicator_of_mem htS]
       by_cases hγd : DifferentiableAt ℝ γ₁.toFun (h t)
       · have h2 : HasDerivAt (γ₁.toFun ∘ h) (deriv h t • deriv γ₁.toFun (h t)) t :=
           hγd.hasDerivAt.scomp t hdh.hasDerivAt
-        rw [h2.deriv, enorm_smul, Real.enorm_eq_ofReal_abs]
+        rw [h2.deriv, eNorm_smul, Real.eNorm_eq_ofReal_abs]
         simp only [hF', hF, ite_eq_left hγd]
         exact le_of_eq (by ring)
       · simp only [hF', ite_eq_right hγd]

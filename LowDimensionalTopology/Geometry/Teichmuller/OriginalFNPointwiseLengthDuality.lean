@@ -5,7 +5,7 @@ public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonBasePoint
 public import LowDimensionalTopology.Geometry.Teichmuller.HarmonicHermitianCompatibility
 public import LowDimensionalTopology.Geometry.Teichmuller.GeodesicPeterssonSeries
 public import LowDimensionalTopology.Geometry.Fuchsian.FundamentalDomain.RegionIntegral
-public import LowDimensionalTopology.Unproved.Teichmuller.WolpertLengthDuality
+public import LowDimensionalTopology.Geometry.Teichmuller.WolpertLengthDuality
 
 /-!
 # Original pointwise length duality from the same harmonic direction

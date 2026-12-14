@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalInfinitesimalDistanceDescent
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalInfinitesimalDistanceDescent
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeBersProjectionTopology
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeRealTangent
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic

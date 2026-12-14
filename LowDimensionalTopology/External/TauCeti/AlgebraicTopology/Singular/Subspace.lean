@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/AlgebraicTopology/Singular/Subspace.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -7,6 +11,9 @@ module
 
 public import Mathlib.Topology.Category.TopCat.Opens
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # Singular simplices of subspaces
@@ -39,6 +46,17 @@ lemma mem_range_toSSet_subtypeVal_iff (S : Set X) (n : SimplexCategoryᵒᵖ)
       (ofHom (ContinuousMap.subtypeVal S))).mem_range_toSSet_map_app_iff n σ]
   rw [ConcreteCategory.hom_ofHom,
     show Set.range (⇑(ContinuousMap.subtypeVal S)) = S from Subtype.range_coe]
+
+/-- A singular simplex of an open set `W` comes from the open subset `V ≤ W` exactly when its image
+lies in `V`. -/
+lemma mem_range_toSSet_map_inclusion_iff {M : Type*} [TopologicalSpace M] {V W : Opens M}
+    (h : V ≤ W) (n : SimplexCategoryᵒᵖ) (σ : (toSSet.obj (of W)).obj n) :
+    σ ∈ (SSet.Subcomplex.range
+      (toSSet.map (ofHom ⟨Opens.inclusion h, continuous_inclusion h⟩))).obj n ↔
+      Set.range ((of W).toSSetObjEquiv n σ) ⊆ {x | (x : M) ∈ V} := by
+  rw [Subfunctor.range_obj,
+    IsInducing.mem_range_toSSet_map_app_iff (IsEmbedding.inclusion h).isInducing n σ]
+  exact Iff.of_eq (congrArg _ (Set.range_inclusion h))
 
 section Opens
 

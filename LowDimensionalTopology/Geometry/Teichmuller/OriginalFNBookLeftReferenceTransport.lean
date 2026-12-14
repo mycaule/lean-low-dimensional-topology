@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNMarkedTransportComposition
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalFNBookLeftCopyTransport
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNBookLeftCopyTransport
 
 /-!
 # The same geometric book-left labels across the actual reference transport

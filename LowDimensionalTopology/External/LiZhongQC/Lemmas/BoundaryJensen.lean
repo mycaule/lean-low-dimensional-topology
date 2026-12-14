@@ -55,7 +55,7 @@ neighbourhood of `closedBall 0 r` with `G 0 ≠ 0`, `log ‖G 0‖ ≤ ⨍_{|z| 
 theorem buj_log_norm_le_circleAverage {G : ℂ → ℂ} {r : ℝ} (hr : 0 < r)
     (hG : AnalyticOnNhd ℂ G (closedBall 0 |r|)) (hG0 : G 0 ≠ 0) :
     Real.log ‖G 0‖ ≤ Real.circleAverage (fun z => Real.log ‖G z‖) 0 r := by
-  rw [hG.circleAverage_log_norm hr.ne' hG0]
+  rw [hG.circleAverage_log_norm hG0]
   refine le_add_of_nonneg_left (finsum_nonneg fun u => ?_)
   have hd : (0 : ℤ) ≤ MeromorphicOn.divisor G (closedBall 0 |r|) u :=
     MeromorphicOn.AnalyticOnNhd.divisor_nonneg hG u
@@ -443,6 +443,7 @@ theorem buj_harmonic_measure_lb {α : ℝ} (hα0 : 0 < α) (hαπ : α < π) {ρ
     hρc.comp_continuous (continuous_circleMap 0 1)
       fun θ => sphere_subset_closedBall (circleMap_mem_sphere 0 zero_le_one θ)
   have hEm : MeasurableSet E := by
+    simp only [hE, Set.ofPred_and]
     refine MeasurableSet.inter ?_ (MeasurableSet.inter ?_ ?_)
     · exact (measurableSet_singleton (0 : ℂ)).compl.preimage hρcirc.measurable
     · exact measurableSet_lt measurable_const (measurable_arg.comp hρcirc.measurable)
@@ -877,7 +878,8 @@ theorem buj_a_cutoff {u₁ u₂ m : ℝ} (hu₁ : 0 ≤ u₁) (hu₂ : u₂ ≤ 
       _ = ∫ θ in Icc (c - H') (c + H'), χ θ :=
           setIntegral_congr_fun measurableSet_Icc fun θ hθ => (hone θ hθ).symm
       _ ≤ ∫ θ in Ioc 0 (2 * π), χ θ :=
-          setIntegral_mono_set hχc.integrableOn_Ioc (ae_of_all _ fun θ => (h01 θ).1) hsub.eventuallyLE
+          setIntegral_mono_set hχc.integrableOn_Ioc (ae_of_all _ fun θ => (h01 θ).1)
+            (Filter.EventuallySubset.of_subset hsub)
 
 /-- **The pointwise bound behind Jensen–length.** For `x > 0`, `a > 0` and `0 ≤ χ ≤ 1`:
 `log x ≤ 2 (log a - 1) χ + 2 χ (√x / a) + 2 (1 - χ) √x` (the tangent bound on `χ`, `log x ≤ 2√x` on `1 - χ`). -/
@@ -1874,7 +1876,7 @@ theorem buj_b_dens_right {a s t x : ℝ} {τ : ℝ → ℂ} (hst : s ≤ t) (hx 
 theorem buj_b_dens_measurable (a s t : ℝ) (τ : ℝ → ℂ) : Measurable (buj_b_dens a τ s t) := by
   unfold buj_b_dens
   refine Measurable.ite measurableSet_Iic measurable_const (Measurable.ite measurableSet_Iic ?_ measurable_const)
-  exact (measurable_deriv τ).comp (measurable_id.add_const _) |>.enorm
+  exact (measurable_deriv τ).comp (measurable_id.add_const _) |>.eNorm
 
 /-- The loop lies in the open sector exactly on the cut `(a, a + (t - s))`. -/
 theorem buj_b_loop_mem_openSector_iff {ξ : ℂ} {α a b r₀ s t : ℝ} {τ : ℝ → ℂ}
@@ -1931,8 +1933,8 @@ theorem buj_b_edist_le_of_deriv {τ : ℝ → ℂ} {s t : ℝ} (hτc : Continuou
   have hftc : ∫ u in x..y, deriv τ u = τ y - τ x :=
     intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hxy (hτc.mono (Icc_subset_Icc hx hy))
       (fun u hu => (hτd u ⟨hx.trans_lt hu.1, hu.2.trans_le hy⟩).hasDerivAt) hint
-  rw [edist_comm, edist_eq_enorm_sub, ← hftc, intervalIntegral.integral_of_le hxy]
-  calc ‖∫ u in Ioc x y, deriv τ u‖ₑ ≤ ∫⁻ u in Ioc x y, ‖deriv τ u‖ₑ := enorm_integral_le_lintegral_enorm _
+  rw [edist_comm, eDist_eq_eNorm_sub, ← hftc, intervalIntegral.integral_of_le hxy]
+  calc ‖∫ u in Ioc x y, deriv τ u‖ₑ ≤ ∫⁻ u in Ioc x y, ‖deriv τ u‖ₑ := eNorm_integral_le_lintegral_eNorm _
     _ = ∫⁻ u in Ioo x y, ‖deriv τ u‖ₑ := setLIntegral_congr Ioo_ae_eq_Ioc.symm
 
 /-- Translation of a set lintegral over an open interval. -/

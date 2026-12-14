@@ -558,7 +558,7 @@ theorem LRCurve.enorm_clm_sub_le_length (γ : LRCurve) {L : ℂ →L[ℝ] ℝ}
   have hftc : ∫ u in s..t, deriv (fun u => L (γ.toFun u)) u = L (γ.toFun t) - L (γ.toFun s) :=
     hKL.absolutelyContinuousOnInterval.integral_deriv_eq_sub
   rw [← hftc, intervalIntegral.integral_of_le hst, hlen]
-  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
   calc ∫⁻ u in Ioc s t, ‖deriv (fun u => L (γ.toFun u)) u‖ₑ
       ≤ ∫⁻ u in Ioc s t, ‖deriv γ.toFun u‖ₑ := by
         refine setLIntegral_mono_ae' measurableSet_Ioc ?_
@@ -584,12 +584,12 @@ theorem LRCurve.enorm_clm_sub_le_length_of_tendsto {γ : LRCurve} {L : ℂ →L[
     intro s hs hs1
     have ht : Tendsto (fun t => ‖L (γ.toFun t) - L (γ.toFun s)‖ₑ) (𝓝[<] 1)
         (𝓝 ‖L q - L (γ.toFun s)‖ₑ) :=
-      (continuous_enorm.tendsto _).comp (hlim1.sub_const _)
+      (continuous_eNorm.tendsto _).comp (hlim1.sub_const _)
     refine le_of_tendsto ht ?_
     filter_upwards [Ioo_mem_nhdsLT hs1] with t ht'
     exact γ.enorm_clm_sub_le_length hL hs ht'.1.le ht'.2
   have hs : Tendsto (fun s => ‖L q - L (γ.toFun s)‖ₑ) (𝓝[>] 0) (𝓝 ‖L q - L p‖ₑ) :=
-    (continuous_enorm.tendsto _).comp (tendsto_const_nhds.sub hlim0)
+    (continuous_eNorm.tendsto _).comp (tendsto_const_nhds.sub hlim0)
   refine le_of_tendsto hs ?_
   filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with s hs'
   exact step s hs'.1 hs'.2
@@ -640,7 +640,7 @@ theorem LRCurve.ofReal_le_rhoLength_one {a b : ℝ} (hb : 0 < b) {γ : LRCurve}
         (γ.toFun t).im - (γ.toFun s).im :=
       hKim.absolutelyContinuousOnInterval.integral_deriv_eq_sub
     rw [← hftc, intervalIntegral.integral_of_le hst, hlen]
-    refine (enorm_integral_le_lintegral_enorm _).trans ?_
+    refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
     calc ∫⁻ u in Ioc s t, ‖deriv (fun u => (γ.toFun u).im) u‖ₑ
         ≤ ∫⁻ u in Ioc s t, ‖deriv γ.toFun u‖ₑ := by
           refine setLIntegral_mono_ae' measurableSet_Ioc ?_
@@ -662,13 +662,13 @@ theorem LRCurve.ofReal_le_rhoLength_one {a b : ℝ} (hb : 0 < b) {γ : LRCurve}
     intro s hs hs1
     have ht : Tendsto (fun t => ‖(γ.toFun t).im - (γ.toFun s).im‖ₑ) (𝓝[<] 1)
         (𝓝 ‖b - (γ.toFun s).im‖ₑ) :=
-      (continuous_enorm.tendsto _).comp (hlim1.sub_const _)
+      (continuous_eNorm.tendsto _).comp (hlim1.sub_const _)
     refine le_of_tendsto ht ?_
     filter_upwards [Ioo_mem_nhdsLT hs1] with t ht'
     exact key s t hs ht'.1.le ht'.2
   have hs : Tendsto (fun s => ‖b - (γ.toFun s).im‖ₑ) (𝓝[>] 0) (𝓝 ‖b - 0‖ₑ) :=
-    (continuous_enorm.tendsto _).comp (tendsto_const_nhds.sub hlim0)
-  rw [sub_zero, Real.enorm_eq_ofReal hb.le] at hs
+    (continuous_eNorm.tendsto _).comp (tendsto_const_nhds.sub hlim0)
+  rw [sub_zero, Real.eNorm_eq_ofReal hb.le] at hs
   refine le_of_tendsto hs ?_
   filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with s hs'
   exact step s hs'.1 hs'.2
@@ -753,7 +753,7 @@ def vertSeg (b x : ℝ) : LRCurve where
   toFun t := (x : ℂ) + (t : ℂ) * ((b : ℂ) * I)
   locallyLipschitzOn := fun _ _ => ⟨‖(b : ℂ) * I‖₊, univ, univ_mem,
     (LipschitzWith.of_dist_le_mul fun t s => le_of_eq (by
-      rw [dist_eq_norm, dist_eq_norm, coe_nnnorm,
+      rw [dist_eq_norm, dist_eq_norm, coe_nnNorm,
         show (x : ℂ) + (t : ℂ) * ((b : ℂ) * I) - ((x : ℂ) + (s : ℂ) * ((b : ℂ) * I)) =
           ((t - s : ℝ) : ℂ) * ((b : ℂ) * I) by push_cast; ring,
         norm_mul, norm_real, mul_comm])).lipschitzOnWith⟩

@@ -121,7 +121,7 @@ private def parameterCircleMeasure : Measure ℝ :=
   (ENNReal.ofReal (2 * Real.pi))⁻¹ • volume.restrict (Ioc 0 (2 * Real.pi))
 
 private theorem parameterCircleMeasure_univ : parameterCircleMeasure univ = 1 := by
-  rw [parameterCircleMeasure, Measure.smul_apply, Measure.restrict_apply MeasurableSet.univ,
+  rw [parameterCircleMeasure, smul_apply, Measure.restrict_apply MeasurableSet.univ,
     univ_inter, Real.volume_Ioc, sub_zero]
   exact ENNReal.inv_mul_cancel (ENNReal.ofReal_pos.mpr Real.two_pi_pos).ne'
     ENNReal.ofReal_ne_top
@@ -392,7 +392,7 @@ theorem canonicalPassiveWeightedKernelInput_finite_cauchy_control
     (continuous_circleMap 0 r).measurable.subtype_mk
   have hHm : Measurable H := hjoint.comp
     ((hαm.comp measurable_fst).prodMk measurable_snd)
-  have hMm : Measurable M := (hHm.enorm.pow_const 2).lintegral_prod_left'
+  have hMm : Measurable M := (hHm.eNorm.pow_const 2).lintegral_prod_left'
   have hDsm :=
     (hHm.div ((continuous_circleMap 0 r).measurable.comp measurable_fst)).stronglyMeasurable
   have hDm : Measurable D := hDsm.integral_prod_left'.measurable
@@ -405,15 +405,15 @@ theorem canonicalPassiveWeightedKernelInput_finite_cauchy_control
       (hL2 θ).1
     have he : ENNReal.ofReal (∫ η : ℂ, ‖H (θ, η)‖ ^ 2) =
         ∫⁻ η : ℂ, ‖H (θ, η)‖ₑ ^ 2 := by
-      simpa only [norm_pow, norm_norm, enorm_pow, enorm_norm] using
-        ofReal_integral_norm_eq_lintegral_enorm hi
+      simpa only [norm_pow, norm_norm, eNorm_pow, eNorm_norm] using
+        ofReal_integral_norm_eq_lintegral_eNorm hi
     rw [← he]
     exact ENNReal.ofReal_le_ofReal (hL2 θ).2
   have hMbound : (∫⁻ η : ℂ, M η) ≤ ENNReal.ofReal C := by
     calc
       (∫⁻ η : ℂ, M η) =
           ∫⁻ θ : ℝ, ∫⁻ η : ℂ, ‖H (θ, η)‖ₑ ^ 2 ∂volume ∂parameterCircleMeasure :=
-        (lintegral_lintegral_swap (hHm.enorm.pow_const 2).aemeasurable).symm
+        (lintegral_lintegral_swap (hHm.eNorm.pow_const 2).aemeasurable).symm
       _ ≤ ∫⁻ _θ : ℝ, ENNReal.ofReal C ∂parameterCircleMeasure := lintegral_mono hinner
       _ = ENNReal.ofReal C := by simp only [lintegral_const, measure_univ, mul_one]
   have hMfinite : ∀ᵐ η : ℂ, M η < ∞ :=
@@ -437,13 +437,13 @@ theorem canonicalPassiveWeightedKernelInput_finite_cauchy_control
       hHm.comp (measurable_id.prodMk measurable_const)
     have hBsq : Integrable (fun θ : ℝ => ‖H (θ, η)‖ ^ 2) parameterCircleMeasure := by
       refine ⟨(hBm.norm.pow_const 2).aestronglyMeasurable, ?_⟩
-      rw [hasFiniteIntegral_iff_enorm]
-      simpa only [enorm_pow, enorm_norm] using hη
+      rw [hasFiniteIntegral_iff_eNorm]
+      simpa only [eNorm_pow, eNorm_norm] using hη
     have hB : MemLp (fun θ : ℝ => H (θ, η)) 2 parameterCircleMeasure :=
       (memLp_two_iff_integrable_sq_norm hBm.aestronglyMeasurable).2 hBsq
     have hmass : (∫ θ : ℝ, ‖H (θ, η)‖ ^ 2 ∂parameterCircleMeasure) = m η := by
-      simpa only [norm_pow, norm_norm, enorm_pow, enorm_norm] using
-        integral_norm_eq_lintegral_enorm hBsq.aestronglyMeasurable
+      simpa only [norm_pow, norm_norm, eNorm_pow, eNorm_norm] using
+        integral_norm_eq_lintegral_eNorm hBsq.aestronglyMeasurable
     have he := passive_circle_linear_square_control hr hr₂ (hhol η) hB
     change ‖D η‖ ^ 2 ≤ r⁻¹ ^ 2 *
         (∫ θ : ℝ, ‖H (θ, η)‖ ^ 2 ∂parameterCircleMeasure) ∧

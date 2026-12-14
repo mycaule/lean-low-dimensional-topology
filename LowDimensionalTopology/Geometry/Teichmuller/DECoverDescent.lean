@@ -215,8 +215,8 @@ theorem exists_smooth_in_homotopy_class_ofManifold
     ∃ F : SmoothSurfaceEquiv (RiemannSurface.ofManifold X) (RiemannSurface.ofManifold Y),
       PreservesComplexOrientation (RiemannAtlas.ofManifold X)
         (RiemannAtlas.ofManifold Y) F.toHomeomorph ∧
-      ContinuousMap.Homotopic (_root_.toContinuousMap f)
-        (_root_.toContinuousMap F.toHomeomorph) := by
+      ContinuousMap.Homotopic (ContinuousMap.ofClass f)
+        (ContinuousMap.ofClass F.toHomeomorph) := by
   let := hX.1
   let := hY.1
   obtain ⟨Γ₀, p₀, hΓ₀, hfree₀, hp₀⟩ :=

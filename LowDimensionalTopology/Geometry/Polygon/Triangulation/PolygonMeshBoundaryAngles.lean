@@ -205,7 +205,8 @@ theorem DiscPolygon.meshTriangle_subtendedAngle_sum_at_minor {n : ℕ}
       simpa only [DiscPolygon.HasMinorInteriorAt,hp,hn] using hminor
     filter_upwards [hh,T.interior_corner_germ z hTa] with w hwP hwT
     exact hwP.trans hwT.symm
-  have hClosed := _root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ hP
+  have hClosed := _root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ
+    (A := P.interior) (B := T.interior) (x := z) hP
   rw [← P.finiteCarrier_eq_closure, ← T.finiteCarrier_eq_closure] at hClosed
   have hzT : z ∈ T.finiteCarrier := by
     change _root_.LowDimensionalTopology.Geometry.Hyperbolic.discToClosedModel z ∈ T.closedCarrier
@@ -476,7 +477,13 @@ theorem DiscPolygon.meshTriangle_subtendedAngle_sum_at_reflex {n : ℕ}
     filter_upwards [hMajor,hT] with w hwP hwT
     simp only [mem_union,hwP,hwT]
     exact or_comm
-  have hC := _root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ hG
+  have hC := _root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ
+    (A := P.interior ∪ T.interior)
+    (B := _root_.LowDimensionalTopology.Geometry.Hyperbolic.properDiscAngleInterior
+        (T.cornerRayABAtA z hTa) (T.cornerRayACAtA z hTa) ∪
+      _root_.LowDimensionalTopology.Geometry.Hyperbolic.properDiscAngleExterior
+        (T.cornerRayABAtA z hTa) (T.cornerRayACAtA z hTa))
+    (x := z) hG
   have hL : closure (P.interior ∪ T.interior) = P.finiteCarrier ∪ T.finiteCarrier := by
     rw [closure_union,← P.finiteCarrier_eq_closure,← T.finiteCarrier_eq_closure]
   rw [hL,closure_properDiscAngle_components _ _ hneT] at hC

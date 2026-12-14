@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalSignedAngularTwistMarking
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalSignedAngularTwistMarking
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNTwistCurve
 
 /-!

@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.WeilPeterssonMixedKernelControl
+public import LowDimensionalTopology.Statements.Teichmuller.WeilPeterssonMixedKernelControl
 public import Mathlib.Tactic.Ring
 
 /-!

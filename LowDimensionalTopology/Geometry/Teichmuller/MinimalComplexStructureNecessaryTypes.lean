@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalReducibleModularDichotomy
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalReducibleModularDichotomy
 
 /-!
 # A necessary topological alternative for a jointly minimizing structure
@@ -37,14 +37,14 @@ theorem periodic_or_irreducible_of_minimalComplexStructure_of_reducibleDichotomy
     let := R.toRiemannAtlas.isManifold
     (∃ h : X ≃ₜ X,
       LiZhongQC.IsOrientationPreservingRS h ∧ IsOfFinOrder h ∧
-        ContinuousMap.Homotopic (_root_.toContinuousMap f) (_root_.toContinuousMap h)) ∨
+        ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass h)) ∨
       IsIrreducible f := by
   classical
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   by_cases hperiodic : ∃ h : X ≃ₜ X,
       LiZhongQC.IsOrientationPreservingRS h ∧ IsOfFinOrder h ∧
-        ContinuousMap.Homotopic (_root_.toContinuousMap f) (_root_.toContinuousMap h)
+        ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass h)
   · exact Or.inl hperiodic
   · apply Or.inr
     change ¬ IsReducible f

@@ -47,8 +47,11 @@ local notation "Bers" => TeichmullerSpace.bersCoordinates R hg hgenus
 
 /-- The original projection, written on its actual Bers coordinate range. -/
 def originalModuliBersProjection (z : Set.range Bers) : Q := by
-  letI : MetricSpace (TeichmullerSpace.{0, 0} R) :=
-    TeichmullerSpace.fromQCMetricSpace R hg hgenus (canonicalHandleGroupPresentation g)
+  let mT := TeichmullerSpace.fromQCMetricSpace R hg hgenus
+    (canonicalHandleGroupPresentation g)
+  letI : MetricSpace (TeichmullerSpace.{0, 0} R) := mT
+  letI : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=
+    mT.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
   exact TeichmullerSpace.toCompactGenusModuli R hgenus
     ((TeichmullerSpace.fromQCBersCoordinateHomeomorph R hg hgenus
       (canonicalHandleGroupPresentation g) hΓ hfree hp).symm z)

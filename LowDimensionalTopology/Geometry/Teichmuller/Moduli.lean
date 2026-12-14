@@ -102,7 +102,7 @@ theorem equivalent_precompose_markingComparison_inv
         ((markingComparison M N h hh)⁻¹).orientation_preserving M) N := by
   let a := markingComparison M N h hh
   refine ⟨h, hh, ?_⟩
-  have hcancel : (_root_.toContinuousMap h).comp
+  have hcancel : (ContinuousMap.ofClass h).comp
       (precompose (a⁻¹).smooth (a⁻¹).orientation_preserving M).markingMap = N.markingMap := by
     ext x
     change h (M.marking.toHomeomorph (a.toHomeomorph.symm x)) = N.marking.toHomeomorph x
@@ -115,7 +115,7 @@ theorem equivalent_precompose_markingComparison_inv
       _ = N.marking.toHomeomorph x :=
         congrArg N.marking.toHomeomorph (a.toHomeomorph.apply_symm_apply x)
   change ContinuousMap.Homotopic
-    ((_root_.toContinuousMap h).comp
+    ((ContinuousMap.ofClass h).comp
       (precompose (a⁻¹).smooth (a⁻¹).orientation_preserving M).markingMap) N.markingMap
   exact hcancel.symm ▸ ContinuousMap.Homotopic.refl N.markingMap
 

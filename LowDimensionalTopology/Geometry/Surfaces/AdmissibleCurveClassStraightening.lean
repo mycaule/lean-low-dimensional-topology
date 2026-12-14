@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Surfaces.SimultaneousAdmissibleCurveStraightening
+public import LowDimensionalTopology.Statements.Surfaces.SimultaneousAdmissibleCurveStraightening
 public import LowDimensionalTopology.Geometry.Surfaces.EssentialSimpleClassHomeomorph
 public import Mathlib.Data.Finset.Image
 public import Mathlib.Logic.Equiv.Set
@@ -155,7 +155,7 @@ theorem isReducible_of_preserves_admissibleFreeClasses_of_straightening
   have hcarrier : h '' D.carrier = C.carrier :=
     D.image_carrier_of_matching C e h hcurves
   refine ⟨f.trans h, ?_, C, ?_⟩
-  · exact (hh.comp (ContinuousMap.Homotopic.refl (_root_.toContinuousMap f))).symm
+  · exact (hh.comp (ContinuousMap.Homotopic.refl (ContinuousMap.ofClass f))).symm
   · change (h ∘ f) '' C.carrier = C.carrier
     calc
       (h ∘ f) '' C.carrier = h '' (f '' C.carrier) :=

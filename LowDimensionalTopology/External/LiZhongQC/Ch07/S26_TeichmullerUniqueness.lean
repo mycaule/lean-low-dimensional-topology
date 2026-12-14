@@ -1254,7 +1254,7 @@ theorem s26d_a_data_exists [T2Space S₀] [ConnectedSpace S₀] {q : S₀ → �
     intro h
     obtain ⟨z, hz1, hz2⟩ := ((h.filter_mono nhdsWithin_le_nhds).and hpunct).exists
     exact hz2 hz1
-  obtain ⟨n, g, hg, hg0, hfg⟩ := han.exists_eventuallyEq_pow_smul_nonzero_iff.2 hnz
+  obtain ⟨n, g, hg, hg0, hfg⟩ := han.exists_eventuallyEq_pow_smul_ne_zero_iff.2 hnz
   simp only [smul_eq_mul] at hfg
   have hord : IsZeroOfOrder q p n := by
     show meromorphicOrderAt (q p) z₀ = (n : ℤ)
@@ -1781,9 +1781,9 @@ theorem s26u_transition_analyticAt {q : S₀ → ℂ → ℂ} (hq : IsHolQuadDif
     filter_upwards [((chartAt ℂ x).isOpen_inter_preimage_symm (chartAt ℂ y).open_source).mem_nhds
       ⟨hz, hzy⟩, hc.eventually_ne hq0] with w hw hw'
     exact ⟨hw.1, hw.2, hw'⟩
-  refine ⟨DifferentiableOn.analyticAt (fun w hw =>
-    (differentiableAt_of_deriv_ne_zero (hd w hw.1 hw.2.1 hw.2.2)).differentiableWithinAt) hN,
-    hd z hz hzy hq0⟩
+  refine ⟨DifferentiableOn.analyticAt ?_ hN, hd z hz hzy hq0⟩
+  intro w hw
+  exact (differentiableAt_of_deriv_ne_zero (hd w hw.1 hw.2.1 hw.2.2)).differentiableWithinAt
 
 /-- On a connected (T1) surface the zeros of a holomorphic quadratic differential `q ≠ 0` in any
 chart target form a countable set (they are isolated, `s26u_frequently_regular`). -/
@@ -1827,9 +1827,12 @@ theorem s26u_local {q : S₀ → ℂ → ℂ} {k : ℝ} {X : ClosedRS.{u}} {e : 
   have hgs' : (chartAt ℂ (e x)).symm (localMapExpr e x z₀) ∈ (chartAt ℂ (e p)).source := by
     rw [hgs]
     exact mem_chart_source ℂ (e p)
-  have hσan : AnalyticAt ℂ (chartTransition (e p) (e x)) (localMapExpr e x z₀) :=
-    DifferentiableOn.analyticAt (fun w hw => (s23_transition (e p) (e x) hw.1 hw.2).1.differentiableWithinAt)
-      (((chartAt ℂ (e x)).isOpen_inter_preimage_symm (chartAt ℂ (e p)).open_source).mem_nhds ⟨hgt, hgs'⟩)
+  have hσan : AnalyticAt ℂ (chartTransition (e p) (e x)) (localMapExpr e x z₀) := by
+    refine DifferentiableOn.analyticAt ?_
+      (((chartAt ℂ (e x)).isOpen_inter_preimage_symm (chartAt ℂ (e p)).open_source).mem_nhds
+        ⟨hgt, hgs'⟩)
+    intro w hw
+    exact (s23_transition (e p) (e x) hw.1 hw.2).1.differentiableWithinAt
   have hσd : deriv (chartTransition (e p) (e x)) (localMapExpr e x z₀) ≠ 0 :=
     (s23_transition (e p) (e x) hgt hgs').2
   have hσz : chartTransition (e p) (e x) (localMapExpr e x z₀) = chartAt ℂ (e p) (e p) := by
@@ -2197,7 +2200,7 @@ theorem s26_quadDiffNorm_pos [IsManifold 𝓘(ℂ) ω S₀] {q : S₀ → ℂ �
     _ = ∑' i, ∫⁻ w in T i, ENNReal.ofReal ‖q (x i) w‖ := tsum_congr hcv
     _ ≤ ∑' i, ∫⁻ z in chartAt ℂ (x i) '' P i, (fun _ _ => (1 : ℝ≥0∞)) (x i) z *
           ENNReal.ofReal ‖q (x i) z‖ :=
-        ENNReal.tsum_le_tsum fun i => by
+        tsum_le_tsum fun i => by
           simp only [one_mul]
           exact lintegral_mono_set inter_subset_left
 
@@ -4092,7 +4095,7 @@ theorem s26v_a_partition_sum_eq [IsManifold 𝓘(ℂ) ω S₀] {q : S₀ → ℂ
     exact Disjoint.image (Disjoint.mono inter_subset_left inter_subset_left (hPd hii'))
       (chartAt ℂ (y j)).injOn (inter_subset_right.trans (hQsm j).1) (inter_subset_right.trans (hQsm j).1)
   simp only [htgt, hsrc]
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   refine tsum_congr fun i => tsum_congr fun j => ?_
   exact s26v_a_lintegral_chart_change hq U (x i) (y j) (inter_subset_left.trans (hPsm i).1)
     (inter_subset_right.trans (hQsm j).1) (hAm i j)
@@ -4969,8 +4972,9 @@ theorem s26v_b_traj_eqOn [T2Space S₀] [IsManifold 𝓘(ℂ) ω S₀] {q : S₀
       (fun s hs => (hball s hs).2.1) (mem_ball_self hδ)
     obtain ⟨σ₂, -, hσ₂⟩ := s26v_b_line_of_box hB hIo hIc (fun s hs => h₂ s (hball s hs).1)
       (fun s hs => (hball s hs).2.2) (mem_ball_self hδ)
-    obtain ⟨s₀, hs₀A, hs₀I⟩ : (A ∩ ball t δ).Nonempty :=
-      mem_closure_iff_nhds.1 htA _ (isOpen_ball.mem_nhds (mem_ball_self hδ)) |>.mono fun s hs => ⟨hs.2, hs.1⟩
+    obtain ⟨s₀, hs₀A, hs₀I⟩ : (A ∩ ball t δ).Nonempty := by
+      rw [inter_comm]
+      exact mem_closure_iff_nhds.1 htA _ (isOpen_ball.mem_nhds (mem_ball_self hδ))
     obtain ⟨ε, hε, hεs⟩ := Metric.isOpen_iff.1 (hAo.inter isOpen_ball) s₀ ⟨hs₀A, hs₀I⟩
     obtain ⟨s, ⟨hsA, hsI⟩, hst⟩ : ∃ s, s ∈ A ∩ ball t δ ∧ s ≠ t := by
       by_cases h : s₀ = t
@@ -5176,7 +5180,7 @@ theorem s26v_b_zero_structure [T2Space S₀] [ConnectedSpace S₀] {q : S₀ →
     have h2 : ∀ᶠ w in 𝓝[≠] w₀, q z₀ w = 0 := nhdsWithin_le_nhds h
     obtain ⟨w, hw1, hw2⟩ := (h2.and hw).exists
     exact hw2 hw1
-  obtain ⟨m, g, hg, hg0, hfac⟩ := han.exists_eventuallyEq_pow_smul_nonzero_iff.2 hnz
+  obtain ⟨m, g, hg, hg0, hfac⟩ := han.exists_eventuallyEq_pow_smul_ne_zero_iff.2 hnz
   have hm : 0 < m := by
     rcases Nat.eq_zero_or_pos m with h | h
     · exfalso
@@ -6271,7 +6275,8 @@ theorem s26v_a_dev_formula [T2Space S₀] [ConnectedSpace S₀] [IsManifold 𝓘
       rw [heq]
       exact (s26v_a_W_measurable hq hT hfam k).inter h1
     have hm := s26v_a_measurableSet_inter_preimage hDo
-      (s26v_a_natAt_continuousOn (fun u hu => hnatW k u hu.1) (x m) fun u hu => hu.2) (hQsm m).2
+      (s26v_a_natAt_continuousOn (A := D) (fun u hu => hnatW k u hu.1) (x m) fun u hu => hu.2)
+      (hQsm m).2
     convert hm using 1
     ext w
     simp only [hWm, hD, Set.mem_ofPred_eq]
@@ -6294,7 +6299,8 @@ theorem s26v_a_dev_formula [T2Space S₀] [ConnectedSpace S₀] [IsManifold 𝓘
     set Ak : ℕ → Set ℂ := fun k => (fun w => φ (G k w)) '' Wm m k with hAk
     have hAk_meas : ∀ k, MeasurableSet (Ak k) := fun k =>
       (hWm_meas m k).image_of_continuousOn_injOn
-        (s26v_a_natAt_continuousOn (fun u hu => hnatW k u hu.1) (x m) fun u hu => (hQsm m).1 hu.2)
+        (s26v_a_natAt_continuousOn (A := Wm m k) (fun u hu => hnatW k u hu.1) (x m)
+          fun u hu => (hQsm m).1 hu.2)
         fun u₁ h₁ u₂ h₂ h => hinjW k h₁.1 h₂.1 (φ.injOn ((hQsm m).1 h₁.2) ((hQsm m).1 h₂.2) h)
     have hAk_disj : Pairwise (fun k k' => Disjoint (Ak k) (Ak k')) := by
       intro k k' hkk'
@@ -6326,7 +6332,7 @@ theorem s26v_a_dev_formula [T2Space S₀] [ConnectedSpace S₀] [IsManifold 𝓘
         _ = ∑' k, ∫⁻ w in Wm m k, f (G k w) := by rw [setLIntegral_measure_zero _ _ hnull, add_zero, hsum]
     · rw [← hsum]
       exact lintegral_mono_set hAk_sub
-  rw [tsum_congr hsplit, ENNReal.tsum_comm]
+  rw [tsum_congr hsplit, tsum_comm]
   refine tsum_congr fun k => ?_
   have hU : s26v_a_W G ρ k = ⋃ m, Wm m k := by
     ext w
@@ -6363,7 +6369,7 @@ theorem s26v_a_piece_measurable [IsManifold 𝓘(ℂ) ω S₀] {q : S₀ → ℂ
     rw [heq]
     exact hAm.inter h1
   have hc : ContinuousOn (fun u => chartAt ℂ x (G u)) D :=
-    s26v_a_natAt_continuousOn (fun u hu => hG u (hAO hu.1)) x fun u hu => hu.2
+    s26v_a_natAt_continuousOn (A := D) (fun u hu => hG u (hAO hu.1)) x fun u hu => hu.2
   have hm := s26v_a_measurableSet_inter_preimage hDm hc hQm
   have heq : {u | u ∈ A ∧ G u ∈ Q} = {u | u ∈ D ∧ chartAt ℂ x (G u) ∈ chartAt ℂ x '' Q} := by
     ext u
@@ -6448,7 +6454,7 @@ theorem s26v_a_surfaceIntegral_tsum [IsManifold 𝓘(ℂ) ω S₀] [CompactSpace
   obtain ⟨x, Q, hQ⟩ := s26_exists_chartPartition' (S := S₀)
   rw [s26v_surfaceIntegral_eq_tsum hq (fun p => ∑' j, F j p) hQ]
   rw [tsum_congr fun j => s26v_surfaceIntegral_eq_tsum hq (F j) hQ]
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   refine tsum_congr fun m => ?_
   have hsub : chartAt ℂ (x m) '' Q m ⊆ (chartAt ℂ (x m)).target := by
     rintro _ ⟨p, hp, rfl⟩
@@ -6472,7 +6478,7 @@ theorem s26v_a_surfaceIntegral_add [IsManifold 𝓘(ℂ) ω S₀] [CompactSpace 
   have hq' : IsDiffFamily 2 0 q ∧ ∀ x : S₀, DifferentiableOn ℂ (q x) (chartAt ℂ x).target := hq
   obtain ⟨x, Q, hQ⟩ := s26_exists_chartPartition' (S := S₀)
   rw [s26v_surfaceIntegral_eq_tsum hq (fun p => F₁ p + F₂ p) hQ, s26v_surfaceIntegral_eq_tsum hq F₁ hQ,
-    s26v_surfaceIntegral_eq_tsum hq F₂ hQ, ← ENNReal.tsum_add]
+    s26v_surfaceIntegral_eq_tsum hq F₂ hQ, ← tsum_add]
   refine tsum_congr fun m => ?_
   have hsub : chartAt ℂ (x m) '' Q m ⊆ (chartAt ℂ (x m)).target := by
     rintro _ ⟨p, hp, rfl⟩
@@ -6830,7 +6836,7 @@ theorem s26v_a_count [T2Space S₀] [IsManifold 𝓘(ℂ) ω S₀] {q : S₀ →
       rcases hpairP w hw hwp with h | h
       · exact h
       · exact ⟨h.1, h.2⟩
-  rw [tsum_congr hk, ENNReal.tsum_add, s26v_a_tsum_indicator_W hfam hpP, s26v_a_tsum_indicator_W hfam hpM]
+  rw [tsum_congr hk, tsum_add, s26v_a_tsum_indicator_W hfam hpP, s26v_a_tsum_indicator_W hfam hpM]
   norm_num
 
 /-! #### Prover A helpers: the pair identity in natural coordinates -/
@@ -6976,7 +6982,7 @@ theorem s26v_a_surfaceIntegral_congr_off (q : S₀ → ℂ → ℂ) {u w : S₀ 
       u x (chartAt ℂ x p) ≤ w x (chartAt ℂ x p)) → surfaceIntegral q u ≤ surfaceIntegral q w := by
     intro u w huw
     unfold surfaceIntegral
-    refine iInf_mono fun x => iInf_mono fun P => iInf_mono fun hP => ENNReal.tsum_le_tsum fun i => ?_
+    refine iInf_mono fun x => iInf_mono fun P => iInf_mono fun hP => tsum_le_tsum fun i => ?_
     refine lintegral_mono_ae ?_
     have h1 : ∀ᵐ z ∂(volume.restrict (chartAt ℂ (x i) '' P i)), z ∈ chartAt ℂ (x i) '' P i :=
       ae_restrict_mem (hP.1 i).2
@@ -7067,7 +7073,8 @@ theorem s26v_pair_average [T2Space S₀] [ConnectedSpace S₀] [IsManifold 𝓘(
   rw [← lintegral_add_left' hmeas]
   have hc0 := s26v_a_family_center hq hT hfam k
   have hnull : volume {u | u ∈ s26v_a_W G ρ k ∧ G k u ∈ s26v_E q} = 0 :=
-    s26v_a_null_preimage_all hq isOpen_ball (fun w hw => hw.1) hWm hc0.1 hc0.2.1 (s26v_E_null hq hne)
+    s26v_a_null_preimage_all (A := s26v_a_W G ρ k) hq isOpen_ball (fun _ hw => hw.1)
+      hWm hc0.1 hc0.2.1 (s26v_E_null hq hne)
   have hae : ∀ᵐ w ∂(volume.restrict (s26v_a_W G ρ k)), G k w ∉ s26v_E q := by
     rw [ae_iff, Measure.restrict_apply' hWm]
     exact measure_mono_null (t := {u | u ∈ s26v_a_W G ρ k ∧ G k u ∈ s26v_E q})
@@ -7152,7 +7159,8 @@ theorem s26v_flow_average [T2Space S₀] [ConnectedSpace S₀] [IsManifold 𝓘(
       obtain ⟨p₀, hG⟩ := hfam.1 k
       have hc0 := s26v_a_family_center hq hT hfam k
       have hnull : volume {u | u ∈ s26v_a_W G ρ k ∧ G k u ∈ s26v_E q} = 0 :=
-        s26v_a_null_preimage_all hq isOpen_ball (fun w hw => hw.1) (hWm k) hc0.1 hc0.2.1 (s26v_E_null hq hne)
+        s26v_a_null_preimage_all (A := s26v_a_W G ρ k) hq isOpen_ball (fun _ hw => hw.1)
+          (hWm k) hc0.1 hc0.2.1 (s26v_E_null hq hne)
       have hae : ∀ᵐ w ∂(volume.restrict (s26v_a_W G ρ k)), G k w ∉ s26v_E q := by
         rw [ae_iff, Measure.restrict_apply' (hWm k)]
         exact measure_mono_null (t := {u | u ∈ s26v_a_W G ρ k ∧ G k u ∈ s26v_E q})
@@ -7198,7 +7206,7 @@ theorem s26v_flow_average [T2Space S₀] [ConnectedSpace S₀] [IsManifold 𝓘(
     intro t ht
     have ht' : t ∈ Icc (-L) L := ⟨ht.1.le, ht.2.le⟩
     have hmt : -t ∈ Icc (-L) L := ⟨by linarith [ht.2], by linarith [ht.1]⟩
-    rw [← s26v_a_pair_core hq hne U hU hT hfam ht', hφdef, ← ENNReal.tsum_add]
+    rw [← s26v_a_pair_core hq hne U hU hT hfam ht', hφdef, ← tsum_add]
     refine tsum_congr fun k => ?_
     congr 1
     · exact setLIntegral_congr_fun (hWm k) fun w hw => (hHU k w hw t ht').symm
@@ -7236,7 +7244,8 @@ theorem s26v_a_hull [IsManifold 𝓘(ℂ) ω S₀] [CompactSpace S₀] {q : S₀
   refine ⟨⋃ x ∈ (t : Set S₀), {u | u ∈ D x ∧ chartAt ℂ x (G u) ∈ M x}, ?_, ?_, ?_⟩
   · refine MeasurableSet.biUnion t.countable_toSet fun x _ => ?_
     exact s26v_a_measurableSet_inter_preimage (hDo x).measurableSet
-      (s26v_a_natAt_continuousOn (fun u hu => hG u hu.1) x fun u hu => hu.2) (measurableSet_toMeasurable _ _)
+      (s26v_a_natAt_continuousOn (A := D x) (fun u hu => hG u hu.1) x fun u hu => hu.2)
+      (measurableSet_toMeasurable _ _)
   · intro u hu huN
     obtain ⟨x, hx, hux⟩ := mem_iUnion₂.1 (ht (mem_univ (G u)))
     exact mem_iUnion₂.2 ⟨x, hx, ⟨hu, hux⟩, subset_toMeasurable _ _ ⟨G u, ⟨huN, hux⟩, rfl⟩⟩
@@ -7746,9 +7755,7 @@ theorem s26v_arc_props [IsManifold 𝓘(ℂ) ω S₀] {q : S₀ → ℂ → ℂ}
         intro y
         refine IsOpen.preimage γ.continuous_extend ?_
         by_cases hy : q y (chartAt ℂ y y) = 0
-        · convert isOpen_empty
-          ext p
-          simp [hy]
+        · simp [hy]
         · have hq' : IsDiffFamily 2 0 q ∧ ∀ x : S₀, DifferentiableOn ℂ (q x) (chartAt ℂ x).target := hq
           have hcont : ContinuousOn (fun p => ‖q y (chartAt ℂ y p)‖) (chartAt ℂ y).source :=
             ((hq'.2 y).continuousOn.comp (chartAt ℂ y).continuousOn (chartAt ℂ y).mapsTo).norm
@@ -7849,7 +7856,7 @@ theorem s26v_arc_props [IsManifold 𝓘(ℂ) ω S₀] {q : S₀ → ℂ → ℂ}
               have := congrArg norm hqv
               rwa [norm_mul, norm_pow, norm_one] at this
             refine NNReal.coe_le_coe.1 ?_
-            rw [coe_nnnorm]
+            rw [coe_nnNorm]
             show ‖((2 * L : ℝ) : ℂ) * v‖ ≤ 2 * L / Real.sqrt m
             rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by linarith)]
             have hv2 : ‖v‖ ^ 2 ≤ 1 / m := by
@@ -7861,7 +7868,7 @@ theorem s26v_arc_props [IsManifold 𝓘(ℂ) ω S₀] {q : S₀ → ℂ → ℂ}
             calc 2 * L * ‖v‖ ≤ 2 * L * (1 / Real.sqrt m) := by gcongr
               _ = 2 * L / Real.sqrt m := by ring
           choose! w hw hwb using hF
-          have hlip := (convex_Icc (τ i.castSucc) (τ i.succ)).lipschitzOnWith_of_nnnorm_hasDerivWithin_le
+          have hlip := (convex_Icc (τ i.castSucc) (τ i.succ)).lipschitzOnWith_of_nnNorm_hasDerivWithin_le
             (fun t ht => (hw t ht).hasDerivWithinAt) hwb
           intro a ha b hb
           simp only
@@ -7979,7 +7986,9 @@ theorem s26v_b_sum_lintegral_le (f : ℝ → ℝ≥0∞) {u : ℕ → ℝ} (hu :
     calc (∑ i ∈ Finset.range n, ∫⁻ x in Ioo (u i) (u (i + 1)), f x) + ∫⁻ x in Ioo (u n) (u (n + 1)), f x
         ≤ (∫⁻ x in Ioo (u 0) (u n), f x) + ∫⁻ x in Ioo (u n) (u (n + 1)), f x := add_le_add ih le_rfl
       _ = ∫⁻ x in Ioo (u 0) (u n) ∪ Ioo (u n) (u (n + 1)), f x :=
-          (lintegral_union measurableSet_Ioo (disjoint_left.2 fun x hx hx' => lt_asymm hx.2 hx'.1)).symm
+          (lintegral_union measurableSet_Ioo (by
+            rw [Ioo_disjoint_Ioo]
+            exact (min_le_left _ _).trans (le_max_right _ _))).symm
       _ ≤ ∫⁻ x in Ioo (u 0) (u (n + 1)), f x :=
           lintegral_mono_set (union_subset (Ioo_subset_Ioo_right (hu (Nat.le_succ n)))
             (Ioo_subset_Ioo_left (hu (Nat.zero_le n))))
@@ -8003,7 +8012,9 @@ theorem s26v_b_sum_le_lintegral (G : ℝ → ℝ≥0∞) :
           ∫⁻ u in Ioo (τ (Fin.last n).castSucc) (τ (Fin.last (n + 1))), G u := add_le_add h1 le_rfl
       _ = ∫⁻ u in Ioo (τ 0) (τ (Fin.last n).castSucc) ∪
           Ioo (τ (Fin.last n).castSucc) (τ (Fin.last (n + 1))), G u :=
-          (lintegral_union measurableSet_Ioo (disjoint_left.2 fun x hx hx' => lt_asymm hx.2 hx'.1)).symm
+          (lintegral_union measurableSet_Ioo (by
+            rw [Ioo_disjoint_Ioo]
+            exact (min_le_left _ _).trans (le_max_right _ _))).symm
       _ ≤ _ := lintegral_mono_set (union_subset (Ioo_subset_Ioo_right (hτ (Fin.le_last _)))
           (Ioo_subset_Ioo_left (hτ (Fin.zero_le _))))
 
@@ -8012,8 +8023,8 @@ theorem s26v_b_sum_le_lintegral (G : ℝ → ℝ≥0∞) :
 theorem s26v_b_edist_le_lintegral {H : ℝ → ℂ} {w v : ℝ} (hwv : w ≤ v)
     (hH : AbsolutelyContinuousOnInterval H w v) :
     edist (H v) (H w) ≤ ∫⁻ u in Ioo w v, ‖deriv H u‖ₑ := by
-  rw [edist_eq_enorm_sub, ← integral_deriv_eq_sub_of_absolutelyContinuous hH, intervalIntegral.integral_of_le hwv]
-  calc ‖∫ x in Ioc w v, deriv H x‖ₑ ≤ ∫⁻ x in Ioc w v, ‖deriv H x‖ₑ := enorm_integral_le_lintegral_enorm _
+  rw [eDist_eq_eNorm_sub, ← integral_deriv_eq_sub_of_absolutelyContinuous hH, intervalIntegral.integral_of_le hwv]
+  calc ‖∫ x in Ioc w v, deriv H x‖ₑ ≤ ∫⁻ x in Ioc w v, ‖deriv H x‖ₑ := eNorm_integral_le_lintegral_eNorm _
     _ = ∫⁻ u in Ioo w v, ‖deriv H u‖ₑ := setLIntegral_congr Ioo_ae_eq_Ioc.symm
 
 /-- The variation of a curve absolutely continuous on `[s, t]` is at most `∫⁻_{(s, t)} ‖H'‖ₑ`. -/
@@ -8138,8 +8149,8 @@ theorem s26v_b_reparam_lintegral {F : ℝ → ℂ} {σ : ℝ → ℝ} {α β : �
       exact Icc_subset_Icc_right (hσm hw.2))
     rw [← s26v_b_eVariation_eq hw.1 hG', ← s26v_b_eVariation_eq (hσm hw.1) hF',
       eVariationOn.comp_eq_of_monotoneOn F σ (hσm.monotoneOn _), s26v_b_image_Icc hσm hσc hw.1]
-  have hmG : Measurable fun u => ‖deriv (F ∘ σ) u‖ₑ := (measurable_deriv _).enorm
-  have hmF : Measurable fun t => ‖deriv F t‖ₑ := (measurable_deriv _).enorm
+  have hmG : Measurable fun u => ‖deriv (F ∘ σ) u‖ₑ := (measurable_deriv _).eNorm
+  have hmF : Measurable fun t => ‖deriv F t‖ₑ := (measurable_deriv _).eNorm
   have hfinG : ∫⁻ u in Ioo α β, ‖deriv (F ∘ σ) u‖ₑ ≠ ⊤ := by
     rw [hkey β ⟨hαβ, le_rfl⟩, ← s26v_b_eVariation_eq hσαβ hF, ← uIcc_of_le hσαβ]
     exact hF.boundedVariationOn
@@ -8452,9 +8463,7 @@ theorem s26v_phiLengthPathInv_eq [IsManifold 𝓘(ℂ) ω S₀] {q : S₀ → �
       intro y
       refine IsOpen.preimage γ.continuous_extend ?_
       by_cases hy : q y (chartAt ℂ y y) = 0
-      · convert isOpen_empty
-        ext p
-        simp [hy]
+      · simp [hy]
       · have hq' : IsDiffFamily 2 0 q ∧ ∀ x : S₀, DifferentiableOn ℂ (q x) (chartAt ℂ x).target := hq
         have hcont : ContinuousOn (fun p => ‖q y (chartAt ℂ y p)‖) (chartAt ℂ y).source :=
           ((hq'.2 y).continuousOn.comp (chartAt ℂ y).continuousOn (chartAt ℂ y).mapsTo).norm
@@ -9452,7 +9461,7 @@ theorem s26v_surfaceIntegral_mono_off {S : Type u} [TopologicalSpace S] [Charted
     (huw : ∀ x : S, ∀ p ∈ (chartAt ℂ x).source, p ∉ N → u x (chartAt ℂ x p) ≤ w x (chartAt ℂ x p)) :
     surfaceIntegral q u ≤ surfaceIntegral q w := by
   unfold surfaceIntegral
-  refine iInf_mono fun x => iInf_mono fun P => iInf_mono fun hP => ENNReal.tsum_le_tsum fun i => ?_
+  refine iInf_mono fun x => iInf_mono fun P => iInf_mono fun hP => tsum_le_tsum fun i => ?_
   refine lintegral_mono_ae ?_
   have h1 : ∀ᵐ z ∂(volume.restrict (chartAt ℂ (x i) '' P i)), z ∈ chartAt ℂ (x i) '' P i :=
     ae_restrict_mem (hP.1 i).2
@@ -9716,9 +9725,12 @@ theorem s26w_teich_jacobian [IsManifold 𝓘(ℂ) ω S₀] [IsManifold 𝓘(ℂ)
   set σ := chartTransition (f₀ p) y with hσ
   have hσd' : deriv σ b ≠ 0 := (s23_transition (f₀ p) y hbt hbs').2
   have hσb : σ b = chartAt ℂ (f₀ p) (f₀ p) := by simp only [hσ, chartTransition, hbs]
-  have hσan : AnalyticAt ℂ σ b :=
-    DifferentiableOn.analyticAt (fun w hw => (s23_transition (f₀ p) y hw.1 hw.2).1.differentiableWithinAt)
-      (((chartAt ℂ y).isOpen_inter_preimage_symm (chartAt ℂ (f₀ p)).open_source).mem_nhds ⟨hbt, hbs'⟩)
+  have hσan : AnalyticAt ℂ σ b := by
+    refine DifferentiableOn.analyticAt ?_
+      (((chartAt ℂ y).isOpen_inter_preimage_symm (chartAt ℂ (f₀ p)).open_source).mem_nhds
+        ⟨hbt, hbs'⟩)
+    intro w hw
+    exact (s23_transition (f₀ p) y hw.1 hw.2).1.differentiableWithinAt
   have hζ'an : AnalyticAt ℂ ζ' (σ b) := by rw [hσb]; exact hζ'.1
   set B := ζ' ∘ σ with hB
   have hBan : AnalyticAt ℂ B b := hζ'an.comp hσan
@@ -9927,7 +9939,7 @@ theorem s26w_partition_sum_eq {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ
         rw [hFA, hFA]
         exact Disjoint.mono inter_subset_right inter_subset_right ((hPd hii').preimage F.symm))
   simp only [htgt, hsrc]
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   refine tsum_congr fun i => tsum_congr fun j => ?_
   exact hloc (x i) (y j) (A i j) (hAs i j) (hFAs i j) (hAm i j) (hFAm i j)
 
@@ -10094,9 +10106,11 @@ theorem s26w_qc_chart_local [IsManifold 𝓘(ℂ) ω S₀] [IsManifold 𝓘(ℂ)
     hFc.isOpen_inter_preimage φ.open_target ψ.open_source
   -- the source transition `τ`
   set τ := chartTransition p x with hτ
-  have hτan : AnalyticAt ℂ τ z :=
-    DifferentiableOn.analyticAt (fun w hw => (s23_transition p x hw.1 hw.2).1.differentiableWithinAt)
+  have hτan : AnalyticAt ℂ τ z := by
+    refine DifferentiableOn.analyticAt ?_
       ((φ.isOpen_inter_preimage_symm (chartAt ℂ p).open_source).mem_nhds ⟨hzt, mem_chart_source ℂ p⟩)
+    intro w hw
+    exact (s23_transition p x hw.1 hw.2).1.differentiableWithinAt
   have hτd : deriv τ z ≠ 0 := (s23_transition p x hzt (mem_chart_source ℂ p)).2
   have hτz : τ z = chartAt ℂ p p := rfl
   have hpp : (chartAt ℂ p).symm (chartAt ℂ p p) = p := (chartAt ℂ p).left_inv (mem_chart_source ℂ p)
@@ -10114,9 +10128,10 @@ theorem s26w_qc_chart_local [IsManifold 𝓘(ℂ) ω S₀] [IsManifold 𝓘(ℂ)
     rw [(chartAt ℂ (f p)).left_inv (mem_chart_source ℂ (f p))]; exact hzy'
   have hσan : AnalyticAt ℂ σ (localMapExpr f p (τ z)) := by
     rw [hFτz]
-    exact DifferentiableOn.analyticAt
-      (fun w hw => (s23_transition y (f p) hw.1 hw.2).1.differentiableWithinAt)
+    refine DifferentiableOn.analyticAt ?_
       (((chartAt ℂ (f p)).isOpen_inter_preimage_symm ψ.open_source).mem_nhds ⟨hbt, hbs⟩)
+    intro w hw
+    exact (s23_transition y (f p) hw.1 hw.2).1.differentiableWithinAt
   have hσd : deriv σ (localMapExpr f p (τ z)) ≠ 0 := by
     rw [hFτz]; exact (s23_transition y (f p) hbt hbs).2
   -- `g = σ ∘ F ∘ τ` near `z`

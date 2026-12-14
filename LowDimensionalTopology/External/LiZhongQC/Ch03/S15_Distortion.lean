@@ -228,7 +228,8 @@ theorem s15_eq15_1_rho {f : ℂ → ℂ} {K : ℝ} (hf : IsKQCDiscInto f K) (hf0
   have hB := grotzschDomain_doublyConnected hs0 hs1
   have hBD : closure (toExt (grotzschDomain s)) ⊆ toExt D :=
     (nf_e_closure_toExt_subset (isCompact_closedBall (0 : ℂ) 1)
-      fun w hw => mem_closedBall_zero_iff.2 (mem_ball_zero_iff.1 hw.1).le).trans
+      fun w (hw : w ∈ grotzschDomain s) =>
+        mem_closedBall_zero_iff.2 (mem_ball_zero_iff.1 hw.1).le).trans
       (image_mono (closedBall_subset_ball h1ρ))
   obtain ⟨hB', hBB', -⟩ := thm7_4_dcModulus_quasi_invariance hgK hB.1 hBD
   have hgΔ : g '' unitDisc ⊆ unitDisc := (image_mono hΔD).trans hgD
@@ -813,10 +814,11 @@ theorem m15_in_log_le {G : ℂ → ℂ} {D : Set ℂ} {K : ℝ} (hG : IsKQC G D 
   have hA : IsDoublyConnected (annulusAt z₀ ρ δ) := nf_g_isDoublyConnected_annulusAt z₀ hρ hρδ
   have hAD : closure (toExt (annulusAt z₀ ρ δ)) ⊆ toExt D :=
     (nf_e_closure_toExt_subset (isCompact_closedBall z₀ δ)
-      fun w hw => mem_closedBall_iff_norm.2 hw.2.le).trans (image_mono hD)
+      fun w (hw : w ∈ annulusAt z₀ ρ δ) =>
+        mem_closedBall_iff_norm.2 hw.2.le).trans (image_mono hD)
   obtain ⟨hB, hAB, -⟩ := thm7_4_dcModulus_quasi_invariance hG hA hAD
   have hBsub : G '' annulusAt z₀ ρ δ ⊆ unitDisc :=
-    (image_mono fun w hw => mem_ball_iff_norm.2 hw.2).trans hsub
+    (image_mono fun w (hw : w ∈ annulusAt z₀ ρ δ) => mem_ball_iff_norm.2 hw.2).trans hsub
   have hsep : SeparatesSets (G '' annulusAt z₀ ρ δ) (toExt (sphere 0 1))
       {((0 : ℂ) : ExtPlane), ((r : ℂ) : ExtPlane)} := by
     have h := s13x_ho_separates hGc hGi hρδ hballD hopen hsub ha hb
@@ -1253,7 +1255,7 @@ theorem td_enorm_density_comp_le {w : ℂ} (hw : w ∈ upperHalf) (v : ℂ) :
     ENNReal.ofReal (puncturedSphereDensity (modularPhi w)) * ‖deriv modularPhi w * v‖ₑ ≤
       ENNReal.ofReal (poincareDensity upperHalf w) * ‖v‖ₑ := by
   have hy : 0 < w.im := hw
-  rw [(eq14_6_well_defined hy hy rfl).2, poincareDensity_upperHalf hw, enorm_mul, ← mul_assoc]
+  rw [(eq14_6_well_defined hy hy rfl).2, poincareDensity_upperHalf hw, eNorm_mul, ← mul_assoc]
   gcongr
   rw [← ofReal_norm, ← ENNReal.ofReal_mul (by positivity)]
   refine ENNReal.ofReal_le_ofReal ?_
@@ -1778,7 +1780,7 @@ theorem s15v_P_half (τ : UpperHalfPlane) :
 theorem s15v_P_eq_iff (τ : UpperHalfPlane) {z z' : ℂ} (hz : z ∉ (s15v_L τ).lattice)
     (hz' : z' ∉ (s15v_L τ).lattice) :
     s15v_P τ z = s15v_P τ z' ↔ z - z' ∈ (s15v_L τ).lattice ∨ z + z' ∈ (s15v_L τ).lattice := by
-  rw [← weierstrassP_eq_iff_of_one rfl τ.im_pos hz hz', s15v_P, s15v_P, div_left_inj' (s15v_e_ne τ),
+  rw [← weierstrassP_eq_iff_of_one rfl τ.im_pos hz hz', s15v_P, s15v_P, div_left_inj₀ (s15v_e_ne τ),
     sub_left_inj]
 
 /-- `P_τ` is holomorphic off the lattice. -/
@@ -2235,7 +2237,7 @@ theorem s15v_a_integrand {f G : ℝ → ℂ} (hG : Continuous G) (hGH : ∀ s �
     filter_upwards [Ioo_mem_nhds ht.1 ht.2] with s hs
     exact hGf s (Ioo_subset_Icc_self hs)
   rw [hfeq.deriv_eq] at hch
-  rw [hch, ← hGf t htI, poincareDensity_upperHalf hy, enorm_mul, ← mul_assoc,
+  rw [hch, ← hGf t htI, poincareDensity_upperHalf hy, eNorm_mul, ← mul_assoc,
     ← ofReal_norm (deriv modularPhi (G t)), ← ENNReal.ofReal_mul' (norm_nonneg _), s15v_density_mul_deriv hy]
 
 /-- **Path lifting.**  A rectifiable path `γ` in `ℂ ∖ {0, 1}` from `z = φ(τ₀)` to `w` lifts through `φ` to
@@ -2867,12 +2869,12 @@ theorem td_eta_inv (z : ℂ) : puncturedSphereDensity z⁻¹ = ‖z‖ ^ 2 * pun
   · subst hz
     simp only [inv_zero, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
       zero_mul]
-    unfold puncturedSphereDensity
-    convert Real.sSup_empty
-    ext r
-    simp only [mem_empty_iff_false, iff_false]
-    rintro ⟨w, hw, hφ, -⟩
-    exact td_modularPhi_ne_zero hw hφ
+    have hempty : {r : ℝ | ∃ w : ℂ, 0 < w.im ∧ modularPhi w = 0 ∧
+        r = 1 / (‖deriv modularPhi w‖ * w.im)} = ∅ := by
+      apply Set.eq_empty_iff_forall_notMem.mpr
+      rintro _ ⟨w, hw, hφ, -⟩
+      exact td_modularPhi_ne_zero hw hφ
+    rw [puncturedSphereDensity, hempty, Real.sSup_empty]
   have hzn : 0 < ‖z‖ := norm_pos_iff.2 hz
   unfold puncturedSphereDensity
   rw [← smul_eq_mul, ← Real.sSup_smul_of_nonneg (by positivity)]
@@ -3510,10 +3512,10 @@ theorem td_dist_lower {z₁ z₂ : ℂ} (_h₁ : z₁ ≠ 0 ∧ z₁ ≠ 1) (_h�
       td_continuousOn_U'.mono fun s hs => (lt_of_lt_of_le hm hs.1 : 0 < s)
     obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn hc
     refine ⟨C.toNNReal, fun s hs => ?_⟩
-    rw [← NNReal.coe_le_coe, coe_nnnorm]
+    rw [← NNReal.coe_le_coe, coe_nnNorm]
     exact (hC s hs).trans (Real.le_coe_toNNReal C)
   have hUlip : LipschitzOnWith C U (Icc m M) :=
-    (convex_Icc m M).lipschitzOnWith_of_nnnorm_hasDerivWithin_le (f' := td_U')
+    (convex_Icc m M).lipschitzOnWith_of_nnNorm_hasDerivWithin_le (f' := td_U')
       (fun s hs => (td_hasDerivAt_logLambda (lt_of_lt_of_le hm hs.1)).hasDerivWithinAt) hC
   have hu : LipschitzOnWith K u (Icc (0 : ℝ) 1) :=
     LipschitzWith.comp_lipschitzOnWith lipschitzWith_one_norm hK |>.weaken (one_mul K).le

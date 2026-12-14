@@ -39,7 +39,7 @@ theorem nielsen_measureFundamentalDomain_of_closed_cover
     (hcover : N ⊆ ⋃ a : G, a • closure Q) :
     MeasureTheory.IsFundamentalDomain G Q (μ.restrict N) := by
   have hboundary : ∀ᵐ x ∂μ, x ∈ closure Q → x ∈ Q := by
-    apply ae_le_set.mpr
+    apply ae_subset.mpr
     rwa [← hQ.frontier_eq]
   have hall : ∀ᵐ x ∂μ, ∀ a : G, a • x ∈ closure Q → a • x ∈ Q := by
     apply ae_all_iff.mpr

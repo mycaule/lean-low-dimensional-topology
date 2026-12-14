@@ -24,13 +24,13 @@ variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 /-- Postcompose the actual embedded essential circle with a homeomorphism. -/
 def EssentialSimpleCircle.mapHomeomorph (h : X ≃ₜ Y) (c : EssentialSimpleCircle X) :
     EssentialSimpleCircle Y :=
-  ⟨(_root_.toContinuousMap h).comp c.1, by
+  ⟨(ContinuousMap.ofClass h).comp c.1, by
     refine ⟨h.injective.comp c.2.1, ?_⟩
     intro hnull
     apply c.2.2
-    have hn := hnull.comp_right (_root_.toContinuousMap h.symm)
-    have he : (_root_.toContinuousMap h.symm).comp
-        ((_root_.toContinuousMap h).comp c.1) = c.1 := by
+    have hn := hnull.comp_right (ContinuousMap.ofClass h.symm)
+    have he : (ContinuousMap.ofClass h.symm).comp
+        ((ContinuousMap.ofClass h).comp c.1) = c.1 := by
       ext z
       exact h.symm_apply_apply (c.1 z)
     rwa [he] at hn⟩
@@ -49,8 +49,8 @@ theorem EssentialSimpleCircle.mapHomeomorph_rel
     (hcd : (essentialSimpleCircleSetoid X).r c d) :
     (essentialSimpleCircleSetoid Y).r (c.mapHomeomorph h) (d.mapHomeomorph h) := by
   rcases hcd with hcd | hcd
-  · exact Or.inl ((ContinuousMap.Homotopic.refl (_root_.toContinuousMap h)).comp hcd)
-  · exact Or.inr ((ContinuousMap.Homotopic.refl (_root_.toContinuousMap h)).comp hcd)
+  · exact Or.inl ((ContinuousMap.Homotopic.refl (ContinuousMap.ofClass h)).comp hcd)
+  · exact Or.inr ((ContinuousMap.Homotopic.refl (ContinuousMap.ofClass h)).comp hcd)
 
 /-- The class permutation induced by the given homeomorphism of the original
 carrier. Its inverse is induced by the actual inverse homeomorphism. -/

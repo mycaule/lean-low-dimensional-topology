@@ -451,7 +451,12 @@ theorem finitePolygon_vertex_closed_angle_germ {n : ℕ} (Q : DiscPolygon n) (hQ
     change _root_.LowDimensionalTopology.Geometry.Hyperbolic.halfPlaneToDisc p∈Q.interior ↔_
     rw [_root_.LowDimensionalTopology.Geometry.Hyperbolic.properDiscAngleInterior] at hp
     exact hp.trans _root_.LowDimensionalTopology.Geometry.Hyperbolic.cayleyHomeomorph.injective.mem_set_image
-  obtain ⟨r,hr,hG⟩ := Metric.eventually_nhds_iff_ball.mp (_root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ hOpen)
+  obtain ⟨r,hr,hG⟩ := Metric.eventually_nhds_iff_ball.mp
+    (_root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ
+      (A := (finiteDiscPoincarePolygon Q hfinite).interior)
+      (B := _root_.LowDimensionalTopology.Geometry.Hyperbolic.properHAngleInterior
+        (finitePolygonPrevRay Q hfinite i) (finitePolygonNextRay Q hfinite i))
+      (x := finitePolygonVertex Q hfinite i) hOpen)
   refine ⟨r,hr,?_⟩
   intro p hp
   rw [finiteDiscPoincarePolygon_carrier]

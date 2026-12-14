@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalGenusOnePeriodCoordinates
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalGenusOnePeriodCoordinates
 public import LowDimensionalTopology.Geometry.Teichmuller.GenusOnePeriodBeltramiDerivative
 
 /-!

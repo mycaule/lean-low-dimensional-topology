@@ -3459,7 +3459,7 @@ theorem halfTurnIdealPatch_core_area_le_cover
   have hAEcore:(F∩(_root_.LowDimensionalTopology.Geometry.Mobius.halfPlaneBoundaryPoint ⁻¹' P.asFuchsianDisc.nielsenRegion hNE))=ᵐ[volume]
       (F₀∩(_root_.LowDimensionalTopology.Geometry.Mobius.halfPlaneBoundaryPoint ⁻¹' P.asFuchsianDisc.nielsenRegion hNE)):=by
     filter_upwards [hAE] with z hz
-    exact congrArg (fun b:Prop=>b ∧ _root_.LowDimensionalTopology.Geometry.Mobius.halfPlaneBoundaryPoint z∈P.asFuchsianDisc.nielsenRegion hNE) hz.symm
+    exact and_congr hz.symm Iff.rfl
   calc
     volume (F∩(_root_.LowDimensionalTopology.Geometry.Mobius.halfPlaneBoundaryPoint ⁻¹' P.asFuchsianDisc.nielsenRegion hNE))=
         volume (F₀∩(_root_.LowDimensionalTopology.Geometry.Mobius.halfPlaneBoundaryPoint ⁻¹' P.asFuchsianDisc.nielsenRegion hNE)):=measure_congr hAEcore

@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/AlgebraicTopology/FundamentalGroup/CoverGeneration.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -7,7 +11,10 @@ module
 
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroupoid.CoverGeneration
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Path
+import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Path
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # Covers by path-connected sets generate the fundamental group

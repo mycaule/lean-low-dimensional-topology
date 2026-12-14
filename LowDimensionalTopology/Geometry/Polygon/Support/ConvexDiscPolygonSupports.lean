@@ -246,7 +246,7 @@ theorem DiscPolygon.vertex_extreme_of_ideal {n : ℕ} (P : DiscPolygon n) (i : F
   apply inter_extremePoints_subset_extremePoints_of_subset P.kleinBody_subset_closedBall
   constructor
   · exact mem_image_of_mem _ (P.vertex_mem_closedCarrier i)
-  · apply StrictConvexSpace.sphere_subset_extremePoints_closedBall (0 : ℂ) (by norm_num : (1:ℝ)≠0)
+  · apply StrictConvexSpace.sphere_subset_extremePoints_closedBall (0 : ℂ) 1
     simpa only [Metric.mem_sphere,dist_zero_right,_root_.LowDimensionalTopology.Geometry.Hyperbolic.closedKleinCoordinate,_root_.LowDimensionalTopology.Geometry.Hyperbolic.closedPoincareToKlein_ideal_fixed _ hi] using hi
 
 

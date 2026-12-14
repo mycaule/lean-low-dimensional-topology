@@ -44,7 +44,8 @@ theorem complexBivariateEval_ae_ne_zero (P : Polynomial (Polynomial ℂ)) (hP : 
     by_contra hn
     push Not at hn
     apply hP
-    apply Polynomial.ext
+    apply AddMonoidAlgebra.ext
+    apply Finsupp.ext
     intro i
     simpa only [Polynomial.coeff_zero] using hn i
   obtain ⟨i,hi⟩:=hex

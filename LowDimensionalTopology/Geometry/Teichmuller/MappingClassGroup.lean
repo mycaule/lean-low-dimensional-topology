@@ -104,7 +104,7 @@ def toHomeomorph (f : OrientedSurfaceAut R) : X ≃ₜ X := f.smooth.toHomeomorp
 
 /-- The underlying continuous self-map. -/
 def continuousMap (f : OrientedSurfaceAut R) : C(X, X) :=
-  _root_.toContinuousMap f.toHomeomorph
+  ContinuousMap.ofClass f.toHomeomorph
 
 @[ext]
 theorem ext {f g : OrientedSurfaceAut R} (h : ∀ x, f.toHomeomorph x = g.toHomeomorph x) :
@@ -181,8 +181,8 @@ def homotopyIdentitySubgroup (R : ClosedRiemannSurface X) : Subgroup (OrientedSu
   inv_mem' := by
     intro f hf
     have hc := (ContinuousMap.Homotopic.refl
-      (_root_.toContinuousMap f.toHomeomorph.symm)).comp hf
-    have hcancel : (_root_.toContinuousMap f.toHomeomorph.symm).comp f.continuousMap =
+      (ContinuousMap.ofClass f.toHomeomorph.symm)).comp hf
+    have hcancel : (ContinuousMap.ofClass f.toHomeomorph.symm).comp f.continuousMap =
         ContinuousMap.id X := by
       ext x
       exact f.toHomeomorph.symm_apply_apply x
@@ -195,9 +195,9 @@ instance (R : ClosedRiemannSurface X) : (homotopyIdentitySubgroup R).Normal wher
     change ContinuousMap.Homotopic n.continuousMap (ContinuousMap.id X) at hn
     have hc := (ContinuousMap.Homotopic.refl g.continuousMap).comp
       (hn.comp (ContinuousMap.Homotopic.refl
-        (_root_.toContinuousMap g.toHomeomorph.symm)))
+        (ContinuousMap.ofClass g.toHomeomorph.symm)))
     have hcancel : g.continuousMap.comp
-        ((ContinuousMap.id X).comp (_root_.toContinuousMap g.toHomeomorph.symm)) =
+        ((ContinuousMap.id X).comp (ContinuousMap.ofClass g.toHomeomorph.symm)) =
         ContinuousMap.id X := by
       ext x
       exact g.toHomeomorph.apply_symm_apply x
@@ -265,8 +265,8 @@ theorem mk_eq_mk_iff_homotopic (f g : OrientedSurfaceAut R) :
     apply QuotientGroup.eq_iff_div_mem.mpr
     change ContinuousMap.Homotopic (f / g).continuousMap (ContinuousMap.id X)
     have hc := h.comp (ContinuousMap.Homotopic.refl
-      (_root_.toContinuousMap g.toHomeomorph.symm))
-    have hcancel : g.continuousMap.comp (_root_.toContinuousMap g.toHomeomorph.symm) =
+      (ContinuousMap.ofClass g.toHomeomorph.symm))
+    have hcancel : g.continuousMap.comp (ContinuousMap.ofClass g.toHomeomorph.symm) =
         ContinuousMap.id X := by
       ext x
       exact g.toHomeomorph.apply_symm_apply x

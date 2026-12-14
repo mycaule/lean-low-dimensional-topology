@@ -1481,7 +1481,8 @@ theorem isOpen_image_of_jacobian_pos {f : ℂ → ℂ} {U : Set ℂ} (hU : IsOpe
   have hfd : DifferentiableAt ℝ f z :=
     (hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds hz)
   have hcda : ContDiffAt ℝ 1 f z := hf.contDiffAt (hU.mem_nhds hz)
-  have hstrict : HasStrictFDerivAt f (fderiv ℝ f z) z := hcda.hasStrictFDerivAt (by norm_num)
+  have hstrict : HasStrictFDerivAt f (fderiv ℝ f z) z :=
+    hcda.hasStrictFDerivAt_fderiv one_ne_zero
   have hdetne : LinearMap.det ((fderiv ℝ f z : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) ≠ 0 := by
     rw [det_fderiv_eq_jacobian hfd]
     exact (hJ z hz).ne'

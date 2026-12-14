@@ -58,7 +58,7 @@ theorem nativeLiftedHorizontalArc_endpoints_ne
     hab hc hcc hcH β hβH hβa hβb
   have hzero : (∫⁻ t in Ioo a b, phiDensity ψ (c t) * ‖deriv c t‖ₑ) = 0 := by
     apply le_antisymm ?_ zero_le
-    simpa only [phiLength, LRCurve.rhoLength, β, deriv_const, enorm_zero,
+    simpa only [phiLength, LRCurve.rhoLength, β, deriv_const, eNorm_zero,
       mul_zero, lintegral_zero] using hle
   have hψ : ContinuousOn ψ upperHalf :=
     (utm_liftQD_differentiableOn q.property hp).continuousOn
@@ -70,13 +70,13 @@ theorem nativeLiftedHorizontalArc_endpoints_ne
       (Real.continuous_sqrt.comp_continuousOn hcomp.norm)
   have hmeas : AEMeasurable (fun t => phiDensity ψ (c t) * ‖deriv c t‖ₑ)
       (volume.restrict (Ioo a b)) :=
-    (hρ.aemeasurable measurableSet_Ioo).mul (measurable_deriv c).enorm.aemeasurable
+    (hρ.aemeasurable measurableSet_Ioo).mul (measurable_deriv c).eNorm.aemeasurable
   have hpos : ∀ t ∈ Ioo a b, 0 < phiDensity ψ (c t) * ‖deriv c t‖ₑ := by
     intro t ht
     obtain ⟨_, hd0, hq0, _, _⟩ := hc t ht
     refine ENNReal.mul_pos ?_ ?_
     · exact (ENNReal.ofReal_pos.2 (Real.sqrt_pos.2 (norm_pos_iff.2 hq0))).ne'
-    · exact (enorm_pos.2 hd0).ne'
+    · exact (eNorm_pos.2 hd0).ne'
   have hae : ∀ᵐ t ∂volume, t ∈ Ioo a b → phiDensity ψ (c t) * ‖deriv c t‖ₑ = 0 :=
     (ae_restrict_iff' measurableSet_Ioo).1 ((lintegral_eq_zero_iff' hmeas).1 hzero)
   have hnull : volume (Ioo a b) = 0 := by

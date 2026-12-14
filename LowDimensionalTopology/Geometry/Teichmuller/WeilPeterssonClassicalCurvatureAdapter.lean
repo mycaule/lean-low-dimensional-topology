@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonChristoffelTorsion
-public import LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateCurvature
+public import LowDimensionalTopology.Statements.Teichmuller.FiniteKahlerCoordinateCurvature
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-!

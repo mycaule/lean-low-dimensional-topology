@@ -103,7 +103,7 @@ theorem heckeParity_S : ModularGroup.S∈heckeParitySubgroup := by
     norm_num [Matrix.SpecialLinearGroup.smul_def,ModularGroup.S,
       Matrix.SpecialLinearGroup.map_apply_coe,RingHom.mapMatrix_apply,Matrix.map_apply,
       Matrix.mulVec,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail]
-  all_goals decide
+  decide
 
 theorem heckeParity_T_sq : ModularGroup.T^2∈heckeParitySubgroup := by
   change (Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod 2)) (ModularGroup.T^2)) •
@@ -113,7 +113,7 @@ theorem heckeParity_T_sq : ModularGroup.T^2∈heckeParitySubgroup := by
     norm_num [Matrix.SpecialLinearGroup.smul_def,ModularGroup.T,pow_two,
       Matrix.SpecialLinearGroup.map_apply_coe,RingHom.mapMatrix_apply,Matrix.map_apply,
       Matrix.mul_apply,Matrix.mulVec,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail]
-  all_goals decide
+  decide
 
 theorem heckeParity_T_not_mem : ModularGroup.T∉heckeParitySubgroup := by
   intro h
@@ -155,7 +155,7 @@ theorem modularNativeHom_eq_iff (A B : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
       have hm : Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ) (-B)=
           -(Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ) B) := by
         ext i j
-        simp only [Matrix.SpecialLinearGroup.map_apply_coe,RingHom.mapMatrix_apply,
+        simp only [Matrix.SpecialLinearGroup.map_apply_coe,
           Matrix.map_apply,Matrix.SpecialLinearGroup.coe_neg,Matrix.neg_apply,map_neg]
       rw [hm,_root_.LowDimensionalTopology.Geometry.Hyperbolic.hSLIsometry_neg]
 

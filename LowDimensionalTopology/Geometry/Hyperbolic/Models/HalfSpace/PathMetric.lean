@@ -1301,7 +1301,7 @@ theorem halfSpacePlaneProject_pathDist_eq_iff {n : ℕ} (hn : 1 ≤ n)
     rw [hz, halfSpacePlaneProjectUHP_im] at hc
     have hd : 2 * z.im * halfSpaceHeight n p.val ≠ 0 :=
       (mul_pos (mul_pos (by norm_num) z.im_pos) p.property).ne'
-    have hs := (div_left_inj' hd).mp (add_left_cancel hc)
+    have hs := (div_left_inj₀ hd).mp (add_left_cancel hc)
     have hnrm : dist (z : ℂ) (halfSpacePlaneProject x u p.val) =
         dist (halfSpacePlaneEmbed x u z) p.val := by
       apply (sq_eq_sq₀ dist_nonneg dist_nonneg).mp

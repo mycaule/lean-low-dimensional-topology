@@ -94,8 +94,8 @@ private theorem realHilbert_lintegral_rpow_bound {A : ℝ → ℝ}
     eLpNorm_eq_eLpNorm' hpp0 ENNReal.ofReal_ne_top hHm.aestronglyMeasurable,
     eLpNorm_eq_eLpNorm' hpp0 ENNReal.ofReal_ne_top hm.aestronglyMeasurable,
     ENNReal.toReal_ofReal hp0.le,
-    ← lintegral_rpow_enorm_eq_rpow_eLpNorm' hp0,
-    ← lintegral_rpow_enorm_eq_rpow_eLpNorm' hp0] at hpow
+    ← lintegral_rpow_eNorm_eq_rpow_eLpNorm' hp0,
+    ← lintegral_rpow_eNorm_eq_rpow_eLpNorm' hp0] at hpow
   exact hpow
 
 /-- The horizontal extension of the real Hilbert transform satisfies its
@@ -135,13 +135,13 @@ theorem directionalHilbertTransform_zero_bound {A : ℝ → ℝ}
       ∫⁻ ζ : ℂ, ‖D ζ‖ₑ ^ p := by
     rw [eLpNorm_eq_eLpNorm' hpp0 ENNReal.ofReal_ne_top hD.aestronglyMeasurable,
       ENNReal.toReal_ofReal hp0.le]
-    exact (lintegral_rpow_enorm_eq_rpow_eLpNorm' (f := D)
+    exact (lintegral_rpow_eNorm_eq_rpow_eLpNorm' (f := D)
       (μ := (volume : Measure ℂ)) hp0).symm
   have hφpower : (eLpNorm φ (ENNReal.ofReal p) (volume : Measure ℂ)) ^ p =
       ∫⁻ ζ : ℂ, ‖φ ζ‖ₑ ^ p := by
     rw [eLpNorm_eq_eLpNorm' hpp0 ENNReal.ofReal_ne_top hm.aestronglyMeasurable,
       ENNReal.toReal_ofReal hp0.le]
-    exact (lintegral_rpow_enorm_eq_rpow_eLpNorm' (f := φ)
+    exact (lintegral_rpow_eNorm_eq_rpow_eLpNorm' (f := φ)
       (μ := (volume : Measure ℂ)) hp0).symm
   have hslice (x y : ℝ) : D ((x : ℂ) + (y : ℂ) * I) =
       realHilbertTransform (fun t : ℝ => φ ((t : ℂ) + (y : ℂ) * I)) x := by
@@ -149,8 +149,8 @@ theorem directionalHilbertTransform_zero_bound {A : ℝ → ℝ}
     simpa using directional_zero_eq_slice φ ((x : ℂ) + (y : ℂ) * I)
   have hIntegral : (∫⁻ ζ : ℂ, ‖D ζ‖ₑ ^ p) ≤
       (ENNReal.ofReal (A p)) ^ p * ∫⁻ ζ : ℂ, ‖φ ζ‖ₑ ^ p := by
-    rw [planar_lintegral_slices (hD.enorm.pow_const p),
-      planar_lintegral_slices (hφ.continuous.measurable.enorm.pow_const p)]
+    rw [planar_lintegral_slices (hD.eNorm.pow_const p),
+      planar_lintegral_slices (hφ.continuous.measurable.eNorm.pow_const p)]
     simp_rw [hslice]
     calc
       _ ≤ ∫⁻ y : ℝ, (ENNReal.ofReal (A p)) ^ p *

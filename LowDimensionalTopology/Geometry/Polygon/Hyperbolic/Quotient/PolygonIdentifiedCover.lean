@@ -30,7 +30,7 @@ theorem nativeMultiplicity_nonzero_implies_translate_mem
   push Not at hn
   apply hz
   rw [nativePolygonAngularMultiplicity_eq_translated]
-  apply ENNReal.tsum_eq_zero.mpr
+  apply tsum_eq_zero_iff.mpr
   intro g
   apply nativeLocalAngularFraction_of_not_mem_closure
   have hc : IsClosed (g • A):=g.val.toHomeomorph.isClosedMap _ hA

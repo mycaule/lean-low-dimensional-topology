@@ -205,7 +205,7 @@ theorem primitive_parabolic_of_maximalCanonicalRegion
   apply primitive_iff_of_parabolic hA |>.mpr
   refine ⟨hmem,?_⟩
   intro p hp
-  obtain ⟨f,hf⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq_top
+  obtain ⟨f,hf⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq
     (_root_.LowDimensionalTopology.Geometry.DiscreteGroups.mobiusBoundaryStabilizer H p)).mp (hcyclic p)
   have hAf : _root_.LowDimensionalTopology.Geometry.Hyperbolic.realSLMobius A∈Subgroup.zpowers f := by
     rw [hf]
@@ -511,7 +511,7 @@ theorem primitive_hyperbolic_of_maximalCanonicalRegion
   apply primitive_iff_of_hyperbolic hA |>.mpr
   refine ⟨hmem,?_⟩
   intro p hp
-  obtain ⟨f,hf⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq_top
+  obtain ⟨f,hf⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq
     (_root_.LowDimensionalTopology.Geometry.DiscreteGroups.mobiusBoundaryStabilizer H p)).mp (hcyclic p)
   have hAf : _root_.LowDimensionalTopology.Geometry.Hyperbolic.realSLMobius A∈Subgroup.zpowers f := by
     rw [hf]

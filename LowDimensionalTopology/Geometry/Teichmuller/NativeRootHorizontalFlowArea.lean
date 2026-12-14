@@ -118,8 +118,8 @@ private theorem rootTimeMap_integral
     have hWm := s26v_a_W_measurable q.property hT hfam k
     have hc := s26v_a_family_center q.property hT hfam k
     have hnull : volume {w | w ∈ s26v_a_W G ρ k ∧ G k w ∈ s26v_E (q : X → ℂ → ℂ)} = 0 :=
-      s26v_a_null_preimage_all q.property isOpen_ball (fun w hw => hw.1) hWm hc.1 hc.2.1
-        (s26v_E_null q.property hqfun)
+      s26v_a_null_preimage_all (A := s26v_a_W G ρ k) q.property isOpen_ball (fun _ hw => hw.1)
+        hWm hc.1 hc.2.1 (s26v_E_null q.property hqfun)
     have hae : ∀ᵐ w ∂(volume.restrict (s26v_a_W G ρ k)), G k w ∉ s26v_E (q : X → ℂ → ℂ) := by
       rw [ae_iff, Measure.restrict_apply' hWm]
       exact measure_mono_null (t := {w | w ∈ s26v_a_W G ρ k ∧ G k w ∈ s26v_E (q : X → ℂ → ℂ)})

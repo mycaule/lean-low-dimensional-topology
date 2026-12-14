@@ -124,14 +124,14 @@ theorem marked_ofMarked_equivalent (M : MarkedRiemannSurface.{u, u} R) :
     MarkedRiemannSurface.Equivalent (ofMarked M).marked M := by
   refine ⟨M.marking.toHomeomorph,
     M.surface.pullbackHomeomorph_analytic M.marking.toHomeomorph, ?_⟩
-  have heq : (_root_.toContinuousMap M.marking.toHomeomorph).comp
+  have heq : (ContinuousMap.ofClass M.marking.toHomeomorph).comp
       (ofMarked M).marked.markingMap = M.markingMap := by
     ext x
     change M.marking.toHomeomorph
       (M.marking.toHomeomorph.symm (M.marking.toHomeomorph x)) = M.marking.toHomeomorph x
     rw [M.marking.toHomeomorph.symm_apply_apply]
   change ContinuousMap.Homotopic
-    ((_root_.toContinuousMap M.marking.toHomeomorph).comp
+    ((ContinuousMap.ofClass M.marking.toHomeomorph).comp
       (ofMarked M).marked.markingMap) M.markingMap
   rw [heq]
 
@@ -155,9 +155,9 @@ end PositiveComplexStructure
 
 /-- An actual jointly extremal pair, over all original structures and the entire homotopy class. -/
 def IsAbsolutelyExtremal (f : X ≃ₜ X) (σ : PositiveComplexStructure R) (h : X ≃ₜ X) : Prop :=
-  σ.IsQC h ∧ ContinuousMap.Homotopic (_root_.toContinuousMap h) (_root_.toContinuousMap f) ∧
+  σ.IsQC h ∧ ContinuousMap.Homotopic (ContinuousMap.ofClass h) (ContinuousMap.ofClass f) ∧
     ∀ (τ : PositiveComplexStructure R) (k : X ≃ₜ X),
-      ContinuousMap.Homotopic (_root_.toContinuousMap k) (_root_.toContinuousMap f) →
+      ContinuousMap.Homotopic (ContinuousMap.ofClass k) (ContinuousMap.ofClass f) →
         σ.dilatation h ≤ τ.dilatation k
 
 /-- The source's f-minimal complex structure; no displacement conclusion is a field. -/
@@ -166,7 +166,7 @@ def IsMinimalComplexStructure (f : X ≃ₜ X) (σ : PositiveComplexStructure R)
 
 /-- The entire original extremal problem depends only on the actual free homotopy class. -/
 theorem minimalComplexStructure_congr {f k : X ≃ₜ X}
-    (hfk : ContinuousMap.Homotopic (_root_.toContinuousMap f) (_root_.toContinuousMap k))
+    (hfk : ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass k))
     (σ : PositiveComplexStructure R) :
     IsMinimalComplexStructure R f σ ↔ IsMinimalComplexStructure R k σ := by
   constructor
@@ -245,7 +245,7 @@ theorem isMinimizingPoint_iff (γ : ModularR) (p : QCPointR) :
 /-- Every admissible self-map bounds the true modular displacement, in the full-log normalization. -/
 theorem displacement_le_log {f : AutR} (σ : PositiveComplexStructure R)
     {h : X ≃ₜ X} (hh : σ.IsQC h)
-    (hhom : ContinuousMap.Homotopic (_root_.toContinuousMap h) (_root_.toContinuousMap f.val)) :
+    (hhom : ContinuousMap.Homotopic (ContinuousMap.ofClass h) (ContinuousMap.ofClass f.val)) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     displacement R (SourceQCModular.mk f) σ.point ≤
@@ -264,8 +264,8 @@ theorem displacement_le_log {f : AutR} (σ : PositiveComplexStructure R)
     rw [hm]
     rfl
   have hmark : ContinuousMap.Homotopic
-      (_root_.toContinuousMap (m.marking.trans h))
-      (_root_.toContinuousMap n.marking) := by
+      (ContinuousMap.ofClass (m.marking.trans h))
+      (ContinuousMap.ofClass n.marking) := by
     rw [hm, hn]
     exact hhom
   have hclass : (Quot.mk _ n : QCPointR) =
@@ -283,7 +283,7 @@ theorem displacement_attained {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     ∃ h : X ≃ₜ X, σ.IsQC h ∧
-      ContinuousMap.Homotopic (_root_.toContinuousMap h) (_root_.toContinuousMap f.val) ∧
+      ContinuousMap.Homotopic (ContinuousMap.ofClass h) (ContinuousMap.ofClass f.val) ∧
       displacement R (SourceQCModular.mk f) σ.point =
         Real.log (σ.nativeDilatation h).toReal := by
   let := R.toRiemannAtlas.toChartedSpace
@@ -302,11 +302,11 @@ theorem displacement_attained {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     change m.marking (f.val x) = f.val x
     rw [hm]
     rfl
-  have hhom : ContinuousMap.Homotopic (_root_.toContinuousMap h)
-      (_root_.toContinuousMap f.val) := by
+  have hhom : ContinuousMap.Homotopic (ContinuousMap.ofClass h)
+      (ContinuousMap.ofClass f.val) := by
     change ContinuousMap.Homotopic
-      (_root_.toContinuousMap ((m.marking : X ≃ₜ X).trans h))
-      (_root_.toContinuousMap (n.marking : X ≃ₜ X)) at hmark
+      (ContinuousMap.ofClass ((m.marking : X ≃ₜ X).trans h))
+      (ContinuousMap.ofClass (n.marking : X ≃ₜ X)) at hmark
     rw [hm, hn] at hmark
     exact hmark
   have hclass : (Quot.mk _ n : QCPointR) =
@@ -401,7 +401,7 @@ theorem exists_qc_representative {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     ∃ a : AutR,
-      ContinuousMap.Homotopic (_root_.toContinuousMap f) (SourceQCModular.continuousMap a) := by
+      ContinuousMap.Homotopic (ContinuousMap.ofClass f) (SourceQCModular.continuousMap a) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   let := R.t2Space
@@ -421,7 +421,7 @@ theorem originalHomeomorph_minimizer_comparison
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     ∃ a : AutR,
-      ContinuousMap.Homotopic (_root_.toContinuousMap f) (SourceQCModular.continuousMap a) ∧
+      ContinuousMap.Homotopic (ContinuousMap.ofClass f) (SourceQCModular.continuousMap a) ∧
       (∀ σ : PositiveComplexStructure R,
         IsMinimalComplexStructure R f σ ↔
           IsMinimizingPoint R (SourceQCModular.mk a) σ.point) ∧

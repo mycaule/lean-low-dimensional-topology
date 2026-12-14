@@ -5,7 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
-public import LowDimensionalTopology.Unproved.Surfaces.OriginalDehnTwistGeometry
+public import LowDimensionalTopology.Statements.Surfaces.OriginalDehnTwistGeometry
 
 /-!
 # The original positive Dehn twist with its literal annular formulas

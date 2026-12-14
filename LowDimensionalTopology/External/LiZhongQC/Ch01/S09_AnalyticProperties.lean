@@ -1258,7 +1258,7 @@ theorem menchoff_measurable_gn {g : ℂ → ℂ} (hg : Continuous g) (n : ℕ) :
       simp [slope, vsub_eq_sub]
     rw [this]
     fun_prop
-  exact (hslope.measurable.sub (menchoff_measurable_fx hg)).enorm
+  exact (hslope.measurable.sub (menchoff_measurable_fx hg)).eNorm
 
 theorem menchoff_measurable_hn {g : ℂ → ℂ} (hg : Continuous g) (n : ℕ) :
     Measurable (menchoffHn g n) := by
@@ -1271,7 +1271,7 @@ theorem menchoff_measurable_hn {g : ℂ → ℂ} (hg : Continuous g) (n : ℕ) :
       simp [slope, vsub_eq_sub]
     rw [this]
     fun_prop
-  exact (hslope.measurable.sub (menchoff_measurable_fy hg)).enorm
+  exact (hslope.measurable.sub (menchoff_measurable_fy hg)).eNorm
 
 theorem menchoff_gn_tendsto_zero {g : ℂ → ℂ} {z : ℂ}
     (hz : DifferentiableAt ℝ (fun t : ℝ => g (z + t)) 0) :
@@ -1362,7 +1362,7 @@ theorem menchoff_gn_real_bound {g : ℂ → ℂ} (hg : Continuous g) {n : ℕ} {
         (x : ℝ)⁻¹ • (g (z + x) - g z) := by
       intro x _
       simp [slope, vsub_eq_sub]
-    apply ContinuousOn.enorm
+    apply ContinuousOn.eNorm
     apply ContinuousOn.sub _ continuousOn_const
     apply ContinuousOn.congr (f := fun x : ℝ => (x:ℝ)⁻¹ • (g (z+x) - g z))
     · have hinv : ContinuousOn (fun x : ℝ => (x : ℝ)⁻¹) {x : ℝ | 0 < |x| ∧ |x| < 1 / (n + 1)} :=
@@ -1396,7 +1396,7 @@ theorem menchoff_hn_real_bound {g : ℂ → ℂ} (hg : Continuous g) {n : ℕ} {
         (x : ℝ)⁻¹ • (g (z + x * I) - g z) := by
       intro x _
       simp [slope, vsub_eq_sub]
-    apply ContinuousOn.enorm
+    apply ContinuousOn.eNorm
     apply ContinuousOn.sub _ continuousOn_const
     apply ContinuousOn.congr (f := fun x : ℝ => (x:ℝ)⁻¹ • (g (z + x * I) - g z))
     · have hinv : ContinuousOn (fun x : ℝ => (x : ℝ)⁻¹) {x : ℝ | 0 < |x| ∧ |x| < 1 / (n + 1)} :=
@@ -1513,7 +1513,7 @@ theorem menchoff_uniform_null_seq {G : ℕ → ℂ → ℝ≥0∞}
     rw [heq]
     calc volume (Q ∩ ⋃ k, Bad k) ≤ volume (⋃ k, Bad k) := measure_mono Set.inter_subset_right
       _ ≤ ∑' k, volume (Bad k) := measure_iUnion_le _
-      _ ≤ ∑' k, δ * (2⁻¹ : ℝ≥0∞) ^ (k + 1) := ENNReal.tsum_le_tsum (fun k => hNfun k)
+      _ ≤ ∑' k, δ * (2⁻¹ : ℝ≥0∞) ^ (k + 1) := tsum_le_tsum (fun k => hNfun k)
       _ = δ := by
           have hgeo : ∑' k:ℕ, (2⁻¹:ℝ≥0∞)^(k+1) = 1 := by
             simp_rw [pow_succ]
@@ -5302,7 +5302,7 @@ theorem hasGenPartials_line_aux {f k k' : ℂ → ℂ} {D R : Set ℂ} (hD : IsO
   obtain ⟨e, he⟩ : ∃ e : ℕ → ℝ → ℝ≥0∞, e = fun n (s : ℝ) => ∫⁻ t in Ioo c d,
       ‖fderiv ℝ (fn n) (φ s t) v - k' (φ s t)‖ₑ := ⟨_, rfl⟩
   have hFm : ∀ n, Measurable fun z : ℂ => ‖fderiv ℝ (fn n) z v - k' z‖ₑ := fun n =>
-    ((measurable_fderiv_apply_const ℝ (fn n) v).sub hk'm).enorm
+    ((measurable_fderiv_apply_const ℝ (fn n) v).sub hk'm).eNorm
   have hemeas : ∀ n, Measurable (e n) := fun n => by
     rw [he]
     exact ((hFm n).comp hφc.measurable).lintegral_prod_right'
@@ -5311,7 +5311,7 @@ theorem hasGenPartials_line_aux {f k k' : ℂ → ℂ} {D R : Set ℂ} (hD : IsO
     intro n
     have hmn : AEStronglyMeasurable (fun z => fderiv ℝ (fn n) z v - k z) (volume.restrict R) :=
       (measurable_fderiv_apply_const ℝ (fn n) v).aestronglyMeasurable.sub hk.aestronglyMeasurable
-    rw [eLpNorm_one_eq_lintegral_enorm hmn]
+    rw [eLpNorm_one_eq_lintegral_eNorm hmn]
     calc ∫⁻ s in Ioo a b, e n s ≤ ∫⁻ z in R, ‖fderiv ℝ (fn n) z v - k' z‖ₑ := by
           rw [he]
           exact hφint _ (hFm n)
@@ -5352,8 +5352,8 @@ theorem hasGenPartials_line_aux {f k k' : ℂ → ℂ} {D R : Set ℂ} (hD : IsO
   have hlineInt : ∀ᵐ (s : ℝ) ∂(volume.restrict (Ioo a b)),
       ∫⁻ t in Ioo c d, ‖k' (φ s t)‖ₑ < ⊤ := by
     have hfin : ∫⁻ s in Ioo a b, ∫⁻ t in Ioo c d, ‖k' (φ s t)‖ₑ < ⊤ :=
-      lt_of_le_of_lt (hφint _ hk'm.enorm) hk'int.2
-    exact ae_lt_top ((hk'm.enorm.comp hφc.measurable).lintegral_prod_right') hfin.ne
+      lt_of_le_of_lt (hφint _ hk'm.eNorm) hk'int.2
+    exact ae_lt_top ((hk'm.eNorm.comp hφc.measurable).lintegral_prod_right') hfin.ne
   -- the fundamental theorem of calculus for the approximations
   have hFTC : ∀ n, ∀ s ∈ Icc a b, ∀ η ∈ Icc c d,
       ContinuousOn (fun t => fderiv ℝ (fn n) (φ s t) v) (uIcc c η) ∧
@@ -5389,7 +5389,7 @@ theorem hasGenPartials_line_aux {f k k' : ℂ → ℂ} {D R : Set ℂ} (hD : IsO
         exact Icc_subset_Icc le_rfl hη.2)
     rw [hftc, ← intervalIntegral.integral_sub hcont.intervalIntegrable hsubI,
       intervalIntegral.integral_of_le hη.1, he]
-    refine (enorm_integral_le_lintegral_enorm _).trans ?_
+    refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
     calc ∫⁻ t in Ioc c η, ‖fderiv ℝ (fn n) (φ s t) v - k' (φ s t)‖ₑ
         ≤ ∫⁻ t in Ioc c d, ‖fderiv ℝ (fn n) (φ s t) v - k' (φ s t)‖ₑ :=
           lintegral_mono_set (Ioc_subset_Ioc le_rfl hη.2)
@@ -5399,10 +5399,10 @@ theorem hasGenPartials_line_aux {f k k' : ℂ → ℂ} {D R : Set ℂ} (hD : IsO
   have hcD : φ s c ∈ D := hR (hφR s hsIcc c ⟨le_rfl, hcd.le⟩)
   have hlimF : Tendsto (fun n => ‖(fn n (φ s η) - fn n (φ s c)) - ∫ t in c..η, k' (φ s t)‖ₑ)
       atTop (𝓝 ‖(f (φ s η) - f (φ s c)) - ∫ t in c..η, k' (φ s t)‖ₑ) :=
-    (((hconv.tendsto_at hηD).sub (hconv.tendsto_at hcD)).sub_const _).enorm
+    (((hconv.tendsto_at hηD).sub (hconv.tendsto_at hcD)).sub_const _).eNorm
   have hle := liminf_le_liminf (f := atTop) (Filter.Eventually.of_forall hbound)
   rw [hlimF.liminf_eq, hs0] at hle
-  have h0 := enorm_eq_zero.1 (le_antisymm hle zero_le)
+  have h0 := eNorm_eq_zero.1 (le_antisymm hle zero_le)
   linear_combination h0
 
 /-- Lemma 9.2 (⇐) along parallel segments: absolute continuity on almost every segment, and the
@@ -5579,16 +5579,16 @@ theorem eLpNorm_convolution_le_of_lintegral_eq_one {φ : ℂ → ℝ} (hφm : Me
     have h1 : ‖convolution φ F (ContinuousLinearMap.lsmul ℝ ℝ) volume x‖ₑ ≤
         ∫⁻ t, ρ t * ‖F (x - t)‖ₑ := by
       rw [convolution_def]
-      refine (enorm_integral_le_lintegral_enorm _).trans (le_of_eq (lintegral_congr fun t => ?_))
-      rw [ContinuousLinearMap.lsmul_apply, enorm_smul, Real.enorm_eq_ofReal (hφ0 t)]
+      refine (eNorm_integral_le_lintegral_eNorm _).trans (le_of_eq (lintegral_congr fun t => ?_))
+      rw [ContinuousLinearMap.lsmul_apply, eNorm_smul, Real.eNorm_eq_ofReal (hφ0 t)]
     have hFxρ : AEStronglyMeasurable (fun t => F (x - t)) (volume.withDensity ρ) :=
       hFx.mono_ac (withDensity_absolutelyContinuous _ _)
     have h2 : eLpNorm (fun t => F (x - t)) 1 (volume.withDensity ρ) ≤
         eLpNorm (fun t => F (x - t)) p (volume.withDensity ρ) :=
       eLpNorm_le_eLpNorm_of_exponent_le hp
-    rw [eLpNorm_one_eq_lintegral_enorm hFxρ, eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp' hFxρ,
-      lintegral_withDensity_eq_lintegral_mul₀ hρm.aemeasurable hFx.enorm,
-      lintegral_withDensity_eq_lintegral_mul₀ hρm.aemeasurable (hFx.enorm.pow_const _)] at h2
+    rw [eLpNorm_one_eq_lintegral_eNorm hFxρ, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp' hFxρ,
+      lintegral_withDensity_eq_lintegral_mul₀ hρm.aemeasurable hFx.eNorm,
+      lintegral_withDensity_eq_lintegral_mul₀ hρm.aemeasurable (hFx.eNorm.pow_const _)] at h2
     calc ‖convolution φ F (ContinuousLinearMap.lsmul ℝ ℝ) volume x‖ₑ ^ p.toReal
         ≤ (∫⁻ t, ρ t * ‖F (x - t)‖ₑ) ^ p.toReal := ENNReal.rpow_le_rpow h1 hq0.le
       _ ≤ ((∫⁻ t, ρ t * ‖F (x - t)‖ₑ ^ p.toReal) ^ (1 / p.toReal)) ^ p.toReal :=
@@ -5599,7 +5599,7 @@ theorem eLpNorm_convolution_le_of_lintegral_eq_one {φ : ℂ → ℝ} (hφm : Me
       (volume.prod volume) := by
     have h : AEStronglyMeasurable (fun q : ℂ × ℂ => F (q.1 - q.2)) (volume.prod volume) :=
       hF.comp_quasiMeasurePreserving (quasiMeasurePreserving_sub volume volume)
-    exact (hρm.comp measurable_snd).aemeasurable.mul (h.enorm.pow_const _)
+    exact (hρm.comp measurable_snd).aemeasurable.mul (h.eNorm.pow_const _)
   have hint : ∫⁻ x, ‖convolution φ F (ContinuousLinearMap.lsmul ℝ ℝ) volume x‖ₑ ^ p.toReal ≤
       ∫⁻ x, ‖F x‖ₑ ^ p.toReal :=
     calc ∫⁻ x, ‖convolution φ F (ContinuousLinearMap.lsmul ℝ ℝ) volume x‖ₑ ^ p.toReal
@@ -5614,8 +5614,8 @@ theorem eLpNorm_convolution_le_of_lintegral_eq_one {φ : ℂ → ℝ} (hφm : Me
       volume :=
     (hφm.aestronglyMeasurable.convolution_integrand (ContinuousLinearMap.lsmul ℝ ℝ)
       hF).integral_prod_right'
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp' hconvm,
-    eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp' hF]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp' hconvm,
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp' hF]
   exact ENNReal.rpow_le_rpow hint (by positivity)
 
 /-- Mollifiers form an approximate identity in `L_p` (`1 ≤ p < ∞`), measured on a set of finite
@@ -5845,9 +5845,9 @@ theorem intervalIntegral_smul_eq_neg_smul_deriv {u u' : ℝ → ℝ} {G : ℝ �
   have him := absolutelyContinuousOnInterval_im hG
   obtain ⟨C, hC⟩ := isCompact_uIcc.exists_bound_of_continuousOn (hu'.continuousOn (s := uIcc a b))
   have hLip : LipschitzOnWith (Real.toNNReal C) u (uIcc a b) :=
-    (convex_uIcc a b).lipschitzOnWith_of_nnnorm_hasDerivWithin_le
+    (convex_uIcc a b).lipschitzOnWith_of_nnNorm_hasDerivWithin_le
       (fun x _ => (hu x).hasDerivWithinAt) fun x hx => by
-        rw [← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal']
+        rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal']
         exact le_max_of_le_left (hC x hx)
   have huac := hLip.absolutelyContinuousOnInterval
   have hderu : deriv u = u' := funext fun x => (hu x).deriv
@@ -8132,7 +8132,7 @@ theorem ac_n_c_lintegral_partialX {f : ℂ → ℂ} {a b c d : ℝ} (hab : a ≤
     ∫⁻ z in closedRect a b c d, ‖partialX f z‖ₑ ^ 2 =
       ∫⁻ x in Ioo a b, ∫⁻ y in Ioo c d, ‖partialX f ((x : ℂ) + (y : ℂ) * I)‖ₑ ^ 2 := by
   have hFm : Measurable (fun z => ‖partialX (f ∘ rectClamp a b c d) z‖ₑ ^ 2) :=
-    ((measurable_partialX_comp_rectClamp hab hcd hf).enorm).pow_const 2
+    ((measurable_partialX_comp_rectClamp hab hcd hf).eNorm).pow_const 2
   have hzeq : ∀ z : ℂ, z.re ∈ Ioo a b → z ∈ closedRect a b c d →
       ‖partialX (f ∘ rectClamp a b c d) z‖ₑ ^ 2 = ‖partialX f z‖ₑ ^ 2 := by
     intro z hzre hz
@@ -8171,7 +8171,7 @@ theorem ac_n_c_lintegral_partialY {f : ℂ → ℂ} {a b c d : ℝ} (hab : a ≤
     ∫⁻ z in closedRect a b c d, ‖partialY f z‖ₑ ^ 2 =
       ∫⁻ x in Ioo a b, ∫⁻ y in Ioo c d, ‖partialY f ((x : ℂ) + (y : ℂ) * I)‖ₑ ^ 2 := by
   have hFm : Measurable (fun z => ‖partialY (f ∘ rectClamp a b c d) z‖ₑ ^ 2) :=
-    ((measurable_partialY_comp_rectClamp hab hcd hf).enorm).pow_const 2
+    ((measurable_partialY_comp_rectClamp hab hcd hf).eNorm).pow_const 2
   have hzeq : ∀ z : ℂ, z.im ∈ Ioo c d → z ∈ closedRect a b c d →
       ‖partialY (f ∘ rectClamp a b c d) z‖ₑ ^ 2 = ‖partialY f z‖ₑ ^ 2 := by
     intro z hzim hz
@@ -8463,7 +8463,7 @@ theorem ac_n_c_good_t {f : ℂ → ℂ} {D : Set ℂ} (hacl : IsACL f D)
   -- The globally-measurable clamped version of `Fx`.
   have hFmX : Measurable (fun z => ‖partialX (f ∘ rectClamp (x₀ - a) (x₀ + L + a) (y₀ - a)
       (y₀ + L + a)) z‖ₑ ^ 2) :=
-    ((measurable_partialX_comp_rectClamp hxlt.le hylt.le hcont).enorm).pow_const 2
+    ((measurable_partialX_comp_rectClamp hxlt.le hylt.le hcont).eNorm).pow_const 2
   set Fxc : ℝ → ℝ≥0∞ := fun y => ∫⁻ x in Ioo (x₀ - a) (x₀ + L + a),
     ‖partialX (f ∘ rectClamp (x₀ - a) (x₀ + L + a) (y₀ - a) (y₀ + L + a))
       ((x:ℂ) + (y:ℂ) * I)‖ₑ ^ 2 with hFxc_def
@@ -8562,7 +8562,7 @@ theorem ac_n_c_good_s {f : ℂ → ℂ} {D : Set ℂ} (hacl : IsACL f D)
   have hACLshift := ac_n_c_ae_shift_all hACLvert he1 he2
   have hFmY : Measurable (fun z => ‖partialY (f ∘ rectClamp (x₀ - a) (x₀ + L + a) (y₀ - a)
       (y₀ + L + a)) z‖ₑ ^ 2) :=
-    ((measurable_partialY_comp_rectClamp hxlt.le hylt.le hcont).enorm).pow_const 2
+    ((measurable_partialY_comp_rectClamp hxlt.le hylt.le hcont).eNorm).pow_const 2
   set Gyc : ℝ → ℝ≥0∞ := fun x => ∫⁻ y in Ioo (y₀ - a) (y₀ + L + a),
     ‖partialY (f ∘ rectClamp (x₀ - a) (x₀ + L + a) (y₀ - a) (y₀ + L + a))
       ((x:ℂ) + (y:ℂ) * I)‖ₑ ^ 2 with hGyc_def
@@ -8665,7 +8665,7 @@ theorem ac_n_c_aemeasurable_partialX_sq {f : ℂ → ℂ} {a b c d : ℝ} (hab :
     (hf : ContinuousOn f (closedRect a b c d)) :
     AEMeasurable (fun z => ‖partialX f z‖ₑ ^ 2) (volume.restrict (closedRect a b c d)) := by
   have hFmX : Measurable (fun z => ‖partialX (f ∘ rectClamp a b c d) z‖ₑ ^ 2) :=
-    ((measurable_partialX_comp_rectClamp hab hcd hf).enorm).pow_const 2
+    ((measurable_partialX_comp_rectClamp hab hcd hf).eNorm).pow_const 2
   refine hFmX.aemeasurable.congr ?_
   have hnull : volume {z : ℂ | z ∈ closedRect a b c d ∧ z.re ∉ Ioo a b} = 0 := by
     refine measure_mono_null (t := closedRect a b c d \ openRect a b c d) ?_
@@ -8690,7 +8690,7 @@ theorem ac_n_c_aemeasurable_partialY_sq {f : ℂ → ℂ} {a b c d : ℝ} (hab :
     (hf : ContinuousOn f (closedRect a b c d)) :
     AEMeasurable (fun z => ‖partialY f z‖ₑ ^ 2) (volume.restrict (closedRect a b c d)) := by
   have hFmY : Measurable (fun z => ‖partialY (f ∘ rectClamp a b c d) z‖ₑ ^ 2) :=
-    ((measurable_partialY_comp_rectClamp hab hcd hf).enorm).pow_const 2
+    ((measurable_partialY_comp_rectClamp hab hcd hf).eNorm).pow_const 2
   refine hFmY.aemeasurable.congr ?_
   have hnull : volume {z : ℂ | z ∈ closedRect a b c d ∧ z.im ∉ Ioo c d} = 0 := by
     refine measure_mono_null (t := closedRect a b c d \ openRect a b c d) ?_
@@ -9072,16 +9072,16 @@ theorem ac_n_volume_image_null {f : ℂ → ℂ} {D : Set ℂ} (hDopen : IsOpen 
       rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num, ENNReal.rpow_natCast]
     have hgxfin : (∫⁻ z in R1, ‖partialX f z‖ₑ ^ 2) < ⊤ := by
       have h1 := hgx.eLpNorm_lt_top
-      rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (by norm_num) (by norm_num)
+      rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
         hgx.aestronglyMeasurable] at h1
       simpa [hg2] using h1
     have hgyfin : (∫⁻ z in R1, ‖partialY f z‖ₑ ^ 2) < ⊤ := by
       have h1 := hgy.eLpNorm_lt_top
-      rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (by norm_num) (by norm_num)
+      rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
         hgy.aestronglyMeasurable] at h1
       simpa [hg2] using h1
     have hgxmeas : AEMeasurable (fun z => ‖partialX f z‖ₑ ^ 2) (volume.restrict R1) :=
-      hgx.aestronglyMeasurable.aemeasurable.enorm.pow_const 2
+      hgx.aestronglyMeasurable.aemeasurable.eNorm.pow_const 2
     have hgtot : (∫⁻ z in R1, (‖partialX f z‖ₑ ^ 2 + ‖partialY f z‖ₑ ^ 2)) < ⊤ := by
       rw [lintegral_add_left' hgxmeas]
       exact ENNReal.add_lt_top.2 ⟨hgxfin, hgyfin⟩

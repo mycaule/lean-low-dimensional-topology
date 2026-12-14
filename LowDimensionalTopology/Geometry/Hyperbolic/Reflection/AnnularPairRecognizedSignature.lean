@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Fuchsian.AnnularPairBoundaryRecognition
+public import LowDimensionalTopology.Statements.Fuchsian.AnnularPairBoundaryRecognition
 public import LowDimensionalTopology.Geometry.Fuchsian.Signature.ThreeBoundaryAreaSignature
 
 @[expose] public section

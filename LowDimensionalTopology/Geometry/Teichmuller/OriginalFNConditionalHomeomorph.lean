@@ -5,7 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalFNMarkedGluing
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNMarkedGluing
 public import LowDimensionalTopology.External.LiZhongQC.LiZhongExternal.Topology.InvarianceOfDomain
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Logic.Equiv.Fin.Basic

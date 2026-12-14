@@ -74,10 +74,10 @@ theorem integrableOn_firstCauchyJacobian (θ : Width) (z : ℂ) :
         Quasiconformal.firstVariationKernel z ζ‖ₑ)]
     apply setLIntegral_congr_fun (measurableSet_Ioi.prod measurableSet_Ioo)
     intro p hp
-    simp only [firstCauchyJacobian, enorm_mul, smul_eq_mul]
+    simp only [firstCauchyJacobian, eNorm_mul, smul_eq_mul]
     congr 1
     rw [← ofReal_norm, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hp.1]
-  rw [MeasureTheory.hasFiniteIntegral_iff_enorm, hkey]
+  rw [MeasureTheory.hasFiniteIntegral_iff_eNorm, hkey]
   exact hi.2
 
 private theorem arg_polarChart {r t : ℝ} (hr : 0 < r)

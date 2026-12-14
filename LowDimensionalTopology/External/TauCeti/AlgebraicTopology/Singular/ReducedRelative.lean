@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/AlgebraicTopology/Singular/ReducedRelative.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -7,6 +11,9 @@ module
 
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Reduced
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Relative
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # Reduced connecting morphism for relative singular homology
@@ -17,9 +24,12 @@ connecting morphism is killed by the map to `H₀(X)`, which commutes with augme
 The resulting morphism `TopPair.reducedSingularHomologyδ` is natural in maps of pairs and is an
 isomorphism when the reduced homology of `X` vanishes in degrees `k` and `k + 1`.  Dually, the
 quotient map `Hₖ₊₁(X) ⟶ Hₖ₊₁(X, A)` is an isomorphism when the reduced homology of `A` vanishes in
-degrees `k` and `k + 1` (`TopPair.isIso_singularHomologyπ`).
+degrees `k` and `k + 1` (`TopPair.isIso_singularHomologyπ`). In degree zero, the class of a point
+of the subspace vanishes in relative homology
+(`TopPair.singularHomology₀Section_comp_singularHomologyπ`).
 
-Coefficients are an object of an abelian category with coproducts.
+Coefficients are an object of an abelian category with coproducts; the vanishing of the class of
+a point of the subspace only needs a preadditive category with coproducts and homology.
 
 The construction follows Hatcher, *Algebraic Topology*, Section 2.1, on the reduced long exact
 sequence of a pair.
@@ -36,6 +46,24 @@ universe w v u
 namespace TopPair
 
 open TauCeti
+
+section
+
+variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C]
+  [CategoryWithHomology C] (P : TopPair.{w}) (R : C)
+
+/-- The class of a point of the subspace vanishes in relative homology, since it comes from
+zeroth homology of the subspace. -/
+@[simp, reassoc]
+lemma singularHomology₀Section_comp_singularHomologyπ (y : P.snd) :
+    singularHomology₀Section R (P.map y) ≫ P.singularHomologyπ R 0 = 0 := by
+  -- The two presentations of ambient homology agree only up to unfolding, so the composites
+  -- are reassociated by terms.
+  have h := singularHomology₀Section_naturality R P.map y =≫ P.singularHomologyπ R 0
+  exact h.symm.trans ((Category.assoc _ _ _).trans ((singularHomology₀Section R y ≫=
+    P.homologyMap_comp_singularHomologyπ R 0).trans comp_zero))
+
+end
 
 variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (P : TopPair.{w}) (R : A)
 

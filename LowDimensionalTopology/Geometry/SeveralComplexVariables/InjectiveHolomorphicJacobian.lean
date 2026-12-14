@@ -87,7 +87,7 @@ theorem fderiv_injective_of_injOn
   classical
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro hn D hD hDc F hF hInj a ha
     cases n with
     | zero => omega

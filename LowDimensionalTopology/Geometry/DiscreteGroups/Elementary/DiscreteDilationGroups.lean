@@ -167,7 +167,7 @@ theorem dilationLogModulusRange_generator (H : Subgroup Mobius.complexMobiusGrou
     ∃ g : H, ∀ f : H, ∃ n : ℤ,
       Real.log ‖((Mobius.subgroupMultiplierHom H hi f : ℂˣ) : ℂ)‖ =
         n * Real.log ‖((Mobius.subgroupMultiplierHom H hi g : ℂˣ) : ℂ)‖ := by
-  obtain ⟨r, hr⟩ := (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq_top
+  obtain ⟨r, hr⟩ := (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq
     (dilationLogModulusRange H hi)).mp (dilationLogModulusRange_isAddCyclic H hH hi hz)
   have hrmem : r ∈ dilationLogModulusRange H hi := by
     rw [← hr]

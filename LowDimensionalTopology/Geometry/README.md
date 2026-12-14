@@ -39,5 +39,4 @@
 | 黎曼曲面的覆盖结构 | [Covering](Surfaces/Riemann/Covering.lean) |
 | 商曲面与几何签名 | [BoundaryPresentation](Fuchsian/Nielsen/BoundaryPresentation.lean)、[BoundaryCensusArea](Fuchsian/Nielsen/BoundaryCensusArea.lean)、[CappedSurface](Fuchsian/Nielsen/CappedSurface.lean)、[QuotientSurface](Fuchsian/Nielsen/QuotientSurface.lean)、[QuotientSignature](Fuchsian/Nielsen/QuotientSignature.lean) |
 
-开发、严格构建、公理检查及依赖版本维护见根目录的
-[README](../../README.md) 与 [项目约定](../../AGENTS.md)。
+依赖版本与主要数学结果见[中文首页](../../README.zh-CN.md)或[英文首页](../../README.md)。

@@ -1,11 +1,6 @@
 module
 
-public import LowDimensionalTopology.Geometry.Teichmuller.OriginalCuffPrescribedCoverNormalization
-public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNDeformedReferenceCurve
-public import LowDimensionalTopology.Geometry.Teichmuller.OriginalCoefficientCurveTangent
-public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNPointwiseLengthDuality
-public import LowDimensionalTopology.Geometry.Teichmuller.OriginalLengthReferenceDifferential
-public import LowDimensionalTopology.Geometry.Teichmuller.DeformedReferenceHarmonicNaturalityProof
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNCoefficientTwistDuality
 
 /-!
 # Length duality for the same physical FN field at every original point
@@ -88,26 +83,7 @@ local notation "Omega" => nativeWeilPeterssonFundamentalRealCoordinateForm
 
 variable (ν : Ball Γ)
 
-local notation "Y" => deformedNativeSurface R hgenus hΓ hp ν
-local notation "pY" => deformedTargetCover R hgenus hΓ hp ν
-local notation "hpY" => deformedNativeSurface_uniformization R hgenus hΓ hp ν
-local notation "hgY" => deformedNativeSurface_hasGenus R hgenus hΓ hp ν
-local notation "Δ" => deformedGroup hΓ ν
-local notation "hΔ" => And.left (deformedGroup_spec hΓ ν)
-local notation "hfY" => deformedNativeSurface_actsFreely R hgenus hΓ hp ν
-local notation "eY" => deformedTargetMarking R hgenus hΓ hp ν
-local notation "CY" => canonicalComplexChartedSpace Y hg hgY hP hΔ hfY hpY hsmooth
-local notation "BCY" => bersCoordinates Y hg hgY hP hΔ hfY hpY
-local notation "cY" => nativeWeilPeterssonCoordinateChart Y hpY hg hgY hΔ hfY hsmooth (basePoint Y)
-local notation "DY" => nativeWeilPeterssonRealTangentCoordinateEquiv Y hpY hg hgY hΔ hfY hsmooth
-local notation "rY" => nativeRealComplexTangentEquiv Y hpY hg hgY hΔ hfY hsmooth
-local notation "βY" => coefficientProjection Y hg hgY hP hΔ hfY hpY
-local notation "omegaY" => nativeWeilPeterssonRealFundamentalForm Y hpY hg hgY hΔ hfY hsmooth
-local notation "OmegaY" => nativeWeilPeterssonFundamentalRealCoordinateForm
-  Y hpY hg hgY hΔ hfY hsmooth (basePoint Y)
 local notation "a" => coefficientProjectionBall R hg hgenus hP hΓ hfree hp ν
-local notation "Aν" => deformedReferenceChangeEquiv R hp hg hgenus hΓ ν
-local notation "f" => deformedReferenceWeilPeterssonCoordinateMap R hp hg hgenus hΓ ν
 
 /-- At an actual coefficient centre of the fixed original space, the physical
 unit FN vector has the full marked-length contraction with the actual WP form. -/
@@ -116,121 +92,17 @@ theorem sameOriginalFN_signed_twist_length_duality_at_coefficient
     letI := C
     Unproved.Teichmuller.WolpertLengthDualityAt R hp hg hgenus hΓ hfree hsmooth
       a (D₀.cuff j).toLoop (originalFNUnitSideSign (left j) • Xj j a) := by
-  let := R.toRiemannAtlas.toChartedSpace
-  let := (Y).toRiemannAtlas.toChartedSpace
   let := C
-  let := CY
-  let : IsManifold RI ω T :=
-    (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hP hΓ hfree hp hsmooth).isManifold_singleton
-  let : IsManifold RI ω (TeichmullerSpace Y) :=
-    (canonicalBersCoordinates_isOpenEmbedding Y hg hgY hP hΔ hfY hpY hsmooth).isManifold_singleton
-  dsimp only
-  let αY : LiZhongQC.Loop (deformedTargetSource R hgenus hΓ hp ν).carrier :=
-    ⟨eY (D₀.cuff j).toLoop.1, (D₀.cuff j).toLoop.2.map (eY).continuous⟩
-  obtain ⟨A, Q, s, hs, hA0, hTrace, hAΔ, hcov, hQA, hsep⟩ :=
-    originalFN_deformedReference_exists_normalization R hp hg hgenus hΓ hsmooth
-      hA hAlt D₀ hU ν j
-  let := NormedSpace.restrictScalars ℝ ℂ (BersWeighted.Automorphic Δ)
-  let := IsScalarTower.restrictScalars ℝ ℂ (BersWeighted.Automorphic Δ)
-  obtain ⟨η, hcurve, hharmonic⟩ := sameOriginalFN_deformedReference_curve_harmonic
-    R hp hg hgenus hΓ hfree hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left ν
-      hRebase j A Q s hs hAΔ hcov hQA hA0 hTrace hsep
-  let vR : TangentSpace RI a := originalFNUnitSideSign (left j) • Xj j a
-  let vY : TangentSpace RI (basePoint Y) :=
-    (rY (basePoint Y)).symm (mfderiv 𝓘(ℂ, Space Δ) TI βY 0 η)
+  obtain ⟨v, hv, hdual⟩ := sameOriginalFN_exists_twist_velocity_at_coefficient
+    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left ν hRebase j
   have hunit := sameOriginalFN_unitCurve_native_twistDerivative
     R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
       hCompat a j (left j)
-  have hbase : Aν a = basePoint Y := by
-    simpa only [coefficientProjection_ball] using
-      deformedReferenceChangeEquiv_base R hp hg hgenus hΓ hfree ν
-  have hzero : Aν (sigma a j (left j) 0) = basePoint Y := by
-    rw [hunit.1]
-    exact hbase
-  have hcoefficient := (sameOriginalCoefficientCurve_native_base_tangent
-    Y hpY hg hgY hΔ hfY hsmooth (fun t => Aν (sigma a j (left j) t))
-      hzero η hcurve).2
-  have hunitBC : HasDerivAt (fun t : ℝ => BC (sigma a j (left j) t)) (D a vR) 0 := by
-    simpa only [vR, nativeWeilPeterssonCoordinateChart_coe] using hunit.2.2.2
-  have hx : BC a ∈ (c).target := (c).map_source (mem_chart_source E a)
-  have hana := deformedReferenceWeilPeterssonCoordinateMap_analytic
-    R hp hg hgenus hΓ hfree hsmooth ν
-  have hchain : HasDerivAt (fun t : ℝ => BCY (Aν (sigma a j (left j) t)))
-      (fderiv ℝ f (BC a) (D a vR)) 0 := by
-    have h := ((hana.1 (BC a) hx).differentiableAt.restrictScalars ℝ).hasFDerivAt
-      |>.comp_hasDerivAt_of_eq (0 : ℝ) hunitBC (by rw [hunit.1])
-    exact h.congr_of_eventuallyEq (Eventually.of_forall fun t =>
-      (deformedReferenceWeilPeterssonCoordinateMap_point
-        R hp hg hgenus hΓ hfree ν (sigma a j (left j) t)).symm)
-  have hvelocity : fderiv ℝ f (BC a) (D a vR) = DY (basePoint Y) vY :=
-    hchain.unique hcoefficient
-  have hframe := exists_same_originalFN_native_coordinate_frame
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat
-  have hproj : DifferentiableAt ℝ (fun y : V => y.1 j) (N a) :=
-    differentiableAt_pi.1 (differentiableAt_fst (𝕜 := ℝ) (p := N a)) j
-  have hLength : MDifferentiableAt RI 𝓘(ℝ)
-      (markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus (D₀.cuff j).toLoop) a := by
-    have h := hproj.mdifferentiableAt.comp a ((hframe.1 a).mdifferentiableAt (by simp))
-    exact h
-  have hLengthTransport := marked_length_deformedReference_differential
-    R hp hg hgenus hΓ hfree hsmooth ν (D₀.cuff j).toLoop hLength
-  obtain ⟨P, F, hF⟩ := exists_deformedHalfPlaneFundamentalRegion R hgenus hΓ hp ν
-  obtain ⟨Ψ, hΨ, hH⟩ := hharmonic P F hF
-  have hDualY := originalCoefficientDirection_length_duality_at_basePoint
-    Y hpY hg hgY hΔ hfY hsmooth αY A hAΔ hcov hA0 hTrace hLengthTransport.1
-      P F hF η Ψ hΨ hH
-  change ∀ z : TangentSpace RI (basePoint Y),
-    omegaY (basePoint Y) ![vY, z] =
-      mfderiv RI 𝓘(ℝ) (markedGeodesicLength Y (Nat.succ_le_of_lt hg) hgY αY)
-        (basePoint Y) z at hDualY
-  obtain ⟨S, _hSo, hν, _hSU, hWP⟩ :=
-    nativeWeilPeterssonCoordinateForm_deformedReference_local_pullback
-      R hp hg hgenus hΓ hfree hsmooth ν
-        (deformedReferenceHarmonicNaturality R hp hg hgenus hΓ hfree hsmooth)
-  have hνa : BC a ∈ S := by simpa only [coefficientProjection_ball] using hν
-  have hcenter : f (BC a) = 0 := by
-    simpa only [coefficientProjection_ball] using
-      deformedReferenceWeilPeterssonCoordinateMap_center R hp hg hgenus hΓ hfree ν
-  have hWPat := hWP (BC a) hνa
-  rw [hcenter] at hWPat
-  have hleft : (c).symm (BC a) = a := by
-    simpa only [nativeWeilPeterssonCoordinateChart_coe] using
-      (c).left_inv (mem_chart_source E a)
-  have hleftY : (cY).symm (0 : E) = basePoint Y := by
-    simpa only [nativeWeilPeterssonCoordinateChart_coe, bersCoordinates_basePoint] using
-      (cY).left_inv (mem_chart_source E (basePoint Y))
-  intro z
-  change (omega a ![vR, z] : ℝ) =
-    (mfderiv RI 𝓘(ℝ)
-      (markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus (D₀.cuff j).toLoop) a z : ℝ)
-  have hsourceWP : (omega a ![vR, z] : ℝ) = Omega (BC a) ![D a vR, D a z] := by
-    rw [nativeWeilPeterssonFundamentalRealCoordinateForm_apply, hleft]
-    simp only [ContinuousLinearEquiv.symm_apply_apply]
-  have hpullbackWP : (Omega (BC a) ![D a vR, D a z] : ℝ) =
-      OmegaY 0 ![fderiv ℝ f (BC a) (D a vR), fderiv ℝ f (BC a) (D a z)] := by
-    rw [hWPat]
-    rfl
-  have htargetWP :
-      (OmegaY 0 ![fderiv ℝ f (BC a) (D a vR), fderiv ℝ f (BC a) (D a z)] : ℝ) =
-        omegaY (basePoint Y)
-          ![vY, (DY (basePoint Y)).symm (fderiv ℝ f (BC a) (D a z))] := by
-    rw [nativeWeilPeterssonFundamentalRealCoordinateForm_apply, hleftY, hvelocity]
-    simp only [ContinuousLinearEquiv.symm_apply_apply]
-  have hphysicalDual :
-      (omegaY (basePoint Y)
-        ![vY, (DY (basePoint Y)).symm (fderiv ℝ f (BC a) (D a z))] : ℝ) =
-        (mfderiv RI 𝓘(ℝ)
-          (markedGeodesicLength Y (Nat.succ_le_of_lt hg) hgY αY) (basePoint Y)
-            ((DY (basePoint Y)).symm (fderiv ℝ f (BC a) (D a z))) : ℝ) := hDualY _
-  have hlengthCovector :
-      (mfderiv RI 𝓘(ℝ)
-        (markedGeodesicLength Y (Nat.succ_le_of_lt hg) hgY αY) (basePoint Y)
-          ((DY (basePoint Y)).symm (fderiv ℝ f (BC a) (D a z))) : ℝ) =
-        (mfderiv RI 𝓘(ℝ)
-          (markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus (D₀.cuff j).toLoop) a z : ℝ) :=
-    hLengthTransport.2 z
-  exact hsourceWP.trans (hpullbackWP.trans
-    (htargetWP.trans (hphysicalDual.trans hlengthCovector)))
+  have hbc : HasDerivAt (fun t : ℝ => BC (sigma a j (left j) t))
+      (D a (originalFNUnitSideSign (left j) • Xj j a)) 0 := by
+    simpa only [nativeWeilPeterssonCoordinateChart_coe] using hunit.2.2.2
+  rw [← (D a).injective (hv.unique hbc)]
+  exact hdual
 
 /-- Every point of the same fixed original Teichmuller space has physical
 FN length duality, for its same actual native signed pullback field. -/

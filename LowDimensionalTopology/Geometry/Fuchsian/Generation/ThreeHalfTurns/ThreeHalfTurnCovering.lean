@@ -2914,6 +2914,7 @@ theorem halfTurnClosedQuad_isCompact (k : ℝ) (w : ℍ)
   let E : Set ℂ:={z | 0≤ z.im ∧ 1≤‖z‖ ∧ ‖z‖≤ k ∧ 0≤ z.re ∧
     0≤ z.re^2+z.im^2-2*c*z.re+k}
   have hEclosed : IsClosed E:=by
+    simp only [E, Set.ofPred_and]
     apply IsClosed.inter (isClosed_le continuous_const Complex.continuous_im)
     apply IsClosed.inter (isClosed_le continuous_const continuous_norm)
     apply IsClosed.inter (isClosed_le continuous_norm continuous_const)
@@ -3773,7 +3774,7 @@ theorem halfTurn_two_summit_angular_bound (H : Subgroup (ℍ≃ᵢℍ)) (P : Set
     · have he' : A^n.val=A^m.val:=mul_right_cancel he
       have hnm : n=m:=Fin.ext (pow_injOn_Iio_orderOf n.isLt m.isLt he')
       exact Prod.ext rfl hnm
-  have hle:=ENNReal.tsum_comp_le_tsum_of_injective hF
+  have hle:=tsum_comp_le_tsum_of_injective hF
     (fun g : H=>_root_.LowDimensionalTopology.Geometry.Polygon.nativeLocalAngularFraction P (g⁻¹•z))
   change _≤_root_.LowDimensionalTopology.Geometry.Polygon.nativePolygonAngularMultiplicity H P z at hle
   apply le_trans (le_of_eq ?_) hle

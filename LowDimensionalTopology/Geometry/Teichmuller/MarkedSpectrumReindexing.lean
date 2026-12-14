@@ -22,7 +22,7 @@ namespace LowDimensionalTopology.Geometry.Surfaces
 permutation. Free homotopies of curves need not stay embedded. -/
 theorem essentialSimpleFreeClassEquiv_eq_of_homotopic
     {X : Type} [TopologicalSpace X] (h k : X ≃ₜ X)
-    (H : ContinuousMap.Homotopic (_root_.toContinuousMap h) (_root_.toContinuousMap k)) :
+    (H : ContinuousMap.Homotopic (ContinuousMap.ofClass h) (ContinuousMap.ofClass k)) :
     essentialSimpleFreeClassEquiv h = essentialSimpleFreeClassEquiv k := by
   apply Equiv.ext
   intro a

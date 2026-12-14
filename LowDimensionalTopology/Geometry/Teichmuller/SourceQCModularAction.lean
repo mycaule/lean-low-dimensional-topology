@@ -56,7 +56,7 @@ abbrev Aut := quasiconformalAutSubgroup X
 variable {X}
 
 /-- The actual continuous self-map underlying the given QC automorphism. -/
-def continuousMap (f : Aut X) : C(X, X) := _root_.toContinuousMap f.val
+def continuousMap (f : Aut X) : C(X, X) := ContinuousMap.ofClass f.val
 
 @[simp] theorem continuousMap_one :
     continuousMap (1 : Aut X) = ContinuousMap.id X := rfl
@@ -65,7 +65,7 @@ def continuousMap (f : Aut X) : C(X, X) := _root_.toContinuousMap f.val
     continuousMap (f * g) = (continuousMap f).comp (continuousMap g) := rfl
 
 @[simp] theorem continuousMap_inv (f : Aut X) :
-    continuousMap f⁻¹ = _root_.toContinuousMap f.val.symm := rfl
+    continuousMap f⁻¹ = ContinuousMap.ofClass f.val.symm := rfl
 
 variable (X)
 
@@ -77,8 +77,8 @@ def homotopyIdentitySubgroup : Subgroup (Aut X) where
   inv_mem' := by
     intro f hf
     have hc := (ContinuousMap.Homotopic.refl
-      (_root_.toContinuousMap f.val.symm)).comp hf
-    have hcancel : (_root_.toContinuousMap f.val.symm).comp (continuousMap f) =
+      (ContinuousMap.ofClass f.val.symm)).comp hf
+    have hcancel : (ContinuousMap.ofClass f.val.symm).comp (continuousMap f) =
         ContinuousMap.id X := by
       ext x
       exact f.val.symm_apply_apply x
@@ -90,9 +90,9 @@ instance : (homotopyIdentitySubgroup X).Normal where
     intro n hn g
     change ContinuousMap.Homotopic (continuousMap n) (ContinuousMap.id X) at hn
     have hc := (ContinuousMap.Homotopic.refl (continuousMap g)).comp
-      (hn.comp (ContinuousMap.Homotopic.refl (_root_.toContinuousMap g.val.symm)))
+      (hn.comp (ContinuousMap.Homotopic.refl (ContinuousMap.ofClass g.val.symm)))
     have hcancel : (continuousMap g).comp
-        ((ContinuousMap.id X).comp (_root_.toContinuousMap g.val.symm)) =
+        ((ContinuousMap.id X).comp (ContinuousMap.ofClass g.val.symm)) =
         ContinuousMap.id X := by
       ext x
       exact g.val.apply_symm_apply x
@@ -121,7 +121,7 @@ def autRepresentation : Aut X →* Equiv.Perm (TeichSpace X) where
     intro m
     refine Quot.sound ⟨Homeomorph.refl m.X.carrier, isBiholomorphic_id, ?_⟩
     exact ContinuousMap.Homotopic.refl
-      (_root_.toContinuousMap (SourceReferenceChange.marked (f.val * g.val)
+      (ContinuousMap.ofClass (SourceReferenceChange.marked (f.val * g.val)
         (s28q_isQCRS_trans g.property f.property) m).marking)
 
 /-- Freely null-homotopic QC reference changes act trivially. -/
@@ -133,7 +133,7 @@ theorem homotopyIdentity_le_actionKer :
   intro p
   change SourceReferenceChange.quotientMap f.val f.property p = p
   have hinv := (homotopyIdentitySubgroup X).inv_mem hf
-  change ContinuousMap.Homotopic (_root_.toContinuousMap f.val.symm)
+  change ContinuousMap.Homotopic (ContinuousMap.ofClass f.val.symm)
     (ContinuousMap.id X) at hinv
   refine Quot.inductionOn p ?_
   intro m
@@ -165,8 +165,8 @@ theorem mk_eq_mk_iff_homotopic (f g : Aut X) :
   · intro h
     apply QuotientGroup.eq_iff_div_mem.mpr
     change ContinuousMap.Homotopic (continuousMap (f / g)) (ContinuousMap.id X)
-    have hc := h.comp (ContinuousMap.Homotopic.refl (_root_.toContinuousMap g.val.symm))
-    have hcancel : (continuousMap g).comp (_root_.toContinuousMap g.val.symm) =
+    have hc := h.comp (ContinuousMap.Homotopic.refl (ContinuousMap.ofClass g.val.symm))
+    have hcancel : (continuousMap g).comp (ContinuousMap.ofClass g.val.symm) =
         ContinuousMap.id X := by
       ext x
       exact g.val.apply_symm_apply x

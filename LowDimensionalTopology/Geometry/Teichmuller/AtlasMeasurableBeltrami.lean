@@ -162,7 +162,9 @@ def change {A : RiemannAtlas X} (e f : Chart A) :
 /-- Restrict the source coefficient of a bounded full-atlas family to the overlap. -/
 def leftOverlap {A : RiemannAtlas X} (e f : Chart A) :
     Ambient A →L[ℂ] DomainMeasurableBeltramiSpace (e.val.symm.trans f.val).source :=
-  (restriction (fun _ hz => hz.1)).comp
+  (restriction (D := (e.val.symm.trans f.val).source) (S := e.val.target) (by
+    rw [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source]
+    exact Set.inter_subset_left)).comp
     (lp.evalCLM ℂ (fun g : Chart A => DomainMeasurableBeltramiSpace g.val.target) ⊤ e)
 
 /-- Transport the other coefficient of the same family to that exact overlap. -/

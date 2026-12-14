@@ -818,9 +818,9 @@ theorem discC1Piece_length_split (p : _root_.LowDimensionalTopology.Geometry.Hyp
       (discC1PieceRestrict p p.a t ht.1 (fun _ hx => ⟨hx.1, hx.2.trans ht.2⟩)).length +
       (discC1PieceRestrict p t p.b ht.2 (fun _ hx => ⟨ht.1.trans hx.1, hx.2⟩)).length := by
   exact (intervalIntegral.integral_add_adjacent_intervals
-    ((discC1Piece_speed_continuousOn p).mono (fun _ hx => ⟨hx.1, hx.2.trans ht.2⟩)
+    ((discC1Piece_speed_continuousOn p).mono (Icc_subset_Icc_right ht.2)
       |>.intervalIntegrable_of_Icc ht.1)
-    ((discC1Piece_speed_continuousOn p).mono (fun _ hx => ⟨ht.1.trans hx.1, hx.2⟩)
+    ((discC1Piece_speed_continuousOn p).mono (Icc_subset_Icc_left ht.1)
       |>.intervalIntegrable_of_Icc ht.2)).symm
 
 /-- Subdivision and independent choices of covering lifts on each subinterval give the

@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalWPCartanCoordinateRegularity
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalWeilPeterssonFormCartan
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalWeilPeterssonFormCartan
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeRealTangentTrivialization
 public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
@@ -104,7 +104,7 @@ theorem contMDiff_nativeWPCartanLieFormValue
   let := C
   let : IsManifold RI ω T := realManifold
   intro W a
-  apply (Bundle.contMDiffAt_section a).mpr
+  apply (Bundle.contMDiffAt_section_iff a).mpr
   simp only [FormInterior.form_trivialization]
   have hRHS : ContDiffOn ℝ ∞ (RHS W) (c).target :=
     nativeWP_cartanCoordinateRHS_contDiffOn R hp hg hgenus hΓ hfree hsmooth hWP W

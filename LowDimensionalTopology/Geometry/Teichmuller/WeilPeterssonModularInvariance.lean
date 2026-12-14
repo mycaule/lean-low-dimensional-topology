@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.MarkingPrecompositionHarmonicNaturality
+public import LowDimensionalTopology.Statements.Teichmuller.MarkingPrecompositionHarmonicNaturality
 public import LowDimensionalTopology.Geometry.Teichmuller.BeltramiHermitianRealMobius
 public import LowDimensionalTopology.Geometry.Teichmuller.NormalizerModularIsometry
 

@@ -114,7 +114,7 @@ theorem precompose_markingMap
     (hf : PreservesComplexOrientation R.toRiemannAtlas R.toRiemannAtlas f.toHomeomorph)
     (M : MarkedRiemannSurface.{u, v} R) :
     (precompose f hf M).markingMap =
-      M.markingMap.comp (_root_.toContinuousMap f.toHomeomorph) := rfl
+      M.markingMap.comp (ContinuousMap.ofClass f.toHomeomorph) := rfl
 
 /-- Precomposition preserves the marked-target equivalence relation. -/
 theorem equivalent_precompose
@@ -124,7 +124,7 @@ theorem equivalent_precompose
     Equivalent (precompose f hf M) (precompose f hf N) := by
   obtain ⟨h, hanalytic, hmark⟩ := hMN
   refine ⟨h, hanalytic, ?_⟩
-  exact hmark.comp (ContinuousMap.Homotopic.refl (_root_.toContinuousMap f.toHomeomorph))
+  exact hmark.comp (ContinuousMap.Homotopic.refl (ContinuousMap.ofClass f.toHomeomorph))
 
 @[simp]
 theorem precompose_refl (M : MarkedRiemannSurface.{u, v} R) :
@@ -150,8 +150,8 @@ theorem equivalent_precompose_of_homotopic
     (f g : SmoothSurfaceEquiv R.toRiemannSurface R.toRiemannSurface)
     (hf : PreservesComplexOrientation R.toRiemannAtlas R.toRiemannAtlas f.toHomeomorph)
     (hg : PreservesComplexOrientation R.toRiemannAtlas R.toRiemannAtlas g.toHomeomorph)
-    (hfg : ContinuousMap.Homotopic (_root_.toContinuousMap f.toHomeomorph)
-      (_root_.toContinuousMap g.toHomeomorph))
+    (hfg : ContinuousMap.Homotopic (ContinuousMap.ofClass f.toHomeomorph)
+      (ContinuousMap.ofClass g.toHomeomorph))
     (M : MarkedRiemannSurface.{u, v} R) :
     Equivalent (precompose f hf M) (precompose g hg M) := by
   refine ⟨Homeomorph.refl _, RiemannAnalyticMap.id _, ?_⟩
@@ -207,8 +207,8 @@ theorem precompose_eq_of_homotopic
     (f g : SmoothSurfaceEquiv R.toRiemannSurface R.toRiemannSurface)
     (hf : PreservesComplexOrientation R.toRiemannAtlas R.toRiemannAtlas f.toHomeomorph)
     (hg : PreservesComplexOrientation R.toRiemannAtlas R.toRiemannAtlas g.toHomeomorph)
-    (hfg : ContinuousMap.Homotopic (_root_.toContinuousMap f.toHomeomorph)
-      (_root_.toContinuousMap g.toHomeomorph))
+    (hfg : ContinuousMap.Homotopic (ContinuousMap.ofClass f.toHomeomorph)
+      (ContinuousMap.ofClass g.toHomeomorph))
     (p : TeichmullerSpace.{u, v} R) : precompose f hf p = precompose g hg p := by
   induction p using Quotient.inductionOn with
   | h M =>

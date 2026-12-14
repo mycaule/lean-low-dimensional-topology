@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/AlgebraicTopology/FundamentalGroupoid/Pushout.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -10,7 +14,10 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroupoid.BasepointSet
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroupoid.Glue
 
-public import LowDimensionalTopology.External.TauCeti.CategoryTheory.InducedCategory
+import LowDimensionalTopology.External.TauCeti.CategoryTheory.InducedCategory
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # The two-set Seifert--van Kampen theorem for fundamental groupoids

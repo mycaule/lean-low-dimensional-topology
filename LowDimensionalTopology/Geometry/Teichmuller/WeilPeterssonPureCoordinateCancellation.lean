@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonCoordinateExpressions
-public import LowDimensionalTopology.Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
+public import LowDimensionalTopology.Statements.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
 public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.Calculus.ContDiff.Comp

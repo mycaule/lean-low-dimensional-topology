@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/AlgebraicTopology/SimplicialSet/Homology/HomotopyInvariance.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -10,6 +14,9 @@ public import LowDimensionalTopology.External.TauCeti.Algebra.Homology.Homotopy
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialObject.ChainHomotopy
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.Homology.Relative.Basic
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.Homotopy
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # Homotopy invariance of relative simplicial homology
@@ -50,11 +57,11 @@ lemma chainComplexMap_hom_comm (H : SSet.Homotopy f g) (H' : SSet.Homotopy f' g'
   dsimp only [SSet.Homotopy.chainComplexMap, SimplicialObject.Homotopy.sSetChainComplexMap]
   exact SimplicialObject.Homotopy.toChainHomotopy_hom_comm _ _
     (((SimplicialObject.whiskering _ _).obj (sigmaConst.obj R)).map u)
-    (((SimplicialObject.whiskering _ _).obj (sigmaConst.obj R)).map v)
-    (fun n i ↦ by
+    (((SimplicialObject.whiskering _ _).obj (sigmaConst.obj R)).map v) p q
+    (fun i ↦ by
       simp only [SimplicialObject.Homotopy.whiskerRight_h, Functor.whiskeringRight_obj_map,
         Functor.whiskerRight_app, ← Functor.map_comp,
-        H.toSimplicialObjectHomotopy_h_comm H' hu n i]) p q
+        H.toSimplicialObjectHomotopy_h_comm H' hu p i])
 
 end SSet.Homotopy
 

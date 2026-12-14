@@ -79,7 +79,12 @@ theorem cuspNormalization_original_closure_im_bounded_below {H : Subgroup
   have hpre : w∈((↑) : ℂ→_root_.LowDimensionalTopology.Geometry.Mobius.ExtendedComplex) ⁻¹' closure (((↑) :
     ℂ→_root_.LowDimensionalTopology.Geometry.Mobius.ExtendedComplex) '' {w : ℂ | h<w.im}):=him
   rw [_root_.LowDimensionalTopology.Geometry.Hyperbolic.onePoint_coe_preimage_closure_image] at hpre
-  exact closure_minimal (fun z hz=>hz.le)
+  exact closure_minimal (s := {z : ℂ | h < z.im}) (t := {z : ℂ | h ≤ z.im})
+    (by
+      intro z hz
+      change h < z.im at hz
+      change h ≤ z.im
+      exact hz.le)
     (isClosed_le continuous_const Complex.continuous_im) hpre
 
 /-- A genuine cusp chart can be shifted by a purely imaginary translation to a genuine whole-disc upper-half-plane normalizer, without changing any finite real coordinate. -/

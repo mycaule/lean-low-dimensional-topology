@@ -323,7 +323,7 @@ theorem mobiusCounting_critical_summable_of_openPacking (H : Subgroup Mobius.com
     exact (measure_mono (Set.subset_univ _)).trans_lt mobiusChordalArea_finite
   have hbound : (∑' g : H, (mobiusCountingCriticalWeight g.val : ℝ≥0∞)) * mobiusChordalArea D < ⊤ := by
     rw [← ENNReal.tsum_mul_right]
-    exact (ENNReal.tsum_le_tsum (fun (g : H) => mobiusChordalArea_image_lower g.val D)).trans_lt hsum
+    exact (tsum_le_tsum (fun (g : H) => mobiusChordalArea_image_lower g.val D)).trans_lt hsum
   have hfinite : (∑' g : H, (mobiusCountingCriticalWeight g.val : ℝ≥0∞)) ≠ ⊤ := by
     intro he
     rw [he, ENNReal.top_mul (ne_of_gt (mobiusChordalArea_open_positive D hD hne))] at hbound

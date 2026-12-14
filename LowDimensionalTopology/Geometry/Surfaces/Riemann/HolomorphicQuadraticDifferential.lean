@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Riemann.Closed
-public import LowDimensionalTopology.Unproved.Surfaces.GenusComparison
+public import LowDimensionalTopology.Statements.Surfaces.GenusComparison
 public import LowDimensionalTopology.External.LiZhongQC.Ch06.S22_RiemannSurfaces
 
 /-!

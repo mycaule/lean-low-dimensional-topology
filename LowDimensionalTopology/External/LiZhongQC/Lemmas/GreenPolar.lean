@@ -572,10 +572,10 @@ theorem integrableOn_polar_of_integrableOn_ball {g : ℂ → ℂ} {R : ℝ}
       = ∫⁻ w in Metric.ball (0 : ℂ) R, ‖g w‖ₑ := by
     rw [lintegral_ball_zero_polar (fun w => ‖g w‖ₑ) R]
     refine setLIntegral_congr_fun (measurableSet_Ioo.prod measurableSet_Ioo) fun p hp => ?_
-    rw [enorm_mul]
+    rw [eNorm_mul]
     congr 1
     rw [← ofReal_norm, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hp.1.1]
-  rw [MeasureTheory.hasFiniteIntegral_iff_enorm, hkey]
+  rw [MeasureTheory.hasFiniteIntegral_iff_eNorm, hkey]
   exact hint.2
 
 end LiZhongQC

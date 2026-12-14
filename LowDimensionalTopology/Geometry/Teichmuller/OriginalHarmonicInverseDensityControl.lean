@@ -49,7 +49,8 @@ private theorem norm_sub_zero_le_of_holomorphic_bound
     hdiff hd (mem_ball_self (by positivity)) (mem_ball_zero_iff.mpr hs)
   simpa only [sub_zero] using h
 
-private theorem density_norm_first_spatial_le_fderiv (f : ℂ → ℂ) (z : ℂ) :
+/-- Both Wirtinger derivatives are bounded by the actual real derivative norm. -/
+theorem density_norm_first_spatial_le_fderiv (f : ℂ → ℂ) (z : ℂ) :
     ‖dz f z‖ ≤ ‖fderiv ℝ f z‖ ∧ ‖dzbar f z‖ ≤ ‖fderiv ℝ f z‖ := by
   have h₁ := (fderiv ℝ f z).le_opNorm (1 : ℂ)
   have hI := (fderiv ℝ f z).le_opNorm I

@@ -130,13 +130,13 @@ theorem distributional_dbar_zero_eq_zero_of_memLp {F : ℂ → ℂ} {p : ℝ}
         eLpNorm F P volume
     have hB : B ≠ ⊤ := by dsimp only [B]; finiteness
     have hbound (z : ℂ) : ‖t5Mollify F n z‖ₑ ≤ B :=
-      enorm_convolution_le (p := ENNReal.conjExponent P) (q := P)
+      eNorm_convolution_le (p := ENNReal.conjExponent P) (q := P)
         (ContinuousLinearMap.lsmul ℝ ℝ) hρmem.aestronglyMeasurable
         hmem.aestronglyMeasurable z
     have hbdd : Bornology.IsBounded (range (t5Mollify F n)) := by
       refine isBounded_iff_forall_norm_le.mpr ⟨B.toReal, ?_⟩
       rintro _ ⟨z, rfl⟩
-      simpa only [toReal_enorm] using ENNReal.toReal_mono hB (hbound z)
+      simpa only [toReal_eNorm] using ENNReal.toReal_mono hB (hbound z)
     have hFn1 : ContDiff ℝ 1 (t5Mollify F n) :=
       (t5Mollify_contDiff hp.le hmem n).of_le (by simp)
     have hhol : Differentiable ℂ (t5Mollify F n) := by

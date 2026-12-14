@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.NormalizedCanonicalBookPointCriterion
-public import LowDimensionalTopology.Unproved.Teichmuller.CanonicalNormalizedModelsAvailable
+public import LowDimensionalTopology.Statements.Teichmuller.CanonicalNormalizedModelsAvailable
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Data.Fin.VecNotation
 

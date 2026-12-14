@@ -14,7 +14,7 @@ public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalFrickeBoundar
 public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalFrickeMatrixConvergence
 public import LowDimensionalTopology.Geometry.Teichmuller.ComplexQuotientTopology
 public import LowDimensionalTopology.Geometry.Teichmuller.SymmetricSolutionContinuity
-public import LowDimensionalTopology.Unproved.Teichmuller.NativeFrickeCoordinateContinuity
+public import LowDimensionalTopology.Statements.Teichmuller.NativeFrickeCoordinateContinuity
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Sequences
 public import Mathlib.Tactic.Choose
@@ -68,7 +68,7 @@ private theorem firstBookCoordinates_tendsto_of_distance
         (let := (mn n).surface.toRiemannAtlas.toChartedSpace
          IsKQCRS f K) ∧ Real.log K < ε n ∧
         ContinuousMap.Homotopic
-          ((_root_.toContinuousMap f).comp m.markingMap) (mn n).markingMap := by
+          ((ContinuousMap.ofClass f).comp m.markingMap) (mn n).markingMap := by
     apply m.exists_quasiconformal_map_of_distance_lt (mn n)
     change TeichmullerSpace.fromQCDistance R
       (TeichmullerSpace.mk m) (TeichmullerSpace.mk (mn n)) <

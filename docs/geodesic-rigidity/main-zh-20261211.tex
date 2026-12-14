@@ -1,0 +1,849 @@
+\documentclass[UTF8,11pt]{ctexart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\cS}{\mathbb S^1}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\numberwithin{equation}{section}
+\renewcommand{\proofname}{证明}
+
+\title{双曲闭曲面之间的测地映射}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+我们证明，双曲闭曲面之间的双射如果将每条完备测地线映为一条完备测地线，那么它就是等距映射。证明既不需要假设映射连续，也不需要对逆映射作任何假设。利用中心投影，可以在一小段测地线弧的坐标中得到描述加法的可数多个有理公式。二维交换代数的射影单位群给出一个模可数子群的共同群运算。唯一可能的群运算是加法。最后，利用两个直线束，将测地线弧上的结论推广为全局等距性。
+\end{abstract}
+
+\section{引言}
+
+设 $S$ 和 $T$ 是闭的、连通的、可定向的双曲曲面。本文所说的测地线是指一条完备测地线的点集，而不是带参数的曲线。特别地，测地线不一定是简单的，也不一定是闭的。如果双射 $f:S\to T$ 将 $S$ 的每条测地线映为 $T$ 的一条测地线，我们就称它为测地映射。
+
+\begin{theorem}\label{thm:main}
+闭的、连通的、可定向的双曲曲面之间的每个测地映射都是等距映射。
+\end{theorem}
+
+Yang \cite{Yang} 在映射及其逆映射均保持测地线的假设下，证明了带边界的紧双曲曲面上的一个相关结果。定理 \ref{thm:main} 针对闭曲面，只要求映射在正向保持测地线。
+
+Klein 模型特别适合研究这个问题。在该模型中，测地线位于射影直线上。然而，在商曲面上，一条测地线可能多次回到一个小圆盘内。因此，中心投影未必能给出 $f$ 在一段弧上的限制的单个射影公式，而是给出由覆盖变换决定的可数多个可能的公式。
+
+首先，我们利用中心投影表示测地线弧上的局部加法。每个公式关于一个变量是分式线性的，其系数关于另一个变量是仿射的。源空间上平移的交换性进而导出一个共同的一维代数群。这一步涉及一类熟知的问题：关于广义结合律，参见 Acz\'el、Belousov 和 Hossz\'u \cite{ABH}；关于有理结合运算，参见 Brawley、Gao 和 Mills \cite{BGM}；关于群构形与代数关系，参见 Bays 和 Breuillard \cite{BB}。这里有理公式的次数很低，因此可以直接利用二维代数。
+
+共同的群可能是加法群、分裂乘法群或圆周群。通过比较分式线性函数的幂，我们排除后两种情形。在加法群的情形下，利用加法与取逆来表示平方的恒等式（与 Hua 的方法 \cite{Hua} 有关），可以得到可数多个仿射公式。这就给出了映射在一段弧上的可数射影覆盖。最后，利用两个直线束的几何性质，将这一局部覆盖化为圆盘上的单个射影变换。该变换下降到商曲面上，得到所需的等距映射。
+
+\section{预备知识}\label{sec:prelim}
+
+\subsection{Klein 模型中的测地线}
+
+写成
+\[
+ S=\Gamma\backslash D,\qquad T=\Gamma'\backslash D',
+\]
+其中 $D,D'\subset\RP^2$ 是 Klein 圆盘。设 $\pi$ 和 $\pi'$ 为覆盖映射。覆盖变换群是可数的，且以保持相应圆盘的射影变换作用。对于分别与相应圆盘相交的射影直线 $L,M$，记
+\[
+ C_L=\pi(L\cap D),\qquad C'_M=\pi'(M\cap D').
+\]
+
+\begin{lemma}\label{lem:carriers}
+设 $X=\Lambda\backslash\Omega$ 是双曲闭曲面，其中 $\Omega$ 是 Klein 圆盘。两条与 $\Omega$ 相交的射影直线确定 $X$ 上的同一条测地线，当且仅当其中一条是另一条在某个覆盖变换下的像。$X$ 上两条不同的测地线至多有可数多个公共点。
+\end{lemma}
+
+在整个证明中，$f:S\to T$ 是测地映射。$f$ 的单射性意味着它在测地线集合上诱导的映射也是单射。如果源曲面上一条测地线的某个子集的像与目标曲面上的一条测地线有不可数多个公共点，那么由引理 \ref{lem:carriers}，这条目标测地线就是源测地线的像。
+
+取 $L\cap D$ 中一段开线段，使得 $\pi$ 在其上是单射，再取表示 $f(C_L)$ 的一条直线 $M$。对这段线段上的每个点，在 $M\cap D'$ 上选取其像的一个提升。在射影坐标下，这给出一个单射
+\[
+ h:I\longrightarrow\R,
+ \qquad \pi'(h(t))=f(\pi(t)),
+\]
+其中 $I$ 是 $L$ 的一个仿射坐标图中的开实区间。我们选取包含 $M\cap D'$ 的 $M$ 的仿射坐标图。称 $h$ 为 $f$ 在这段弧上的限制的一个提升。以下允许对这样的提升作任意选择。
+
+两条射影直线之间的射影变换是由它们的二维坐标空间之间的可逆线性映射诱导的映射。它在仿射坐标下具有分式线性的表达式。设 $L_1,L_2$ 是两条不同的直线，$p$ 不在这两条直线上，则中心投影
+\[
+ \rho_p^{L_1,L_2}(x)=(p\vee x)\cap L_2
+\]
+是射影变换。这里 $p\vee x$ 表示经过这两点的直线。经过一个固定点的全体直线称为直线束。
+
+\subsection{可数图像覆盖}
+
+\begin{definition}
+如果存在给定类别中的可数多个映射 $u_i$（定义域可以不同），使得对每个 $x\in X$，至少有一个 $u_i$ 在 $x$ 处有定义且满足 $u(x)=u_i(x)$，就称映射 $u:X\to Y$ 具有由该类映射构成的可数图像覆盖。
+\end{definition}
+
+可数射影图像覆盖由相应射影直线或射影平面之间的射影变换构成。$\R$ 的一个子集上的可数解析图像覆盖由定义在开区间上的实解析函数构成。实函数的可数仿射图像覆盖由形如 $t\mapsto at+b$ 的函数构成。
+
+对于定义在包含零的开区间上的映射 $k:I\to\RP^1$，我们需要如下局部条件。对 $I$ 中每个包含零的充分小的开区间 $I_1$，存在非空开区间 $J$（满足 $\overline J\subset I_1$）以及 $\PGL(2,\R)$ 中恒等元的一个邻域 $\mathcal G$，使得每个 $g\in\mathcal G$ 都满足 $g(J)\subset I_1$，而且对每个固定的 $g\in\mathcal G$，有可数多个射影变换 $M_{g,n}$ 实现关系
+\begin{equation}\label{eq:local-projective}
+ k(gt)=M_{g,n}k(t)\quad(t\in J).
+\end{equation}
+指标 $n$ 可以依赖于 $t$。总可以缩小该邻域，使其中的元素在 $J$ 上取值于源空间的仿射坐标图中。
+
+我们将用到如下初等事实。
+\begin{lemma}\label{lem:coordinate-change}
+设逐点有 $k(t)=\varphi_i(h(t))$，其中 $\varphi_i$ 属于一个可数的射影变换族。如果 $h$ 满足 \eqref{eq:local-projective}，那么 $k$ 也满足该条件。如果 $h$ 是单射，那么 $k$ 的每个纤维都是可数的。
+\end{lemma}
+\begin{proof}
+如果 $h(gt)=N_jh(t)$，而在 $gt,t$ 处采用的坐标变换分别为 $\varphi_i,\varphi_l$，则
+\[
+ k(gt)=\varphi_iN_j\varphi_l^{-1}k(t).
+\]
+指标三元组只有可数多个。当 $h$ 是单射时，对于 $k$ 的任意固定取值，每个坐标变换至多在一个点处实现该取值。
+\end{proof}
+
+\section{测地线弧上的射影公式}\label{sec:local}
+
+\subsection{商曲面上的中心投影}
+
+\begin{lemma}\label{lem:projection-cover}
+考虑源空间中两条实际直线之间的中心投影，设它们所确定的测地线不同。假设投影中心以及作为输入和输出的短弧都位于一个 $\pi$ 在其上为单射的圆盘中，并且中心不在这两条实际直线上。分别在固定的目标直线上选取 $f$ 在两段弧上的限制的提升。这两个提升在对应点处的取值由可数多个目标射影变换联系起来。
+
+如果中心在商曲面上的像不属于两条完整的源测地线中的任何一条，那么这些射影变换都可由连接线的像所确定的中心投影配合适当的覆盖变换得到。
+\end{lemma}
+\begin{proof}
+通过中心和输入点的连接线随输入点单射地变化。其中至多有可数多条实际直线是两条源测地线之一的提升。此外，两个端点重合的情形只可能出现在两条源直线的交点处。其余连接线所确定的测地线都不同于两条端点所在的测地线，并且中心和端点在商曲面上互不相同。
+
+固定中心的像的一个提升 $A$，并选取表示端点所在测地线的像的目标直线 $M_1,M_2$。对于符合上述条件的连接线，取它的像测地线经过 $A$ 的一条提升直线。其两个端点分别在 $\delta M_1$ 和 $\epsilon M_2$ 上，其中 $\delta,\epsilon\in\Gamma'$ 是适当的覆盖变换。点 $A$ 不在这两条直线上，否则连接线的像的提升还包含相应的另一个端点，因而必是其中一条直线，这与测地线集合上的诱导映射是单射矛盾。由于同样的理由，这两条直线不同。因此，端点之间的对应为
+\[
+ \epsilon^{-1}\rho_A^{\delta M_1,\epsilon M_2}\delta.
+\]
+覆盖变换的指标给出一个可数列表。对于被排除的可数多个输入点，在每个点处添加一个将所选输入值映为所选输出值的射影变换即可。
+
+如果中心在商曲面上的像不属于两条测地线，那么任何连接线所确定的测地线都不同于端点所在的测地线。此时公式适用于每个输入点。如果输入点是两条源直线的交点，投影就将该点映为自身。可以在连接线的像的提升上选取这个公共像点的一个提升，再用两个覆盖变换将它与两条目标直线上选定的提升对应起来。要说明 $A$ 不在两条直线上，只需利用每个端点都不同于中心这一事实。
+\end{proof}
+
+\begin{lemma}\label{lem:local-conjugacy}
+$f$ 在一段嵌入弧上的限制的任意提升 $h$ 都在任意小的子弧上满足 \eqref{eq:local-projective}。
+\end{lemma}
+\begin{proof}
+在 $L$ 上这段弧的一个点附近取一个小的嵌入凸圆盘。在该圆盘内选取 $L$ 上两个不同的点 $o_1,o_2$，使它们位于一个短的闭输入区间之外。分别取经过 $o_1,o_2$ 且接近 $L$ 的直线 $N_1,N_2$，使得它们所确定的测地线彼此不同，也不同于 $C_L$。由引理 \ref{lem:carriers} 和覆盖变换群的可数性，这是可以做到的。取不在这三条直线上的点 $p$，使其充分接近这些直线，从而输入区间到两条 $N_j$ 的中心投影均位于该圆盘内。
+
+对于每个 $j$，两个投影
+\[
+ L\xrightarrow{p}N_j\xrightarrow{q}L
+\]
+在 $q=p$ 时的复合为恒等映射。当 $q$ 在 $p$ 附近变化时，这些复合覆盖了固定 $o_j$ 的射影变换所构成的子群中恒等元的一个邻域。事实上，将 $o_j$ 映为自身的射影变换 $N_j\to L$，在其投影中心不位于两条直线上时，可以表示为中心投影。在从 $p$ 出发的投影附近，通过两对不同的对应点的连接线的交点，可以连续地恢复中心。从这个中心出发的投影与给定的射影变换在那两个点和 $o_j$ 处一致，故两者相等。这就证明了关于邻域的局部断言。
+
+在 $L$ 上采用使 $o_1=0$、$o_2=\infty$ 的射影坐标。每个充分接近恒等映射的射影变换均可写成 $g=g_2\circ g_1$，其中
+\[
+ g(t)=\frac{at+b}{ct+1},\qquad
+ g_1(t)=\frac{t}{ct+1},\qquad
+ g_2(t)=(a-bc)t+b.
+\]
+映射 $g_1$ 固定 $0$，$g_2$ 固定 $\infty$，而且两者都接近恒等映射。因此四次中心投影就足够了。缩小参数邻域和输入区间，使四次投影都位于该嵌入圆盘内，并使最后得到的点属于原来的弧。这由中心投影的连续性和闭输入区间的紧性得到。
+
+对这四次投影应用引理 \ref{lem:projection-cover}，使用固定的目标直线作为代表，并在中间各段弧上任意选取提升。对于每个固定的 $g$，从四个可数族中各选一个射影变换再作复合，就得到用 $h(t)$ 表示 $h(gt)$ 的可数多个射影变换。该构造可以在任意预先指定的更小的源开区间内进行。
+\end{proof}
+
+\subsection{局部加法}
+
+我们使用齐次坐标下的中心投影公式。如果 $B$ 是中心，目标直线由行向量 $\ell$ 给出，那么由 $v$ 表示的点的投影由下式表示：
+\begin{equation}\label{eq:projection-matrix}
+  (\ell B)v-(\ell v)B.
+\end{equation}
+固定两条直线的标架之后，表示该投影的 $2\times 2$ 矩阵的各个元素都是 $B$ 的坐标的齐次线性函数。当中心不在这两条直线上时，该矩阵非奇异。
+
+\begin{proposition}\label{prop:addition}
+存在一段嵌入弧上的源仿射坐标、一个数 $\varepsilon>0$、$\R$ 的一个可数实闭子域 $A$，以及可数多个仿射矩阵束
+\[
+ M_i(U)=U X_i+Y_i,\qquad X_i,Y_i\in\Mat_2(A),
+\]
+使得对任意 $|a|,|b|<\varepsilon$，都存在 $i$ 满足
+\begin{equation}\label{eq:addition-cover}
+ \det M_i(h(a))\ne0,\qquad
+ h(a+b)=M_i(h(a))h(b).
+\end{equation}
+这里的等式是射影点的等式。$h$ 的定义区间包含 $(-2\varepsilon,2\varepsilon)$。
+\end{proposition}
+\begin{proof}
+在给定的弧内选取 $L$ 上一个不位于 $L$ 的任何不同覆盖变换像上的点。需要避开的点只有可数多个。过该点作一条横截直线，使其确定不同的测地线，并在其上取一小段正向线段。设 $c$ 位于这段线段上，$N$ 是经过 $c$ 且平行于 $L$ 的直线。可以要求 $C_N$ 不同于 $C_L$，也不同于横截直线确定的测地线，并且 $\pi c\notin C_L$，因为每个条件都只排除可数多个 $c$ 的选择。
+
+选取仿射坐标，使原来选取的点为 $(0,0)$，$L$ 由 $y=0$ 给出，且 $c=(0,1)$，从而 $N$ 由 $y=1$ 给出。可以在一个小的嵌入圆盘内选定坐标的尺度。取接近 $2/3$ 的 $0<\theta<1$，并令
+\[
+ K=\{y=\theta\},\quad p=(0,\theta),\quad
+ \lambda=\frac{\theta-1}{\theta}.
+\]
+为了使 $C_K,C_L,C_N$ 两两不同，使 $\pi p\notin C_L\cup C_N$，以及使 $\pi c\notin C_K$，只需排除可数多个 $\theta$ 的选择。关于 $p$ 的条件利用与横截测地线的交点的可数性；最后一个条件利用 $\pi c$ 上方的纤维的可数性。该坐标构形和下面使用的所有短弧都位于嵌入圆盘内。
+
+从 $p$ 出发的投影将 $(b,0)$ 映到 $(\lambda b,1)$。从 $c$ 出发的投影将 $(a,0)$ 映到
+\[
+ q(a)=((1-\theta)a,\theta)\in K.
+\]
+最后，从 $q(a)$ 出发的投影将 $(\lambda b,1)$ 映回 $(a+b,0)$：从 $(s,1)$ 投影回来的点的第一坐标为
+\[
+ \frac{\theta s-(1-\theta)a}{\theta-1}.
+\]
+当 $\varepsilon$ 充分小且 $|a|,|b|<\varepsilon$ 时，这些投影都有定义，并且都位于圆盘内。
+
+使 $\pi q(a)\in C_L\cup C_N$ 的参数 $a$ 只有可数多个，因为 $K$ 上的弧是单射参数化的，而且它确定的测地线不同于这两条测地线。对于所有其他参数，刚刚构造的三个投影均满足引理 \ref{lem:projection-cover} 中较强的条件。参数投影将 $f(\pi q(a))$ 在表示 $C_K$ 的像的一条固定目标直线上的所选提升 $B$ 表示为齐次坐标下可数多个射影线性表达式 $H_j(h(a))$ 之一。输入点的第一次投影给出从表示 $C_L$ 的像的目标直线到表示 $C_N$ 的像的目标直线的可数多个固定射影变换。返回投影使用可变中心 $B$。
+
+固定所有覆盖变换的指标后，这两个作用于输入点的投影的复合是目标迹线到自身的射影变换，其矩阵关于 $B$ 的齐次坐标是线性的。这由 \eqref{eq:projection-matrix} 得到：返回投影之前和之后的固定矩阵保持对 $B$ 的线性依赖关系。代入 $B=H_j(h(a))$，就在所选的仿射坐标下得到一个关于 $h(a)$ 的仿射矩阵。每个实际实现该关系的复合在相应参数处的矩阵均非奇异。覆盖变换的指标与指标 $j$ 的所有可能取值构成可数集。
+
+对于每个例外参数 $a$，在包含零的一个区间上应用引理 \ref{lem:local-conjugacy}。其中恒等元的邻域包含所有 $|a|$ 充分小时的平移 $b\mapsto b+a$。必要时缩小 $\varepsilon$，就可得到每个例外参数处实现返回关系的可数多个射影变换。将它们作为常值矩阵束加入列表中。整个列表是可数的。在 $\R$ 中取由其系数生成的子域的实闭包，所得子域仍是可数的。行列式恒为零的矩阵束可以舍去，因为它们不可能实现所需的关系。取该子域为 $A$，就证明了 \eqref{eq:addition-cover}。
+\end{proof}
+
+\section{共同的代数群}\label{sec:algebra}
+
+现在考虑满足 \eqref{eq:addition-cover} 的单射 $h:I\to\R$，其中 $A$ 为可数实闭域。本节的论证是代数性的。
+
+\subsection{二维代数及其射影单位群}
+
+对于非标量矩阵 $C\in\Mat_2(A)$，由 Cayley--Hamilton 定理得到一个二维交换代数
+\[
+ \mathcal B=A[C]=AI+AC.
+\]
+它在 $\Mat_2(A)$ 中的中心化子恰好为 $\mathcal B$。事实上，二维空间上的非标量算子具有循环向量 $v$，即 $v,Cv$ 线性无关。一个与 $C$ 交换的算子由它在 $v$ 上的取值唯一确定，而且这个取值可以由唯一的算子 $rI+sC$ 实现。
+
+对于域扩张 $L/A$，令
+\[
+ H_{\mathcal B}(L)
+ =(\mathcal B\otimes_A L)^\times/L^\times
+ \ \subset\ \PGL(2,L).
+\]
+这里 $L^\times$ 表示标量单位群。这是射影直线 $\mathbb P(\mathcal B\otimes_A L)$ 的非奇异点所构成的群。它是定义在 $A$ 上的一维交换代数群。其实点群记为 $H_{\mathcal B}(\R)$；其 $A$-有理点群 $H_{\mathcal B}(A)$ 是一个可数子群。
+
+\begin{lemma}\label{lem:quadratic-groups}
+在 $\PGL(2,A)$ 共轭的意义下，上述射影单位群恰好是以下三个群，其参数范围如下：
+\begin{equation}\label{eq:three-groups}
+\begin{aligned}
+ K_+(s)&=\left[\begin{pmatrix}1&s\\0&1\end{pmatrix}\right],
+       &&s\in\R,\\
+ K_\times(s)&=\left[\begin{pmatrix}s&0\\0&1\end{pmatrix}\right],
+       &&s\in\R^\times,\\
+ K_\circ(s)&=\left[\begin{pmatrix}1&-s\\s&1\end{pmatrix}\right],
+       &&s\in\RP^1.
+\end{aligned}
+\end{equation}
+它们的参数运算分别为 $s+t$、$st$ 和 $(s+t)/(1-st)$，最后一个运算按射影意义解释。每个参数化均可延拓为从参数直线到代数的射影直线的射影同构。该分类在 $A$ 上成立：在所列参数中以 $A$ 代替 $\R$，就得到相应的 $A$-有理点。由下面的证明可知，对于任意实闭域，同样的分类也成立。
+\end{lemma}
+\begin{proof}
+该代数同构于 $A[T]/(m_C(T))$，其中 $m_C$ 是二次极小多项式。由于 $A$ 是实闭域，只有以下三种情形：
+\[
+ A[e]/(e^2),\qquad A\times A,\qquad A(\sqrt{-1}).
+\]
+它们分别对应于重根、两个不同的根以及不可约二次多项式。利用循环向量得到的映射 $\mathcal B\to A^2$，$Q\mapsto Qv$，将给定的作用与该代数的正则表示等同起来。在对偶数的基 $(e,1)$、$A\times A$ 的两个幂等元构成的基以及基 $(1,\sqrt{-1})$ 下，乘以一个元素所对应的矩阵，在除以非零标量后，恰好具有 \eqref{eq:three-groups} 中的形式。这三个代数互不相同：第一个有非零幂零元；第二个有非平凡幂等元和零因子，但没有非零幂零元；第三个没有非零零因子。取乘以一个元素的线性算子的射影类，这一对应关于该元素的两个齐次坐标是线性的。这证明了上述断言和参数运算公式。
+\end{proof}
+
+我们分别称这三种情形为加法群、分裂代数环面和非分裂代数环面。在第三种情形下，实参数群通过下式与单位圆周群等同起来：
+\begin{equation}\label{eq:cayley}
+ s\longmapsto\frac{1+is}{1-is},\qquad \infty\longmapsto-1.
+\end{equation}
+这是 $\C^\times/\R^\times$ 上的映射 $[z]\mapsto z/\overline z$。它的核是平凡的，而且单位圆周上的每个点在单位圆周上都有平方根，因此它是同构。关于参数 $s$，它是一个复射影变换。关于代数环面的背景知识，参见 Milne \cite{Milne}。
+
+\begin{lemma}\label{lem:pencil-coset}
+设 $M(U)=UX+Y$ 是 $A$ 上的矩阵束，其行列式多项式不恒为零。假设其有理射影类不是常值的。那么存在二维代数 $\mathcal B\subset\Mat_2(A)$、固定的 $P\in\PGL(2,A)$ 以及射影参数变换 $\varphi\in\PGL(2,A)$，使得
+\begin{equation}\label{eq:pencil-coset}
+ [M(U)]=P K(\varphi(U)).
+\end{equation}
+这里 $K$ 是引理 \ref{lem:quadratic-groups} 中 $H_{\mathcal B}$ 的参数化，其中包含相应的固定共轭变换。矩阵束张成的射影直线的非奇异点集恰好是左陪集 $P H_{\mathcal B}$。群 $H_{\mathcal B}$ 仅依赖于矩阵束的有理射影类。
+\end{lemma}
+\begin{proof}
+选取使 $M(s)$ 非奇异的 $s\in A$。归一化得到
+\[
+ M(s)^{-1}M(U)=I+(U-s)C,\qquad C=M(s)^{-1}X.
+\]
+矩阵 $C$ 不是标量矩阵。因此归一化后的直线恰好是 $\mathbb P(A[C])$，其非奇异点构成 $H_{A[C]}$。原直线的非奇异点集为左陪集 $[M(s)]H_{A[C]}$。取一个左陪集中任意两个元素的所有商 $P_1^{-1}P_2$，便可由该左陪集确定其子群。有理射影类确定原射影直线，因此这个群由矩阵束本身确定。归一化的矩阵束与 $K$ 都是同一射影直线的射影参数化，由此得到 \eqref{eq:pencil-coset} 中的射影变换 $\varphi$。
+\end{proof}
+
+我们将给出同一有理射影曲线的矩阵束视为相同的矩阵束。在 \eqref{eq:addition-cover} 中允许作为射影曲线是常值的矩阵束；引理 \ref{lem:pencil-coset} 中的相应群仅对非常值的矩阵束定义。
+
+\begin{lemma}\label{lem:square}
+设两个非常值矩阵束 $M(U),N(V)$ 满足有理射影变换的恒等式
+\begin{equation}\label{eq:square}
+ C_1(V)M(U)=D_1(U)N(V),
+\end{equation}
+其中 $C_1,D_1$ 是 $A$ 上的有理射影曲线。那么，引理 \ref{lem:pencil-coset} 中与 $M,N$ 分别对应的两个群是 $\PGL(2)$ 的同一个子群。
+\end{lemma}
+\begin{proof}
+选取适当的 $s,t\in A$，分别用 $M(s),N(t)$ 将两个矩阵束归一化。在 \eqref{eq:square} 中分别令 $U=s$ 和 $V=t$，并代入由此得到的 $C_1(V)$ 和 $D_1(U)$ 的表达式。消去公共因子，得到交换恒等式
+\[
+ (M(s)^{-1}M(U))(N(t)^{-1}N(V))
+ =(N(t)^{-1}N(V))(M(s)^{-1}M(U)).
+\]
+这是射影群中的恒等式。将归一化后的矩阵代表写为 $I+(U-s)C$ 和 $I+(V-t)D$。按两种顺序所得乘积的迹相等，而且共同的迹作为有理函数非零（其在 $(s,t)$ 处的值为 $2$）。因此，这两个乘积作为矩阵相等，而不仅是相差一个标量。比较 $(U-s)(V-t)$ 的系数，得到 $CD=DC$。
+
+由关于中心化子的计算，$D\in A[C]$；由于 $D$ 不是标量矩阵，故 $A[D]=A[C]$。所以它们的射影单位群相等。
+\end{proof}
+
+\subsection{代数独立性与共同子群}
+
+我们将使用 \eqref{eq:addition-cover} 的两个初等推论。首先，如果 $u=h(a)$、$v=h(b)$、$p=h(a+b)$，那么对于每个包含 $A$ 的域 $F\subset\R$，都有
+\begin{equation}\label{eq:fields}
+ F(u,v)=F(u,p)=F(v,p).
+\end{equation}
+事实上，在 $u$ 处实现该关系的矩阵束给出 $A(u)$ 上将 $v$ 映为 $p$ 的射影变换。其逆变换由 $u,p$ 得到 $v$。交换 $a,b$，得到固定 $v$ 时的相应结论。
+
+其次，设 $u,v,w$ 在 $A$ 上代数独立，且 $A$ 上的有理射影变换 $R(U,V),S(U,V)$ 在非奇异的特化处满足 $R(u,v)w=S(u,v)w$，那么作为有理射影变换，有 $R=S$。两个齐次输出向量相差一个标量可以用它们的行列式为零来表示。清除分母后，得到关于 $u,v,w$ 的 $A$ 上的多项式方程。因此，该方程是独立变量之间的恒等式。这两个有理射影变换在一般射影点处一致，因而相等。我们也将使用由一对代数独立元素得到的单参数版本。
+
+\begin{lemma}\label{lem:common-base}
+存在充分小的对称区间 $V=(-\delta,\delta)$、点 $x_0,a_0\in V$（使得 $w_0=h(x_0)$ 和 $u_0=h(a_0)$ 在 $A$ 上代数独立）以及 $A$ 上的二维代数 $\mathcal B$，具有如下性质。令
+\[
+ A_*=A(w_0,u_0),\qquad
+ E=\{t\in V:h(t)\text{ 在 }A_*\text{ 上是代数的}\}.
+\]
+集合 $E$ 是可数的。对于每个 $t\in V\setminus E$，方程
+\[
+ h(x_0+t)=B_t(h(t))h(x_0)
+\]
+在矩阵束列表中具有唯一的实现该关系的有理射影曲线，且其在 $h(t)$ 处的值是非奇异的。每个这样的 $B_t$ 都是非常值的，而且具有同一个相应群 $H=H_{\mathcal B}$。
+\end{lemma}
+\begin{proof}
+取 $0<\delta<\varepsilon/10$。这保证下面所有的平移交换方形（包括其中间输入）都在 \eqref{eq:addition-cover} 的定义范围内。由于 $h$ 是单射且 $A$ 是可数的，可以选取 $x_0,a_0\in V$，使得 $w_0=h(x_0)$ 和 $u_0=h(a_0)$ 在 $A$ 上代数独立。域 $A_*$ 是可数的，在它上面代数的全体实数也是可数的。由 $h$ 的单射性可知 $E$ 是可数的。
+
+选取实现 $x_0$ 处平移 $a_0$ 的矩阵束 $M$。如果在 $x_0$ 处使用常值矩阵束，就有 $h(x_0+a_0)\in A(w_0)$，由 \eqref{eq:fields} 又有 $u_0\in A(w_0)$。因此 $M$ 是非常值的。记其相应群为 $H$。
+
+对于 $t\notin E$，令 $v=h(t)$，并选取实现 $x_0$ 处平移 $t$ 的矩阵束 $B$。同样的域论证表明 $B$ 是非常值的。利用平移交换方形另外两条边上实现相应关系的矩阵束，得到
+\[
+ C_1(v)M(u_0)w_0
+ =h(x_0+a_0+t)
+ =D_1(u_0)B(v)w_0.
+\]
+三个值 $u_0,v,w_0$ 在 $A$ 上代数独立。利用一般点代入的论证，得到有理恒等式 \eqref{eq:square}，其中 $N=B$。由引理 \ref{lem:square}，$B$ 具有同一个群 $H$。如果有两个矩阵束实现 $x_0,t$ 处的方程，对 $v,w_0$ 应用单参数的一般点代入论证，就知道它们的有理曲线相同。
+\end{proof}
+
+\subsection{商群中的群运算}
+
+\begin{theorem}\label{thm:common-group}
+存在包含零的一个更小的区间 $V$、\eqref{eq:three-groups} 所列三种类型之一的群 $H$、可数例外集 $E\subset V$ 以及函数 $k:V\to\RP^1$，具有以下性质。
+\begin{enumerate}
+\item $k(t)$ 是有效的群参数，且逐点具有形式 $\varphi_i(h(t))$，其中 $\varphi_i$ 来自一个固定的可数射影变换族。特别地，$k$ 的每个纤维都是可数的。
+\item 令 $\alpha(t)=K(k(t))\in H(\R)$，并设 $q:H(\R)\to H(\R)/H(A)$ 为商映射。对每个 $a\in V\setminus E$，除了可数多个满足 $b,a+b\in V$ 的 $b$ 外，都有
+      \begin{equation}\label{eq:generic-law}
+       (q\alpha)(a+b)=(q\alpha)(a)(q\alpha)(b).
+      \end{equation}
+\item 如果 $h$ 满足 \eqref{eq:local-projective}，那么 $k$ 也满足该条件。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+取引理 \ref{lem:common-base} 中的数据。对于其结论中的每个不同的非常值矩阵束 $B_t$，按照引理 \ref{lem:pencil-coset} 固定一种分解
+\[
+ B_t(U)=P_tK(\varphi_t(U)).
+\]
+对所有矩阵束都使用 $H$ 的同一个参数化 $K$。当 $t\notin E$ 时，令 $k(t)=\varphi_t(h(t))$。这是有效的群参数，因为实际的矩阵是非奇异的。在每个 $t\in E$ 处取恒等元的参数。对于这可数多个赋值中的每一个，再加入一个射影变换。引理 \ref{lem:coordinate-change} 给出断言 1 和 3。
+
+固定 $a\notin E$，记 $u=h(a)$。排除使 $v=h(b)$ 在 $A_*(u)$ 上是代数的可数多个 $b$。对于其余满足 $c=a+b\in V$ 的 $b$，数 $u,v$ 在 $A_*$ 上代数独立。等式 \eqref{eq:fields} 表明 $h(c)$ 在 $A_*$ 上是超越的，故 $a,b,c$ 都不属于 $E$。此外，$u,v,w_0$ 在 $A$ 上代数独立。
+
+现在利用 $x_0$ 处的平移交换方形，通过一般点代入得到 $A$ 上的有理射影变换恒等式
+\begin{equation}\label{eq:common-square}
+ C_1(V)B_a(U)=D_1(U)B_b(V).
+\end{equation}
+记 $A_U=K(\varphi_a(U))$ 和 $A_V=K(\varphi_b(V))$。由于这两个值属于同一个交换群，方程可写为
+\[
+ C_1(V)P_a A_V^{-1}=D_1(U)P_b A_U^{-1}.
+\]
+等式两边依赖于不同的独立变量，其公共值是 $A$ 上的一个常值射影变换 $P$；可以通过在 $A$ 中任意适当的参数处求值看出这一点。因此，\eqref{eq:common-square} 中的乘积为 $P A_U A_V$。
+
+选取 $(a,b)$ 处实现加法的一个矩阵束，记 $h(c)=R(u,v)$，其中 $R(U,V)$ 是它在 $A$ 上的有理表达式。$c$ 对应的基点矩阵束给出 $h(x_0+c)=B_c(R(u,v))w_0$。将它与前面所得公共乘积在 $u,v,w_0$ 处的值比较，再次利用一般点代入，得到
+\[
+ P_c K(\varphi_c(R(U,V)))=P A_U A_V.
+\]
+常值射影变换 $P_c^{-1}P$ 属于 $H(A)$。事实上，在 $A^2$ 中一个适当的参数对处求值，就可将它表示为 $H(A)$ 的元素的乘积。这样的参数对存在，因为 $A$ 是无限域，且所有相关的分母及行列式均为非零有理函数。在 $(u,v)$ 处对恒等式求值，得到
+\[
+ \alpha(c)=P_c^{-1}P\,\alpha(a)\alpha(b).
+\]
+模去 $H(A)$，即得 \eqref{eq:generic-law}。这里的商是通常的交换群的商。
+\end{proof}
+
+\section{局部群运算的刚性}\label{sec:rigidity}
+
+\subsection{从一般参数处的群运算到局部同态}
+
+从包含零的区间到一个群的映射，如果在两个自变量及其和都属于该区间时保持加法，就称为局部同态。首先，我们通过扩大可数子群来消除 \eqref{eq:generic-law} 中的例外参数。
+
+\begin{lemma}\label{lem:complete-defect}
+设 $G$ 是采用乘法记号的交换群，$\alpha:I\to G$ 是定义在包含零的开区间上的映射。假设 $C\le G$ 是可数的，并且存在可数集 $E\subset I$，使得对每个固定的 $x\notin E$，除了可数多个满足 $y,x+y\in I$ 的 $y$ 外，都有
+\[
+ \alpha(x+y)\alpha(x)^{-1}\alpha(y)^{-1}\in C.
+\]
+那么存在包含零的一个更小的区间 $J$ 和可数子群 $C'\supset C$，使得 $\alpha|_J$ 在 $G/C'$ 中的像是局部同态。
+\end{lemma}
+\begin{proof}
+设 $\beta:I\to G/C$ 是 $\alpha$ 在商群中的像。取对称区间 $J=(-r,r)$，使得 $(-12r,12r)\subset I$；用 $mJ$ 表示 $(-mr,mr)$。首先证明
+\begin{equation}\label{eq:good-addition}
+ \beta(x+y)=\beta(x)\beta(y)
+ \quad(x,y,x+y\in 5J\setminus E).
+\end{equation}
+选取 $z\in J$，使假设中的等式在 $(x+y,z),(y,z),(x,y+z)$ 处成立。这些条件中的每一个都只排除可数多个 $z$，并且所有自变量都属于 $I$。于是
+\[
+ \beta(x+y)\beta(z)=\beta(x+y+z)
+ =\beta(x)\beta(y+z)=\beta(x)\beta(y)\beta(z).
+\]
+
+对 $t\in J$，定义
+\[
+ \widetilde\beta(t)=\beta(t+s)\beta(s)^{-1},
+ \qquad s\in J,\quad s,t+s\notin E.
+\]
+即使允许 $s$ 在 $2J$ 中选取，这个值也与 $s$ 的选择无关。为了比较两种选择 $s_1,s_2$，选取 $z\in J$，使 $z,t+z,t+s_i+z$ 都不属于 $E$。由 \eqref{eq:good-addition}，
+\[
+ \beta(t+s_i)\beta(z)
+ =\beta(t+s_i+z)=\beta(s_i)\beta(t+z).
+\]
+因此两个商均等于 $\beta(t+z)\beta(z)^{-1}$。当 $t\notin E$ 时，同一个恒等式 \eqref{eq:good-addition} 表明 $\widetilde\beta(t)=\beta(t)$。
+
+若 $t,u,t+u\in J$，则选取 $s\in J$，使得 $s,u+s,t+u+s\notin E$。以 $u+s$ 为 $t$ 的基点，以 $s$ 为 $u$ 的基点，得到
+\[
+ \widetilde\beta(t)\widetilde\beta(u)
+ =\frac{\beta(t+u+s)}{\beta(u+s)}
+  \frac{\beta(u+s)}{\beta(s)}
+ =\widetilde\beta(t+u).
+\]
+对于每个 $e\in E\cap J$，固定一个满足条件的 $s_e$，并向 $C$ 中添加元素 $\alpha(e)\alpha(s_e)\alpha(e+s_e)^{-1}$。由此生成的群 $C'$ 是可数的。在 $G/C'$ 中，$\alpha$ 在整个 $J$ 上都与 $\widetilde\beta$ 的像一致，故为局部同态。
+\end{proof}
+
+\subsection{分裂与非分裂代数环面}
+
+\begin{proposition}\label{prop:exclude-tori}
+设 $I$ 是包含零的开区间，$\eta:I\to G$ 的每个纤维均为可数集，其中 $G$ 为 $\R^\times$ 或 $\cS$。假设存在可数子群 $C\le G$，使得 $\eta$ 在 $G/C$ 中的像是局部同态。那么，不存在如 \eqref{eq:local-projective} 中所述的非空开区间 $J\subset I$ 和恒等元邻域 $\mathcal G$，使 $\eta$ 在其上具有满足该条件的可数多个射影变换。这里通过 \eqref{eq:cayley} 将 $\cS$ 与 $\RP^1$ 等同起来。
+\end{proposition}
+\begin{proof}
+将这两个群都视为 $\C^\times$ 的子群。在圆周群的情形下，由 \eqref{eq:cayley} 给出的共轭变换将目标射影变换变为复分式线性变换。设 $\overline\eta:I\to G/C$ 是 $\eta$ 在商群中的像。
+
+选取 \eqref{eq:local-projective} 中的区间 $J$ 和恒等元邻域 $\mathcal G$。对于充分大的正整数 $n$，映射
+\[
+ g(t)=\frac{n+1}{n}t
+\]
+属于 $\mathcal G$。存在可数多个复射影变换 $M_i$，使得对每个 $x\in J$，都有某个 $i$ 满足 $\eta(gx)=M_i(\eta(x))$。
+
+令 $t=x/n$。因为 $0,x,gx\in I$，所以所有点 $kt$（$0\le k\le n+1$）都属于 $I$。反复使用局部加法得到
+\[
+ \overline\eta(x)=\overline\eta(t)^n,\qquad
+ \overline\eta(gx)=\overline\eta(t)^{n+1}.
+\]
+由此可知，对某个 $d\in C$，
+\[
+ \eta(gx)^n=d\,\eta(x)^{n+1}.
+\]
+写成 $M_i(z)=(A_i z+B_i)/(C_i z+D_i)$，其中 $A_iD_i-B_iC_i\ne0$。因此对于每个 $z=\eta(x)$，$x\in J$，都存在一对 $(i,d)$ 给出方程
+\[
+ (A_i z+B_i)^n-dz^{n+1}(C_i z+D_i)^n=0.
+\]
+分母在实际输入处非零。对于每个固定的 $(i,d)$，这是一个非零多项式：其第一项的次数至多为 $n$，而第二项在 $C_i\ne0$ 时的次数为 $2n+1$，否则为 $n+1$。每对 $(i,d)$ 只对应有限多个根。因此 $\eta(J)$ 是可数的，这与 $\eta$ 的每个纤维都是可数集矛盾。
+\end{proof}
+
+\subsection{加法运算的提升}
+
+对于加性实函数，模去一个可数子群是很自然的做法，参见 Frantzikinakis \cite{Frantzikinakis}。这里我们需要一个提升局部加法运算的加性单射。
+
+\begin{lemma}\label{lem:additive-lift}
+设 $h:I\to\R$ 定义在包含零的开区间上，且其每个纤维均为可数集。如果局部加法误差集
+\[
+ \{h(x+y)-h(x)-h(y):x,y,x+y\in I\}
+\]
+是可数的，那么存在包含零的一个更小的区间 $I_0$、加性单射 $B:\R\to\R$ 以及可数集 $W_0\subset\R$，使得
+\begin{equation}\label{eq:lift}
+ h(t)-B(t)\in W_0\qquad(t\in I_0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+设 $W$ 是误差集在 $\Q$ 上的线性张成空间。它是可数的。$h$ 在 $\R/W$ 中的像 $k$ 是局部加性映射，并且 $k(0)=0$。取包含零的对称区间 $I_0\subset I$。对 $x\in\R$，定义 $\beta(x)=n k(x/n)$，其中 $n$ 为使 $x/n\in I_0$ 的任意正整数。这与 $n$ 的选择无关：对于两种选择 $m,n$，反复使用局部加法得到
+\[
+ k(x/n)=m k(x/(mn)),\qquad
+ k(x/m)=n k(x/(mn)).
+\]
+对于 $x,y,x+y$，选取同一个充分大的 $n$，便可证明 $\beta$ 是加性的，并且它延拓了 $k|_{I_0}$。
+
+选取 $\R\to\R/W$ 的一个 $\Q$-线性截面，将 $\beta$ 提升为 $\Q$-线性映射 $A_0:\R\to\R$。于是，在 $I_0$ 上有 $h(t)-A_0(t)\in W$。它的核 $K_0$ 是可数的：$K_0\cap I_0$ 包含于 $h^{-1}(W)$，并且 $K_0$ 的每个元素都是 $K_0\cap I_0$ 中某个元素的整数倍。
+
+选取 $K_0$ 的一个 $\Q$-线性补空间 $U_0$。由于 $\R$ 不可数且 $K_0$ 可数，$U_0$ 的维数不可数。分解 $U_0=V\oplus V_0$，其中 $V$ 的维数为可数无穷。由于 $A_0$ 在 $U_0$ 上是单射，$K_0\oplus V$ 和 $A_0(V)$ 的维数均为可数无穷。选取线性同构 $K_0\oplus V\to A_0(V)$，用它定义 $B$ 在 $K_0\oplus V$ 上的限制，并令 $B=A_0$ 在 $V_0$ 上成立。两个直和项的像的交为零空间，所以 $B$ 是单射。映射 $B-A_0$ 的值域包含于 $A_0(V)$，因而是可数的。这证明了 \eqref{eq:lift}。
+\end{proof}
+
+\subsection{转移后的取逆运算与解析图像覆盖}
+
+\begin{lemma}\label{lem:inversion}
+设 $B:\R\to\R$ 是加性单射，并令 $U=B(\R)$。如果存在一个非空有界区间 $J$ 和恒等元邻域 $\mathcal G$，使得 $B$ 在其上满足局部射影条件 \eqref{eq:local-projective}，那么映射
+\[
+ J_B:U\setminus\{0\}\longrightarrow U\setminus\{0\},
+ \qquad J_B(B(x))=B(1/x)
+\]
+具有可数射影图像覆盖。
+\end{lemma}
+\begin{proof}
+对于 $q\in\Q^\times$ 和 $b\in\R$，由加性得到
+\[
+ B(qx+b)=qB(x)+B(b).
+\]
+因此，通过 $B$ 转移任意斜率为有理数的仿射射影变换，都得到一个真正的仿射射影变换在 $U$ 上的限制。
+
+固定 $t_0\in J$，记 $j(t)=1/t$。对于非零有理数 $\rho$，令
+\[
+ C_\rho(t)=1+\rho(t-t_0),\qquad
+ D_\rho(v)=t_0-\frac{v-1}{\rho}.
+\]
+二者都是斜率为有理数的仿射映射，并且
+\[
+ g_\rho=D_\rho\circ j\circ C_\rho,\qquad
+ g_\rho(t)=t_0+\frac{t-t_0}{1+\rho(t-t_0)}.
+\]
+当 $\rho\to0$ 时，$g_\rho$ 在 $\PGL(2,\R)$ 中趋于恒等元。选取充分小的非零有理数 $\rho$，使 $g_\rho\in\mathcal G$ 且 $V=C_\rho(J)$ 不包含零。区间 $V$ 包含 $1$。
+
+利用 $g_\rho$ 的局部射影图像覆盖以及 $C_\rho^{-1}$ 和 $D_\rho^{-1}$ 的仿射转移恒等式，得到可数多个射影变换 $M_i$，使得
+\[
+ B(1/z)\in\{M_i(B(z)):i\in\mathbb N\}
+ \qquad(z\in V).
+\]
+对于任意 $x\ne0$，选取 $q\in\Q^\times$，使得 $qx\in V$。于是对某个 $i$，
+\[
+ B(1/x)=qB(1/(qx))=qM_i(qB(x)).
+\]
+由 $q,i$ 编号的这些射影变换给出所需的覆盖。
+\end{proof}
+
+\begin{lemma}\label{lem:additive-analytic}
+设 $U$ 是 $\R$ 的不可数加法子群，$F:U\to\R$ 是加性映射。如果 $F$ 具有可数解析图像覆盖，那么存在唯一的 $\lambda\in\R$，使得 $F-\lambda\id_U$ 的值域是可数的。
+\end{lemma}
+\begin{proof}
+记覆盖函数为 $r_i:I_i\to\R$。选取其中一个函数，记为 $r:I_*\to\R$，使它与 $F$ 在某个不可数子集 $X\subset U\cap I_*$ 上一致。对于每个 $h\in U$，由加性和覆盖函数的可数性，存在指标 $i$，使得
+\[
+ r_i(z+h)=r(z)+F(h)
+\]
+在 $X$ 的一个不可数子集上成立。等式两边在区间 $I_*\cap(I_i-h)$ 上都是解析函数。因为该子集在该区间内具有聚点，所以等式在整个区间上成立。
+
+对于每个 $h$，选取这样一个指标 $i$ 以及有理数 $t\in I_*\cap(I_i-h)$。数对 $(i,t)$ 只有可数多个。因此，同一个数对对应于不可数多个 $h$。求导得到，对于所有这些 $h$，都有 $r_i'(t+h)=r'(t)$。解析函数的恒等定理表明 $r_i'$ 在 $I_i$ 上是常值函数；平移恒等式进而表明 $r'$ 在 $I_*$ 上是常值函数。记其斜率为 $\lambda$。
+
+对于每个 $h\in U$，再次由恒等定理可知，相应的 $r_i$ 也是斜率为 $\lambda$ 的仿射函数。比较截距可知，$F(h)-\lambda h$ 是取自一个可数列表的两个截距之差。这就证明了其值域的可数性。如果两个标量都具有这个性质，那么它们的差乘以 $U$ 所得的集合也是可数的，因此这两个标量必相等。
+\end{proof}
+
+\begin{theorem}\label{thm:inversion-rigidity}
+设 $B:\R\to\R$ 是加性单射，并令 $U=B(\R)$。如果引理 \ref{lem:inversion} 中转移后的取逆运算 $J_B$ 具有可数解析图像覆盖，那么存在非零实数 $c\in\R$ 以及值域可数的加性函数 $E:\R\to\R$，使得
+\[
+ B(x)=cx+E(x)\qquad(x\in\R).
+\]
+标量 $c$ 是唯一的。
+\end{theorem}
+\begin{proof}
+令 $b_1=B(1)$，并通过 $S(B(x))=B(x^2)$ 定义 $S:U\to U$。初等恒等式
+\[
+ x^2=\left(\frac1x-\frac1{x+1}\right)^{-1}-x
+ \qquad(x\ne0,-1)
+\]
+由加法和取逆恢复平方运算。参见 Hua \cite{Hua}。通过 $B$ 转移该恒等式，得到
+\[
+ S(y)=J_B\bigl(J_B(y)-J_B(y+b_1)\bigr)-y
+ \qquad(y\ne0,-b_1).
+\]
+实际进行取逆运算的自变量都非零且属于 $U$。覆盖中的解析函数的和、差及复合在它们的开定义域上仍然是解析函数，而这些定义域是可数多个开区间的并。将覆盖中的函数代入该恒等式，并在两个例外输入处添加两个常值函数，就得到 $S$ 的可数解析图像覆盖。
+
+对于每个 $a\in\R$，令 $u=B(a)$，并定义加性映射
+\[
+ F_a(y)=B(aB^{-1}(y))
+       =\frac{S(y+u)-S(y)-S(u)}2
+ \qquad(y\in U).
+\]
+它具有可数解析图像覆盖。由引理 \ref{lem:additive-analytic}，存在唯一的标量 $\lambda(a)$，使得
+\[
+ F_a(y)=\lambda(a)y+e_a(y),
+\]
+其中 $e_a$ 是值域可数的加性映射。我们有如下精确的恒等式：
+\[
+ F_{a+b}=F_a+F_b,\qquad
+ F_{ab}=F_a\circ F_b,\qquad F_1=\id_U.
+\]
+复合中的误差为 $\lambda(a)e_b(y)+e_a(F_b(y))$，其值域是可数的。因此，由标量部分的唯一性，
+\[
+ \lambda(a+b)=\lambda(a)+\lambda(b),\qquad
+ \lambda(ab)=\lambda(a)\lambda(b),\qquad \lambda(1)=1.
+\]
+所以 $\lambda$ 是 $\R$ 的保单位元的域自同态。由于每个正实数都是非零实数的平方，它保持正性。它固定 $\Q$ 并且保序，所以由有理数的稠密性，对于每个 $a$ 都有 $\lambda(a)=a$。特别地，
+\begin{equation}\label{eq:polarization}
+ S(y+u)-S(y)-S(u)=2ay+2e_a(y),
+ \qquad u=B(a).
+\end{equation}
+
+现在第二次应用引理 \ref{lem:additive-analytic}，这次应用于逆加性映射 $B^{-1}:U\to\R$。记 $S$ 的解析图像覆盖中的函数为 $r_i:I_i\to\R$，并选取其中一个分支 $r:I_*\to\R$，使它与 $S$ 在某个不可数集 $X$ 上一致。固定 $u=B(a)$，按照 $S(y+u)$ 所使用的分支以及 $e_a(y)$ 的可数多个值划分 $X$。其中某个部分是不可数的。由 \eqref{eq:polarization} 和恒等定理可知，对于某个 $i$ 和 $d\in\R$，有
+\[
+ r_i(z+u)-r(z)=2az+d
+ \quad(z\in I_*\cap(I_i-u)),
+\]
+其中这个区间非空。在该区间内选取两个不同的有理点 $s,t$，将两处的等式相减：
+\begin{equation}\label{eq:inverse-cover}
+ B^{-1}(u)=
+ \frac{r_i(t+u)-r_i(s+u)-r(t)+r(s)}{2(t-s)}.
+\end{equation}
+固定 $i,s,t$，其中 $s,t\in I_*$，则右端在其定义区间 $(I_i-s)\cap(I_i-t)$ 上是解析函数。可数多个选择就给出了 $B^{-1}$ 的解析图像覆盖。
+
+由引理 \ref{lem:additive-analytic}，在 $U$ 上有 $B^{-1}(u)=pu+e(u)$，其中 $e$ 是值域可数的加性函数。由于 $B^{-1}$ 的值域不可数，$p\ne0$。代入 $u=B(x)$，得到
+\[
+ B(x)=\frac{x}{p}-\frac{e(B(x))}{p}.
+\]
+第二项是值域可数的加性函数。由于 $\R$ 的非零标量倍数是不可数的，故标量部分是唯一的。
+\end{proof}
+
+\begin{proposition}\label{prop:additive-rigidity}
+设 $h:I\to\R$ 定义在包含零的开区间上，其每个纤维都是可数集，并满足 \eqref{eq:local-projective}。假设 $h$ 的局部加法误差构成可数集。那么，在包含零的一个更小的区间上，存在 $c\ne0$ 和可数集 $D_0\subset\R$，使得
+\[
+ h(t)\in\{ct+d:d\in D_0\}.
+\]
+\end{proposition}
+\begin{proof}
+利用引理 \ref{lem:additive-lift} 得到 $B,W_0$ 和 \eqref{eq:lift}。在 $I_0$ 内选取 \eqref{eq:local-projective} 所需的区间以及相应的恒等元邻域。如果 $h(gt)=M h(t)$，而 \eqref{eq:lift} 在 $t,gt$ 处的两个误差分别为 $d,e$，那么
+\[
+ B(gt)=\tau_{-e}M\tau_d B(t),\qquad \tau_d(y)=y+d.
+\]
+对于每个 $g$，这样的射影变换只有可数多个。引理 \ref{lem:inversion} 给出 $J_B$ 的射影图像覆盖。将这些射影变换限制在它们取有限值的区间上，就得到解析图像覆盖。定理 \ref{thm:inversion-rigidity} 给出 $B=c\id_\R+E$。结合 \eqref{eq:lift}，即得所需结论，其中 $D_0=E(\R)+W_0$。
+\end{proof}
+
+\section{从测地线弧到全局等距映射}\label{sec:global}
+
+前面几节将给出一段测地线弧上的可数射影图像覆盖。现在证明有这样的覆盖就足够了。这里关键的几何事实是由两个直线束得到的映射所具有的性质。
+
+\subsection{直线束之间的两个射影对应}
+
+对于点 $a\in\RP^2$，记经过 $a$ 的直线束为 $\mathcal P_a$，将其视为一条射影直线。
+
+\begin{lemma}\label{lem:two-pencils}
+设 $a,b$ 是两个不同的源空间中的点，$A,B$ 是两个不同的目标空间中的点。设
+\[
+ \Phi:\mathcal P_a\to\mathcal P_A,\qquad
+ \Psi:\mathcal P_b\to\mathcal P_B
+\]
+是射影变换。在下式中的连线和交点均有定义的开定义域上考虑有理映射
+\begin{equation}\label{eq:pencil-map}
+ R(x)=\Phi(a\vee x)\cap\Psi(b\vee x).
+\end{equation}
+那么，或者 $R$ 在其定义域上与一个非奇异的射影变换一致，或者存在一个由源空间中至多三个点组成的集合，使得每条具有被映入一条目标直线的非空开线段的源直线都经过其中一个点。
+\end{lemma}
+\begin{proof}
+取直线 $a\vee b$ 为源空间的无穷远直线，$A\vee B$ 为目标空间的无穷远直线。选取仿射坐标，使得经过 $a,A$ 的直线束分别为竖直直线束，而经过 $b,B$ 的直线束分别为水平直线束。在仿射定义域上，两个直线束之间的对应具有形式
+\[
+ R(x,y)=(\varphi(x),\psi(y)),
+\]
+其中 $\varphi,\psi$ 是分式线性变换。如果两者都固定无穷远点，那么这是一个可逆仿射映射，因而是射影变换。由有理恒等式可知，在 \eqref{eq:pencil-map} 有定义的所有点处，这两个映射都一致。
+
+否则，考虑一条不经过 $a,b$ 中任何一个点的源直线。其方程为 $y=mx+d$，其中 $m\ne0$。取避开极点的一段开线段，其像为函数
+\[
+ Y=\psi(m\varphi^{-1}(X)+d)
+\]
+的图像。右端是关于 $X$ 的非常值分式线性函数。如果图像的一个开部分位于一条目标直线上，那么这条直线不可能是竖直的，并且由有理函数恒等原理，该分式线性函数是仿射的。因此，作为直线上的射影变换，它固定无穷远点。记两个极点为 $\xi=\varphi^{-1}(\infty)$ 和 $\zeta=\psi^{-1}(\infty)$。上述条件就是射影变换 $x\mapsto mx+d$ 将 $\xi$ 映为 $\zeta$。如果恰好一个极点是无穷远点，那么这是不可能的。如果两个极点都是有限点，该条件就成为 $m\xi+d=\zeta$，即源直线经过 $(\xi,\zeta)$。两个极点都是无穷远点的情形正是前面射影变换的情形。经过 $a$ 或 $b$ 的直线已经包含在结论中。这就证明了所述断言。
+\end{proof}
+
+\subsection{得到圆盘上的射影图像覆盖}
+
+\begin{lemma}\label{lem:arc-to-disk}
+设 $f$ 在直线 $L$ 的一段嵌入开弧上的限制的提升 $h$ 具有可数射影图像覆盖。那么存在非空的嵌入凸开圆盘 $U\Subset D$ 以及可数多个射影变换 $P_i\in\PGL(3,\R)$，使得对每个 $x\in U$，都存在指标 $i$ 满足
+\[
+ P_i x\in D',\qquad f(\pi x)=\pi'(P_i x).
+\]
+\end{lemma}
+\begin{proof}
+设 $M$ 是 $h$ 所在的目标直线，$Q_i:L\to M$ 是其覆盖中的射影变换。
+
+选取两个中心 $a,b\in D$，使它们在商曲面上的像是 $C_L$ 之外的两个不同的点。再选取一个小的嵌入凸圆盘 $U$，使其与 $L$ 及 $a\vee b$ 都不相交，并且对于每个 $x\in U$，点
+\[
+ p_a(x)=(a\vee x)\cap L,\qquad
+ p_b(x)=(b\vee x)\cap L
+\]
+均位于给定的源弧内。为了得到这样的构形，可以在弧上选取两个不同的点，再选取一个邻近的、不位于 $L$ 上的点，然后在两条连接线上分别选取中心。投影落在弧内是开条件。$C_L$ 的原像是可数多条直线的并，在 $D$ 中是第一纲集。因此可以对中心作微小扰动，使它们避开该原像，并使它们在商曲面上的像不同。圆盘则可以选在 $L$ 之外的那个点的附近。
+
+$S$ 上经过 $\pi a,\pi b$ 的测地线至多有可数多条，因为其经过 $a$ 的提升必经过 $b$ 的可数多个覆盖变换像之一。从 $U$ 中去掉这些测地线的所有提升，记剩余的子集为 $X$。于是，$U\setminus X$ 包含于可数多条射影直线的并。对于 $x\in X$，经过 $a,x$ 和经过 $b,x$ 的连接线所确定的两条测地线不同。
+
+固定 $f(\pi a),f(\pi b)$ 的目标提升 $A_a,A_b$。利用弧上的覆盖及连接线的提升论证，得到 $f(\pi x)$ 的一个提升，其形式为
+\begin{equation}\label{eq:two-join}
+ R_{i,j,\delta,\epsilon,\gamma}(x)
+ = (A_a\vee\delta Q_i p_a(x))
+   \cap\gamma(A_b\vee\epsilon Q_j p_b(x))
+\end{equation}
+其中 $i,j$ 和 $\delta,\epsilon,\gamma\in\Gamma'$ 是适当的指标及覆盖变换。事实上，取第一条连接线的像测地线经过 $A_a$ 的提升，以及 $f(\pi x)$ 在其上的一个提升点。另一条连接线的像测地线有经过 $A_b$ 的提升；一个覆盖变换将 $f(\pi x)$ 在该直线上的一个提升点与第一个提升点对应起来。由于两个目标中心在商曲面上的像都不属于 $C_L$ 的像，上式中的连线有定义。由于源空间中的两条连接线所确定的测地线不同，目标空间中的两条直线也不同。特别地，它们的实际交点属于 $D'$。
+
+\eqref{eq:two-join} 中的映射只有可数多个。每个映射都具有 \eqref{eq:pencil-map} 的形式：第一个直线束对应由与 $L$ 取交、应用 $\delta Q_i$ 以及与 $A_a$ 连线得到；第二个对应类似地利用 $\epsilon Q_j$ 和 $\gamma$ 定义。因为源中心和目标中心都位于相应的迹线之外，这些对应都是直线束之间的射影变换。目标中心 $A_a,\gamma A_b$ 是不同的点。
+
+将这些分支中属于射影变换的分支收集起来，记为 $P_i$。对于每个其他分支，取引理 \ref{lem:two-pencils} 中给出的有限例外中心集。它们的并 $E$ 是可数的。首先证明，$P_i$ 在 $U\setminus E$ 上覆盖 $f\circ\pi$。
+
+固定 $x\in U\setminus E$。除了经过 $x$ 的可数多条直线之外，每条经过 $x$ 的直线 $N$ 都与 $X$ 有不可数多个公共点，且其任何开线段都不被非射影的分支映入一条直线。第一个断言是因为 $U\setminus X$ 包含于可数多条直线的并；第二个断言由每个非射影分支的有限例外中心集得到。
+
+在不可数集 $N\cap X$ 上，存在同一个分支 $R$，使得在不可数多个点处，它经过 $\pi'$ 后与 $f\circ\pi$ 一致。这些像点的提升位于同一目标测地线 $f(C_N)$ 的可数多条提升直线上。因此，存在一条固定的目标直线，它包含 $R$ 在 $N$ 上的不可数多个取值。一个有理映射在一条射影直线上的限制，如果在其有定义的无穷多个不同点处满足目标直线的方程，那么恒满足该方程：清除分母，利用一元多项式的恒等原理即可。因此，$R$ 将 $N$ 的一段开线段映入一条直线。由 $N$ 的选取可知，$R$ 必是某个 $P_i$。由于在嵌入的源圆盘内有不可数多个点处的一致性，由引理 \ref{lem:carriers} 得到
+\begin{equation}\label{eq:carrier-agreement}
+ f(C_N)=C'_{P_iN}.
+\end{equation}
+
+选取 $f(\pi x)$ 的一个提升 $z\in D'$。对于刚刚考虑的不可数多条直线 $N$ 中的每一条，由 \eqref{eq:carrier-agreement} 可知，对某个 $i,\delta\in\Gamma'$ 有 $z\in\delta P_iN$。等价地，$N$ 经过 $P_i^{-1}\delta^{-1}z$。如果这些可数多个点中没有一个等于 $x$，那么满足条件的经过 $x$ 的直线只能有可数多条。因此存在一对指标和覆盖变换，使得 $x=P_i^{-1}\delta^{-1}z$，从而 $P_i x\in D'$ 且 $\pi'(P_i x)=f(\pi x)$。
+
+最后，每条与 $U$ 相交的直线都与 $U\setminus E$ 有不可数多个公共点。在其一个不可数子集上必有同一个 $P_i$ 实现一致性，所以对每条这样的直线，都有适当的 $i$ 使 \eqref{eq:carrier-agreement} 成立。对经过任意 $x\in E\cap U$ 的直线束应用同样的关联关系论证，就可证明在这些点处也有一致性。
+\end{proof}
+
+\subsection{单个射影变换}
+
+\begin{lemma}\label{lem:single-projectivity}
+设 $U\Subset D$ 是嵌入凸开圆盘。如果 $f\circ\pi|_U$ 具有引理 \ref{lem:arc-to-disk} 意义下的可数射影图像覆盖，那么存在一个射影变换 $P$，满足
+\[
+ P(U)\subset D',\qquad f(\pi x)=\pi'(Px)\quad(x\in U).
+\]
+\end{lemma}
+\begin{proof}
+将在左侧相差一个 $\Gamma'$ 中的元素的覆盖射影变换视为相同的变换。因为覆盖变换群保持 $D'$，这样的变换与 $f\circ\pi$ 一致的点集不变。对于剩余的不同指标，令
+\[
+ E_{ij\delta}=\{x\in U:P_i x=\delta P_j x\},
+ \qquad\delta\in\Gamma'.
+\]
+每个这样的集合都包含于有限多个真射影子空间的并，因为这些子空间是一个非标量矩阵的特征空间的射影化。它们的可数并 $E$ 是第一纲集。每个 $x\in U\setminus E$ 都具有唯一的覆盖指标 $i$。
+
+对于每条与 $U$ 相交的直线 $N$，都存在一个覆盖射影变换在 $N\cap U$ 的不可数子集上实现一致性；因此，对于某个指标，\eqref{eq:carrier-agreement} 成立。固定覆盖指标为 $i$ 的 $x\in U\setminus E$。如果对于一条经过 $x$ 的直线 $N$ 和 $j\ne i$ 有 $f(C_N)=C'_{P_jN}$，那么对某个 $\delta\in\Gamma'$ 有 $P_i x\in\delta P_jN$。因此，$N$ 经过点 $P_j^{-1}\delta^{-1}P_i x$，而该点不同于 $x$。对于每对 $j,\delta$，至多有一条这样的直线。因此，除了可数多条直线以外，经过 $x$ 的直线都满足指标为 $i$ 的恒等式 \eqref{eq:carrier-agreement}。
+
+假设 $x,y\in U\setminus E$ 具有不同的覆盖指标 $i,j$。对于所有不属于 $x\vee y$ 且避开经过 $x$ 或 $y$ 的可数多条例外直线的 $z\in U$，两条直线 $x\vee z$ 和 $y\vee z$ 分别满足指标为 $i$ 和 $j$ 的测地线恒等式。覆盖中的某个 $P_k z$ 是 $f(\pi z)$ 的一个提升，因此存在 $\delta,\epsilon\in\Gamma'$ 满足
+\begin{equation}\label{eq:incidences}
+ P_k z\in\delta P_i(x\vee z),\qquad
+ P_k z\in\epsilon P_j(y\vee z).
+\end{equation}
+对于固定的 $k,\delta,\epsilon$，这些是在开集 $U\setminus(x\vee y)$ 中的闭代数关联条件。
+
+同时满足两个条件的点集的内部为空。否则，存在一个非空开集，使两个条件都在其上成立。固定经过 $x$ 的直线束中一条与该开集相交的直线 $N$。当 $z$ 在 $N$ 上的一个区间内变化时，第一个关联条件迫使 $P_kN=\delta P_iN$。取两条不同的这样的直线，得到 $P_k x=\delta P_i x$。因为 $x\notin E$，所以 $k=i$。对 $y$ 作相同的论证，得到 $k=j$。这是不可能的。因此，由 \eqref{eq:incidences} 得到的可数多个集合都是无处稠密集。它们连同可数多条例外直线将覆盖非空开集 $U\setminus(x\vee y)$，这与 Baire 纲定理矛盾。
+
+由此可知，所有 $x\in U\setminus E$ 都具有同一个指标。记相应的射影变换为 $P$。由稠密性得到 $P(U)\subset\overline{D'}$；由于 $P(U)$ 是开集，并且 $\operatorname{int}\overline{D'}=D'$，所以 $P(U)\subset D'$。
+
+对于任意 $x\in E\cap U$，除了可数多条直线以外，经过 $x$ 的直线与 $U\setminus E$ 均有不可数多个公共点。事实上，至多有可数多条直线是组成 $E$ 的射影子空间中的直线，而其他直线与每个子空间至多有一个交点。对于这些直线，有 $f(C_N)=C'_{PN}$。选取 $f(\pi x)$ 的一个提升 $z$，利用引理 \ref{lem:arc-to-disk} 中同样的关于可数点集和直线束的论证可知，对某个 $\delta$，有 $x=P^{-1}\delta^{-1}z$。因此，与 $P$ 的一致性延伸到整个 $U$。
+\end{proof}
+
+\subsection{下降到商曲面与全局延拓}
+
+\begin{proposition}\label{prop:global}
+如果测地映射 $f:S\to T$ 在一段非空嵌入测地线弧上的限制的某个提升具有可数射影图像覆盖，那么 $f$ 是双曲等距映射。
+\end{proposition}
+\begin{proof}
+由引理 \ref{lem:arc-to-disk} 和 \ref{lem:single-projectivity}，存在一个射影变换 $P$，将嵌入圆盘 $U$ 映入 $D'$，并且在 $U$ 上满足 $f\circ\pi=\pi'\circ P$。于是，每条与 $U$ 相交的直线 $N$ 都满足 $f(C_N)=C'_{PN}$。
+
+对于 $\gamma\in\Gamma$，考虑同时与 $U$ 和 $\gamma^{-1}U$ 相交的直线所组成的非空开集。对于其中每条直线 $N$，由 $N$ 和 $\gamma N$ 确定的源测地线相同。因此，它们的像直线 $PN$ 和 $P\gamma N$ 相差一个目标覆盖变换：
+\[
+ P\gamma N=\delta PN,\qquad\delta\in\Gamma'.
+\]
+对于固定的 $\delta$，这是上述直线开集中的一个闭条件。由 Baire 定理，存在一个 $\delta$，使该条件在一个非空直线开集上成立。射影变换 $P^{-1}\delta^{-1}P\gamma$ 固定其中的所有直线。在对偶射影平面中，一个非标量矩阵的固定点集包含于有限多个真射影子空间的并。因此该射影变换为恒等映射，从而
+\begin{equation}\label{eq:deck-inclusion}
+ P\Gamma P^{-1}\subset\Gamma'.
+\end{equation}
+
+取 $x_0\in U$。因为 $S$ 是紧的，$D$ 中任意一点到 $x_0$ 的 $\Gamma$-轨道的双曲距离都有一个共同的上界。因此，沿着趋于 $\xi$ 的测地射线，可以找到由不同的轨道点组成的序列 $\gamma_n x_0$，使其收敛于任意给定的 $\xi\in\partial D$。由 \eqref{eq:deck-inclusion}，
+\[
+ P\gamma_n x_0=(P\gamma_nP^{-1})Px_0\in D'.
+\]
+这些是 $\Gamma'$ 的互不相同的轨道点。由于作用的正常不连续性，它们在 $D'$ 内没有聚点，所以它们的极限 $P\xi$ 位于 $\partial D'$ 上。因此 $P(\partial D)\subset\partial D'$。两者都是非退化射影二次曲线，而有无穷多个公共点的两条这样的二次曲线必相同。于是 $P(\partial D)=\partial D'$。因为 $Px_0\in D'$，所以 $P(D)=D'$。Klein 距离由两个内部点与它们所在弦的两个端点的交比给出。因此 $P:D\to D'$ 是双曲等距映射。
+
+由 \eqref{eq:deck-inclusion}，通过 $F_P(\pi x)=\pi'(Px)$ 定义的映射 $F_P:S\to T$ 是良定义的，而且是局部等距映射。对于任意 $p\in S$，选取 $p$ 的提升 $x\in D$ 以及 $f(p)$ 的提升 $z\in D'$。经过 $x$ 且与 $U$ 相交的直线有不可数多条。对于每条这样的直线 $N$，都有 $f(C_N)=C'_{PN}$，所以对某个 $\delta\in\Gamma'$，$N$ 经过 $P^{-1}\delta^{-1}z$。如果这些可数多个点中没有一个等于 $x$，那么它们只能给出可数多条经过 $x$ 的直线。因此，对于每个 $p$，都有 $f(p)=F_P(p)$。局部等距映射 $F_P=f$ 是双射，所以它是等距映射：它及其局部逆映射保持曲线的长度，从而保持距离。
+\end{proof}
+
+\section{主定理的证明}\label{sec:proof}
+
+\begin{proof}[定理 \ref{thm:main} 的证明]
+按照命题 \ref{prop:addition} 选取提升 $h$ 及其局部加法公式的覆盖。引理 \ref{lem:local-conjugacy} 给出每个充分小的区间上的局部射影条件。定理 \ref{thm:common-group} 给出一个可数的射影坐标变换族、\eqref{eq:three-groups} 中三种类型之一的群 $H$ 以及取值于其参数群且具有可数纤维的映射 $k$。映射 $k$ 继承了局部射影条件。相应的群值映射 $\alpha=K\circ k$ 满足一般参数处的商群运算公式 \eqref{eq:generic-law}。
+
+取 $C=H(A)$，应用引理 \ref{lem:complete-defect}。在一个更小的区间上，$\alpha$ 在 $H(\R)/C'$ 中的像是局部同态，其中 $C'$ 为可数子群。如果 $H$ 是分裂乘法群，就使用其 $\R^\times$ 参数；如果 $H$ 是非分裂代数环面，就使用单位圆周参数 \eqref{eq:cayley}。在这两种情形下，命题 \ref{prop:exclude-tori} 均给出矛盾。因此 $H$ 是加法群。
+
+此时，函数 $k$ 取实值，具有可数纤维，并且其局部加法误差只有可数多个。由命题 \ref{prop:additive-rigidity}，存在非零数 $c$ 和可数集 $D_0\subset\R$，使得在某个非空区间上有 $k(t)\in\{ct+d:d\in D_0\}$。由于 $k(t)$ 的每个实际取值都具有形式 $\varphi_i(h(t))$，其中 $\varphi_i$ 来自定理 \ref{thm:common-group} 中固定的可数射影变换族，得到
+\[
+ h(t)\in\{\varphi_i^{-1}(ct+d):i\in\mathbb N,\ d\in D_0\}.
+\]
+由于 $c\ne0$，上式中的所有映射都是射影变换。这就给出了一段非空嵌入测地线弧上的可数射影图像覆盖。由命题 \ref{prop:global}，主定理得证。
+\end{proof}
+
+\section{相关结果}\label{sec:related}
+
+以下两个结果给出了前面代数论证和解析论证的相关形式。
+
+\subsection{双有理群同位}
+
+对于一个有理运算，称它与一个群运算同位，是指分别对它的两个自变量及其取值作坐标变换之后，它成为一个群运算。
+
+\begin{proposition}\label{prop:isotopy}
+设 $A$ 是实闭域。假设 $R(U,W)\in A(U,W)$ 的双次数至多为 $(1,1)$，且关于每个变量、以另一个变量的有理函数域为系数域时的次数均恰为一。那么存在射影变换 $\alpha,\beta,\gamma\in\PGL(2,A)$ 以及引理 \ref{lem:quadratic-groups} 中三个群运算之一 $*$，使得
+\[
+ R(U,W)=\gamma^{-1}\bigl(\alpha(U)*\beta(W)\bigr)
+\]
+作为有理函数成立。对于一个由这样的运算构成的族，如果相应的矩阵束具有同一个射影单位群，那么可以为整个族选取共同的第二个输入坐标变换 $\beta$。
+\end{proposition}
+\iffalse
+\begin{proof}
+将 $R(U,W)$ 写为 $M(U)W$，其中 $M$ 是 $A$ 上的仿射矩阵束。关于 $W$ 的次数为一的条件保证其行列式不恒为零；关于 $U$ 的次数为一的条件保证相应的射影曲线不是常值的。引理 \ref{lem:pencil-coset} 给出分解 $M(U)=P K(\alpha(U))$，其中 $K$ 参数化某个二维代数 $\mathcal B$ 的射影单位群。
+
+为 $\mathcal B$ 的正则表示选取循环向量 $v$，使得 $Q\mapsto Qv$ 将该代数与目标坐标空间等同起来。射影参数化 $s\mapsto K(s)[v]$ 延拓为整个参数直线到目标直线的射影变换。记其逆变换为 $\beta$。在单位群的开轨道上，有
+\[
+ \beta(K(s)W)=s*\beta(W).
+\]
+取 $\gamma=\beta\circ P^{-1}$，便得到所述有理恒等式。共同的代数及共同的参数化使得可以为每个矩阵束选取同一个循环向量及同一个 $\beta$。
+\end{proof}
+\fi
+
+\subsection{双射情形下的可数连续图像覆盖}
+
+\begin{proposition}\label{prop:continuous-variant}
+设 $B:\R\to\R$ 是加性双射。如果转移后的取逆运算 $J_B$ 具有由定义在开区间上的连续函数构成的可数图像覆盖，那么 $B(x)=cx+E(x)$，其中 $c\ne0$ 是唯一的标量，$E$ 是值域可数的加性函数。
+\end{proposition}
+
+由于定义域为整个实数集，可以使用 Natkaniec 的定理 \cite[Theorem 5 and Corollary 6]{Natkaniec}：如果 $\R$ 上一个加性函数的图像可以用 $\R$ 上可数多个连续函数的图像覆盖，那么该加性函数与恒等映射的某个标量倍数之差具有可数值域。
+
+\iffalse
+\begin{proof}
+将定义在开区间上的连续函数限制到覆盖该区间的可数多个紧子区间上，再利用端点处的值将每个限制连续地延拓到 $\R$ 上。因此，上述定理也适用于 $\R$ 上加性函数的由开区间上的连续函数构成的可数图像覆盖。
+
+重复定理 \ref{thm:inversion-rigidity} 中对 $S$ 和 $F_a$ 的构造，将解析函数替换为连续函数。由于 $B$ 是双射，定义域 $U$ 是整个 $\R$。Natkaniec 的定理给出了每个 $F_a$ 的唯一标量部分。利用同样的域自同态论证，得到 \eqref{eq:polarization}。
+
+因为 $\R$ 是 Baire 空间，可以选取一个分支 $r$，使其与 $S$ 在某个非第一纲集 $X$ 上一致。对于每个 $u=B(a)$，按照 $S(y+u)$ 所使用的分支以及 \eqref{eq:polarization} 中的可数多个误差值对 $X$ 进行划分。其中一个部分不是第一纲集。在该部分上，连续函数的等式 $r_i(y+u)-r(y)=2ay+d$ 成立。其零点集在开区间 $I_*\cap(I_i-u)$ 中相对闭；如果它在该开区间中的内部为空，那么它在 $\R$ 中就是第一纲集。因此，该等式在某个非空开区间上成立。
+
+在该区间中选取不同的有理点 $s,t$，再次将两个等式相减，得到 \eqref{eq:inverse-cover}。其右端的各个函数构成 $B^{-1}$ 在整个 $\R$ 上的可数连续图像覆盖。由 Natkaniec 的定理，$B^{-1}(u)=pu+e(u)$，其中误差的值域可数。由于 $B^{-1}$ 的值域不可数，故 $p\ne0$。代入 $u=B(x)$，与前面一样得到结论及唯一性。
+\end{proof}
+\fi
+
+\begin{thebibliography}{99}
+
+\bibitem{ABH}
+J. Acz\'el, V. D. Belousov, and M. Hossz\'u,
+\emph{Generalized associativity and bisymmetry on quasigroups},
+Acta Math. Acad. Sci. Hungar. \textbf{11} (1960), 127--136.
+\href{https://doi.org/10.1007/BF02020630}{doi:10.1007/BF02020630}.
+
+\bibitem{BB}
+M. Bays and E. Breuillard,
+\emph{Projective geometries arising from Elekes--Szab\'o problems},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{54} (2021), 627--681.
+\href{https://arxiv.org/abs/1806.03422}{arXiv:1806.03422}.
+
+\bibitem{BGM}
+J. V. Brawley, S. Gao, and D. Mills,
+\emph{Associative rational functions in two variables},
+in Finite Fields and Applications, Springer, Berlin, 2001,
+43--56.
+\href{https://doi.org/10.1007/978-3-642-56755-1_5}
+{doi:10.1007/978-3-642-56755-1\_5}.
+
+\bibitem{Frantzikinakis}
+N. Frantzikinakis,
+\emph{Additive functions modulo a countable subgroup of $\R$},
+Colloq. Math. \textbf{95} (2003), 117--122.
+\href{https://doi.org/10.4064/cm95-1-9}{doi:10.4064/cm95-1-9}.
+
+\bibitem{Hua}
+L.-K. Hua,
+\emph{On the automorphisms of a sfield},
+Proc. Natl. Acad. Sci. USA \textbf{35} (1949), 386--389.
+\href{https://doi.org/10.1073/pnas.35.7.386}{doi:10.1073/pnas.35.7.386}.
+
+\bibitem{Milne}
+J. S. Milne,
+\emph{Algebraic Groups: The Theory of Group Schemes of Finite Type
+over a Field},
+Cambridge Studies in Advanced Mathematics, vol. 170,
+Cambridge University Press, Cambridge, 2017.
+
+\bibitem{Natkaniec}
+T. Natkaniec,
+\emph{On additive countably continuous functions},
+Publ. Math. Debrecen \textbf{79} (2011), 1--6.
+\href{https://doi.org/10.5486/PMD.2011.4818}{doi:10.5486/PMD.2011.4818}.
+
+\bibitem{Yang}
+W. Yang,
+\emph{Bi-geodesic mappings between hyperbolic surfaces with boundary},
+\href{https://arxiv.org/abs/2503.18716}{arXiv:2503.18716} (2025).
+
+\end{thebibliography}
+\end{document}

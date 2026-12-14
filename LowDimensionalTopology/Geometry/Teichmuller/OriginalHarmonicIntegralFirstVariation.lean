@@ -3,7 +3,7 @@ module
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHarmonicPulledFirstParameters
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHarmonicInverseDensityControl
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHarmonicCoefficientIntegrals
-public import LowDimensionalTopology.Unproved.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
+public import LowDimensionalTopology.Statements.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Calculus.FDeriv.Pow

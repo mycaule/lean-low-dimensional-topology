@@ -181,9 +181,9 @@ theorem verticalDilationSL_conjugate_translation_matrix (k : ℝ) (hk : 0<k) (t 
   fin_cases i <;> fin_cases j <;>
     norm_num [_root_.LowDimensionalTopology.Geometry.Hyperbolic.verticalDilationSL,_root_.LowDimensionalTopology.Geometry.Hyperbolic.hTranslationSL,Matrix.SpecialLinearGroup.coe_mul,
       Matrix.mul_apply,Fin.sum_univ_two]
-  all_goals field_simp [hs]
-  all_goals rw [hsq]
-  all_goals ring
+  field_simp [hs]
+  rw [hsq]
+  ring
 
 theorem verticalDilationSL_conjugate_twoParabolicModel (k : ℝ) (hk : 0<k) (c : ℝ) :
     _root_.LowDimensionalTopology.Geometry.Hyperbolic.verticalDilationSL k hk*twoParabolicModelSL c*(_root_.LowDimensionalTopology.Geometry.Hyperbolic.verticalDilationSL k hk)⁻¹=
@@ -195,8 +195,8 @@ theorem verticalDilationSL_conjugate_twoParabolicModel (k : ℝ) (hk : 0<k) (c :
   fin_cases i <;> fin_cases j <;>
     norm_num [_root_.LowDimensionalTopology.Geometry.Hyperbolic.verticalDilationSL,twoParabolicModelSL,Matrix.SpecialLinearGroup.coe_mul,
       Matrix.mul_apply,Fin.sum_univ_two]
-  all_goals field_simp [hs,hk.ne']
-  all_goals rw [hsq]
-  all_goals ring
+  field_simp [hs,hk.ne']
+  rw [hsq]
+  ring
 
 end LowDimensionalTopology.Geometry.Fuchsian

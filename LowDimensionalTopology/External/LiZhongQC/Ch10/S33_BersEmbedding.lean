@@ -2062,7 +2062,7 @@ theorem l333_ra_conformal (c : ℂ) {r : ℝ} (hr : 0 < r) :
   have hr0 : (r : ℂ) ≠ 0 := ofReal_ne_zero.mpr hr.ne'
   refine ⟨((differentiable_id.sub_const c).div_const (r : ℂ)).differentiableOn, ?_, ?_⟩
   · intro x _ y _ hxy
-    have := (div_left_inj' hr0).mp hxy
+    have := (div_left_inj₀ hr0).mp hxy
     simpa using this
   · ext w
     simp only [mem_image, unitDisc, mem_ball, dist_eq_norm, sub_zero]
@@ -4095,12 +4095,9 @@ theorem b33_d_conjGroup_isFuchsian (hΓ : IsFuchsian Γ) (F : UpperHalfPlane ≃
       rcases b33_d_eq_or_eq_neg hw with h | h
       · exact Or.inl h
       · exact Or.inr h
-    · push Not at hne
-      convert Set.finite_empty
-      ext γ'
-      simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_forall]
-      obtain ⟨τ, hτ⟩ := hne γ'
-      exact ⟨τ, hτ⟩
+    · refine Set.finite_empty.subset ?_
+      intro γ' hγ'
+      exact (hne ⟨γ', hγ'⟩).elim
   refine (hS.biUnion fun γ _ => hL γ).subset ?_
   rintro γ' ⟨⟨γ, hγ, hrel⟩, x, ⟨τ, hτC, rfl⟩, hxC⟩
   refine mem_iUnion₂.2 ⟨γ, ⟨hγ, γ • F.symm τ, ⟨F.symm τ, ?_, rfl⟩, ?_⟩, hrel⟩
@@ -4921,7 +4918,7 @@ theorem b33_t_dd_tb (μ₀ μ ν : BeltramiH) :
         ℝ≥0∞)) = ‖(μ.1 z - ν.1 z) / (1 - conj (ν.1 z) * μ.1 z)‖₊
   rw [hLmu, hLnu]
   congr 1
-  exact NNReal.eq (by rw [coe_nnnorm, coe_nnnorm]; exact key)
+  exact NNReal.eq (by rw [coe_nnNorm, coe_nnNorm]; exact key)
 
 /-- Clause (4) core. -/
 theorem b33_t_tb_cont (μ₀ μ : BeltramiH) : ∀ ε > 0, ∃ δ > 0, ∀ ν : BeltramiH,

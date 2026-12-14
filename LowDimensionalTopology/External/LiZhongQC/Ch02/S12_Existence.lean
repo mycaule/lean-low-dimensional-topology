@@ -236,12 +236,12 @@ theorem tendsto_eLpNorm_zero_of_dominated {p : ℝ} (hp0 : 0 < p) {Fn : ℕ → 
   suffices h : Tendsto (fun n => ∫⁻ z, ‖Fn n z‖ₑ ^ p) atTop (𝓝 0) by
     have heq : ∀ n, eLpNorm (Fn n) (ENNReal.ofReal p) volume =
         (∫⁻ z, ‖Fn n z‖ₑ ^ (ENNReal.ofReal p).toReal) ^ (1 / (ENNReal.ofReal p).toReal) :=
-      fun n => eLpNorm_eq_lintegral_rpow_enorm_toReal hpne hptop (hFnmeas n)
+      fun n => eLpNorm_eq_lintegral_rpow_eNorm_toReal hpne hptop (hFnmeas n)
     simp only [heq, hptoReal]
     have hcomp := h.ennrpow_const (1 / p)
     simpa [one_div, ENNReal.zero_rpow_of_pos (by positivity : (0 : ℝ) < p⁻¹)] using hcomp
   have hFmeas : ∀ n, AEMeasurable (fun z => ‖Fn n z‖ₑ ^ p) volume := fun n =>
-    (hFnmeas n).aemeasurable.enorm.pow_const p
+    (hFnmeas n).aemeasurable.eNorm.pow_const p
   have hboundE : ∀ n, (fun z => ‖Fn n z‖ₑ ^ p) ≤ᵐ[volume] fun z => ENNReal.ofReal (g z) ^ p := by
     intro n
     filter_upwards [hbound n] with z hz
@@ -251,7 +251,7 @@ theorem tendsto_eLpNorm_zero_of_dominated {p : ℝ} (hp0 : 0 < p) {Fn : ℕ → 
     have henorm : Tendsto (fun n => ‖Fn n z‖ₑ) atTop (𝓝 (0 : ℝ≥0∞)) := by
       have h0 : ‖(0 : ℂ)‖ₑ = 0 := by simp
       rw [← h0]
-      exact (continuous_enorm.tendsto (0 : ℂ)).comp hz
+      exact (continuous_eNorm.tendsto (0 : ℂ)).comp hz
     exact henorm.ennrpow_const p
   have hmain := tendsto_lintegral_of_dominated_convergence' (fun z => ENNReal.ofReal (g z) ^ p)
     hFmeas hboundE hgfin hlimE
@@ -307,7 +307,7 @@ theorem eq12_1_solution_tendsto {μn : ℕ → ℂ → ℂ} {μ : ℂ → ℂ} {
     exact h1Hω.const_smul (2 * k : ℝ)
   have hp0 : (0 : ℝ) < p := by linarith
   have hgfin : (∫⁻ z, ENNReal.ofReal ‖gInd z‖ ^ p) ≠ ⊤ := by
-    have hlt := lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top (p := ENNReal.ofReal p)
+    have hlt := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top (p := ENNReal.ofReal p)
       (ENNReal.ofReal_pos.2 hp0).ne' ENNReal.ofReal_ne_top hgMemLp.eLpNorm_lt_top
     rw [ENNReal.toReal_ofReal hp0.le] at hlt
     simp only [ofReal_norm]
@@ -958,9 +958,9 @@ theorem t5Mollify_norm_le_of_ae_bound {ω : ℂ → ℂ} {k : ℝ} (hk₀ : 0 �
   have h1 : ‖t5Mollify ω n z‖ₑ ≤
       ∫⁻ t, ENNReal.ofReal ((lemma92Bump n).normed volume t) * ‖ω (z - t)‖ₑ := by
     rw [t5Mollify, convolution_def]
-    refine (enorm_integral_le_lintegral_enorm _).trans (le_of_eq (lintegral_congr fun t => ?_))
-    rw [ContinuousLinearMap.lsmul_apply, enorm_smul,
-      Real.enorm_eq_ofReal ((lemma92Bump n).nonneg_normed t)]
+    refine (eNorm_integral_le_lintegral_eNorm _).trans (le_of_eq (lintegral_congr fun t => ?_))
+    rw [ContinuousLinearMap.lsmul_apply, eNorm_smul,
+      Real.eNorm_eq_ofReal ((lemma92Bump n).nonneg_normed t)]
   have h2 : (∫⁻ t, ENNReal.ofReal ((lemma92Bump n).normed volume t) * ‖ω (z - t)‖ₑ) ≤
       ∫⁻ t, ENNReal.ofReal ((lemma92Bump n).normed volume t) * ENNReal.ofReal k := by
     refine lintegral_mono_ae ?_
@@ -1264,7 +1264,7 @@ theorem homeomorph_of_contDiff_jacobian_pos {w : ℂ → ℂ} (hw : ContDiff ℝ
   set e' : ∀ z : ℂ, ℂ ≃L[ℝ] ℂ := fun z =>
     ContinuousLinearEquiv.ofBijective (fderiv ℝ w z) (hker z) (hrange z) with he'def
   have hstrict : ∀ z, HasStrictFDerivAt w (fderiv ℝ w z) z := fun z =>
-    hw.contDiffAt.hasStrictFDerivAt one_ne_zero
+    hw.contDiffAt.hasStrictFDerivAt_fderiv one_ne_zero
   have hstrict' : ∀ z, HasStrictFDerivAt w (e' z : ℂ →L[ℝ] ℂ) z := by
     intro z
     have heq : (e' z : ℂ →L[ℝ] ℂ) = fderiv ℝ w z := by
@@ -2231,10 +2231,10 @@ theorem wd_D5_D7 {μ : ℂ → ℂ} {k : ℝ} (hk : k < 1) (hμs : ContDiff ℝ 
       _ = 2 * MF * (1 + k) * ‖v‖ := by ring
   have hwtildeDiff : Differentiable ℝ wtilde := hwtildeCD.differentiable one_ne_zero
   have hLip : LipschitzWith (Real.toNNReal (2 * MF * (1 + k))) wtilde := by
-    apply lipschitzWith_of_nnnorm_fderiv_le hwtildeDiff
+    apply lipschitzWith_of_nnNorm_fderiv_le hwtildeDiff
     intro z
     rw [← NNReal.coe_le_coe]
-    simp only [coe_nnnorm, Real.coe_toNNReal', max_eq_left (by positivity : (0:ℝ) ≤ 2*MF*(1+k))]
+    simp only [coe_nnNorm, Real.coe_toNNReal', max_eq_left (by positivity : (0:ℝ) ≤ 2*MF*(1+k))]
     exact hopnorm z
   set CL : ℝ := 2 * MF * (1 + k) with hCLdef
   have hCLnn : 0 ≤ CL := by positivity

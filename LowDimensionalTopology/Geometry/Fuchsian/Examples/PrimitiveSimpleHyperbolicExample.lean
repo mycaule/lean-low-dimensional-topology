@@ -1108,10 +1108,14 @@ theorem torus_null_frontier_inter (A B : Set ℍ)
 
 theorem torusIdealQuad_frontier_null (a b c d : ℝ) (hab : a<b) (hbc : b<c) (hcd : c<d) :
     MeasureTheory.volume (frontier (torusIdealQuad a b c d))=0 := by
-  exact torus_null_frontier_inter _ _ (torusCircleQ_pos_frontier_null a b hab)
-    (torus_null_frontier_inter _ _ (torusCircleQ_pos_frontier_null b c hbc)
-      (torus_null_frontier_inter _ _ (torusCircleQ_pos_frontier_null c d hcd)
-        (torusCircleQ_neg_frontier_null a d (hab.trans (hbc.trans hcd)))))
+  simp only [torusIdealQuad, Set.ofPred_and]
+  apply torus_null_frontier_inter
+  · exact torusCircleQ_pos_frontier_null a b hab
+  · apply torus_null_frontier_inter
+    · exact torusCircleQ_pos_frontier_null b c hbc
+    · apply torus_null_frontier_inter
+      · exact torusCircleQ_pos_frontier_null c d hcd
+      · exact torusCircleQ_neg_frontier_null a d (hab.trans (hbc.trans hcd))
 
 /-- The genuine Nielsen change preserves the actual whole-group fundamental
 quadrilateral. Its new cover and packing are conclusions of the true two-piece move. -/
@@ -1284,11 +1288,15 @@ theorem torusVertical_gt_frontier_null (a : ℝ) :
   exact (frontier_lt_subset_eq continuous_const UpperHalfPlane.continuous_re hz).symm
 
 theorem torusStripQuad_frontier_null (a b c : ℝ) (hab : a<b) (hbc : b<c) :
-    MeasureTheory.volume (frontier (torusStripQuad a b c))=0 :=
-  torus_null_frontier_inter _ _ (torusVertical_gt_frontier_null a)
-    (torus_null_frontier_inter _ _ (torusCircleQ_pos_frontier_null a b hab)
-      (torus_null_frontier_inter _ _ (torusCircleQ_pos_frontier_null b c hbc)
-        (torusVertical_lt_frontier_null c)))
+    MeasureTheory.volume (frontier (torusStripQuad a b c))=0 := by
+  simp only [torusStripQuad, Set.ofPred_and]
+  apply torus_null_frontier_inter
+  · exact torusVertical_gt_frontier_null a
+  · apply torus_null_frontier_inter
+    · exact torusCircleQ_pos_frontier_null a b hab
+    · apply torus_null_frontier_inter
+      · exact torusCircleQ_pos_frontier_null b c hbc
+      · exact torusVertical_lt_frontier_null c
 
 theorem torusVertical_ne_dense (a : ℝ) : Dense {z : ℍ|z.re≠a} := by
   have h : interior {z : ℍ|z.re=a}=∅ := by

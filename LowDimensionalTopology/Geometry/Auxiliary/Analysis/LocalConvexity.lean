@@ -88,15 +88,10 @@ theorem IsLocallyConvexSet.exists_uniform_segment_radius {s K : Set E}
   refine ⟨r/2,by positivity,?_⟩
   intro x hx y hy z hz hyx hzx
   obtain ⟨a,ha⟩ := hcover x hx
-  apply ((hc a).segment_subset ⟨hy,?_⟩ ⟨hz,?_⟩).trans inter_subset_left
-  · apply ha
-    change dist x y < r
-    rw [dist_comm]
-    linarith
-  · apply ha
-    change dist x z < r
-    rw [dist_comm]
-    linarith
+  rw [Metric.ball_eq_ball'] at ha
+  have hhalf := half_lt_self hr
+  exact ((hc a).segment_subset ⟨hy, ha (Metric.mem_ball.mpr (hyx.trans_lt hhalf))⟩
+    ⟨hz, ha (Metric.mem_ball.mpr (hzx.trans_lt hhalf))⟩).trans inter_subset_left
 
 theorem IsLocallyConvexSet.exists_path {s : Set E} (hs : IsLocallyConvexSet s)
     (hp : IsPreconnected s) {x y : E} (hx : x ∈ s) (hy : y ∈ s) :

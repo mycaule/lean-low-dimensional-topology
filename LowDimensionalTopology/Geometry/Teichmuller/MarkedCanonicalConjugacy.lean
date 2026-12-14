@@ -128,14 +128,14 @@ theorem MarkedRiemannSurface.exists_markedPolygonEndpointDeck_conjugator
     m.surface.toRiemannAtlas n.surface.toRiemannAtlas h).mp hh
   obtain ⟨P, hP⟩ := LiZhongQC.utm_eq_smul_of_isKQC_one C
     (LiZhongQC.h23l_lift_isKQC hpM hpN ((LiZhongQC.isKQCRS_one_iff h).mpr hholo) hC)
-  let invm := _root_.toContinuousMap m.marking.toHomeomorph.symm
-  have hhom' : ContinuousMap.Homotopic (_root_.toContinuousMap h) (_root_.toContinuousMap f) := by
+  let invm := ContinuousMap.ofClass m.marking.toHomeomorph.symm
+  have hhom' : ContinuousMap.Homotopic (ContinuousMap.ofClass h) (ContinuousMap.ofClass f) := by
     have ht := hhom.comp (ContinuousMap.Homotopic.refl invm)
-    have hl : ((_root_.toContinuousMap h).comp m.markingMap).comp invm =
-        _root_.toContinuousMap h := by
+    have hl : ((ContinuousMap.ofClass h).comp m.markingMap).comp invm =
+        ContinuousMap.ofClass h := by
       ext y
       exact congrArg h (m.marking.toHomeomorph.apply_symm_apply y)
-    have hr : n.markingMap.comp invm = _root_.toContinuousMap f := by
+    have hr : n.markingMap.comp invm = ContinuousMap.ofClass f := by
       ext y
       rfl
     rw [hl, hr] at ht

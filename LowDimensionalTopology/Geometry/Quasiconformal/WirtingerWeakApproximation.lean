@@ -210,10 +210,10 @@ theorem tendsto_eLpNorm_linear_combination {ι α : Type*} [MeasurableSpace α]
     Tendsto (fun n => eLpNorm (fun z => a * x n z + b * y n z) p μ) l (𝓝 0) := by
   have ha : Tendsto (fun n => ‖a‖ₑ * eLpNorm (x n) p μ) l (𝓝 0) := by
     simpa only [mul_zero] using
-      ENNReal.Tendsto.const_mul hx (Or.inr (enorm_ne_top : ‖a‖ₑ ≠ ⊤))
+      ENNReal.Tendsto.const_mul hx (Or.inr (eNorm_ne_top : ‖a‖ₑ ≠ ⊤))
   have hb : Tendsto (fun n => ‖b‖ₑ * eLpNorm (y n) p μ) l (𝓝 0) := by
     simpa only [mul_zero] using
-      ENNReal.Tendsto.const_mul hy (Or.inr (enorm_ne_top : ‖b‖ₑ ≠ ⊤))
+      ENNReal.Tendsto.const_mul hy (Or.inr (eNorm_ne_top : ‖b‖ₑ ≠ ⊤))
   have hab : Tendsto (fun n => ‖a‖ₑ * eLpNorm (x n) p μ +
       ‖b‖ₑ * eLpNorm (y n) p μ) l (𝓝 0) := by
     simpa only [add_zero] using ha.add hb

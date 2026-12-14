@@ -714,7 +714,7 @@ theorem hnf_unique_eq {a b c d a' b' c' d' : ℝ} (had : a * d = 1) (had' : a' *
   · subst h
     have hd : d' = d := mul_left_cancel₀ ha (had'.trans had.symm)
     subst hd
-    exact Or.inl ⟨rfl, (div_left_inj' hda).1 hp, rfl, rfl⟩
+    exact Or.inl ⟨rfl, (div_left_inj₀ hda).1 hp, rfl, rfl⟩
   · subst h
     have hd : d' = -d := by
       have h1 : a * (-d') = a * d := by linear_combination had' - had
@@ -722,7 +722,7 @@ theorem hnf_unique_eq {a b c d a' b' c' d' : ℝ} (had : a * d = 1) (had' : a' *
       linarith
     subst hd
     rw [show -d - -a = -(d - a) by ring, div_neg, ← neg_div] at hp
-    have := (div_left_inj' hda).1 hp
+    have := (div_left_inj₀ hda).1 hp
     exact Or.inr ⟨rfl, by linarith, by simp, rfl⟩
 
 /-- Uniqueness for `c ≠ 0`: the fixed points and the multiplier determine `εγ`, `ε = sign tr γ`. -/
@@ -3165,7 +3165,7 @@ theorem s27u_liftCoeff_compat {S : Type u} [TopologicalSpace S] [ChartedSpace �
     rw [complexDilatation, complexDilatation, dz, dzbar, dz, dzbar, hev.fderiv_eq]
   rw [← h3, h2, hTder]
   congr 1
-  rw [map_div₀, map_one, div_div_div_cancel_left' _ _ one_ne_zero]
+  rw [map_div₀, map_one, div_div_div_cancel_left₀ _ _ one_ne_zero]
 
 /-- The lifted coefficient is `Γ₀`-compatible (from U2, at every point of `ℍ`). -/
 theorem s27u_liftCoeff_isGammaCompatible {S : Type u} [TopologicalSpace S] [ChartedSpace ℂ S]

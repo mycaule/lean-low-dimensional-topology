@@ -15,8 +15,8 @@ namespace LowDimensionalTopology.Geometry.Hyperbolic
 /-- Continuous velocities are bounded on the complete compact parameter interval. -/
 theorem C1CurvePiece.exists_euclidean_lipschitz (c : C1CurvePiece) :
     ∃ K : ℝ≥0, LipschitzOnWith K (fun t => (c.curve t : ℂ)) (Icc c.a c.b) := by
-  obtain ⟨K, hK⟩ := isCompact_Icc.bddAbove_image c.continuous_velocity.nnnorm
-  refine ⟨K, (convex_Icc c.a c.b).lipschitzOnWith_of_nnnorm_hasDerivWithin_le
+  obtain ⟨K, hK⟩ := isCompact_Icc.bddAbove_image c.continuous_velocity.nnNorm
+  refine ⟨K, (convex_Icc c.a c.b).lipschitzOnWith_of_nnNorm_hasDerivWithin_le
     c.hasDerivWithin ?_⟩
   intro t ht
   exact hK ⟨t, ht, rfl⟩

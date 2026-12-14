@@ -91,7 +91,7 @@ theorem pullbackForm_contMDiff (f : SmoothSurfaceEquiv R S) (g : SmoothSurfaceMe
         (E := fun y : X => TangentSpace 𝓘(ℝ, ℂ) y →L[ℝ]
           TangentSpace 𝓘(ℝ, ℂ) y →L[ℝ] ℝ) x (pullbackForm f g x))
   intro x₀
-  apply (contMDiffAt_section x₀).mpr
+  apply (contMDiffAt_section_iff x₀).mpr
   let D : X → ℂ →L[ℝ] ℂ := inTangentCoordinates 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ)
     id f.toHomeomorph (surfaceDifferential R S f) x₀
   let B : X → ℂ →L[ℝ] ℂ →L[ℝ] ℝ := fun x =>

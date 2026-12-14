@@ -69,7 +69,7 @@ private theorem constant_truncation_of_zero_on_ball (f : ℂ → ℂ) (ξ : ℂ)
       rw [hf η (by rw [mem_ball, dist_eq_norm]; exact hn.trans_lt hr.2), zero_div])
   simpa only [setIntegral_univ] using he
 
-private theorem principalValueExists_of_memLp_contDiffOn_upper
+theorem principalValueExists_of_memLp_contDiffOn_upper
     (f : ℂ → ℂ) (hLp : MemLp f 2 (volume : Measure ℂ))
     (hd : ContDiffOn ℝ 1 f upperHalf) (ξ : ℍ) : PrincipalValueExists f ξ := by
   let b : ContDiffBump (ξ : ℂ) := ⟨ξ.im / 4, ξ.im / 2, by positivity, by linarith [ξ.im_pos]⟩

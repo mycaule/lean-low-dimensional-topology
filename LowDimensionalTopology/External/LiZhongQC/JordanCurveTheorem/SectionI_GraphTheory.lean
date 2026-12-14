@@ -500,7 +500,7 @@ theorem arc_reparameter_rev {f : ℝ → E2'} {a b c d : ℝ}
     have h1 : (s - a) * (c - d) / (b - a) = (t - a) * (c - d) / (b - a) := by
       simp only [hφ_def] at heq; linarith
     have h2 : (s - a) * (c - d) = (t - a) * (c - d) := by
-      rwa [div_left_inj' hba_ne] at h1
+      rwa [div_left_inj₀ hba_ne] at h1
     linarith [mul_right_cancel₀ hdc_ne h2]
   refine ⟨f ∘ φ, hcont.comp (by fun_prop), hinj.comp hφ_inj hφ_maps, ?_, ?_, ?_⟩
   · change f (φ a) = f d; rw [hφa]
@@ -556,7 +556,7 @@ theorem arc_reparameter_gen {f : ℝ → E2'} {a b c d : ℝ}
     have h1 : (s - a) * (d - c) / (b - a) = (t - a) * (d - c) / (b - a) := by
       simp only [hφ_def] at heq; linarith
     have h2 : (s - a) * (d - c) = (t - a) * (d - c) := by
-      rwa [div_left_inj' hba_ne] at h1
+      rwa [div_left_inj₀ hba_ne] at h1
     linarith [mul_right_cancel₀ (ne_of_gt hdc_pos) h2]
   refine ⟨f ∘ φ, hcont.comp (by fun_prop), hinj.comp hφ_inj hφ_maps, ?_, ?_, ?_⟩
   · change f (φ a) = f c; rw [hφa]

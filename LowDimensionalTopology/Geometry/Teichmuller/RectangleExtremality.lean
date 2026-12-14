@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Quasiconformal.RectangleExtremalBeltrami
+public import LowDimensionalTopology.Statements.Quasiconformal.RectangleExtremalBeltrami
 
 /-!
 # Affine extremality on a closed rectangle

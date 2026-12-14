@@ -8,9 +8,9 @@ public import Mathlib.Data.Fintype.EquivFin
 /-!
 # The actual three-end Nielsen core has the literal planar pants type
 
-The only outstanding input is the explicitly named finite marked-disc theorem
-on the two-sphere. All physical caps and their open-core complement come from
-the original group's actual capped realization and its actual signature.
+The proved finite marked-disc theorem on the two-sphere matches the actual
+physical caps. Their open-core complement comes from the original group's
+actual capped realization and its actual signature.
 -/
 
 @[expose] public section
@@ -21,10 +21,9 @@ open Set
 namespace LowDimensionalTopology.Geometry.Fuchsian
 open LowDimensionalTopology.Unproved.Surfaces
 
-/-- Subject to the explicit independent three-disc theorem, the original open
-Nielsen core of the actual three-boundary signature has the literal pants type. -/
+/-- The original open Nielsen core of the actual three-boundary signature has
+the literal pants type. -/
 theorem threeBoundaryOpenCore_homeomorphic_pantsPlanarRegion
-    (hHard : ThreeSphericalDiscs)
     {H : Subgroup Mobius.complexMobiusGroup} {P : UnitDiscFuchsianGroup H}
     {hNE : DiscreteGroups.IsNonElementary H} {hFG : H.FG}
     (h : HasNielsenFuchsianSignature P hNE hFG 0 [] 0 3) :
@@ -68,7 +67,7 @@ theorem threeBoundaryOpenCore_homeomorphic_pantsPlanarRegion
   let eTransport : ↥((⋃ f : A, range (capA f))ᶜ) ≃ₜ
       ↥((⋃ i : Fin 3, range (cap i))ᶜ) :=
     (eW.image _).trans (Homeomorph.setCongr (by rw [eW.image_compl, hUnion]))
-  let eMatch := Surfaces.threeSphericalDiscComplementsHomeomorph hHard cap
+  let eMatch := Surfaces.threeSphericalDiscComplementsHomeomorph cap
     Surfaces.pantsStandardSphereCap hcap
     (fun i => (Surfaces.pantsStandardSphereCap_isClosedEmbedding i).isEmbedding)
     hcapDisjoint Surfaces.pantsStandardSphereCap_pairwise_disjoint

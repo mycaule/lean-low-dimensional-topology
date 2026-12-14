@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/AlgebraicTopology/Singular/DirectedUnion.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -7,6 +11,7 @@ module
 
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.Homology.Coproduct
+public import LowDimensionalTopology.External.TauCeti.Algebra.Category.ModuleCat.AB
 public import LowDimensionalTopology.External.TauCeti.Algebra.Homology.ShortComplex.Colimit
 public import Mathlib.AlgebraicTopology.SingularHomology.Basic
 public import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
@@ -16,6 +21,9 @@ public import LowDimensionalTopology.External.TauCeti.Topology.Category.TopCat.S
 public import LowDimensionalTopology.External.TauCeti.Topology.Category.TopPair
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Relative
 public import LowDimensionalTopology.External.TauCeti.CategoryTheory.Limits.Shapes.Kernels
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # Singular homology of a directed union
@@ -117,7 +125,7 @@ end Homology
 section Module
 
 variable {A : Type w} [Ring A] (M : ModuleCat.{w} A) (n : ℕ) {Y : TopCat.{w}} {J : Type}
-  [Preorder J] [IsDirected J (· ≤ ·)] [Nonempty J] {U : J → Set Y} (hU : Monotone U)
+  [Preorder J] [IsDirected J (· ≤ ·)] {U : J → Set Y} (hU : Monotone U)
   {V : Set Y} (hUV : ∀ j, U j ⊆ V) (hopen : ∀ j, IsOpen (Subtype.val ⁻¹' U j : Set V))
   (hcover : V ⊆ ⋃ j, U j)
 
@@ -132,6 +140,7 @@ theorem exists_singularHomologyMap_inclusion_eq_zero {i : J}
     ∃ j, ∃ hij : i ≤ j,
       ((singularHomologyFunctor _ n).obj M).map (ofHom (ContinuousMap.inclusion (hU hij))) x =
         0 := by
+  have : Nonempty J := ⟨i⟩
   have : PreservesFilteredColimitsOfSize.{0, 0} (forget (ModuleCat.{w} A)) :=
     preservesSmallestFilteredColimits_of_preservesFilteredColimits _
   -- The subspaces `U j` and their inclusions into `V` form a cocone of embeddings.

@@ -201,9 +201,9 @@ theorem exists_bipolar_map [SimplyConnectedSpace M]
     rw [sphereChartFinite_source]
     exact hz
   have hatlasF : sphereChartFinite ∈ IsManifold.maximalAtlas 𝓘(ℂ) ω ℂ̂ :=
-    IsManifold.subset_maximalAtlas (Set.mem_insert _ _)
+    IsManifold.subset_maximalAtlas (show sphereChartFinite ∈ atlas ℂ ℂ̂ from Or.inl rfl)
   have hatlasI : sphereChartInfty ∈ IsManifold.maximalAtlas 𝓘(ℂ) ω ℂ̂ :=
-    IsManifold.subset_maximalAtlas (Set.mem_insert_of_mem _ rfl)
+    IsManifold.subset_maximalAtlas (show sphereChartInfty ∈ atlas ℂ ℂ̂ from Or.inr rfl)
   have hcoeSm : ∀ w : ℂ, ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ω (fun v : ℂ ↦ ((v : ℂ) : ℂ̂))
       w := by
     intro w

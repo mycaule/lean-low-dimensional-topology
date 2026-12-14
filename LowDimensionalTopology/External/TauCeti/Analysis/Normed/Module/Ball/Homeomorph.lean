@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/Analysis/Normed/Module/Ball/Homeomorph.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -10,6 +14,9 @@ public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Topology.UnitInterval
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # Homeomorphisms onto the unit balls of normed spaces
@@ -40,12 +47,19 @@ valued in the closed unit ball.
   statements read pointwise on norms, for the homeomorphism and its inverse.
 * `TauCeti.isOpenEmbedding_inclusion_comp_unitBall`: `E` embeds openly in its closed unit ball.
 * `Homeomorph.unitBall_symm_apply_coe`: the inverse radial map in explicit coordinates.
+* `OpenPartialHomeomorph.univBall_apply` and `OpenPartialHomeomorph.univBall_symm_apply`: the
+  radial map onto a ball and its inverse, in explicit coordinates.
 * `TauCeti.cubeHomeomorphClosedBall`: the cube `I^N` is the closed unit ball of the sup norm on
   `N → ℝ`, through `t ↦ 2 * t - 1` in every coordinate.
 * `TauCeti.nonempty_homeomorph_cube_closedBall`: the closed unit ball of a real normed space of
   finite dimension `k` is homeomorphic to the cube `Iᵏ`.
-* `TauCeti.sphereHomeomorphOfFinrankEq`: the unit spheres of two finite-dimensional real normed
-  spaces of the same dimension are homeomorphic.
+* `TauCeti.sphereHomeomorphOfFinrankEq` and `TauCeti.closedBallHomeomorphOfFinrankEq`: the unit
+  spheres, and the closed unit balls, of two finite-dimensional real normed spaces of the same
+  dimension are homeomorphic.
+* `TauCeti.nonempty_homeomorph_closedBall_of_convex`: a compact convex set with nonempty interior
+  is homeomorphic to a closed ball of the same dimension.
+* `TauCeti.nonempty_homeomorph_Icc_prod_closedBall`: a nondegenerate closed rectangle is
+  homeomorphic to the closed unit ball of any two-dimensional real normed space.
 -/
 
 public section
@@ -57,13 +71,40 @@ open Metric Set Topology
 variable {W : Type*} [SeminormedAddCommGroup W] [NormedSpace ℝ W]
 
 /-- The inverse of `unitBall` in explicit radial coordinates. -/
-theorem _root_.Homeomorph.unitBall_symm_apply_coe (y : ball (0 : W) 1) :
-    (Homeomorph.unitBall.symm y : W) =
-      (Real.sqrt (1 - ‖y.1‖ ^ 2))⁻¹ • y.1 := by
-  exact (Homeomorph.unitBall_symm_apply y).trans
+theorem Homeomorph.unitBall_symm_apply_coe (y : ball (0 : W) 1) :
+    (Homeomorph.unitBall.symm y : W) = (Real.sqrt (1 - ‖y.1‖ ^ 2))⁻¹ • y.1 :=
+  -- Compose the explicit formulas as terms: the intermediate subtypes are the source and target
+  -- of the partial homeomorphism rather than `ball 0 1`, so `simp` cannot chain the rewrites.
+  (Homeomorph.unitBall_symm_apply y).trans
     ((OpenPartialHomeomorph.toHomeomorphSourceTarget_symm_apply_coe
       (OpenPartialHomeomorph.univUnitBall (E := W)) y).trans
       (OpenPartialHomeomorph.univUnitBall_symm_apply y.1))
+
+variable {P : Type*} [PseudoMetricSpace P] [NormedAddTorsor W P]
+
+/-- Mathlib's radial map `OpenPartialHomeomorph.univBall c r` of `W` onto the ball of radius
+`r > 0` about `c`, in explicit coordinates: `x ↦ r x / √(1 + ‖x‖²) +ᵥ c`. -/
+theorem OpenPartialHomeomorph.univBall_apply {r : ℝ} (hr : 0 < r) (c : P) (x : W) :
+    univBall c r x = (r / √(1 + ‖x‖ ^ 2)) • x +ᵥ c := by
+  rw [univBall, dite_eq_left_of_eq_true (eq_true hr)]
+  -- `trans'` has no `apply` lemma: by definition it applies `univUnitBall`, then `unitBallBall`.
+  change unitBallBall c r hr (univUnitBall x) = _
+  rw [unitBallBall_apply, univUnitBall_apply, smul_smul, div_eq_mul_inv]
+
+/-- The inverse of the radial map `OpenPartialHomeomorph.univBall c r` onto the ball of radius
+`r > 0` about `c`, in explicit coordinates: `y ↦ (y -ᵥ c) / √(r² - dist y c ²)`. -/
+theorem OpenPartialHomeomorph.univBall_symm_apply {r : ℝ} (hr : 0 < r) (c y : P) :
+    (univBall c r).symm y = (√(r ^ 2 - dist y c ^ 2))⁻¹ • (y -ᵥ c) := by
+  rw [univBall, dite_eq_left_of_eq_true (eq_true hr)]
+  -- `trans'` has no `symm_apply` lemma: by definition its inverse applies the inverse of
+  -- `unitBallBall`, then that of `univUnitBall`.
+  change univUnitBall.symm ((unitBallBall c r hr).symm y) = _
+  have hsq : √(r ^ 2 - dist y c ^ 2) = r * √(1 - ‖r⁻¹ • (y -ᵥ c)‖ ^ 2) := by
+    have h : r ^ 2 - dist y c ^ 2 = r ^ 2 * (1 - ‖r⁻¹ • (y -ᵥ c)‖ ^ 2) := by
+      simp [norm_smul, abs_of_pos hr, dist_eq_norm_vsub W]
+      field_simp
+    rw [h, Real.sqrt_mul (sq_nonneg r), Real.sqrt_sq hr.le]
+  simp [unitBallBall_symm_apply, univUnitBall_symm_apply, smul_smul, hsq, mul_comm]
 
 namespace ContinuousLinearEquiv
 
@@ -194,7 +235,8 @@ def cubeHomeomorphClosedBall : (N → I) ≃ₜ closedBall (0 : N → ℝ) 1 :=
     Homeomorph.piCongrRight fun _ ↦ (iccHomeoI (-1 : ℝ) 1 (by norm_num)).symm
   let b : (N → Icc (-1 : ℝ) 1) ≃ₜ univ.pi (fun _ : N ↦ Icc (-1 : ℝ) 1) :=
     { toEquiv := (Equiv.Set.univPi _).symm
-      continuous_toFun := by fun_prop
+      continuous_toFun := (continuous_pi fun i ↦
+        continuous_subtype_val.comp (continuous_apply i)).subtype_mk _
       continuous_invFun := continuous_pi fun i ↦
         ((continuous_apply i).comp continuous_subtype_val).subtype_mk _ }
   have h : univ.pi (fun _ : N ↦ Icc (-1 : ℝ) 1) = closedBall (0 : N → ℝ) 1 := by
@@ -220,7 +262,6 @@ theorem coe_cubeHomeomorphClosedBall_symm_apply (z : closedBall (0 : N → ℝ) 
   rw [Homeomorph.apply_symm_apply] at h
   linarith
 
-open unitInterval in
 /-- **The closed unit ball of a finite-dimensional real normed space is a cube.** The closed unit
 ball of a real normed space of finite dimension `k` is homeomorphic to the cube `Iᵏ`. -/
 theorem nonempty_homeomorph_cube_closedBall (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -233,7 +274,7 @@ theorem nonempty_homeomorph_cube_closedBall (F : Type*) [NormedAddCommGroup F] [
 
 end Cube
 
-section Sphere
+section FinrankEq
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -255,6 +296,54 @@ theorem coe_sphereHomeomorphOfFinrankEq_apply (hEF : Module.finrank ℝ E = Modu
       (ContinuousLinearEquiv.ofFinrankEq hEF).unitBallHomeomorph x :=
   (rfl)
 
-end Sphere
+/-- The closed unit balls of two finite-dimensional real normed spaces of the same dimension are
+homeomorphic, through `ContinuousLinearEquiv.unitBallHomeomorph` applied to
+`ContinuousLinearEquiv.ofFinrankEq`. -/
+def closedBallHomeomorphOfFinrankEq (hEF : Module.finrank ℝ E = Module.finrank ℝ F) :
+    closedBall (0 : E) 1 ≃ₜ closedBall (0 : F) 1 :=
+  let L : E ≃L[ℝ] F := ContinuousLinearEquiv.ofFinrankEq hEF
+  (L.unitBallHomeomorph.image _).trans (Homeomorph.setCongr L.image_unitBallHomeomorph_closedBall)
+
+/-- `TauCeti.closedBallHomeomorphOfFinrankEq` is the restriction of
+`ContinuousLinearEquiv.unitBallHomeomorph` to the closed unit ball. -/
+@[simp]
+theorem coe_closedBallHomeomorphOfFinrankEq_apply
+    (hEF : Module.finrank ℝ E = Module.finrank ℝ F) (x : closedBall (0 : E) 1) :
+    (closedBallHomeomorphOfFinrankEq hEF x : F) =
+      (ContinuousLinearEquiv.ofFinrankEq hEF).unitBallHomeomorph x :=
+  (rfl)
+
+omit [FiniteDimensional ℝ E] in
+/-- **Convex bodies are balls.** A compact convex set with nonempty interior in a real normed space
+(which is then finite-dimensional, by Riesz's theorem) is homeomorphic to the closed unit ball of
+any finite-dimensional real normed space of the same dimension. -/
+theorem nonempty_homeomorph_closedBall_of_convex {s : Set E} (hc : Convex ℝ s)
+    (hs : IsCompact s) (hn : (interior s).Nonempty)
+    (hEF : Module.finrank ℝ E = Module.finrank ℝ F) :
+    Nonempty (s ≃ₜ closedBall (0 : F) 1) := by
+  -- a compact set with an interior point forces `E` to be finite-dimensional (Riesz)
+  obtain ⟨x, hx⟩ := hn
+  have : FiniteDimensional ℝ E :=
+    .of_totallyBounded_nhds ℝ (mem_interior_iff_mem_nhds.mp hx) hs.totallyBounded
+  obtain ⟨h, -, hcl, -⟩ :=
+    exists_homeomorph_image_interior_closure_frontier_eq_unitBall hc ⟨x, hx⟩ hs.isBounded
+  rw [hs.isClosed.closure_eq] at hcl
+  exact ⟨((h.image s).trans (Homeomorph.setCongr hcl)).trans
+    (closedBallHomeomorphOfFinrankEq hEF)⟩
+
+end FinrankEq
+
+/-- A product of two nondegenerate closed real intervals is homeomorphic to the closed unit ball
+of any two-dimensional real normed space. -/
+theorem nonempty_homeomorph_Icc_prod_closedBall {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] {a b c d : ℝ} (hab : a < b) (hcd : c < d)
+    (hF : Module.finrank ℝ F = 2) :
+    Nonempty ((Icc a b ×ˢ Icc c d) ≃ₜ closedBall (0 : F) 1) :=
+  haveI : FiniteDimensional ℝ F := .of_finrank_pos (by omega)
+  nonempty_homeomorph_closedBall_of_convex ((convex_Icc _ _).prod (convex_Icc _ _))
+    (isCompact_Icc.prod isCompact_Icc)
+    (by rw [interior_prod_eq, interior_Icc, interior_Icc]
+        exact (nonempty_Ioo.mpr hab).prod (nonempty_Ioo.mpr hcd))
+    (by simp [hF])
 
 end TauCeti

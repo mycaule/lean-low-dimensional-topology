@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import LowDimensionalTopology.Unproved.Quasiconformal.RealDirectionalHilbert
+public import LowDimensionalTopology.Statements.Quasiconformal.RealDirectionalHilbert
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 
 /-!

@@ -2279,7 +2279,7 @@ theorem nielsenCyclicBoundaryEquiv_sameCycle_iff (x y:B) :
     have aux : ∀n:ℕ,∀a b:B,(σ^n) a.val=b.val→Equiv.Perm.SameCycle ρ a b := by
       intro n
       induction n using Nat.strong_induction_on with
-      | h n ih =>
+      | ind n ih =>
         intro a b he
         by_cases hn:n=0
         · have hab:a=b:=Subtype.ext (by simpa only [hn,pow_zero,Equiv.Perm.one_apply] using he)

@@ -61,7 +61,7 @@ theorem equal_two_imaginary_probe_distances {z w : ℍ} {k : ℝ} (hk : 1 < k)
   simp only [div_mul_eq_div_div] at h₂'
   have h₂'' : (z.re ^ 2 + z.im ^ 2 + k ^ 2) / (2 * z.im) =
       (w.re ^ 2 + w.im ^ 2 + k ^ 2) / (2 * w.im) := by
-    apply (div_left_inj' (by positivity : k ≠ 0)).mp
+    apply (div_left_inj₀ (by positivity : k ≠ 0)).mp
     simpa only [div_mul_eq_div_div] using h₂'
   have hB := (div_eq_div_iff (by positivity : 2 * z.im ≠ 0)
     (by positivity : 2 * w.im ≠ 0)).mp h₂''

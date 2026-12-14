@@ -23,9 +23,10 @@ open Surfaces
 variable {X : Type} [TopologicalSpace X]
 
 /-- A nonzero original differential has an actual aligned horizontal foliation atlas. -/
-theorem exists_horizontalFoliationAtlasOf (R : ClosedRiemannSurface X)
+theorem exists_full_horizontalFoliationAtlasOf (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0) :
-    ∃ A : SingularFoliationAtlas R, IsHorizontalFoliationAtlasOf R q A := by
+    ∃ A : SingularFoliationAtlas R, IsHorizontalFoliationAtlasOf R q A ∧
+      A.charts = {e | IsQuadraticNaturalLeafChart R q e ∧ IsRealSmoothFoliationChart R e} := by
   let := R.toRiemannAtlas.toChartedSpace
   let C : Set (OpenPartialHomeomorph X ℂ) :=
     {e | IsQuadraticNaturalLeafChart R q e ∧ IsRealSmoothFoliationChart R e}
@@ -60,12 +61,19 @@ theorem exists_horizontalFoliationAtlasOf (R : ClosedRiemannSurface X)
             MatchesProngModel R C D.order 1 H p :=
           D.ordinaryNeighborhood_scaledProngModel hp
         exact ⟨D.order, hP.1, H, hP.2.1, hP.2.2⟩ }
-  refine ⟨A, rfl, ?_⟩
+  refine ⟨A, ⟨rfl, ?_⟩, rfl⟩
   intro p hp
   have hregular : p ∉ quadraticZeroSet R q := fun hzero => hzero hp
   obtain ⟨e, he, hpe⟩ := hcover p hregular
   refine ⟨e, he, e, he.1, e.source, e.open_source, hpe,
     fun x hx => ⟨hx, hx⟩, ?_⟩
   exact fun _ _ _ _ => Iff.rfl
+/-- A nonzero original differential has an actual aligned horizontal foliation atlas. -/
+theorem exists_horizontalFoliationAtlasOf (R : ClosedRiemannSurface X)
+    (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0) :
+    ∃ A : SingularFoliationAtlas R, IsHorizontalFoliationAtlasOf R q A := by
+  obtain ⟨A, hA, _⟩ := exists_full_horizontalFoliationAtlasOf R q hq
+  exact ⟨A, hA⟩
+
 
 end LowDimensionalTopology.Geometry.Teichmuller

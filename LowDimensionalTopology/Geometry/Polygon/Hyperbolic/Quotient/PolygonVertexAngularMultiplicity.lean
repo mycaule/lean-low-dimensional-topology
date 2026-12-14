@@ -198,7 +198,8 @@ theorem NativeGeodesicPolygonGeometry.angularMultiplicity_at_all_points
         r))).measure_zero _root_.LowDimensionalTopology.Geometry.Hyperbolic.polygonDirectionMeasure
   have hFrontier (i : I) : ∀ᵐu ∂_root_.LowDimensionalTopology.Geometry.Hyperbolic.polygonDirectionMeasure,
       _root_.LowDimensionalTopology.Geometry.Hyperbolic.discRadialPoint r u∉frontier (F i) := by
-    apply measure_eq_zero_iff_ae_notMem.mp
+    apply (measure_eq_zero_iff_ae_notMem
+      (s := _root_.LowDimensionalTopology.Geometry.Hyperbolic.discRadialPoint r ⁻¹' frontier (F i))).mp
     apply measure_mono_null _ (hNull i)
     intro u hu
     refine ⟨r,hu,?_⟩

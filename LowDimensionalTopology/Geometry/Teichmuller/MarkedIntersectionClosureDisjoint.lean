@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.MarkedLengthSpectrumLowerBound
-public import LowDimensionalTopology.Unproved.Surfaces.WeightedIntersectionClosureSmallValues
+public import LowDimensionalTopology.Statements.Surfaces.WeightedIntersectionClosureSmallValues
 
 /-!
 # Separation of marked lengths from the nonzero intersection closure

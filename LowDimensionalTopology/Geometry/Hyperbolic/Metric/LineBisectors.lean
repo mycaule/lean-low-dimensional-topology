@@ -25,7 +25,7 @@ theorem HalfPlaneLine.mem_bisector_iff_sinh (L M : HalfPlaneLine) (z : ℍ) :
 
 theorem common_factor_div_eq_iff (A B x y k : ℝ) (hk : k≠0) :
     A/(k*x)=B/(k*y) ↔ A/x=B/y := by
-  rw [mul_comm k x,mul_comm k y,← div_div,← div_div,div_left_inj' hk]
+  rw [mul_comm k x,mul_comm k y,← div_div,← div_div,div_left_inj₀ hk]
 
 theorem abs_sub_eq_abs_sub_iff_midpoint (a b x : ℝ) (hab : a≠b) :
     |x-a|=|x-b| ↔ x=(a+b)/2 := by
@@ -44,7 +44,7 @@ theorem vertical_bisectorSet (a b : ℝ) (hab : a≠b) :
       (HalfPlaneLine.vertical ((a+b)/2)).carrier := by
   ext z
   rw [HalfPlaneLine.mem_bisector_iff_sinh,verticalLine_pointDist_sinh,verticalLine_pointDist_sinh,
-    div_left_inj' z.im_ne_zero,abs_sub_eq_abs_sub_iff_midpoint a b z.re hab]
+    div_left_inj₀ z.im_ne_zero,abs_sub_eq_abs_sub_iff_midpoint a b z.re hab]
   rfl
 
 theorem abs_radius_ratio_eq_iff (Q s t : ℝ) (hQ : 0≤Q) (hs : 0<s) (ht : 0<t) (hst : s≠t) :

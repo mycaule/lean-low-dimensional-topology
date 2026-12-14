@@ -177,10 +177,12 @@ theorem sphereDeckMobiusRange_eq_bot {X : Type*} [TopologicalSpace X] (B : Riema
 /-- For a simply connected actual sphere cover, deck triviality makes the original
 surjective analytic covering a conformal bijection. -/
 theorem riemannSurface_sphereCover_conformallyEquivalent {X : Type*} [TopologicalSpace X]
-    [SimplyConnectedSpace _root_.LowDimensionalTopology.Geometry.Mobius.ExtendedComplex]
     (R : RiemannSurface X) (p : _root_.LowDimensionalTopology.Geometry.Mobius.ExtendedComplex → X) (hp : IsCoveringMap
       p)
-    (ha : RiemannAnalyticMap sphereRiemannAtlas R.toRiemannAtlas p) (hs : Function.Surjective p) :
+    (ha : RiemannAnalyticMap sphereRiemannAtlas R.toRiemannAtlas p) (hs : Function.Surjective p)
+    (hSphere :
+      SimplyConnectedSpace _root_.LowDimensionalTopology.Geometry.Mobius.ExtendedComplex :=
+      by infer_instance) :
     RiemannConformallyEquivalent R sphereRiemannSurface := by
   let : LocallyPathConnectedSpace _root_.LowDimensionalTopology.Geometry.Mobius.ExtendedComplex := sphereRiemannAtlas.locallyPathConnectedSpace
   have hinj : Function.Injective p := by

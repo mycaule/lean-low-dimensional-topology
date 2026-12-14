@@ -2,7 +2,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNNativeFrame
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNAnalyticRealCoordinates
-public import LowDimensionalTopology.Unproved.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
+public import LowDimensionalTopology.Statements.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
 public import LowDimensionalTopology.Geometry.Teichmuller.SmoothFormInterior
 public import Mathlib.Geometry.Manifold.VectorField.Pullback
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace

@@ -224,10 +224,10 @@ theorem canonicalBiparameterKernel_uniform_integrable
       ((aestronglyMeasurable_const.sub hfm).pow 2)).pow 2).mul
         (Complex.continuous_conj.comp_aestronglyMeasurable hraw.1)
   have hint : IntegrableOn g upperHalf :=
-    ⟨hgm, hasFiniteIntegral_iff_enorm.mpr (hbound.trans_lt ENNReal.ofReal_lt_top)⟩
+    ⟨hgm, hasFiniteIntegral_iff_eNorm.mpr (hbound.trans_lt ENNReal.ofReal_lt_top)⟩
   refine ⟨hint, ?_⟩
   change (∫ ζ : ℂ in upperHalf, ‖g ζ‖) ≤ A * (Real.pi / ρ ^ 2)
-  rw [← ofReal_integral_norm_eq_lintegral_enorm hint] at hbound
+  rw [← ofReal_integral_norm_eq_lintegral_eNorm hint] at hbound
   exact (ENNReal.ofReal_le_ofReal_iff hC).mp hbound
 
 end LowDimensionalTopology.Geometry.Teichmuller.HarmonicFirstVariation

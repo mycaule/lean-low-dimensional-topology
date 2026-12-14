@@ -3418,7 +3418,7 @@ theorem s24q_nb_cyclic_last {φ : Circle → Circle} (hφ : Function.Bijective �
   have hw₀ne2 : w₀ ≠ δ2 := fun h => by
     rw [h, hexp2] at hw₀e
     have : (φ (ζ 3) : ℂ) = φ (ζ 2) := by
-      exact (div_left_inj' (hφne 0)).1 hw₀e.symm
+      exact (div_left_inj₀ (hφne 0)).1 hw₀e.symm
     have h32 : ζ 3 = ζ 2 := hφ.1 (Circle.ext this)
     exact absurd (s24q_nb_zeta_inj ht ht4 hζ h32) (by decide)
   have hw₀ne1 : w₀ ≠ 2 * π := fun h => by

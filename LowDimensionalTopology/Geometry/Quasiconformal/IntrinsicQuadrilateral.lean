@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Quasiconformal.QuadrilateralModules
-public import LowDimensionalTopology.Unproved.Quasiconformal.JordanBoundaryOrderComparison
+public import LowDimensionalTopology.Statements.Quasiconformal.JordanBoundaryOrderComparison
 
 /-!
 # Intrinsic quadrilateral models and quasiconformality under boundary order

@@ -128,7 +128,7 @@ theorem cyclicMobius_halfPlane_circle_three_free_center (H : Subgroup
     (hu : ((u:ℂ):_root_.LowDimensionalTopology.Geometry.Mobius.ExtendedComplex)∈MulAction.orbit H
       ((z:ℂ):_root_.LowDimensionalTopology.Geometry.Mobius.ExtendedComplex))
     (hxd : dist w x=r) (hyd : dist w y=r) (hud : dist w u=r) : x=y ∨ x=u ∨ y=u := by
-  obtain ⟨f,hgen⟩:=(Subgroup.isCyclic_iff_exists_zpowers_eq_top H).mp hcyc
+  obtain ⟨f,hgen⟩:=(Subgroup.isCyclic_iff_exists_zpowers_eq H).mp hcyc
   have hfH : f∈H:=by rw [←hgen];exact Subgroup.mem_zpowers f
   obtain ⟨A,hAf⟩:=mobius_preserves_halfPlane_exists_SL f (hpres f hfH)
   obtain ⟨m,rfl⟩:=cyclicMobius_orbit_realSL_lift H f hgen A hAf z x hx

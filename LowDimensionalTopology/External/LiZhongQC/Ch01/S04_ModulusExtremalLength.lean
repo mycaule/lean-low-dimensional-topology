@@ -180,8 +180,9 @@ theorem thm4_1_modulus_eq_inv_extremalLength (Q : TopQuad) :
   obtain ⟨a, b, f, hf⟩ := thm1_1_exists_rectangle Q
   have ha : 0 < a := hf.1
   have hb : 0 < b := hf.2.1
-  rw [modulus_eq_of_equivRect Q ⟨f, hf⟩, ← thm3_1_conformal_invariance Q.isTopQuad.1.1 hf.2.2.1
-    (fun γ hγ => hγ.1) (isCurveImage_joiningCurves hf), extremalLength_rectJoiningCurves ha hb,
+  rw [modulus_eq_of_equivRect Q ⟨f, hf⟩, ← thm3_1_conformal_invariance
+    (Γ := Q.joiningCurves 0) Q.isTopQuad.1.1 hf.2.2.1 (fun γ hγ => hγ.1) (isCurveImage_joiningCurves hf),
+    extremalLength_rectJoiningCurves ha hb,
     ← ENNReal.ofReal_inv_of_pos (div_pos hb ha), inv_div]
 
 /-- (4.6): `M(Q) ≤ m_ρ(Q)` for every Borel density `ρ` such that every curve joining the first
@@ -285,11 +286,12 @@ theorem thm4_3_extremal_metric (Q : TopQuad) {a b : ℝ} {f : ℂ → ℂ}
     · rw [harea]
       exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top
   refine ⟨hmem, le_antisymm ?_ ?_⟩
-  · rw [← extremalLengthIn_eq hU Q.isTopQuad.1.2.1.nonempty (fun γ hγ => hγ.1)]
+  · rw [← extremalLengthIn_eq (Γ := Q.joiningCurves 0) hU Q.isTopQuad.1.2.1.nonempty
+      (fun γ hγ => hγ.1)]
     unfold extremalLengthIn
     exact le_iSup₂_of_le _ hmem le_rfl
   · -- `λ(Γ) = b / a`, and every curve of `Γ` has `|f'|`-length at least `b`
-    rw [← thm3_1_conformal_invariance hU hconf (fun γ hγ => hγ.1)
+    rw [← thm3_1_conformal_invariance (Γ := Q.joiningCurves 0) hU hconf (fun γ hγ => hγ.1)
       (isCurveImage_joiningCurves hf), extremalLength_rectJoiningCurves ha hb, harea]
     have hlen : ∀ γ ∈ Q.joiningCurves 0,
         ENNReal.ofReal b ^ 2 ≤ γ.rhoLength (Q.dom.indicator fun z => ‖deriv f z‖ₑ) ^ 2 := by
@@ -446,13 +448,14 @@ theorem thm4_3_extremal_metric_unique (Q : TopQuad) {a b : ℝ} {f : ℂ → ℂ
     himg.inv hconf.2.1 (fun γ hγ => hγ.1)
   obtain ⟨⟨hρm, hρ0, hρt⟩, hratio⟩ := hρ₀
   have hlam : extremalLength (Q.joiningCurves 0) = ENNReal.ofReal (b / a) := by
-    rw [← thm3_1_conformal_invariance hU hconf (fun γ hγ => hγ.1) himg,
-      extremalLength_rectJoiningCurves ha hb]
+    rw [← thm3_1_conformal_invariance (Γ := Q.joiningCurves 0) hU hconf
+      (fun γ hγ => hγ.1) himg, extremalLength_rectJoiningCurves ha hb]
   rw [hlam] at hratio
   -- push `ρ₀` forward to the rectangle
   have hσm := measurable_pullback_density hV hg.1.continuousOn hρm
   have hσA := rhoArea_pullback hV hg ρ₀
-  have hσL := iInf_rhoLength_sq_pullback hV hg (fun γ hγ => hγ.1) himg' ρ₀
+  have hσL := iInf_rhoLength_sq_pullback (Γ := rectJoiningCurves a b) hV hg
+    (fun γ hγ => hγ.1) himg' ρ₀
   obtain ⟨c, hc0, hct, hae⟩ := ae_eq_const_of_rect_extremal ha hb hσm
     (by rw [hσA]; exact hρ0.ne') (by rw [hσA]; exact hρt.ne) (by rw [← hσL, hσA]; exact hratio)
   refine ⟨c.toNNReal, ENNReal.toNNReal_pos hc0 hct, ?_⟩
@@ -482,10 +485,10 @@ theorem thm4_3_extremal_metric_unique (Q : TopQuad) {a b : ℝ} {f : ℂ → ℂ
       ρ₀ z * ‖deriv f z‖ₑ⁻¹ := by
     rw [indicator_of_mem hfz]
     show ρ₀ (Function.invFunOn f Q.dom (f z)) * ‖deriv (Function.invFunOn f Q.dom) (f z)‖ₑ = _
-    rw [hgfz, hgd.deriv, enorm_inv hder]
+    rw [hgfz, hgd.deriv, eNorm_inv hder]
   rw [hσw] at hσc
   show ρ₀ z = c * ‖deriv f z‖ₑ
-  rw [← hσc, mul_assoc, ENNReal.inv_mul_cancel (enorm_ne_zero.2 hder) enorm_ne_top, mul_one]
+  rw [← hσc, mul_assoc, ENNReal.inv_mul_cancel (eNorm_ne_zero.2 hder) eNorm_ne_top, mul_one]
 
 /-! ### Equality in Rengel's inequality -/
 
@@ -630,8 +633,8 @@ theorem rengel_right_eq_of_isRectangle {Q : TopQuad} (hQ : Q.IsRectangle) :
       simpa using ((hasDerivAt_id z).sub_const c).const_mul (exp (((-θ : ℝ) : ℂ) * I))
     rw [show ⇑(rigidHomeomorph θ c).symm = fun w : ℂ => exp (((-θ : ℝ) : ℂ) * I) * (w - c)
       from rfl, h.deriv, ← ofReal_norm, norm_exp_ofReal_mul_I, ENNReal.ofReal_one]
-  have hpb := iInf_rhoLength_sq_pullback hU hS.2.2.1 (fun γ hγ => hγ.1)
-    (isCurveImage_joiningCurves hS) 1
+  have hpb := iInf_rhoLength_sq_pullback (Γ := Q.joiningCurves 0) hU hS.2.2.1
+    (fun γ hγ => hγ.1) (isCurveImage_joiningCurves hS) 1
   have hind : (Q.dom.indicator fun z => (1 : ℂ → ℝ≥0∞) ((rigidHomeomorph θ c).symm z) *
       ‖deriv (rigidHomeomorph θ c).symm z‖ₑ) = Q.dom.indicator 1 := by
     funext z
@@ -752,14 +755,14 @@ theorem isRectangle_of_rengel_right_eq {Q : TopQuad} (hbdd : Bornology.IsBounded
   have hEq := Measure.eqOn_open_of_ae_eq hae hU
     (continuousOn_const.congr fun z hz => indicator_of_mem hz (1 : ℂ → ℝ≥0∞))
     ((ENNReal.continuous_const_mul ENNReal.coe_ne_top).comp_continuousOn
-      (continuous_enorm.comp_continuousOn hderivC))
+      (continuous_eNorm.comp_continuousOn hderivC))
   have hnorm : ∀ z ∈ Q.dom, ‖deriv f z‖ = (c : ℝ)⁻¹ := by
     intro z hz
     have h1 := hEq hz
-    simp only [indicator_of_mem hz, Pi.one_apply, enorm_eq_nnnorm] at h1
+    simp only [indicator_of_mem hz, Pi.one_apply, eNorm_eq_nnNorm] at h1
     have h2 : (1 : ℝ≥0) = c * ‖deriv f z‖₊ := by exact_mod_cast h1
     have h3 : ‖deriv f z‖₊ = c⁻¹ := eq_inv_of_mul_eq_one_right h2.symm
-    rw [← coe_nnnorm, h3, NNReal.coe_inv]
+    rw [← coe_nnNorm, h3, NNReal.coe_inv]
   -- `f'` is constant (maximum modulus principle), so `f` is affine
   obtain ⟨z₀, hz₀⟩ := hconn.nonempty
   have hmax : IsMaxOn (norm ∘ deriv f) Q.dom z₀ :=
@@ -959,7 +962,7 @@ theorem composition_i_tsum {D : ℕ → Set ℂ} (hD : ∀ n, IsOpen (D n))
   rw [eq3_3 Γ, inv_inv]
   refine le_iInf₂ fun ρ hρ => ?_
   calc ∑' n, (extremalLength (Γn n))⁻¹ ≤ ∑' n, ∫⁻ z in D n, ρ z ^ 2 :=
-        ENNReal.tsum_le_tsum fun n => key n ρ hρ
+        tsum_le_tsum fun n => key n ρ hρ
     _ = ∫⁻ z in ⋃ n, D n, ρ z ^ 2 :=
         (lintegral_iUnion (fun n => (hD n).measurableSet) hdisj _).symm
     _ ≤ rhoArea ρ univ := lintegral_mono_set (subset_univ _)
@@ -1229,7 +1232,7 @@ theorem subadditive_eq_of_rect {Q Q₁ Q₂ : TopQuad} (hQ : Q.IsRectangle)
       ← ENNReal.ofReal_add (by positivity) (by positivity), ← ENNReal.ofReal_mul ha.le] at h
     exact (ENNReal.ofReal_eq_ofReal_iff (by positivity) (by positivity)).1 h
   rw [hb₁b, hb₂b] at hreal ⊢
-  rw [← add_div, div_left_inj' hb.ne']
+  rw [← add_div, div_left_inj₀ hb.ne']
   exact mul_right_cancel₀ hb.ne' (by rw [add_mul]; exact hreal)
 
 /-- **Theorem 4.7**: for a rectangle `Q` and `Q₁`, `Q₂` as in Theorem 4.6,
@@ -2054,7 +2057,8 @@ theorem lintegral_annulus_mul_inv_norm {r₁ r₂ : ℝ} (h₁ : 0 < r₁) {ρ :
     · rw [Set.indicator_of_notMem hr]
       have h0 : ∀ θ : ℝ, (Ioo r₁ r₂ ×ˢ (univ : Set ℝ)).indicator
           (fun q => ρ (Complex.polarCoord.symm q)) (r, θ) = 0 :=
-        fun θ => Set.indicator_of_notMem (fun h => hr h.1) _
+        fun θ => Set.indicator_of_notMem
+          (show (r, θ) ∉ Ioo r₁ r₂ ×ˢ (univ : Set ℝ) from fun h => hr h.1) _
       simp only [h0, lintegral_zero]
   simp_rw [hinner]
   have hsub : Ioo r₁ r₂ ∩ Ioi 0 = Ioo r₁ r₂ :=
@@ -2350,13 +2354,14 @@ theorem locallyLipschitzOn_arg_lift {γ : ℝ → ℂ} {θ : ℝ → ℝ} {K : �
       hlog hdiv
   obtain ⟨Kg, V, hV, hgV⟩ := hg.exists_lipschitzOnWith
   have hpre : γ ⁻¹' V ∈ 𝓝[Icc 0 1] t := hK.continuousOn t ht hV
-  refine ⟨Kg * K, {s | s ∈ Icc (0 : ℝ) 1 ∧ γ s ∈ V ∧ θ s = θ t + arg (γ s / γ t)}, ?_, ?_⟩
+  let S : Set ℝ := {s | s ∈ Icc (0 : ℝ) 1 ∧ γ s ∈ V ∧ θ s = θ t + arg (γ s / γ t)}
+  refine ⟨Kg * K, S, ?_, ?_⟩
   · filter_upwards [self_mem_nhdsWithin, hpre, eventually_arg_lift_eq hθc hθ hne ht]
       with s h1 h2 h3
     exact ⟨h1, h2, h3⟩
   · intro x hx y hy
     rw [hx.2.2, hy.2.2, edist_add_left, ← log_im, ← log_im]
-    exact (hgV.comp (hK.mono fun s hs => hs.1) fun s hs => hs.2.1) hx hy
+    exact (hgV.comp (hK.mono (s := S) fun s hs => hs.1) fun s hs => hs.2.1) hx hy
 
 /-- **A closed curve avoiding `0` and meeting every ray from `0` has `∫ |γ'|/|γ| ≥ 2π`**:
 its continuous argument oscillates by at least `2π`. -/
@@ -2407,7 +2412,7 @@ theorem two_pi_le_lintegral_norm_deriv_div_norm {γ : LRCurve} {K : ℝ≥0}
     have hftc : ∫ u in x..y, deriv θ u = θ y - θ x :=
       (hKθ.mono hsub).absolutelyContinuousOnInterval.integral_deriv_eq_sub
     rw [← hftc, intervalIntegral.integral_of_le hxy]
-    refine (enorm_integral_le_lintegral_enorm _).trans ?_
+    refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
     calc ∫⁻ u in Ioc x y, ‖deriv θ u‖ₑ
         ≤ ∫⁻ u in Ioc x y, ENNReal.ofReal (‖deriv γ.toFun u‖ / ‖γ.toFun u‖) := by
           refine setLIntegral_mono_ae' measurableSet_Ioc ?_
@@ -2422,11 +2427,11 @@ theorem two_pi_le_lintegral_norm_deriv_div_norm {γ : LRCurve} {K : ℝ≥0}
       _ = ∫⁻ u in Ioo 0 1, ENNReal.ofReal (‖deriv γ.toFun u‖ / ‖γ.toFun u‖) :=
           setLIntegral_congr Ioo_ae_eq_Ioc.symm
   have hab : ENNReal.ofReal (θ b - θ a) ≤ ‖θ b - θ a‖ₑ := by
-    rw [Real.enorm_eq_ofReal_abs]; exact ENNReal.ofReal_le_ofReal (le_abs_self _)
+    rw [Real.eNorm_eq_ofReal_abs]; exact ENNReal.ofReal_le_ofReal (le_abs_self _)
   refine (ENNReal.ofReal_le_ofReal hosc).trans (hab.trans ?_)
   rcases le_total a b with h | h
   · exact step a ha b hb h
-  · rw [enorm_sub_rev]; exact step b hb a ha h
+  · rw [eNorm_sub_rev]; exact step b hb a ha h
 
 /-! ### The extremal length of the annulus -/
 
@@ -4395,8 +4400,9 @@ theorem gsep_z_isConformalOnto_translate (p : ℂ) (ε δ : ℝ) :
 theorem gsep_z_extremalLength_annulusAtSeparating_le (p : ℂ) {ε δ : ℝ} (h₁ : 0 < ε) (h₂ : ε < δ) :
     extremalLength (separatingCurves (annulusAt p ε δ))
       ≤ ENNReal.ofReal (2 * π / Real.log (δ / ε)) := by
-  rw [thm3_1_conformal_invariance (isOpen_annulus ε δ) (gsep_z_isConformalOnto_translate p ε δ)
-    (fun γ hγ => (image_mono Ioo_subset_Icc_self).trans hγ.2.1) (gsep_z_isCurveImage_translate p ε δ)]
+  rw [thm3_1_conformal_invariance (Γ := separatingCurves (annulus ε δ)) (isOpen_annulus ε δ)
+    (gsep_z_isConformalOnto_translate p ε δ) (fun γ hγ => (image_mono Ioo_subset_Icc_self).trans hγ.2.1)
+    (gsep_z_isCurveImage_translate p ε δ)]
   exact extremalLength_annulusSeparating_le h₁ h₂
 
 /-! ### The isolated singleton component -/

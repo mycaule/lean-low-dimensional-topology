@@ -25,7 +25,7 @@ theorem annularDiscPeripheralWord_maximal (i : Fin 3) :
     IsMaximalCyclicIn G (Subgroup.zpowers (g i).val) := by
   refine ⟨Subgroup.zpowers_le_of_mem (g i).property, inferInstance, ?_⟩
   intro L hLG hLC hKL
-  obtain ⟨a, ha⟩ := (L.isCyclic_iff_exists_zpowers_eq_top).mp hLC
+  obtain ⟨a, ha⟩ := (L.isCyclic_iff_exists_zpowers_eq).mp hLC
   have haL : a ∈ L := by rw [← ha]; exact Subgroup.mem_zpowers a
   let A : G := ⟨a, hLG haL⟩
   have hgL : (g i).val ∈ L := hKL (Subgroup.mem_zpowers (g i).val)

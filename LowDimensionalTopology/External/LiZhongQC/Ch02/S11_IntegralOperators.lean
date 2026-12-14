@@ -346,24 +346,24 @@ theorem lemma11_1 {p : ℝ} (hp : 2 < p) {R : ℝ} (hR : 0 < R) :
   -- Hölder's inequality
   have hkey : ‖cauchyT ω z‖ₑ ≤
       ENNReal.ofReal (1 / π) * (eLpNorm ω (ENNReal.ofReal p) * A) := by
-    rw [cauchyT, enorm_mul]
+    rw [cauchyT, eNorm_mul]
     refine mul_le_mul' (le_of_eq ?_) ?_
     · rw [← ofReal_norm (-(1 / π : ℂ))]
       congr 1
       rw [norm_neg, norm_div, norm_one, Complex.norm_real,
         Real.norm_of_nonneg Real.pi_pos.le]
-    · refine (enorm_integral_le_lintegral_enorm _).trans ?_
+    · refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
       refine (lintegral_mono hsub).trans ?_
       rw [lintegral_indicator hSm]
       have h := ENNReal.lintegral_mul_le_Lp_mul_Lq
         (volume.restrict (closedBall (0 : ℂ) R)) hpq
         (f := fun ζ => ‖ω ζ‖ₑ) (g := fun ζ : ℂ => ‖ζ - z‖ₑ⁻¹)
-        hω.aestronglyMeasurable.aemeasurable.enorm.restrict
-        ((measurable_id.sub_const z).enorm.inv.aemeasurable)
+        hω.aestronglyMeasurable.aemeasurable.eNorm.restrict
+        ((measurable_id.sub_const z).eNorm.inv.aemeasurable)
       simp only [Pi.mul_apply] at h
       refine h.trans ?_
       refine mul_le_mul' ?_ ?_
-      · rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hpne0 ENNReal.ofReal_ne_top
+      · rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hpne0 ENNReal.ofReal_ne_top
           hω.aestronglyMeasurable, ENNReal.toReal_ofReal hp0.le]
         exact ENNReal.rpow_le_rpow (lintegral_mono' Measure.restrict_le_self le_rfl)
           (div_nonneg zero_le_one hp0.le)
@@ -380,7 +380,7 @@ theorem lemma11_1 {p : ℝ} (hp : 2 < p) {R : ℝ} (hR : 0 < R) :
       (ENNReal.ofReal (1 / π) * (eLpNorm ω (ENNReal.ofReal p) * A)).toReal :=
     ENNReal.toReal_mono hfin hkey
   simp only [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity : (0 : ℝ) ≤ 1 / π),
-    toReal_enorm] at h1
+    toReal_eNorm] at h1
   refine h1.trans (le_of_eq ?_)
   ring
 
@@ -678,13 +678,13 @@ theorem lintegral_enorm_mul_inv_le {p q : ℝ} (hp : 2 < p) (hpq : p.HolderConju
   have hpne0 : ENNReal.ofReal p ≠ 0 := (ENNReal.ofReal_pos.2 hp0).ne'
   have h := ENNReal.lintegral_mul_le_Lp_mul_Lq volume hpq
     (f := fun ζ => ‖ω ζ‖ₑ) (g := fun ζ : ℂ => ‖ζ - z₁‖ₑ⁻¹ * ‖ζ - z₂‖ₑ⁻¹)
-    hω.aestronglyMeasurable.aemeasurable.enorm
-    ((((measurable_id.sub_const z₁).enorm.inv).mul
-      ((measurable_id.sub_const z₂).enorm.inv)).aemeasurable)
+    hω.aestronglyMeasurable.aemeasurable.eNorm
+    ((((measurable_id.sub_const z₁).eNorm.inv).mul
+      ((measurable_id.sub_const z₂).eNorm.inv)).aemeasurable)
   simp only [Pi.mul_apply] at h
   refine h.trans ?_
   refine mul_le_mul' ?_ ?_
-  · rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hpne0 ENNReal.ofReal_ne_top
+  · rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hpne0 ENNReal.ofReal_ne_top
       hω.aestronglyMeasurable, ENNReal.toReal_ofReal hp0.le]
   · have hg : ∀ ζ : ℂ, (‖ζ - z₁‖ₑ⁻¹ * ‖ζ - z₂‖ₑ⁻¹) ^ q
         = ‖ζ - z₁‖ₑ ^ (-q) * ‖ζ - z₂‖ₑ ^ (-q) := by
@@ -747,7 +747,7 @@ theorem integrable_cauchy_kernel_sub {p q : ℝ} (hp : 2 < p) (hpq : p.HolderCon
       hω.aestronglyMeasurable.aemeasurable.div (measurable_id.sub_const z₂).aemeasurable
     exact (h1.sub h2).aestronglyMeasurable
   refine ⟨hmeas, ?_⟩
-  rw [hasFiniteIntegral_iff_enorm]
+  rw [hasFiniteIntegral_iff_eNorm]
   have hae : ∀ᵐ ζ : ℂ, ‖ω ζ / (ζ - z₁) - ω ζ / (ζ - z₂)‖ₑ
       = ENNReal.ofReal ‖z₁ - z₂‖ * (‖ω ζ‖ₑ * (‖ζ - z₁‖ₑ⁻¹ * ‖ζ - z₂‖ₑ⁻¹)) := by
     filter_upwards [ae_ne z₁, ae_ne z₂] with ζ h1 h2
@@ -782,7 +782,7 @@ theorem enorm_integral_cauchy_sub_le {p q : ℝ} (hp : 2 < p) (hpq : p.HolderCon
       ≤ ENNReal.ofReal ‖z₁ - z₂‖ * (eLpNorm ω (ENNReal.ofReal p) *
         (ENNReal.ofReal ((2 * (2 * π / (2 - q) * 2 ^ (2 * q - 2))
           + 2 * π / (2 * q - 2) * 4 ^ (3 * q - 2)) * ‖z₁ - z₂‖ ^ (2 - 2 * q))) ^ (1 / q)) := by
-  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
   have hae : ∀ᵐ ζ : ℂ, ‖ω ζ / (ζ - z₁) - ω ζ / (ζ - z₂)‖ₑ
       = ENNReal.ofReal ‖z₁ - z₂‖ * (‖ω ζ‖ₑ * (‖ζ - z₁‖ₑ⁻¹ * ‖ζ - z₂‖ₑ⁻¹)) := by
     filter_upwards [ae_ne z₁, ae_ne z₂] with ζ h1 h2
@@ -874,7 +874,7 @@ theorem lemma11_2 {p : ℝ} (hp : 2 < p) :
         ≤ ENNReal.ofReal (1 / π) * (ENNReal.ofReal ‖z₁ - z₂‖ *
           (eLpNorm ω (ENNReal.ofReal p) *
             (ENNReal.ofReal (C * ‖z₁ - z₂‖ ^ (2 - 2 * q))) ^ (1 / q))) := by
-      rw [hrw, enorm_mul, hcoef, hC]
+      rw [hrw, eNorm_mul, hcoef, hC]
       exact mul_le_mul' le_rfl (enorm_integral_cauchy_sub_le hp hpq hq1 hq2 hω hne)
     have hfin : ENNReal.ofReal (1 / π) * (ENNReal.ofReal ‖z₁ - z₂‖ *
         (eLpNorm ω (ENNReal.ofReal p) *
@@ -885,7 +885,7 @@ theorem lemma11_2 {p : ℝ} (hp : 2 < p) :
             (ENNReal.rpow_ne_top_of_nonneg (div_nonneg zero_le_one hq0.le)
               ENNReal.ofReal_ne_top)))
     have h1 := ENNReal.toReal_mono hfin hkey
-    rw [toReal_enorm] at h1
+    rw [toReal_eNorm] at h1
     simp only [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity : (0:ℝ) ≤ 1 / π),
       ENNReal.toReal_ofReal (norm_nonneg _),
       ← ENNReal.toReal_rpow,
@@ -1039,7 +1039,7 @@ theorem enorm_one_div_sub_ae (z : ℂ) (s : Set ℂ) :
     exact measure_singleton z
   filter_upwards [ae_restrict_of_ae h0] with ζ hζ
   have hne : ζ - z ≠ 0 := sub_ne_zero.2 hζ
-  rw [one_div, enorm_inv hne, ENNReal.rpow_neg, ENNReal.rpow_one]
+  rw [one_div, eNorm_inv hne, ENNReal.rpow_neg, ENNReal.rpow_one]
 
 /-- **The Cauchy kernel is integrable on a disc**, including when the pole lies inside:
 `1/|ζ - z|` has an integrable singularity in dimension two. -/
@@ -1393,13 +1393,13 @@ theorem lintegral_ball_enorm_mul_inv_le {p q : ℝ} (hpq : p.HolderConjugate q) 
         (∫⁻ z in ball c R, ‖z - z₀‖ₑ ^ (-q)) ^ (1 / q) := by
   have hp0 : 0 < p := hpq.pos
   have hq0 : 0 < q := hpq.symm.pos
-  have h := ENNReal.lintegral_mul_le_Lp_mul_Lq (volume.restrict (ball c R)) hpq hF.enorm
-    ((measurable_id.sub_const z₀).enorm.inv.aemeasurable)
+  have h := ENNReal.lintegral_mul_le_Lp_mul_Lq (volume.restrict (ball c R)) hpq hF.eNorm
+    ((measurable_id.sub_const z₀).eNorm.inv.aemeasurable)
   calc ∫⁻ z in ball c R, ‖F z‖ₑ * ‖z - z₀‖ₑ⁻¹
       ≤ (∫⁻ z in ball c R, ‖F z‖ₑ ^ p) ^ (1 / p) *
           (∫⁻ z in ball c R, (‖z - z₀‖ₑ⁻¹) ^ q) ^ (1 / q) := h
     _ = _ := by
-        rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by simpa using hp0) ENNReal.ofReal_ne_top
+        rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa using hp0) ENNReal.ofReal_ne_top
           hF.aestronglyMeasurable, ENNReal.toReal_ofReal hp0.le]
         congr 2
         refine lintegral_congr fun z => ?_
@@ -1514,12 +1514,12 @@ theorem eq11_11_pompeiu_gen {f g h : ℂ → ℂ} {D₁ : Set ℂ} {c : ℂ} {R 
   have hint_gen : IntegrableOn (fun z => genDzbar g h z / (z - z₀)) (ball c R) := by
     refine ⟨(hgenK.aestronglyMeasurable.aemeasurable.div (measurable_id.sub_const z₀).aemeasurable).aestronglyMeasurable,
       ?_⟩
-    rw [hasFiniteIntegral_iff_enorm]
+    rw [hasFiniteIntegral_iff_eNorm]
     calc ∫⁻ z in ball c R, ‖genDzbar g h z / (z - z₀)‖ₑ
         = ∫⁻ z in ball c R, ‖genDzbar g h z‖ₑ * ‖z - z₀‖ₑ⁻¹ := by
           refine lintegral_congr_ae ?_
           filter_upwards [ae_restrict_of_ae (ae_ne z₀)] with z hz
-          rw [div_eq_mul_inv, enorm_mul, enorm_inv (sub_ne_zero.2 hz)]
+          rw [div_eq_mul_inv, eNorm_mul, eNorm_inv (sub_ne_zero.2 hz)]
       _ ≤ _ := lintegral_ball_enorm_mul_inv_le hpq hgenK.aestronglyMeasurable.aemeasurable
       _ < ⊤ := ENNReal.mul_lt_top hgenK.eLpNorm_lt_top hKq_top.lt_top
   have hlim3 : Tendsto (fun n => ∫ z in ball c R, dzbar (fn n) z / (z - z₀)) atTop
@@ -1539,7 +1539,7 @@ theorem eq11_11_pompeiu_gen {f g h : ℂ → ℂ} {D₁ : Set ℂ} {c : ℂ} {R 
             (ENNReal.ofReal p) (volume.restrict (closedBall c R))) * Kq := by
       intro n
       have hA := hdiff n
-      rw [edist_eq_enorm_sub, ← integral_sub
+      rw [eDist_eq_eNorm_sub, ← integral_sub
         (integrableOn_dzbar_div_sub hR ((hfn n).mono hsub)) hint_gen]
       have hpt : ∀ z, dzbar (fn n) z / (z - z₀) - genDzbar g h z / (z - z₀) =
           ((1 / 2 : ℂ) * ((fderiv ℝ (fn n) z 1 - g z) + I * (fderiv ℝ (fn n) z I - h z))) *
@@ -1548,13 +1548,13 @@ theorem eq11_11_pompeiu_gen {f g h : ℂ → ℂ} {D₁ : Set ℂ} {c : ℂ} {R 
         simp only [dzbar, genDzbar]
         ring
       simp only [hpt]
-      refine (enorm_integral_le_lintegral_enorm _).trans ?_
+      refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
       have hm : AEMeasurable (fun z => (1 / 2 : ℂ) * ((fderiv ℝ (fn n) z 1 - g z) +
           I * (fderiv ℝ (fn n) z I - h z))) (volume.restrict (ball c R)) :=
         ((hA.1.add (hA.2.const_mul I)).const_mul _).aemeasurable
       refine (lintegral_mono_ae ?_).trans ((lintegral_ball_enorm_mul_inv_le (z₀ := z₀) hpq hm).trans ?_)
       · filter_upwards [ae_restrict_of_ae (ae_ne z₀)] with z hz
-        rw [enorm_mul, enorm_inv (sub_ne_zero.2 hz)]
+        rw [eNorm_mul, eNorm_inv (sub_ne_zero.2 hz)]
       gcongr
       calc eLpNorm (fun z => (1 / 2 : ℂ) * ((fderiv ℝ (fn n) z 1 - g z) +
             I * (fderiv ℝ (fn n) z I - h z))) (ENNReal.ofReal p) (volume.restrict (ball c R))
@@ -1694,7 +1694,7 @@ theorem integrableOn_ball_of_norm_le_div {G : ℂ → ℂ} {z : ℂ} {L R : ℝ}
     (hG : AEStronglyMeasurable G volume) (hb : ∀ ζ, ζ ≠ z → ‖G ζ‖ ≤ L / ‖ζ - z‖) :
     IntegrableOn G (ball z R) := by
   refine ⟨hG.restrict, ?_⟩
-  rw [hasFiniteIntegral_iff_enorm]
+  rw [hasFiniteIntegral_iff_eNorm]
   refine lt_of_le_of_lt (lintegral_enorm_le_of_norm_le_div hL _ hb) ?_
   rw [lintegral_ball_sub_enorm_rpow_neg (by norm_num) hR z]
   exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top
@@ -1822,8 +1822,8 @@ theorem eq11_15 {ω : ℂ → ℂ} (hω : ContDiff ℝ ((⊤ : ℕ∞) : WithTop
       filter_upwards [Ioo_mem_nhdsGT hM] with r hr
       have hsubA : annulusAt z r M ⊆ ball z M := fun ζ hζ => by
         rw [mem_ball, dist_eq_norm]; exact hζ.2
-      rw [edist_comm, edist_eq_enorm_sub, ← MeasureTheory.setIntegral_sdiff measurableSet_annulusAt (hGint M hM) hsubA]
-      refine (enorm_integral_le_lintegral_enorm _).trans ?_
+      rw [edist_comm, eDist_eq_eNorm_sub, ← MeasureTheory.setIntegral_sdiff measurableSet_annulusAt (hGint M hM) hsubA]
+      refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
       refine (lintegral_mono_set (t := ball z (2 * r)) fun ζ hζ => ?_).trans
         ((lintegral_enorm_le_of_norm_le_div hLnn _ hGb).trans (le_of_eq ?_))
       · have h1 : ‖ζ - z‖ < M := by
@@ -2164,9 +2164,9 @@ theorem tendsto_truncated_cauchyT_dz {ω : ℂ → ℂ} (hω : ContDiff ℝ 1 ω
     have hbound : ∀ᶠ r in 𝓝[>] (0 : ℝ), edist (∫ ζ in ball z R \ ball z r, dz ω ζ / (ζ - z))
         (∫ ζ in ball z R, dz ω ζ / (ζ - z)) ≤ ENNReal.ofReal (Cf * (2 * π * r)) := by
       filter_upwards [Ioo_mem_nhdsGT hR] with r hr
-      rw [MeasureTheory.setIntegral_sdiff measurableSet_ball hAint (ball_subset_ball hr.2.le), edist_eq_enorm_sub,
-        sub_sub_cancel_left, enorm_neg]
-      refine (enorm_integral_le_lintegral_enorm _).trans
+      rw [MeasureTheory.setIntegral_sdiff measurableSet_ball hAint (ball_subset_ball hr.2.le), eDist_eq_eNorm_sub,
+        sub_sub_cancel_left, eNorm_neg]
+      refine (eNorm_integral_le_lintegral_eNorm _).trans
         ((lintegral_enorm_le_of_norm_le_div hCf0 _ hKb).trans (le_of_eq ?_))
       rw [lintegral_ball_sub_enorm_rpow_neg (by norm_num) hr.1 z,
         ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul hCf0,
@@ -2388,12 +2388,12 @@ theorem integrable_cauchyT_kernel {p : ℝ} (hp : 2 < p) {R : ℝ} (hR : 0 < R) 
     have h := ENNReal.lintegral_mul_le_Lp_mul_Lq
       (volume.restrict (closedBall (0 : ℂ) R)) hpq
       (f := fun ζ => ‖ω ζ‖ₑ) (g := fun ζ : ℂ => ‖ζ - z‖ₑ⁻¹)
-      hω.aestronglyMeasurable.aemeasurable.enorm.restrict
-      ((measurable_id.sub_const z).enorm.inv.aemeasurable)
+      hω.aestronglyMeasurable.aemeasurable.eNorm.restrict
+      ((measurable_id.sub_const z).eNorm.inv.aemeasurable)
     simp only [Pi.mul_apply] at h
     refine h.trans ?_
     refine mul_le_mul' ?_ ?_
-    · rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.2 hp0).ne'
+    · rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (ENNReal.ofReal_pos.2 hp0).ne'
         ENNReal.ofReal_ne_top hω.aestronglyMeasurable, ENNReal.toReal_ofReal hp0.le]
       exact ENNReal.rpow_le_rpow (lintegral_mono' Measure.restrict_le_self le_rfl)
         (div_nonneg zero_le_one hp0.le)
@@ -2517,11 +2517,11 @@ theorem integrableOn_truncated_kernel {p : ℝ} (hp : 1 < p) {ω : ℂ → ℂ}
     refine (lintegral_mono_ae (Eventually.of_forall hsub)).trans ?_
     have h := ENNReal.lintegral_mul_le_Lp_mul_Lq (volume.restrict {ζ : ℂ | r < ‖ζ - z‖}) hpq
       (f := fun ζ => ‖ω ζ‖ₑ) (g := fun ζ : ℂ => ‖ζ - z‖ₑ⁻¹ ^ 2)
-      hω.aestronglyMeasurable.aemeasurable.enorm.restrict
-      ((measurable_id.sub_const z).enorm.inv.pow_const 2).aemeasurable
+      hω.aestronglyMeasurable.aemeasurable.eNorm.restrict
+      ((measurable_id.sub_const z).eNorm.inv.pow_const 2).aemeasurable
     simp only [Pi.mul_apply] at h
     refine h.trans (mul_le_mul' ?_ ?_)
-    · rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.2 hp0).ne'
+    · rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (ENNReal.ofReal_pos.2 hp0).ne'
         ENNReal.ofReal_ne_top hω.aestronglyMeasurable, ENNReal.toReal_ofReal hp0.le]
       exact ENNReal.rpow_le_rpow (lintegral_mono' Measure.restrict_le_self le_rfl)
         (div_nonneg zero_le_one hp0.le)
@@ -3006,7 +3006,7 @@ theorem eLpNorm_two_eq_of_integral_normSq_eq {f g : ℂ → ℂ}
       AEStronglyMeasurable h volume →
       eLpNorm h 2 volume = (ENNReal.ofReal (∫ z, ‖h z‖ ^ 2)) ^ (1 / (2 : ℝ)) := by
     intro h hh hhm
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hptop hhm, htoReal]
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hptop hhm, htoReal]
     congr 1
     rw [ofReal_integral_eq_lintegral_ofReal hh (ae_of_all _ fun z => sq_nonneg _)]
     refine lintegral_congr fun z => ?_
@@ -3221,7 +3221,7 @@ theorem eLpNorm_indicator_compl_closedBall_tendsto_zero {ω : ℂ → ℂ} {p : 
   have htop : ENNReal.toReal (ENNReal.ofReal p) = p := ENNReal.toReal_ofReal hp0.le
   have hlint : ∫⁻ z, ‖ω z‖ₑ ^ p ∂volume ≠ ⊤ := by
     have h2 := hω.eLpNorm_lt_top
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0ne hp'e hω.aestronglyMeasurable, htop] at h2
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0ne hp'e hω.aestronglyMeasurable, htop] at h2
     intro hc
     rw [hc, ENNReal.top_rpow_of_pos (by positivity : (0:ℝ) < 1/p)] at h2
     exact absurd h2 (lt_irrefl ⊤)
@@ -3229,7 +3229,7 @@ theorem eLpNorm_indicator_compl_closedBall_tendsto_zero {ω : ℂ → ℂ} {p : 
     have hconv := tendsto_lintegral_of_dominated_convergence' (μ := volume)
       (F := fun (n : ℕ) (z : ℂ) => (closedBall (0:ℂ) (n:ℝ))ᶜ.indicator (fun w => ‖ω w‖ₑ ^ p) z)
       (f := fun _ => (0 : ℝ≥0∞)) (fun z => ‖ω z‖ₑ ^ p)
-      (fun n => (hω.aestronglyMeasurable.enorm.pow_const p).indicator
+      (fun n => (hω.aestronglyMeasurable.eNorm.pow_const p).indicator
         measurableSet_closedBall.compl)
       (fun n => Eventually.of_forall fun z => by
         dsimp only
@@ -3254,7 +3254,7 @@ theorem eLpNorm_indicator_compl_closedBall_tendsto_zero {ω : ℂ → ℂ} {p : 
   have heq : eLpNorm ((closedBall (0:ℂ) (n:ℝ))ᶜ.indicator ω) (ENNReal.ofReal p) =
       (∫⁻ z in (closedBall (0:ℂ) (n:ℝ))ᶜ, ‖ω z‖ₑ ^ p) ^ (1 / p) := by
     rw [eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_closedBall.compl.nullMeasurableSet,
-      eLpNorm_eq_lintegral_rpow_enorm_toReal hp0ne hp'e hω.aestronglyMeasurable.restrict, htop]
+      eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0ne hp'e hω.aestronglyMeasurable.restrict, htop]
   rw [heq]
   calc (∫⁻ z in (closedBall (0:ℂ) (n:ℝ))ᶜ, ‖ω z‖ₑ ^ p) ^ (1 / p) ≤ (ε ^ p) ^ (1 / p) :=
         ENNReal.rpow_le_rpow hn (by positivity)
@@ -4239,9 +4239,8 @@ theorem offsupp_hilbertHSmooth_eq_integral {ψ : ℂ → ℂ}
     have heq := MeasureTheory.setIntegral_eq_of_subset_of_forall_sdiff_eq_zero (f := fun ζ => ψ ζ / (ζ - z) ^ 2)
       (μ := volume) MeasurableSet.univ (subset_univ {ζ : ℂ | r < ‖ζ - z‖})
       (fun ζ hζ => by
-        have h1 : ‖ζ - z‖ ≤ r := by
-          rw [Set.mem_sdiff, mem_ofPred_eq, not_lt] at hζ
-          exact hζ.2
+        have h1 : ‖ζ - z‖ ≤ r :=
+          le_of_not_gt (show ¬ r < ‖ζ - z‖ from ((Set.mem_sdiff ζ).mp hζ).2)
         have hζnot : ζ ∉ tsupport ψ := fun hmem => by linarith [hbd ζ hmem, hr.2]
         rw [image_eq_zero_of_notMem_tsupport hζnot]; simp)
     rw [setIntegral_univ] at heq
@@ -4576,7 +4575,7 @@ theorem hilbertH_eq_integral_ae_off_support {φ : ℂ → ℂ} (hφm : Measurabl
         have hL1nn : 0 ≤ ∫ ζ in D, ‖hilbertHApprox φ n ζ - φ ζ‖ :=
           setIntegral_nonneg hDmeas (fun x _ => norm_nonneg _)
         show ∫ ζ in D, ‖hilbertHApprox φ n ζ - φ ζ‖ = _
-        rw [eLpNorm_one_eq_lintegral_enorm (f := hilbertHApprox φ n - φ)
+        rw [eLpNorm_one_eq_lintegral_eNorm (f := hilbertHApprox φ n - φ)
           (hIntOnD n).aestronglyMeasurable, ← hconv, ENNReal.toReal_ofReal hL1nn]
       calc ‖(∫ ζ in D, -(1/π:ℂ) * (hilbertHApprox φ n ζ - φ ζ) / (ζ - z)^2)‖
           ≤ ∫ ζ in D, ‖-(1/π:ℂ) * (hilbertHApprox φ n ζ - φ ζ) / (ζ - z)^2‖ := h1
@@ -4738,7 +4737,7 @@ theorem cz_hilbertH_good_chebyshev {g f : ℂ → ℂ} {lam : ℝ} (hgint : Inte
     exact (memLp_two_iff_integrable_sq_norm hgint.1).mpr hsq
   -- Step 2: eLpNorm g 2 ^ 2 = ∫⁻ ‖g‖ₑ ^ 2
   have heLp2 : eLpNorm g 2 volume ^ (2 : ℝ) = ∫⁻ z, ‖g z‖ₑ ^ (2 : ℝ) ∂volume := by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (two_ne_zero) (by norm_num : (2:ℝ≥0∞) ≠ ⊤) hgint.aestronglyMeasurable,
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (two_ne_zero) (by norm_num : (2:ℝ≥0∞) ≠ ⊤) hgint.aestronglyMeasurable,
       ← ENNReal.rpow_mul]
     norm_num
   -- Step 3: ∫⁻ ‖g‖ₑ^2 ≤ ofReal (4λ) * ∫⁻ ‖g‖ₑ
@@ -4757,7 +4756,7 @@ theorem cz_hilbertH_good_chebyshev {g f : ℂ → ℂ} {lam : ℝ} (hgint : Inte
           lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
   -- Step 4: ∫⁻ ‖g‖ₑ = ofReal (∫ ‖g‖)
   have hbridge : (∫⁻ z, ‖g z‖ₑ ∂volume) = ENNReal.ofReal (∫ z, ‖g z‖ ∂volume) :=
-    (ofReal_integral_norm_eq_lintegral_enorm hgint).symm
+    (ofReal_integral_norm_eq_lintegral_eNorm hgint).symm
   -- Step 5: assemble eLpNorm g 2 ^ 2 ≤ ofReal (12 λ ∫‖f‖)
   have hgnn : (0:ℝ) ≤ ∫ z, ‖g z‖ := integral_nonneg (fun z => norm_nonneg _)
   have hfinal_g : eLpNorm g 2 volume ^ (2:ℝ) ≤ ENNReal.ofReal (12 * lam * ∫ z, ‖f z‖) := by
@@ -4955,7 +4954,7 @@ theorem cz_partialSum_tendsto_L2 {ι : Type} [Countable ι] {Q : ι → Set ℂ}
   -- DCT for the squared L² distance.
   have hdct : Tendsto (fun n => ∫⁻ z, ‖s n z - b z‖ₑ ^ (2:ℝ) ∂volume) atTop (𝓝 0) := by
     have hbeLp2 : eLpNorm b 2 volume ^ (2:ℝ) = ∫⁻ z, ‖b z‖ₑ ^ (2:ℝ) ∂volume := by
-      rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (two_ne_zero) (by norm_num : (2:ℝ≥0∞) ≠ ⊤) hbL2.aestronglyMeasurable,
+      rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (two_ne_zero) (by norm_num : (2:ℝ≥0∞) ≠ ⊤) hbL2.aestronglyMeasurable,
         ← ENNReal.rpow_mul]
       norm_num
     have hbound_int : (∫⁻ z, ‖b z‖ₑ ^ (2:ℝ) ∂volume) ≠ ⊤ := by
@@ -4964,7 +4963,7 @@ theorem cz_partialSum_tendsto_L2 {ι : Type} [Countable ι] {Q : ι → Set ℂ}
     have h0 : (∫⁻ _z : ℂ, (0:ℝ≥0∞) ∂volume) = 0 := lintegral_zero
     rw [← h0]
     apply tendsto_lintegral_of_dominated_convergence' (fun z => ‖b z‖ₑ ^ (2:ℝ))
-      (fun n => ((hsmeas n).sub hbL2.aestronglyMeasurable).aemeasurable.enorm.pow_const _)
+      (fun n => ((hsmeas n).sub hbL2.aestronglyMeasurable).aemeasurable.eNorm.pow_const _)
       (fun n => (Filter.Eventually.of_forall (fun z => by
         have := hdom z n
         calc ‖s n z - b z‖ₑ ^ (2:ℝ) = ‖s n z - b z‖ₑ ^ (2:ℕ) := by
@@ -4980,14 +4979,14 @@ theorem cz_partialSum_tendsto_L2 {ι : Type} [Countable ι] {Q : ι → Set ℂ}
           have h := (htendsto z).sub (tendsto_const_nhds (x := b z))
           rwa [sub_self] at h
         have h1 : Tendsto (fun n => ‖s n z - b z‖ₑ) atTop (𝓝 0) := by
-          have := hz0.enorm; simpa using this
+          have := hz0.eNorm; simpa using this
         have h2 := h1.ennrpow_const 2
         simpa [ENNReal.zero_rpow_of_pos] using h2))
   -- Convert the squared lintegral bound into the eLpNorm bound.
   have heLp2n : ∀ n, eLpNorm (fun z => s n z - b z) 2 volume ^ (2:ℝ) =
       ∫⁻ z, ‖s n z - b z‖ₑ ^ (2:ℝ) ∂volume := by
     intro n
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (two_ne_zero) (by norm_num : (2:ℝ≥0∞) ≠ ⊤)
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (two_ne_zero) (by norm_num : (2:ℝ≥0∞) ≠ ⊤)
       (show AEStronglyMeasurable (fun z => s n z - b z) volume from (hsmeas n).sub hbL2.aestronglyMeasurable),
       ← ENNReal.rpow_mul]
     norm_num
@@ -5086,7 +5085,7 @@ theorem cz_enorm_hilbertH_le_tsum {ι : Type} [Countable ι] {Q : ι → Set ℂ
     filter_upwards [hfa] with z hz
     rwa [Finset.sum_fn] at hz
   filter_upwards [hnsae, hadd_all] with z hz1 hz2
-  have hz3 : Tendsto (fun k => ‖hilbertH (s (ns k)) z‖ₑ) atTop (𝓝 ‖hilbertH b z‖ₑ) := hz1.enorm
+  have hz3 : Tendsto (fun k => ‖hilbertH (s (ns k)) z‖ₑ) atTop (𝓝 ‖hilbertH b z‖ₑ) := hz1.eNorm
   have hz4 : ∀ k, ‖hilbertH (s (ns k)) z‖ₑ ≤ ∑' i, ‖hilbertH ((Q i).indicator b) z‖ₑ := by
     intro k
     rw [hz2 k]
@@ -5102,7 +5101,7 @@ theorem cz_enorm_hilbertH_le_tsum {ι : Type} [Countable ι] {Q : ι → Set ℂ
                 ENNReal.ofReal_sum_of_nonneg (fun i _ => norm_nonneg _)
             _ = ∑ i ∈ Fn (ns k), ‖hilbertH ((Q i).indicator b) z‖ₑ := by
                 simp_rw [ofReal_norm]
-      _ ≤ ∑' i, ‖hilbertH ((Q i).indicator b) z‖ₑ := ENNReal.sum_le_tsum _
+      _ ≤ ∑' i, ‖hilbertH ((Q i).indicator b) z‖ₑ := sum_le_tsum _
   exact le_of_tendsto hz3 (Filter.Eventually.of_forall hz4)
 
 
@@ -5282,7 +5281,7 @@ theorem cz_enlarged_union_measure {ι : Type} [Countable ι] {Q : ι → Set ℂ
       ENNReal.ofReal ((8 * π / lam) * ∫ z, ‖f z‖) := by
   calc volume (⋃ i, closedBall (c i) (2 * r i)) ≤ ∑' i, volume (closedBall (c i) (2 * r i)) :=
         measure_iUnion_le _
-    _ ≤ ∑' i, ENNReal.ofReal (2 * π) * volume (Q i) := ENNReal.tsum_le_tsum (fun i => (hQball i).2.2)
+    _ ≤ ∑' i, ENNReal.ofReal (2 * π) * volume (Q i) := tsum_le_tsum (fun i => (hQball i).2.2)
     _ = ENNReal.ofReal (2 * π) * ∑' i, volume (Q i) := ENNReal.tsum_mul_left
     _ ≤ ENNReal.ofReal (2 * π) * ENNReal.ofReal ((4 / lam) * ∫ z, ‖f z‖) :=
         mul_le_mul_right hQmeasSum _
@@ -5298,7 +5297,7 @@ theorem cz_tail_bound_lintegral {Q : Set ℂ} {c : ℂ} {r : ℝ} (hr : 0 < r)
     (∫⁻ z in (closedBall c (2 * r))ᶜ, ‖hilbertH b z‖ₑ) ≤ 10 * ∫⁻ ζ, ‖b ζ‖ₑ := by
   have h1 := cz_tail_bound_final hr hQsub hQmeas hb_supp hmean hb_int hb_L2
   rwa [ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 10),
-    ofReal_integral_norm_eq_lintegral_enorm hb_int,
+    ofReal_integral_norm_eq_lintegral_eNorm hb_int,
     show ENNReal.ofReal (10:ℝ) = (10:ℝ≥0∞) by norm_num] at h1
 
 /-- Disjoint-support tsum identity for the lintegral of the enorm. -/
@@ -5330,7 +5329,7 @@ theorem cz_tsum_lintegral_indicator {ι : Type} [Countable ι] {Q : ι → Set �
   calc (∑' i, ∫⁻ ζ, ‖(Q i).indicator b ζ‖ₑ) = ∫⁻ ζ, ∑' i, ‖(Q i).indicator b ζ‖ₑ := by
         rw [lintegral_tsum]
         intro i
-        exact (hbmeas.indicator (hQmeas i)).aemeasurable.enorm
+        exact (hbmeas.indicator (hQmeas i)).aemeasurable.eNorm
     _ = ∫⁻ ζ, ‖b ζ‖ₑ := by simp_rw [hptwise]
 
 
@@ -5361,7 +5360,7 @@ theorem cz_badpart_weakL1 {ι : Type} [Countable ι] {Q : ι → Set ℂ} {c : �
       volume (Eᶜ ∩ {z | ENNReal.ofReal (lam / 2) ≤ ‖hilbertH b z‖ₑ}) ≤
       ∫⁻ z in Eᶜ, ‖hilbertH b z‖ₑ := by
     rw [Set.inter_comm, ← Measure.restrict_apply' hEmeas.compl]
-    exact mul_meas_ge_le_lintegral₀ hHmeas.aemeasurable.enorm.restrict _
+    exact mul_meas_ge_le_lintegral₀ hHmeas.aemeasurable.eNorm.restrict _
   have hsetsub : Eᶜ ∩ {z : ℂ | lam / 2 < ‖hilbertH b z‖} ⊆
       Eᶜ ∩ {z | ENNReal.ofReal (lam / 2) ≤ ‖hilbertH b z‖ₑ} := by
     rintro z ⟨hz1, hz2⟩
@@ -5388,9 +5387,9 @@ theorem cz_badpart_weakL1 {ι : Type} [Countable ι] {Q : ι → Set ℂ} {c : �
       _ = ∑' i, ∫⁻ z in Eᶜ, ‖hilbertH ((Q i).indicator b) z‖ₑ := by
           rw [lintegral_tsum]
           intro i
-          exact ((hilbertH_memLp_two (hbi i)).1.aemeasurable.enorm).restrict
+          exact ((hilbertH_memLp_two (hbi i)).1.aemeasurable.eNorm).restrict
       _ ≤ ∑' i, ∫⁻ z in (closedBall (c i) (2 * r i))ᶜ, ‖hilbertH ((Q i).indicator b) z‖ₑ := by
-          apply ENNReal.tsum_le_tsum
+          apply tsum_le_tsum
           intro i
           apply lintegral_mono_set
           intro z hz
@@ -5399,7 +5398,7 @@ theorem cz_badpart_weakL1 {ι : Type} [Countable ι] {Q : ι → Set ℂ} {c : �
           intro hz2r
           exact hz i hz2r
       _ ≤ ∑' i, 10 * ∫⁻ ζ, ‖(Q i).indicator b ζ‖ₑ := by
-          apply ENNReal.tsum_le_tsum
+          apply tsum_le_tsum
           intro i
           exact cz_tail_bound_lintegral (hQball i).1 (hQball i).2.1 (hQmeas i)
             (fun ζ hζ => Set.indicator_of_notMem hζ b) (hbi_mean i) (hbi_int i) (hbi i)
@@ -5508,7 +5507,7 @@ theorem hilbertH_weakL1 :
   have hbadbound := cz_badpart_weakL1 hlam hQmeas hQdisj hQball hbsupp hbmean hbint hbL2 hQmeasSum
   have hbnnL : (0:ℝ) ≤ ∫ z, ‖b z‖ := integral_nonneg (fun z => norm_nonneg _)
   have hbintlint : (∫⁻ ζ, ‖b ζ‖ₑ) = ENNReal.ofReal (∫ ζ, ‖b ζ‖) :=
-    (ofReal_integral_norm_eq_lintegral_enorm hbint).symm
+    (ofReal_integral_norm_eq_lintegral_eNorm hbint).symm
   have hbadbound2 : volume {z : ℂ | lam / 2 < ‖hilbertH b z‖} ≤
       ENNReal.ofReal (((8 * π + 40) / lam) * (∫ z, ‖f z‖)) := by
     refine hbadbound.trans ?_
@@ -5532,7 +5531,7 @@ theorem hilbertH_weakL1 :
           congr 1; ring
   -- Combine good and bad, and match the target `ofReal C * (∫⁻‖f‖ₑ) / ofReal lam` shape.
   have hfintlint : (∫⁻ z, ‖f z‖ₑ) = ENNReal.ofReal (∫ z, ‖f z‖) :=
-    (ofReal_integral_norm_eq_lintegral_enorm hf).symm
+    (ofReal_integral_norm_eq_lintegral_eNorm hf).symm
   rw [hfintlint]
   have hcombine : ENNReal.ofReal (48 * (∫ z, ‖f z‖)) / ENNReal.ofReal lam +
       ENNReal.ofReal (((8 * π + 40) / lam) * (∫ z, ‖f z‖)) =
@@ -5665,8 +5664,8 @@ theorem hilbertHSmooth_eq_ballIntegral {ω : ℂ → ℂ} (hω : ContDiff ℝ ((
       filter_upwards [Ioo_mem_nhdsGT hM] with r hr
       have hsubA : annulusAt z r M ⊆ ball z M := fun ζ hζ => by
         rw [mem_ball, dist_eq_norm]; exact hζ.2
-      rw [edist_comm, edist_eq_enorm_sub, ← MeasureTheory.setIntegral_sdiff measurableSet_annulusAt (hGint M hM) hsubA]
-      refine (enorm_integral_le_lintegral_enorm _).trans ?_
+      rw [edist_comm, eDist_eq_eNorm_sub, ← MeasureTheory.setIntegral_sdiff measurableSet_annulusAt (hGint M hM) hsubA]
+      refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
       refine (lintegral_mono_set (t := ball z (2 * r)) fun ζ hζ => ?_).trans
         ((lintegral_enorm_le_of_norm_le_div hLnn _ hGb).trans (le_of_eq ?_))
       · have h1 : ‖ζ - z‖ < M := by
@@ -5794,11 +5793,11 @@ theorem hilbertH_pairing_symm {f g : ℂ → ℂ}
     S.indicator (fun p => ((Lf : ℝ≥0∞) * ‖g p.1‖ₑ + (Lg : ℝ≥0∞) * ‖f p.1‖ₑ) *
       ‖p.2 - p.1‖ₑ ^ (-1 : ℝ)) p with hBND_def
   have hgm : Measurable (fun p : ℂ × ℂ => ‖g p.1‖ₑ) :=
-    (hg1.continuous.comp continuous_fst).enorm.measurable
+    (hg1.continuous.comp continuous_fst).eNorm.measurable
   have hfm : Measurable (fun p : ℂ × ℂ => ‖f p.1‖ₑ) :=
-    (hf1.continuous.comp continuous_fst).enorm.measurable
+    (hf1.continuous.comp continuous_fst).eNorm.measurable
   have hrpowm : Measurable (fun p : ℂ × ℂ => ‖p.2 - p.1‖ₑ ^ (-1 : ℝ)) :=
-    (ENNReal.continuous_rpow_const.comp (continuous_snd.sub continuous_fst).enorm).measurable
+    (ENNReal.continuous_rpow_const.comp (continuous_snd.sub continuous_fst).eNorm).measurable
   have hBND_meas : Measurable BND :=
     Measurable.indicator (((measurable_const.mul hgm).add (measurable_const.mul hfm)).mul
       hrpowm) hS_meas
@@ -5831,7 +5830,7 @@ theorem hilbertH_pairing_symm {f g : ℂ → ℂ}
         lintegral_ball_sub_enorm_rpow_neg (by norm_num : (1:ℝ) < 2) hM0 z, hval]
     simp_rw [hstep, mul_comm _ (ENNReal.ofReal (2*π*M))]
     rw [lintegral_const_mul' _ _ (by finiteness : ENNReal.ofReal (2*π*M) ≠ ⊤),
-      lintegral_add_left (hg1.continuous.enorm.measurable.const_mul _),
+      lintegral_add_left (hg1.continuous.eNorm.measurable.const_mul _),
       lintegral_const_mul' _ _ (by finiteness : (Lf:ℝ≥0∞) ≠ ⊤),
       lintegral_const_mul' _ _ (by finiteness : (Lg:ℝ≥0∞) ≠ ⊤)]
     have h1 : (Lf : ℝ≥0∞) * ∫⁻ z, ‖g z‖ₑ ∂volume < ⊤ :=
@@ -6321,7 +6320,7 @@ theorem hilbertH_boundedLp_of_lt_two {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
       rw [Set.indicator_of_mem hxm, Set.indicator_of_mem hxm']
     · have hxm : x ∉ {x : ℂ | t < ‖ω x‖} := hx
       have hxm' : t ∉ Iio ‖ω x‖ := hx
-      rw [Set.indicator_of_notMem hxm, Set.indicator_of_notMem hxm', enorm_zero]
+      rw [Set.indicator_of_notMem hxm, Set.indicator_of_notMem hxm', eNorm_zero]
   have hω2_ind : ∀ (t : ℝ) (x : ℂ),
       ‖ω2 t x‖ₑ ^ (2:ℝ) = (Ici ‖ω x‖).indicator (fun _ => ‖ω x‖ₑ ^ (2:ℝ)) t := by
     intro t x
@@ -6332,7 +6331,7 @@ theorem hilbertH_boundedLp_of_lt_two {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
       rw [Set.indicator_of_mem hxm, Set.indicator_of_mem hxm']
     · have hxm : x ∉ {x : ℂ | ‖ω x‖ ≤ t} := hx
       have hxm' : t ∉ Ici ‖ω x‖ := hx
-      rw [Set.indicator_of_notMem hxm, Set.indicator_of_notMem hxm', enorm_zero,
+      rw [Set.indicator_of_notMem hxm, Set.indicator_of_notMem hxm', eNorm_zero,
         ENNReal.zero_rpow_of_pos (by norm_num : (0:ℝ) < 2)]
   have hω1_joint : AEMeasurable (fun z : ℝ × ℂ => ‖ω1 z.1 z.2‖ₑ)
       ((volume.restrict (Ioi (0:ℝ))).prod volume) := by
@@ -6350,7 +6349,7 @@ theorem hilbertH_boundedLp_of_lt_two {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
         have hz'' : z.1 ∉ Iio ‖ω z.2‖ := hz
         rw [Set.indicator_of_notMem hz', hω1_ind, Set.indicator_of_notMem hz'']
     rw [heq]
-    exact (hω2.aestronglyMeasurable.aemeasurable.comp_snd.enorm).indicator₀ hset
+    exact (hω2.aestronglyMeasurable.aemeasurable.comp_snd.eNorm).indicator₀ hset
   have hω2_joint : AEMeasurable (fun z : ℝ × ℂ => ‖ω2 z.1 z.2‖ₑ ^ (2:ℝ))
       ((volume.restrict (Ioi (0:ℝ))).prod volume) := by
     have hset : NullMeasurableSet {z : ℝ × ℂ | ‖ω z.2‖ ≤ z.1}
@@ -6367,7 +6366,7 @@ theorem hilbertH_boundedLp_of_lt_two {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
         have hz'' : z.1 ∉ Ici ‖ω z.2‖ := hz
         rw [Set.indicator_of_notMem hz', hω2_ind, Set.indicator_of_notMem hz'']
     rw [heq]
-    exact (hω2.aestronglyMeasurable.aemeasurable.comp_snd.enorm.pow_const (2:ℝ)).indicator₀ hset
+    exact (hω2.aestronglyMeasurable.aemeasurable.comp_snd.eNorm.pow_const (2:ℝ)).indicator₀ hset
   have hcont_pm2 : ContinuousOn (fun t : ℝ => t ^ (p - 2)) (Ioi (0:ℝ)) :=
     fun t ht => (Real.continuousAt_rpow_const t (p - 2) (Or.inl ht.ne')).continuousWithinAt
   have hcont_pm3 : ContinuousOn (fun t : ℝ => t ^ (p - 3)) (Ioi (0:ℝ)) :=
@@ -6584,11 +6583,11 @@ theorem hilbertH_boundedLp_of_lt_two {p : ℝ} (hp1 : 1 < p) (hp2 : p < 2) :
           ring
   have heLp_lhs : eLpNorm (hilbertH ω) (ENNReal.ofReal p) volume =
       (∫⁻ x, ‖hilbertH ω x‖ₑ ^ p ∂volume) ^ (1/p) := by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.mpr hp0).ne' ENNReal.ofReal_ne_top
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (ENNReal.ofReal_pos.mpr hp0).ne' ENNReal.ofReal_ne_top
       hHmeas, ENNReal.toReal_ofReal hp0.le]
   have heLp_rhs : eLpNorm ω (ENNReal.ofReal p) volume =
       (∫⁻ x, ‖ω x‖ₑ ^ p ∂volume) ^ (1/p) := by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.mpr hp0).ne' ENNReal.ofReal_ne_top
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (ENNReal.ofReal_pos.mpr hp0).ne' ENNReal.ofReal_ne_top
       hωp.aestronglyMeasurable, ENNReal.toReal_ofReal hp0.le]
   rw [heLp_lhs, heLp_rhs]
   calc (∫⁻ x, ‖hilbertH ω x‖ₑ ^ p ∂volume) ^ (1/p)
@@ -6898,7 +6897,7 @@ theorem hilbertHSmooth_memLp {φ : ℂ → ℂ} (hφ1 : ContDiff ℝ ((⊤ : ℕ
       _ ≤ C / ‖z‖ ^ 2 := by
           apply div_le_div_of_nonneg_right (by linarith) (by positivity)
   refine memLp_iff.mpr ?_
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.mpr (by linarith)).ne'
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (ENNReal.ofReal_pos.mpr (by linarith)).ne'
     ENNReal.ofReal_ne_top hcont.aestronglyMeasurable, ENNReal.toReal_ofReal (by linarith : (0:ℝ) ≤ p)]
   refine ENNReal.rpow_lt_top_of_nonneg (by positivity) ?_
   rw [← lintegral_add_compl (fun x => ‖hilbertHSmooth φ x‖ₑ ^ p)
@@ -7304,7 +7303,7 @@ theorem hilbertH_tendsto_zero_ae_of_bounded_support {ω : ℂ → ℂ} {p : ℝ}
         rw [← ofReal_norm]
       rw [henorm] at hconv
       have hLnval : L n = ∫ ζ in K, ‖hilbertHApprox ω n ζ‖ := by rw [hLdef]
-      rw [hLnval, eLpNorm_one_eq_lintegral_enorm hIntOnn.aestronglyMeasurable, ← hconv,
+      rw [hLnval, eLpNorm_one_eq_lintegral_eNorm hIntOnn.aestronglyMeasurable, ← hconv,
         ENNReal.toReal_ofReal (hLnval ▸ hLnn n)]
     rw [hLeq]
     exact ENNReal.toReal_mono hCfinne (hCbound n)

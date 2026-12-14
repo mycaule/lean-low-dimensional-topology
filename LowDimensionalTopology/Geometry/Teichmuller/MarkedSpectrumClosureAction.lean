@@ -3,7 +3,7 @@ module
 public import LowDimensionalTopology.Geometry.Teichmuller.MarkedSpectrumReindexing
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandleGenusBridge
 public import LowDimensionalTopology.External.LiZhongQC.Ch06.S24_QuasiFuchsian
-public import LowDimensionalTopology.Unproved.Teichmuller.QuasiconformalSmoothing
+public import LowDimensionalTopology.Statements.Teichmuller.QuasiconformalSmoothing
 public import Mathlib.Topology.Homeomorph.Lemmas
 
 /-!
@@ -43,7 +43,7 @@ next theorem derives it from the existing quantitative smoothing premise
 for each genuinely orientation-preserving original homeomorphism. -/
 def HasPositiveSmoothRepresentative (h : X ≃ₜ X) : Prop :=
   ∃ F : OrientedSurfaceAut R,
-    ContinuousMap.Homotopic F.continuousMap (_root_.toContinuousMap h)
+    ContinuousMap.Homotopic F.continuousMap (ContinuousMap.ofClass h)
 
 /-- Reuse the proved quasiconformal representative theorem and the old
 quantitative quasiconformal-smoothing premise. No topological smoothing or

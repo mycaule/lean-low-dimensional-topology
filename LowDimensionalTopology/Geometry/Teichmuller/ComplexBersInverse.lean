@@ -59,7 +59,7 @@ theorem bersInverse_aw_dilatation_le {φ : ℂ → ℂ} {η : ℝ} (hη : 0 ≤ 
   apply ENNReal.toReal_le_of_le_ofReal (mul_nonneg (by norm_num) hη)
   refine essSup_le_of_ae_le _ ?_
   filter_upwards [ae_restrict_mem isOpen_upperHalf.measurableSet] with z hz
-  rw [← enorm_eq_nnnorm, ← ofReal_norm]
+  rw [← eNorm_eq_nnNorm, ← ofReal_norm]
   apply ENNReal.ofReal_le_ofReal
   have hc : conj z ∈ lowerHalf := by
     change (conj z).im < 0

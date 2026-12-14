@@ -62,7 +62,6 @@ theorem DiscPolygon.halfPlane_closedCarrier_ae_eq_interior {n : ℕ} (P : DiscPo
       (_root_.LowDimensionalTopology.Geometry.Hyperbolic.halfPlaneToDisc z) ∈ P.closedCarrier} =ᵐ[volume]
       (_root_.LowDimensionalTopology.Geometry.Hyperbolic.halfPlaneToDisc ⁻¹' P.interior) := by
   filter_upwards [measure_eq_zero_iff_ae_notMem.mp P.boundary_halfPlane_volume_zero] with z hz
-  apply propext
   constructor
   · intro hc
     have hh : ((_root_.LowDimensionalTopology.Geometry.Hyperbolic.halfPlaneToDisc z : 𝔻) : ℂ) ∈ closure P.complexInterior := by

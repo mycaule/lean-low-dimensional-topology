@@ -2240,8 +2240,8 @@ theorem fx_p2_htrajP_injOn {φ : ℂ → ℂ} (hφ : DifferentiableOn ℂ φ uni
     refine IsClosed.inter ?_ (isClosed_le (continuous_fst.add continuous_const) continuous_snd)
     refine ContinuousOn.preimage_isClosed_of_isClosed ?_ (isClosed_Icc.prod isClosed_Icc)
       isClosed_singleton
-    exact (hγ.2.1.continuousOn.comp continuous_fst.continuousOn (fun p hp => hp.1)).sub
-      (hγ.2.1.continuousOn.comp continuous_snd.continuousOn (fun p hp => hp.2))
+    exact (hγ.2.1.continuousOn.comp continuous_fst.continuousOn Set.mapsTo_fst_prod).sub
+      (hγ.2.1.continuousOn.comp continuous_snd.continuousOn Set.mapsTo_snd_prod)
   have hmemP : ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, s < t → γ s = γ t → (s, t) ∈ P := by
     intro s hs t ht hst heq
     refine ⟨⟨⟨hs, ht⟩, by simp [heq]⟩, ?_⟩
@@ -3660,6 +3660,7 @@ theorem fx_p3_RegChart.box {φ ζ : ℂ → ℂ} {p : ℂ} {r ρ0 : ℝ} (hR : f
     (han z (hsub hz)).1.continuousAt.continuousWithinAt
   set S : Set ℂ := {w : ℂ | |w.re - (0 : ℂ).re| < δ ∧ |w.im - (0 : ℂ).im| < δ} with hS
   have hSo : IsOpen S := by
+    simp only [hS, Set.ofPred_and]
     refine IsOpen.inter ?_ ?_
     · exact isOpen_lt ((Complex.continuous_re.sub continuous_const).abs) continuous_const
     · exact isOpen_lt ((Complex.continuous_im.sub continuous_const).abs) continuous_const
@@ -11876,8 +11877,11 @@ theorem fx_p5_curve_ineq {φ : ℂ → ℂ} {u : ℂ → ℝ} {L : ℝ≥0} (hL 
       rw [hβ0, norm_zero, mul_zero] at h
       rw [hβ0, norm_zero, mul_zero]
       exact h
-    · have hp0 : φ (β.toFun τ) ≠ 0 := fun h0 =>
-        hτS (mem_biUnion (x := β.toFun τ) ⟨hpτ, h0⟩ ⟨rfl, hβd, hβ0⟩)
+    · have hp0 : φ (β.toFun τ) ≠ 0 := by
+        intro h0
+        apply hτS
+        simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
+        exact ⟨β.toFun τ, ⟨hpτ, h0⟩, rfl, hβd, hβ0⟩
       obtain ⟨G, G', hG, hG2, hGb⟩ := hpug _ hpτ hp0
       have hb := hβd.continuousAt.tendsto.eventually hGb
       have h := fx_p5_slope_bound hFd.hasDerivAt hβd.hasDerivAt hG hb
@@ -11982,14 +11986,14 @@ theorem fx_p5_ext_continuousOn (β : LRCurve) {z₀ z₁ : ℂ}
   intro τ hτ
   rcases eq_or_lt_of_le hτ.1 with h0 | h0
   · subst h0
-    rw [← Ioc_insert_left zero_le_one, continuousWithinAt_insert_self, ContinuousWithinAt, hf0]
+    rw [← insert_left_Ioc zero_le_one, continuousWithinAt_insert_self, ContinuousWithinAt, hf0]
     have hev : β.toFun =ᶠ[𝓝[>] 0] f := by
       filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with σ hσ
       exact (heq σ hσ).symm
     exact (hβa.congr' hev).mono_left (nhdsWithin_mono _ Ioc_subset_Ioi_self)
   rcases eq_or_lt_of_le hτ.2 with h1 | h1
   · subst h1
-    rw [← Ico_insert_right zero_le_one, continuousWithinAt_insert_self, ContinuousWithinAt, hf1]
+    rw [← insert_right_Ico zero_le_one, continuousWithinAt_insert_self, ContinuousWithinAt, hf1]
     have hev : β.toFun =ᶠ[𝓝[<] 1] f := by
       filter_upwards [Ioo_mem_nhdsLT zero_lt_one] with σ hσ
       exact (heq σ hσ).symm

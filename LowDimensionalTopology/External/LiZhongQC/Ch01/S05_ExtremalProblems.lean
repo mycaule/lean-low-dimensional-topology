@@ -1124,7 +1124,7 @@ theorem gzC_deriv_bound {r : ℝ} (hr₀ : 0 < r) (hr₁ : r < 1) {c : ℝ → �
       rw [hc'] at hc
       rw [(gzC_hasDerivAt_comp_zero ht hlip hc).deriv]
       simp
-    · rw [ENNReal.top_mul (enorm_ne_zero.2 hc'),
+    · rw [ENNReal.top_mul (eNorm_ne_zero.2 hc'),
         ENNReal.mul_top (ENNReal.ofReal_pos.2 (by positivity)).ne']
       exact le_top
   · have hW := (gzW_differentiableAt hr₀ hr₁ hmem.1 hpos).hasDerivAt
@@ -1161,7 +1161,7 @@ theorem gz_Y_sub_le {r : ℝ} (hr₀ : 0 < r) (hr₁ : r < 1) {c : ℝ → ℂ} 
       with u hu huI
     exact (hu huI).differentiableAt (Ioo_mem_nhds huI.1 huI.2)
   rw [← hftc, intervalIntegral.integral_of_le hs, ← Real.norm_eq_abs, ofReal_norm]
-  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
   rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
   refine le_of_le_of_eq ?_ (setLIntegral_congr Ioo_ae_eq_Ioc).symm
   refine setLIntegral_mono_ae' measurableSet_Ioc ?_
@@ -2885,7 +2885,7 @@ theorem tzC_deriv_bound {R : ℝ} (hR : 0 < R) {c : ℝ → ℂ} {u : ℝ} {c' :
       rw [hc'] at hc
       rw [(gzC_hasDerivAt_comp_zero ht hlip hc).deriv]
       simp
-    · rw [ENNReal.top_mul (enorm_ne_zero.2 hc'),
+    · rw [ENNReal.top_mul (eNorm_ne_zero.2 hc'),
         ENNReal.mul_top (ENNReal.ofReal_pos.2 (by positivity)).ne']
       exact le_top
   · have hW := (tzW_differentiableAt hR hpos).hasDerivAt
@@ -2922,7 +2922,7 @@ theorem tz_X_sub_le {R : ℝ} (hR : 0 < R) {c : ℝ → ℂ} {K : ℝ≥0} {s₀
       with u hu huI
     exact (hu huI).differentiableAt (Ioo_mem_nhds huI.1 huI.2)
   rw [← hftc, intervalIntegral.integral_of_le hs, ← Real.norm_eq_abs, ofReal_norm]
-  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
   rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
   refine le_of_le_of_eq ?_ (setLIntegral_congr Ioo_ae_eq_Ioc).symm
   refine setLIntegral_mono_ae' measurableSet_Ioc ?_
@@ -4436,7 +4436,7 @@ theorem t53_koebe_scaled_conformal {t : ℝ} (ht₀ : 0 < t) (ht₁ : t < 1) :
     exact ((t53_tb_koebeFn_differentiableAt hv).neg.div_const _).differentiableWithinAt
   · intro v₁ hv₁ v₂ hv₂ h
     have h' : -koebeFn v₁ / koebeFn t = -koebeFn v₂ / koebeFn t := h
-    exact koebeFn_injOn hv₁ hv₂ (neg_inj.1 ((div_left_inj' hc).1 h'))
+    exact koebeFn_injOn hv₁ hv₂ (neg_inj.1 ((div_left_inj₀ hc).1 h'))
 
 /-- The scaled Koebe function `v ↦ -k(v)/k(t)` maps the unit disc onto `ℂ ∖ [R, ∞)`,
 `R = (1-t)²/(4t)`. -/

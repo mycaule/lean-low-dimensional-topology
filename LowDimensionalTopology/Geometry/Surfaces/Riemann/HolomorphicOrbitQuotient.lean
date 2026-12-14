@@ -45,7 +45,7 @@ theorem holomorphicOrbitCharts_cover (A : RiemannAtlas X)
   refine ⟨l.symm.trans b, ⟨l, hl, b, hb, rfl⟩, ?_, ?_⟩
   · rw [hl]
     exact l.map_source hxl
-  · change b.source (l.symm (Quotient.mk (MulAction.orbitRel G X) x))
+  · change l.symm (Quotient.mk (MulAction.orbitRel G X) x) ∈ b.source
     rw [hl, l.left_inv hxl]
     exact hxb
 

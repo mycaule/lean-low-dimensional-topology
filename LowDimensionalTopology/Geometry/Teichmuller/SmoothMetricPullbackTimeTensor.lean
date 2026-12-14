@@ -66,7 +66,7 @@ theorem exists_pullbackTimeDerivativeTensor
   have hsection : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, B)) ∞
       (fun x => TotalSpace.mk' B (E := E) x (A x)) := by
     intro x₀
-    apply (contMDiffAt_section x₀).mpr
+    apply (contMDiffAt_section_iff x₀).mpr
     have hs := (pullbackFormInChart_timeDerivative Phi g x₀ (hPhi x₀)).1
     apply hs.congr_of_eventuallyEq
     let e₀ := trivializationAt B E x₀

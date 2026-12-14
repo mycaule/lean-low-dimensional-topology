@@ -770,10 +770,10 @@ theorem h36q_a_fix_finite {a b c d : ℂ} (h : a * d - b * c = 1) (hne : ¬ (b =
     (mobiusFixedPoints a b c d).Finite := by
   have hP : Polynomial.C c * Polynomial.X ^ 2 + Polynomial.C (d - a) * Polynomial.X - Polynomial.C b ≠ 0 := by
     intro h0
-    have h2 := congrArg (fun q => Polynomial.coeff q 2) h0
-    have h1 := congrArg (fun q => Polynomial.coeff q 1) h0
-    have h00 := congrArg (fun q => Polynomial.coeff q 0) h0
-    simp at h2 h1 h00
+    have h2 := congrArg (fun q : Polynomial ℂ => q.coeff 2) h0
+    have h1 := congrArg (fun q : Polynomial ℂ => q.coeff 1) h0
+    have h00 := congrArg (fun q : Polynomial ℂ => q.coeff 0) h0
+    simp [Polynomial.coeff_X, Polynomial.coeff_C] at h2 h1 h00
     exact hne ⟨h00, h2, by linear_combination -h1⟩
   refine ((Set.finite_singleton extInf).union
     ((Polynomial.finite_setOfPred_isRoot hP).image ((↑) : ℂ → ExtPlane))).subset ?_
@@ -1199,7 +1199,7 @@ theorem c36_c_normH_le {μ : ℂ → ℂ} {c : ℝ} (hc : 0 ≤ c)
   have hle : essSup (fun z => (‖μ z‖₊ : ℝ≥0∞)) (volume.restrict upperHalf) ≤ ENNReal.ofReal c := by
     refine essSup_le_of_ae_le _ ?_
     filter_upwards [h] with z hz
-    rw [← ENNReal.ofReal_coe_nnreal, coe_nnnorm]
+    rw [← ENNReal.ofReal_coe_nnreal, coe_nnNorm]
     exact ENNReal.ofReal_le_ofReal hz
   have h2 := ENNReal.toReal_mono ENNReal.ofReal_ne_top hle
   rw [ENNReal.toReal_ofReal hc] at h2
@@ -1213,7 +1213,7 @@ theorem c36_c_ae_le_normH (ν : BeltramiH) :
   have hfin : essSup (fun z => (‖ν.1 z‖₊ : ℝ≥0∞)) (volume.restrict upperHalf) ≠ ⊤ := by
     refine ne_top_of_le_ne_top ENNReal.ofReal_ne_top (essSup_le_of_ae_le (ENNReal.ofReal k) ?_)
     filter_upwards [hb] with z hz
-    rw [← ENNReal.ofReal_coe_nnreal, coe_nnnorm]
+    rw [← ENNReal.ofReal_coe_nnreal, coe_nnNorm]
     exact ENNReal.ofReal_le_ofReal hz
   filter_upwards [ENNReal.ae_le_essSup (fun z => (‖ν.1 z‖₊ : ℝ≥0∞))] with z hz
   rw [beltramiNormH, show ‖ν.1 z‖ = ((‖ν.1 z‖₊ : ℝ≥0∞)).toReal by simp]
@@ -1479,13 +1479,13 @@ theorem pairing_eq_norm_imp_teichmuller {F : Set ℂ} (hF : IsFundamentalDomainH
   have hEfin : essSup (fun z => (‖κ z‖₊ : ℝ≥0∞)) (volume.restrict upperHalf) ≠ ⊤ := by
     refine ne_top_of_le_ne_top (ENNReal.ofReal_ne_top (r := k)) (essSup_le_of_ae_le _ ?_)
     filter_upwards [ae_restrict_of_ae hκbd] with z hz
-    calc (‖κ z‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖κ z‖ := by rw [← coe_nnnorm, ENNReal.ofReal_coe_nnreal]
+    calc (‖κ z‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖κ z‖ := by rw [← coe_nnNorm, ENNReal.ofReal_coe_nnreal]
       _ ≤ ENNReal.ofReal k := ENNReal.ofReal_le_ofReal hz
   have hbdH : ∀ᵐ z ∂(volume.restrict upperHalf), ‖κ z‖ ≤ N := by
     filter_upwards [ENNReal.ae_le_essSup (fun z => (‖κ z‖₊ : ℝ≥0∞))
       (μ := volume.restrict upperHalf)] with z hz
     have := ENNReal.toReal_mono hEfin hz
-    rw [ENNReal.coe_toReal, coe_nnnorm] at this
+    rw [ENNReal.coe_toReal, coe_nnNorm] at this
     exact this
   have hbdF : ∀ᵐ z ∂(volume.restrict F), ‖κ z‖ ≤ N := ae_restrict_of_ae_restrict_of_subset hFH hbdH
   -- integrability of `φ` and of `κ φ` on `F`
@@ -3174,7 +3174,7 @@ theorem h36p_local_L1 (hΓ : IsFuchsian Γ) {F : Set ℂ} (hF : IsFundamentalDom
   calc ∫⁻ w in B, g w
       ≤ ∫⁻ w in ⋃ γ : Γ, (B ∩ h36p_m γ ⁻¹' F), g w := lintegral_mono_set hcover
     _ ≤ ∑' γ : Γ, ∫⁻ w in B ∩ h36p_m γ ⁻¹' F, g w := lintegral_iUnion_le _ _
-    _ ≤ ∑' γ : Γ, ∫⁻ w in F, (h36p_m γ '' B).indicator g w := ENNReal.tsum_le_tsum hstep
+    _ ≤ ∑' γ : Γ, ∫⁻ w in F, (h36p_m γ '' B).indicator g w := tsum_le_tsum hstep
     _ = ∫⁻ w in F, ∑' γ : Γ, (h36p_m γ '' B).indicator g w :=
         (lintegral_tsum fun γ : Γ => hgF.indicator (hBimg γ)).symm
     _ ≤ ∫⁻ w in F, (S.ncard : ℝ≥0∞) * g w := setLIntegral_mono' hFm hmult
@@ -3314,7 +3314,9 @@ theorem h36p_ae_unique (hΓ : IsFuchsian Γ) {F : Set ℂ} (hF : IsFundamentalDo
     rw [hd2, mul_neg_one]
   · exfalso
     apply h2
-    exact mem_biUnion ⟨Γ.mul_mem (Γ.inv_mem hγ₂) hγ₁, hd1, hd2⟩ ⟨hz, hfixz⟩
+    refine Set.mem_iUnion₂.2 ⟨γ₂⁻¹ * γ₁, ?_, ?_⟩
+    · exact ⟨Γ.mul_mem (Γ.inv_mem hγ₂) hγ₁, hd1, hd2⟩
+    · exact ⟨hz, hfixz⟩
 
 /-- `-γ` and `γ` induce the same Möbius map. -/
 theorem h36p_a_m_neg (γ : Matrix.SpecialLinearGroup (Fin 2) ℝ) (z : ℂ) : h36p_m (-γ) z = h36p_m γ z := by
@@ -3606,7 +3608,7 @@ theorem h36p_b_local (hΓ : IsFuchsian Γ) {f : ℂ → ℂ} (hf : Differentiabl
     exact hN _ hG
   refine ⟨fun γ => (π * r ^ 2)⁻¹ * (I γ).toReal, (ENNReal.summable_toReal hsum).mul_left _, ?_⟩
   intro γ w hw
-  have hIγ : I γ ≠ ⊤ := ne_top_of_le_ne_top hsum (ENNReal.le_tsum γ)
+  have hIγ : I γ ≠ ⊤ := ne_top_of_le_ne_top hsum (le_tsum I γ)
   have hsub : closedBall w r ⊆ B := by
     intro p hp
     rw [mem_closedBall] at hp ⊢
@@ -3688,7 +3690,7 @@ theorem h36p_b_integral_unfold (hΓ : IsFuchsian Γ) {F : Set ℂ} (hF : IsFunda
   have hsum : Measure.sum ν =
       (Nat.card ↥(Γ ⊓ Subgroup.zpowers (-1)) : ℝ≥0∞) • volume.restrict upperHalf := by
     ext s hs
-    rw [Measure.sum_apply _ hs, Measure.smul_apply, smul_eq_mul,
+    rw [Measure.sum_apply _ hs, smul_apply, smul_eq_mul,
       ← lintegral_indicator_one (μ := volume.restrict upperHalf) hs,
       ← h36p_unfold hΓ hF (measurable_one.indicator hs)]
     refine tsum_congr fun γ => ?_
@@ -3758,8 +3760,8 @@ theorem h36p_poincare (hΓ : IsFuchsian Γ) {F : Set ℂ} (hF : IsFundamentalDom
           unfold phiArea
           simp_rw [ofReal_norm]
           rfl
-      _ ≤ ∫⁻ z in F, ∑' γ, ‖T γ z‖ₑ := lintegral_mono fun z => enorm_tsum_le_tsum_enorm
-      _ = ∑' γ, ∫⁻ z in F, ‖T γ z‖ₑ := lintegral_tsum fun γ => (hTm γ).enorm
+      _ ≤ ∫⁻ z in F, ∑' γ, ‖T γ z‖ₑ := lintegral_mono fun z => eNorm_tsum_le_tsum_eNorm
+      _ = ∑' γ, ∫⁻ z in F, ‖T γ z‖ₑ := lintegral_tsum fun γ => (hTm γ).eNorm
       _ = (Nat.card ↥(Γ ⊓ Subgroup.zpowers (-1)) : ℝ≥0∞) * phiArea f upperHalf := hTsum
       _ < ⊤ := ENNReal.mul_lt_top (ENNReal.natCast_lt_top _) hfA
   · rintro κ hκm ⟨M, hκM⟩ hκΓ
@@ -3781,11 +3783,11 @@ theorem h36p_poincare (hΓ : IsFuchsian Γ) {F : Set ℂ} (hF : IsFundamentalDom
         ((Nat.card ↥(Γ ⊓ Subgroup.zpowers (-1)) : ℝ≥0∞) * phiArea f upperHalf))
         (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.mul_ne_top (ENNReal.natCast_ne_top _) hfA.ne)) ?_
       rw [← hTsum, ← ENNReal.tsum_mul_left]
-      refine ENNReal.tsum_le_tsum fun γ => ?_
+      refine tsum_le_tsum fun γ => ?_
       rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
       refine lintegral_mono_ae ?_
       filter_upwards [hκMF] with z hz
-      rw [enorm_mul]
+      rw [eNorm_mul]
       gcongr
       rw [← ofReal_norm]
       exact ENNReal.ofReal_le_ofReal hz
@@ -4113,7 +4115,7 @@ theorem h36p_orth_integrable {κ : ℂ → ℂ} (hκm : AEStronglyMeasurable κ 
         ‖Function.uncurry H p‖ₑ ≤ ENNReal.ofReal M * ENNReal.ofReal ‖h36p_c_K f p.2 p.1‖ := by
       filter_upwards [Measure.quasiMeasurePreserving_fst.ae hκM] with p hp
       show ‖κ p.1 * h36p_c_K f p.2 p.1‖ₑ ≤ _
-      rw [enorm_mul, ← ofReal_norm, ← ofReal_norm]
+      rw [eNorm_mul, ← ofReal_norm, ← ofReal_norm]
       exact mul_le_mul_left (ENNReal.ofReal_le_ofReal hp) _
     have hA : ∫⁻ ζ in upperHalf, ENNReal.ofReal (‖f ζ‖ / 4) < ⊤ :=
       lt_of_le_of_lt (lintegral_mono fun ζ => ENNReal.ofReal_le_ofReal (by linarith [norm_nonneg (f ζ)]))
@@ -4309,7 +4311,7 @@ theorem h36p_c_pser (hΓ : IsFuchsian Γ) {z : ℂ} (hz : z ∈ upperHalf) :
     rw [← ENNReal.tsum_mul_left]
     calc ∑' γ : Γ, a * ENNReal.ofReal (‖h36p_m γ.1 z - conj ζ‖⁻¹ ^ 4 *
           ‖(γ.1 1 0 : ℂ) * z + γ.1 1 1‖⁻¹ ^ 4)
-        ≤ ∑' γ : Γ, ∫⁻ u in upperHalf, (h36p_m γ.1 '' B).indicator k u := ENNReal.tsum_le_tsum hterm
+        ≤ ∑' γ : Γ, ∫⁻ u in upperHalf, (h36p_m γ.1 '' B).indicator k u := tsum_le_tsum hterm
       _ = ∫⁻ u in upperHalf, ∑' γ : Γ, (h36p_m γ.1 '' B).indicator k u :=
           (lintegral_tsum (μ := volume.restrict upperHalf)
             (f := fun (γ : Γ) (u : ℂ) => (h36p_m γ.1 '' B).indicator k u)
@@ -4604,7 +4606,7 @@ theorem h36p_c_beta_L1 {S : Set ℂ} (hS : MeasurableSet S) (hSH : S ⊆ upperHa
       ≤ ∫⁻ w in upperHalf, ∫⁻ ζ in S, ENNReal.ofReal ‖h36p_c_K h ζ w‖ := by
         refine lintegral_mono fun w => ?_
         simp_rw [ofReal_norm]
-        exact enorm_integral_le_lintegral_enorm _
+        exact eNorm_integral_le_lintegral_eNorm _
     _ = ∫⁻ ζ in S, ∫⁻ w in upperHalf, ENNReal.ofReal ‖h36p_c_K h ζ w‖ :=
         lintegral_lintegral_swap (h36p_c_K_aesm hh hS hSH).aemeasurable.norm.ennreal_ofReal
     _ = volume (ball (0 : ℂ) 1) * ∫⁻ ζ in S, ENNReal.ofReal (‖h ζ‖ / 4) := h36p_c_tonelli hS hSH h
@@ -4971,7 +4973,7 @@ theorem discPoincareDist_zero {z : ℂ} (hz : ‖z‖ < 1) :
 
 /-- `(‖x‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖x‖`. -/
 theorem coe_nnnorm_eq_ofReal_norm (x : ℂ) : (‖x‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖x‖ := by
-  rw [← ENNReal.ofReal_coe_nnreal, coe_nnnorm]
+  rw [← ENNReal.ofReal_coe_nnreal, coe_nnNorm]
 
 /-- Every element of `BeltramiH` carries an a.e. bound by some `k < 1` on `ℍ`: the bound lives in
 the subtype, stated for `volume.restrict univ`, and transfers to `volume.restrict upperHalf`. -/

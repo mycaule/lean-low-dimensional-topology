@@ -1,0 +1,81 @@
+{
+  "repository": "https://github.com/TauCetiProject/TauCeti",
+  "commit": "d5573ad059a8028aea4cb19c15fa53e5197803b2",
+  "upstream_toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "local_toolchain": "leanprover/lean4:v4.36.0",
+  "local_dependencies": "Lean and Mathlib v4.36.0",
+  "license": "Apache-2.0",
+  "authors": "The Tau Ceti contributors",
+  "purpose": "Actual topological collars and homotopy equivalence of their complements, and Euler additivity along actual open covers.",
+  "files": [
+    {
+      "upstream": "TauCeti/Geometry/Manifold/Boundary/Collar/Retraction.lean",
+      "local": "LowDimensionalTopology/External/TauCeti/Geometry/Manifold/Boundary/Collar/Retraction.lean"
+    },
+    {
+      "upstream": "TauCeti/Geometry/Manifold/Boundary/Collar/Global.lean",
+      "local": "LowDimensionalTopology/External/TauCeti/Geometry/Manifold/Boundary/Collar/Global.lean"
+    },
+    {
+      "upstream": "TauCeti/Geometry/Manifold/Boundary/Collar/Brown.lean",
+      "local": "LowDimensionalTopology/External/TauCeti/Geometry/Manifold/Boundary/Collar/Brown.lean"
+    },
+    {
+      "upstream": "TauCeti/Topology/Instances/Real/IcoScale.lean",
+      "local": "LowDimensionalTopology/External/TauCeti/Topology/Instances/Real/IcoScale.lean"
+    },
+    {
+      "upstream": "TauCeti/Topology/OpenPartialHomeomorph/Constructions.lean",
+      "local": "LowDimensionalTopology/External/TauCeti/Topology/OpenPartialHomeomorph/Constructions.lean"
+    },
+    {
+      "upstream": "TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/MayerVietoris.lean",
+      "local": "LowDimensionalTopology/External/TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/MayerVietoris.lean"
+    },
+    {
+      "upstream": "TauCeti/AlgebraicTopology/Singular/MayerVietoris/Finrank.lean",
+      "local": "LowDimensionalTopology/External/TauCeti/AlgebraicTopology/Singular/MayerVietoris/Finrank.lean"
+    },
+    {
+      "upstream": "TauCeti/Topology/Maps/IsInducing.lean",
+      "local": "LowDimensionalTopology/External/TauCeti/Topology/Maps/IsInducing.lean"
+    },
+    {
+      "upstream": "TauCeti/Topology/CWComplex/Classical/Image.lean",
+      "local": "LowDimensionalTopology/External/TauCeti/Topology/CWComplex/Classical/Image.lean"
+    },
+    {
+      "upstream": "TauCeti/Topology/CWComplex/Classical/Sigma.lean",
+      "local": "LowDimensionalTopology/External/TauCeti/Topology/CWComplex/Classical/Sigma.lean"
+    },
+    {
+      "upstream": "TauCeti/Topology/Compactification/OnePoint/UnitBall.lean",
+      "local": "LowDimensionalTopology/External/TauCeti/Topology/Compactification/OnePoint/UnitBall.lean"
+    },
+    {
+      "upstream": "TauCeti/Topology/CWComplex/Classical/Sphere/Basic.lean",
+      "local": "LowDimensionalTopology/External/TauCeti/Topology/CWComplex/Classical/Sphere/Basic.lean"
+    },
+    {
+      "upstream": "TauCeti/Topology/CWComplex/Classical/Circle.lean",
+      "local": "LowDimensionalTopology/External/TauCeti/Topology/CWComplex/Classical/Circle.lean"
+    }
+  ],
+  "adaptations": [
+    "Project-local import paths; upstream visibility and autoImplicit=true retained.",
+    "Use the Lean/Mathlib 4.36 spelling continuous_subtype_val.",
+    "Restore the definitional singular-homology comparison helper in Singular/MayerVietoris/Finrank.lean from the same upstream file at d91980bdc255e6e50506be147ad9bcb88eb9fcc0; its proof is rfl.",
+    "For Topology/Maps/IsInducing.lean, retain the Mathlib 4.36 spelling nhdsWithin_eq_map_subtype_coe."
+  ],
+  "excluded": "The broad smooth LocalDiffeomorph/submersion dependency chain of Collar.Interior is not imported. Original cut charts supply local collars separately.",
+  "source_checkout_compiled": false,
+  "dependency_builds": false,
+  "adapted_proofs": [
+    {
+      "upstream": "TauCeti/Geometry/Manifold/Boundary/Collar/Topological.lean",
+      "local": "LowDimensionalTopology/Geometry/Surfaces/Hyperbolic/ClosedPantsCollars.lean",
+      "description": "Chartwise transfer of local collars, adapted to the actual GraphMinor intrinsic surface boundary and explicit C0 half-space charts, with an explicit standard-half-space collar."
+    }
+  ],
+  "circle_cw_adaptation": "Imports are project-qualified; autoImplicit true is file-local; continuous_subtypeVal is renamed to the 4.36 continuous_subtype_val. Circle.homeomorphSphere is the literal identity homeomorphism, inlined as Homeomorph.refl to avoid importing the newer unrelated complex-circle package. Existing Ball.Homeomorph is reused without replacement. Full original CW construction retained; 86 declarations audited, including private/generated, with standard three axioms only."
+}

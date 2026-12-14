@@ -150,7 +150,7 @@ theorem uniformizedQuadratic_integrableAutomorphic
       change ‖ψ (h36p_m γ z) / ((γ 1 0 : ℂ) * z + γ 1 1) ^ 4‖ = ‖ψ z‖ at hn
       rw [norm_div, norm_pow] at hn
       simpa only [div_eq_mul_inv, inv_pow] using hn.symm
-    exact he.le.trans (ENNReal.le_tsum (f := fun η : Γ => T η z) δ)
+    exact he.le.trans (le_tsum (fun η : Γ => T η z) δ)
   exact lt_of_le_of_lt hbound (by
     change (∑' γ : Γ, ∫⁻ z in F, g (h36p_m γ.val z) *
       ENNReal.ofReal (‖(γ.val 1 0 : ℂ) * z + γ.val 1 1‖⁻¹ ^ 4)) < ⊤

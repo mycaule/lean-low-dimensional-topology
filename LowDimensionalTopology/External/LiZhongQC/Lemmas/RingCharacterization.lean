@@ -117,7 +117,7 @@ theorem rc_coord_sub_le_lintegral {γ : LRCurve} (hγ : γ.IsClosedCurve) (p v :
     hL.absolutelyContinuousOnInterval.integral_deriv_eq_sub
   have hA := LocallyLipschitzOn.ae_differentiableAt_Ioo γ.locallyLipschitzOn
   rw [← hftc, intervalIntegral.integral_of_le hcd, ← Real.norm_eq_abs, ofReal_norm]
-  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
   rw [← setLIntegral_congr Ioo_ae_eq_Ioc]
   refine setLIntegral_mono_ae' measurableSet_Ioo ?_
   filter_upwards [hA] with u hu huI
@@ -724,7 +724,7 @@ theorem rc_loop_lintegral_quarters_le (F : ℝ → ℝ≥0∞) :
       ((∫⁻ t in Ioo (1 / 2) (3 / 4), F t) + ∫⁻ t in Ioo (3 / 4) 1, F t) := by
   have hae : Ioo (0 : ℝ) 1 ≤ᵐ[volume]
       (Ioo 0 (1 / 4) ∪ Ioo (1 / 4) (1 / 2)) ∪ (Ioo (1 / 2) (3 / 4) ∪ Ioo (3 / 4) 1) := by
-    rw [ae_le_set]
+    rw [ae_subset]
     refine measure_mono_null (t := ({1 / 4, 1 / 2, 3 / 4} : Set ℝ)) ?_ ((Set.toFinite _).measure_zero _)
     rintro t ⟨ht, hn⟩
     simp only [mem_union, mem_Ioo, not_or, not_and, not_lt] at hn

@@ -127,7 +127,7 @@ theorem inverseBersGerm_zero (hΓ : LiZhongQC.IsFuchsian Γ) (ν : Ball Γ) :
     exact pullback_base ν
   change BersWeighted.automorphicProjection hΓ
     (gammaPullback hΓ ν (BersWeighted.ahlforsWeill 0)) = _
-  rw [map_zero, he]
+  rw [(BersWeighted.ahlforsWeill (Γ := deformedGroup hΓ ν)).map_zero, he]
   rfl
 
 /-- The genuine source quantitative estimate is a norm estimate in the actual native codomain. -/

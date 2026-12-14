@@ -211,7 +211,7 @@ theorem boundaryDiskCharacteristic_of_polygonalDisk (J : PolygonalCircle)
     (hsupport : M.toPlaneComplex.support = J.closedRegion) :
     M.boundaryDiskCharacteristic = 2 := by
   induction hcardM : M.triangles.card using Nat.strong_induction_on generalizing M J with
-  | h n ih =>
+  | ind n ih =>
     have hpos : 0 < M.triangles.card := by
       apply Finset.card_pos.mpr
       by_contra hempty

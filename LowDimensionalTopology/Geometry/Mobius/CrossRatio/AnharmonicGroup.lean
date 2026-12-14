@@ -174,7 +174,8 @@ theorem crossRatioPairing_mem_inv (σ : Equiv.Perm (Fin 4)) :
 
 /-- The identity and the three double transpositions, as an actual subgroup of S₄. -/
 def crossRatioKleinFour : Subgroup (Equiv.Perm (Fin 4)) where
-  carrier σ := σ = 1 ∨ σ = crossRatioPairing 0 ∨ σ = crossRatioPairing 1 ∨ σ = crossRatioPairing 2
+  carrier := {σ | σ = 1 ∨ σ = crossRatioPairing 0 ∨ σ = crossRatioPairing 1 ∨
+    σ = crossRatioPairing 2}
   one_mem' := Or.inl rfl
   mul_mem' {σ τ} hσ hτ := crossRatioPairing_mem_mul σ τ hσ hτ
   inv_mem' {σ} hσ := crossRatioPairing_mem_inv σ hσ

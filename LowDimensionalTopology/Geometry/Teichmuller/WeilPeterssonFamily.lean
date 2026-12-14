@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.HarmonicPeterssonCore
-public import LowDimensionalTopology.Unproved.Teichmuller.SamePointPeterssonIntegralNaturality
+public import LowDimensionalTopology.Statements.Teichmuller.SamePointPeterssonIntegralNaturality
 public import LowDimensionalTopology.Geometry.Teichmuller.SourceFuchsianRegions
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeReferenceGammaChange
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph

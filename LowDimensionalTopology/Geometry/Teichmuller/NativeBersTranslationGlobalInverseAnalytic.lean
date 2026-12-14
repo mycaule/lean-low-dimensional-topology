@@ -79,6 +79,8 @@ theorem differentiableAt_pullbackBersProjection_everyCoefficient
     DifferentiableAt ℂ
       (fun η : Space (deformedGroup hΓ ν) =>
         BersWeighted.automorphicProjection hΓ (gammaPullback hΓ ν η)) κ.val := by
+  let : ContinuousAdd (BersWeighted.Automorphic Γ) :=
+    (Submodule.isTopologicalAddGroup (BersWeighted.automorphicSubmodule Γ)).toContinuousAdd
   let μ : Ball Γ := ⟨gammaPullback hΓ ν κ.val, by
     rw [Metric.mem_ball, dist_zero_right]
     change ‖pullback ν κ.val.val‖ < 1
@@ -99,11 +101,14 @@ theorem differentiableAt_inverseBersTranslation_inverseBersGerm_zero
     fun q => gammaPullback (deformedGroup_spec hΓ ν).1 κ (BersWeighted.ahlforsWeill q)
   have hC0 : C 0 = κ.val := by
     dsimp only [C]
-    rw [map_zero, gammaPullback_zero]
+    rw [(BersWeighted.ahlforsWeill
+      (Γ := deformedGroup (deformedGroup_spec hΓ ν).1 κ)).map_zero,
+      gammaPullback_zero]
   have hPB : DifferentiableAt ℂ (gammaPullback (deformedGroup_spec hΓ ν).1 κ)
       (BersWeighted.ahlforsWeill
         (0 : BersWeighted.Automorphic (deformedGroup (deformedGroup_spec hΓ ν).1 κ))) := by
-    rw [map_zero]
+    rw [(BersWeighted.ahlforsWeill
+      (Γ := deformedGroup (deformedGroup_spec hΓ ν).1 κ)).map_zero]
     exact (hasFDerivAt_gammaPullback (deformedGroup_spec hΓ ν).1 κ).differentiableAt
   have hC : DifferentiableAt ℂ C 0 := hPB.comp 0
     (BersWeighted.ahlforsWeill

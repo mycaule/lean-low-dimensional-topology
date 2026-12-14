@@ -20,7 +20,7 @@ private theorem isPathIn_complex_segCurve {v : ℂ} (hv : ‖v‖ < 1) :
     intro a _ b _
     apply le_of_eq
     rw [segCurve_apply, segCurve_apply, Complex.dist_eq, ← sub_mul, ← Complex.ofReal_sub,
-      norm_mul, Complex.norm_real, Real.norm_eq_abs, Real.dist_eq, coe_nnnorm, mul_comm]
+      norm_mul, Complex.norm_real, Real.norm_eq_abs, Real.dist_eq, coe_nnNorm, mul_comm]
   · rintro _ ⟨t, ht, rfl⟩
     apply mem_ball_zero_iff.mpr
     rw [segCurve_norm ht.1]

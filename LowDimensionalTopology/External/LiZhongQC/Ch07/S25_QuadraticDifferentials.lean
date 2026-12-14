@@ -467,7 +467,7 @@ theorem eq25_6_natural_parameter_zero_unique {φ ζ ζ₁ : ℂ → ℂ} {z₀ :
   have hUm : AnalyticAt ℂ (fun z => U z - U₀) z₀ := hU.sub analyticAt_const
   have hne : ¬ ∀ᶠ z in 𝓝 z₀, U z - U₀ = 0 := fun h' =>
     hcon (h'.mono fun z hz => sub_eq_zero.1 hz)
-  obtain ⟨k, R, hR, hR0, hUR⟩ := hUm.exists_eventuallyEq_pow_smul_nonzero_iff.2 hne
+  obtain ⟨k, R, hR, hR0, hUR⟩ := hUm.exists_eventuallyEq_pow_smul_ne_zero_iff.2 hne
   simp only [smul_eq_mul] at hUR
   have hk : k ≠ 0 := by
     rintro rfl
@@ -1095,11 +1095,11 @@ theorem psa_segment {φ ζ ψ : ℂ → ℂ} {D : Set ℂ} {z₀ : ℂ} {r ρ : 
       (norm_nonneg _)
   have hM0 : 0 ≤ ‖w₂ - w₁‖ / ‖deriv ζ zm‖ := by positivity
   have hLip : LipschitzOnWith (Real.toNNReal (‖w₂ - w₁‖ / ‖deriv ζ zm‖)) f (Icc 0 1) := by
-    refine (convex_Icc (0 : ℝ) 1).lipschitzOnWith_of_nnnorm_hasDerivWithin_le
+    refine (convex_Icc (0 : ℝ) 1).lipschitzOnWith_of_nnNorm_hasDerivWithin_le
       (f' := fun t => (w₂ - w₁) * (deriv ζ (f t))⁻¹)
       (fun t ht => (hfd t ht).hasDerivWithinAt) ?_
     intro t ht
-    rw [← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal _ hM0]
+    rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal _ hM0]
     exact hbound t ht
   have hlocLip : LocallyLipschitzOn (Ioo 0 1) f := fun t ht =>
     ⟨_, Icc 0 1, mem_nhdsWithin_of_mem_nhds (Icc_mem_nhds ht.1 ht.2), hLip⟩
@@ -1167,10 +1167,10 @@ theorem psa_chord_le {φ ζ : ℂ → ℂ} {z₀ : ℂ} {r : ℝ}
     ((han z hz).1.deriv.continuousAt.norm).continuousWithinAt
   obtain ⟨L, hL⟩ := (isCompact_closedBall z₀ r).exists_bound_of_continuousOn hζc
   have hζL : LipschitzOnWith (Real.toNNReal L) ζ (closedBall z₀ r) := by
-    refine Convex.lipschitzOnWith_of_nnnorm_deriv_le (fun z hz => (han z hz).1.differentiableAt)
+    refine Convex.lipschitzOnWith_of_nnNorm_deriv_le (fun z hz => (han z hz).1.differentiableAt)
       ?_ (convex_closedBall z₀ r)
     intro z hz
-    rw [← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal']
+    rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal']
     exact le_max_of_le_left (by simpa using hL z hz)
   -- the direction `u` of the chord and the real function `G = Re(ū ζ ∘ σ)`
   by_cases hΔ0 : ζ (σ τ) - ζ (σ 0) = 0
@@ -1233,10 +1233,10 @@ theorem psa_chord_le {φ ζ : ℂ → ℂ} {z₀ : ℂ} {r : ℝ}
       _ = ‖deriv ζ (σ t)‖ * ‖deriv σ t‖ := by
           rw [norm_mul, Complex.norm_conj, hu1, one_mul, norm_mul, mul_comm]
   calc ENNReal.ofReal ‖ζ (σ τ) - ζ (σ 0)‖
-      = ‖(‖ζ (σ τ) - ζ (σ 0)‖ : ℝ)‖ₑ := (Real.enorm_eq_ofReal (norm_nonneg _)).symm
+      = ‖(‖ζ (σ τ) - ζ (σ 0)‖ : ℝ)‖ₑ := (Real.eNorm_eq_ofReal (norm_nonneg _)).symm
     _ = ‖∫ t in (0 : ℝ)..τ, deriv G t‖ₑ := by rw [hFTC]
     _ = ‖∫ t in Ioc (0 : ℝ) τ, deriv G t‖ₑ := by rw [intervalIntegral.integral_of_le hτ0.le]
-    _ ≤ ∫⁻ t in Ioc (0 : ℝ) τ, ‖deriv G t‖ₑ := enorm_integral_le_lintegral_enorm _
+    _ ≤ ∫⁻ t in Ioc (0 : ℝ) τ, ‖deriv G t‖ₑ := eNorm_integral_le_lintegral_eNorm _
     _ ≤ ∫⁻ t in Ioc (0 : ℝ) τ, phiDensity φ (σ t) * ‖deriv σ t‖ₑ :=
         setLIntegral_mono_ae' measurableSet_Ioc hae
     _ = ∫⁻ t in Ioo (0 : ℝ) τ, phiDensity φ (σ t) * ‖deriv σ t‖ₑ :=
@@ -1571,10 +1571,10 @@ theorem s25g_local {φ : ℂ → ℂ} {D : Set ℂ} (hD : IsOpen D) (hφ : Diffe
     (((han z (hVW (hcb hz))).1.deriv.continuousAt).norm).continuousWithinAt
   obtain ⟨Lb, hLb⟩ := (isCompact_closedBall z₀ ε).exists_bound_of_continuousOn hζc
   have hζL : LipschitzOnWith (Real.toNNReal Lb) ζ (closedBall z₀ ε) := by
-    refine Convex.lipschitzOnWith_of_nnnorm_deriv_le
+    refine Convex.lipschitzOnWith_of_nnNorm_deriv_le
       (fun z hz => (han z (hVW (hcb hz))).1.differentiableAt) ?_ (convex_closedBall z₀ ε)
     intro z hz
-    rw [← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal']
+    rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal']
     exact le_max_of_le_left (by simpa using hLb z hz)
   -- the windows
   obtain ⟨δ₁, hδ₁, h₁⟩ : ∃ δ₁ > 0, ∀ t ∈ Icc (0 : ℝ) 1, |t - t₀| < δ₁ → γ.toFun t ∈ closedBall z₀ ε := by
@@ -1652,7 +1652,7 @@ theorem s25g_local {φ : ℂ → ℂ} {D : Set ℂ} (hD : IsOpen D) (hφ : Diffe
       hζa.differentiableAt.hasDerivAt.scomp x hd1
     have hφ' : Real.sqrt ‖φ (γ.toFun x)‖ = ‖deriv ζ (γ.toFun x)‖ := by
       rw [← hζφ, norm_pow, Real.sqrt_sq (norm_nonneg _)]
-    rw [hd2.deriv, smul_eq_mul, enorm_mul, phiDensity, hφ', ofReal_norm, mul_comm]
+    rw [hd2.deriv, smul_eq_mul, eNorm_mul, phiDensity, hφ', ofReal_norm, mul_comm]
   -- the chord direction
   have hne0 : f sb ≠ f sa := fun h =>
     (hF3 sa ⟨le_rfl, hsasb.le⟩ sb ⟨hsasb.le, le_rfl⟩ hsasb).1 (hinj (hγW sa ⟨le_rfl, hsasb.le⟩)
@@ -2170,10 +2170,10 @@ theorem s25g_part2 {φ : ℂ → ℂ} {D : Set ℂ} (hD : IsOpen D) (hφ : Diffe
     (((han z (hVW (hcb hz))).1.deriv.continuousAt).norm).continuousWithinAt
   obtain ⟨Lb, hLb⟩ := (isCompact_closedBall z₀ ε).exists_bound_of_continuousOn hζc
   have hζL : LipschitzOnWith (Real.toNNReal Lb) ζ (closedBall z₀ ε) := by
-    refine Convex.lipschitzOnWith_of_nnnorm_deriv_le
+    refine Convex.lipschitzOnWith_of_nnNorm_deriv_le
       (fun z hz => (han z (hVW (hcb hz))).1.differentiableAt) ?_ (convex_closedBall z₀ ε)
     intro z hz
-    rw [← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal']
+    rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal']
     exact le_max_of_le_left (by simpa using hLb z hz)
   obtain ⟨δ₁, hδ₁, h₁⟩ : ∃ δ₁ > 0, ∀ t ∈ Icc (0 : ℝ) 1, |t - t₀| < δ₁ →
       c.toFun t ∈ closedBall z₀ ε := by
@@ -2256,7 +2256,7 @@ theorem s25g_part2 {φ : ℂ → ℂ} {D : Set ℂ} (hD : IsOpen D) (hφ : Diffe
     obtain ⟨hζa, hζφ, hζne⟩ := han _ (hcW x (Ioo_subset_Icc_self hx))
     have hφ' : Real.sqrt ‖φ (c.toFun x)‖ = ‖deriv ζ (c.toFun x)‖ := by
       rw [← hζφ, norm_pow, Real.sqrt_sq (norm_nonneg _)]
-    rw [(hfd x hx).deriv, enorm_mul, phiDensity, hφ', ofReal_norm, mul_comm]
+    rw [(hfd x hx).deriv, eNorm_mul, phiDensity, hφ', ofReal_norm, mul_comm]
   have hne : c.toFun s ≠ c.toFun t := fun h => hseg.2 (by simp only [hf]; rw [h])
   rw [hsegLen, hseg.1]
   exact (hmd (c.toFun s) (hcb (hcmem s ⟨le_rfl, hst.le⟩)) (c.toFun t)
@@ -3024,7 +3024,7 @@ theorem s26n_density_speed_chart [IsManifold 𝓘(ℂ) ω S₀] {q : S₀ → �
       exact (hT.hasDerivAt.comp u hd.hasDerivAt).deriv
     simp only [phiDensity]
     rw [hder, hlaw, hTw, norm_mul, norm_pow, Real.sqrt_mul (norm_nonneg _), Real.sqrt_sq (norm_nonneg _),
-      ENNReal.ofReal_mul (Real.sqrt_nonneg _), enorm_mul, ofReal_norm, mul_assoc]
+      ENNReal.ofReal_mul (Real.sqrt_nonneg _), eNorm_mul, ofReal_norm, mul_assoc]
   · have hd' : ¬ DifferentiableAt ℝ (fun v => chartAt ℂ y' (c v)) u := by
       intro hg
       exact hd ((hS.hasDerivAt.comp u hg.hasDerivAt).differentiableAt.congr_of_eventuallyEq hev')
@@ -3214,7 +3214,7 @@ theorem s25e_potential {ρ G : ℂ → ℝ} (hρc : Continuous ρ) (hρ0 : ∀ x
         rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le hαβ, hFTC]
     _ ≤ ENNReal.ofReal (∫ t in Ioo α β, ‖deriv f t‖) :=
         ENNReal.ofReal_le_ofReal (by simpa using norm_integral_le_integral_norm (μ := volume.restrict (Ioo α β)) (deriv f) |>.trans' (le_abs_self _))
-    _ = ∫⁻ t in Ioo α β, ‖deriv f t‖ₑ := ofReal_integral_norm_eq_lintegral_enorm hInt'
+    _ = ∫⁻ t in Ioo α β, ‖deriv f t‖ₑ := ofReal_integral_norm_eq_lintegral_eNorm hInt'
     _ ≤ _ := lintegral_mono_ae hpt
 
 /-- Helper for `s25e_cone_shortest`: the model density `√‖Q_m(w)‖` is `c ‖w‖^(c-1)`, `c = (m+2)/2`. -/
@@ -3956,7 +3956,7 @@ theorem s25e_sector_curve (m : ℕ) (hm : 1 ≤ m) {r : ℝ} {a b : ℂ} (ha : a
     exact Real.rpow_le_rpow_of_nonpos hμ0 (hμle t ht) hpexp
   set K : ℝ≥0 := ⟨‖a‖ * (p * μ ^ (p - 1) * ‖d‖), by positivity⟩ with hK
   have hLip : LipschitzOnWith K w (Icc 0 1) := by
-    refine Convex.lipschitzOnWith_of_nnnorm_deriv_le (fun t ht => (hwd t ht).differentiableAt) ?_
+    refine Convex.lipschitzOnWith_of_nnNorm_deriv_le (fun t ht => (hwd t ht).differentiableAt) ?_
       (convex_Icc 0 1)
     intro t ht
     rw [(hwd t ht).deriv]
@@ -4187,7 +4187,7 @@ theorem s25e_natural_chart [T2Space S] [ConnectedSpace S] [IsManifold 𝓘(ℂ) 
     exact hz2 hz1
   by_cases h0 : q p z₀ = 0
   · -- a zero of order `m ≥ 1`
-    obtain ⟨m, ψ, hψ, hψ0, hqψ⟩ := han.exists_eventuallyEq_pow_smul_nonzero_iff.2 hnev
+    obtain ⟨m, ψ, hψ, hψ0, hqψ⟩ := han.exists_eventuallyEq_pow_smul_ne_zero_iff.2 hnev
     have hm : 0 < m := by
       rcases Nat.eq_zero_or_pos m with hm0 | hm
       · exfalso
@@ -4267,7 +4267,7 @@ theorem s25e_pw [IsManifold 𝓘(ℂ) ω S] {q : S → ℂ → ℂ} (_hq : IsHol
   · have h1 := hζa.differentiableAt.hasDerivAt.scomp u hd.hasDerivAt
     have h2 : deriv (fun v => ζ (chartAt ℂ p (γ v))) u = deriv (fun v => chartAt ℂ p (γ v)) u * deriv ζ v₀ := by
       rw [show (fun v => ζ (chartAt ℂ p (γ v))) = ζ ∘ fun v => chartAt ℂ p (γ v) from rfl, h1.deriv, smul_eq_mul]
-    rw [h2, hdens, enorm_mul, ofReal_norm]
+    rw [h2, hdens, eNorm_mul, ofReal_norm]
     ring
   · have hd' : ¬ DifferentiableAt ℝ (fun v => ζ (chartAt ℂ p (γ v))) u := by
       intro hc
@@ -4704,10 +4704,10 @@ theorem s25e_surface_upper [T2Space S] [ConnectedSpace S] [IsManifold 𝓘(ℂ) 
     exact ((h1.inv₀ (han _ (hball_sub hwb)).2.1).norm).continuousWithinAt
   obtain ⟨M, hM⟩ := (isCompact_closedBall (0 : ℂ) (ρ₁ / 2)).exists_bound_of_continuousOn hdc
   have hψLip : LipschitzOnWith (Real.toNNReal M) ψ' (closedBall (0 : ℂ) (ρ₁ / 2)) := by
-    refine Convex.lipschitzOnWith_of_nnnorm_deriv_le (fun w hw => (hψ w (hKsub hw)).2.2.differentiableAt) ?_
+    refine Convex.lipschitzOnWith_of_nnNorm_deriv_le (fun w hw => (hψ w (hKsub hw)).2.2.differentiableAt) ?_
       (convex_closedBall _ _)
     intro w hw
-    rw [(hψ w (hKsub hw)).2.2.deriv, ← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal']
+    rw [(hψ w (hKsub hw)).2.2.deriv, ← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal']
     exact le_max_of_le_left (by simpa using hM w hw)
   -- `χ w = φ_p⁻¹ (ψ' w)` and the radius `ρ'`
   set χ : ℂ → S := fun w => (chartAt ℂ p).symm (ψ' w) with hχ
@@ -4840,7 +4840,7 @@ theorem s25i_cov_lintegral (D : ℂ → ℝ≥0∞) {c₁ c₂ : ℝ → ℂ} {l
     have := deriv_comp_mul_left (c := l) (x := u) (fun w => c₂ (w + m))
     simp only [deriv_comp_add_const] at this
     exact this
-  rw [h1, h2, enorm_smul, Real.enorm_eq_ofReal hl.le, abs_of_pos hl]
+  rw [h1, h2, eNorm_smul, Real.eNorm_eq_ofReal hl.le, abs_of_pos hl]
   ring
 
 /-- Helper for `shortest_isPhiGeodesicRS` (`s25i_`): an affine reparametrization does not increase the `φ`-length of a
@@ -6925,9 +6925,9 @@ theorem s25s_polygon_class_closed [T2Space S] {N : ℕ} (hN : 0 < N)
   change IsClosed A
   apply isClosed_of_closure_subset
   intro x hx
-  have hx0 : x 0 = a := closure_minimal (fun y hy => hy.1)
+  have hx0 : x 0 = a := closure_minimal (s := A) (fun _ hy => hy.1)
     (isClosed_eq (continuous_apply 0) continuous_const) hx
-  have hx1 : x (Fin.last N) = b := closure_minimal (fun y hy => hy.2.1)
+  have hx1 : x (Fin.last N) = b := closure_minimal (s := A) (fun _ hy => hy.2.1)
     (isClosed_eq (continuous_apply (Fin.last N)) continuous_const) hx
   have hxK : ∀ i : Fin N, x i.castSucc ∈ K i ∧ x i.succ ∈ K i := by
     intro i
@@ -7373,7 +7373,7 @@ theorem s25d_linearIndependent :
     simp [hp, Polynomial.eval_finsetSum, h]
   have hp0 : p = 0 := Polynomial.eq_zero_of_infinite_isRoot p
     ((infinite_of_mem_nhds (0 : ℂ) (isOpen_ball.mem_nhds (mem_ball_self one_pos))).mono hroot)
-  have h := congr_arg (fun q => Polynomial.coeff q i) hp0
+  have h := congr_arg (fun q : Polynomial ℂ => q.coeff i) hp0
   simpa [hp, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, hi] using h
 
 /-- §25.3: for an open Riemann surface (here: the unit disc) `Q(S)` is infinite dimensional. -/

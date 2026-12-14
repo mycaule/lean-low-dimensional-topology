@@ -111,7 +111,7 @@ theorem equivalent_of_generators_eq (P : NormalizedCanonicalFuchsianModel hg e m
     exact h.trans (hall s z).symm
   have hId : LiZhongQC.IsLift P.model.halfPlaneCover Q.model.halfPlaneCover c
       (Homeomorph.refl ℍ) := fun z => (hcp z).symm
-  have hhom : ContinuousMap.Homotopic (_root_.toContinuousMap c) (_root_.toContinuousMap f) := by
+  have hhom : ContinuousMap.Homotopic (ContinuousMap.ofClass c) (ContinuousMap.ofClass f) := by
     apply (LiZhongQC.thm23_1_homotopy_iff hpP hpQ c f hId hF).mpr
     refine ⟨1, ΓQ.one_mem, ?_⟩
     intro A hA z
@@ -127,7 +127,7 @@ theorem equivalent_of_generators_eq (P : NormalizedCanonicalFuchsianModel hg e m
     rw [hs] at h
     exact h.symm
   have hmark := hhom.comp (ContinuousMap.Homotopic.refl m.markingMap)
-  have hcancel : (_root_.toContinuousMap f).comp m.markingMap = n.markingMap := by
+  have hcancel : (ContinuousMap.ofClass f).comp m.markingMap = n.markingMap := by
     ext x
     exact congrArg n.marking.toHomeomorph (m.marking.toHomeomorph.symm_apply_apply x)
   rw [hcancel] at hmark

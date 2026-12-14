@@ -302,10 +302,13 @@ def sphereInversionHomeomorph (c : Euclidean n) (r : ℝ) (hr : r ≠ 0) :
 
 /-- The finite plane-reflection formula as a Euclidean homeomorphism. -/
 def planeReflectionFiniteHomeomorph (a : Euclidean n) (t : ℝ) (ha : a ≠ 0) :
-    Euclidean n ≃ₜ Euclidean n where
-  toEquiv := (planeReflectionFinite_involutive a t ha).toPerm (planeReflectionFinite a t)
-  continuous_toFun := by unfold planeReflectionFinite; fun_prop
-  continuous_invFun := by unfold planeReflectionFinite; fun_prop
+    Euclidean n ≃ₜ Euclidean n :=
+  have hcont : Continuous (planeReflectionFinite a t) := by
+    unfold planeReflectionFinite
+    fun_prop
+  { toEquiv := (planeReflectionFinite_involutive a t ha).toPerm (planeReflectionFinite a t)
+    continuous_toFun := hcont
+    continuous_invFun := hcont }
 
 /-- plane reflection as a homeomorphism fixing infinity. -/
 def planeReflectionHomeomorph (a : Euclidean n) (t : ℝ) (ha : a ≠ 0) :

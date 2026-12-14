@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.EllipticFiniteOrder
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalTeichmullerStraightLineGeometry
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalTeichmullerStraightLineGeometry
 public import Mathlib.Analysis.Normed.Affine.MazurUlam
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring

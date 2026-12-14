@@ -101,7 +101,7 @@ private def parameterCircleMeasure : Measure ℝ :=
   (ENNReal.ofReal (2 * Real.pi))⁻¹ • volume.restrict (Ioc 0 (2 * Real.pi))
 
 private theorem parameterCircleMeasure_univ : parameterCircleMeasure univ = 1 := by
-  rw [parameterCircleMeasure, Measure.smul_apply, Measure.restrict_apply MeasurableSet.univ,
+  rw [parameterCircleMeasure, smul_apply, Measure.restrict_apply MeasurableSet.univ,
     univ_inter, Real.volume_Ioc, sub_zero]
   exact ENNReal.inv_mul_cancel (ENNReal.ofReal_pos.mpr Real.two_pi_pos).ne'
     ENNReal.ofReal_ne_top
@@ -568,7 +568,7 @@ private theorem kernel_circle_average_integrable
     simpa only [norm_circleMap_zero, abs_of_pos hr] using hr₁
   have hHm : Measurable H :=
     kernel_boundary_jointly_measurable R p qdir qtest hr hr₂ hjoint z
-  have hMi : Measurable M := hHm.enorm.lintegral_prod_left'
+  have hMi : Measurable M := hHm.eNorm.lintegral_prod_left'
   have hL1 (θφ : ℝ × ℝ) : Integrable (fun ζ : ℍ => H (θφ, ζ)) flatArea := by
     have hi := (hbound (circleMap 0 r θφ.1) (circleMap 0 r θφ.2)
       (hα₁ θφ.1) (hα₁ θφ.2) z hz).1
@@ -587,13 +587,13 @@ private theorem kernel_circle_average_integrable
     exact hi ▸ hb
   have hinner (θφ : ℝ × ℝ) :
       (∫⁻ ζ : ℍ, ‖H (θφ, ζ)‖ₑ ∂flatArea) ≤ ENNReal.ofReal C := by
-    rw [← ofReal_integral_norm_eq_lintegral_enorm (hL1 θφ)]
+    rw [← ofReal_integral_norm_eq_lintegral_eNorm (hL1 θφ)]
     exact ENNReal.ofReal_le_ofReal (hnorm θφ)
   have hMbound : (∫⁻ ζ : ℍ, M ζ ∂flatArea) ≤ ENNReal.ofReal C := by
     calc
       (∫⁻ ζ : ℍ, M ζ ∂flatArea) =
           ∫⁻ θφ : ℝ × ℝ, ∫⁻ ζ : ℍ, ‖H (θφ, ζ)‖ₑ ∂flatArea ∂σ :=
-        (lintegral_lintegral_swap hHm.enorm.aemeasurable).symm
+        (lintegral_lintegral_swap hHm.eNorm.aemeasurable).symm
       _ ≤ ∫⁻ _θφ : ℝ × ℝ, ENNReal.ofReal C ∂σ := lintegral_mono hinner
       _ = ENNReal.ofReal C := by simp only [lintegral_const, measure_univ, mul_one]
   have hfinite : ∀ᵐ ζ : ℍ ∂flatArea, M ζ < ∞ :=
@@ -691,10 +691,10 @@ theorem canonicalBiparameterKernel_common_ae_double_circle_control
       hHm.comp (measurable_id.prodMk measurable_const)
     have hB : Integrable (fun θφ : ℝ × ℝ => H (θφ, ζ)) σ := by
       refine ⟨hBm.aestronglyMeasurable, ?_⟩
-      rw [hasFiniteIntegral_iff_enorm]
+      rw [hasFiniteIntegral_iff_eNorm]
       exact hζ
     have hnorm : (∫ θφ : ℝ × ℝ, ‖H (θφ, ζ)‖ ∂σ) = m ζ :=
-      integral_norm_eq_lintegral_enorm hBm.aestronglyMeasurable
+      integral_norm_eq_lintegral_eNorm hBm.aestronglyMeasurable
     have hex := parameterCircle_double_expansion hr hr₂ (hhol z ζ).1 (hhol z ζ).2 hB
     dsimp only [H, σ] at hnorm
     simpa only [A₁, A₂, H, σ, hnorm] using hex

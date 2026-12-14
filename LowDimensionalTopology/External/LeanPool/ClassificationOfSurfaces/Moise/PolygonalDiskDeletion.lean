@@ -2182,7 +2182,7 @@ theorem TriangleMesh.exists_two_geometricallyFreeTriangles_of_polygonalDisk
       M.IsGeometricallyFreeTriangle T ∧ M.IsGeometricallyFreeTriangle U := by
   classical
   induction hcardM : M.triangles.card using Nat.strong_induction_on generalizing M J with
-  | h n ih =>
+  | ind n ih =>
     obtain ⟨T, U, hTU, hTfree, hUfree⟩ :=
       M.exists_two_freeTriangles_of_polygonalDisk J hsupport hmore
     obtain ⟨NT, hTNT, hTneighbor⟩ :=

@@ -861,8 +861,8 @@ theorem cr_c_transfer_dir {f fx fy fe fix fiy : ℂ → ℂ} {D D' : Set ℂ} {p
   have hrestr : volume.restrict S ≤ volume.restrict (f '' C) := Measure.restrict_mono_set volume hST
   have hgmeas : AEMeasurable (fun w => h w * (‖fix w‖ₑ + ‖fiy w‖ₑ)) (volume.restrict S) :=
     (hh.mono_measure hrestr).mul
-      (((hfixLp.aestronglyMeasurable.aemeasurable).mono_measure hrestr).enorm.add
-        ((hfiyLp.aestronglyMeasurable.aemeasurable).mono_measure hrestr).enorm)
+      (((hfixLp.aestronglyMeasurable.aemeasurable).mono_measure hrestr).eNorm.add
+        ((hfiyLp.aestronglyMeasurable.aemeasurable).mono_measure hrestr).eNorm)
   calc (∫⁻ z in C, h (f z) * ‖fe z‖ₑ)
       = ∫⁻ z in Function.invFunOn f D '' S, h (f z) * ‖fe z‖ₑ :=
         setLIntegral_congr (ae_eq_set.2 ⟨hCdiff, by
@@ -1011,24 +1011,24 @@ theorem cr_d_transfer_holder {f fx fy fix fiy : ℂ → ℂ} {D D' : Set ℂ} {p
   have hcpt : IsCompact (f '' C) := hC.image_of_continuousOn (hf.1.mono hCD)
   obtain ⟨hfix, hfiy⟩ := hfi.1 (f '' C) hsub hcpt
   have hS : AEMeasurable (fun w => ‖fix w‖ₑ + ‖fiy w‖ₑ) (volume.restrict (f '' C)) :=
-    hfix.aestronglyMeasurable.enorm.add hfiy.aestronglyMeasurable.enorm
+    hfix.aestronglyMeasurable.eNorm.add hfiy.aestronglyMeasurable.eNorm
   have hpt : ∀ w, ‖(‖fix w‖ + ‖fiy w‖ : ℝ)‖ₑ = ‖fix w‖ₑ + ‖fiy w‖ₑ := by
     intro w
-    rw [Real.enorm_eq_ofReal (by positivity), ENNReal.ofReal_add (norm_nonneg _) (norm_nonneg _),
+    rw [Real.eNorm_eq_ofReal (by positivity), ENNReal.ofReal_add (norm_nonneg _) (norm_nonneg _),
       ofReal_norm, ofReal_norm]
   have hholder : (∫⁻ w in f '' C, ‖h w‖ₑ * (‖fix w‖ₑ + ‖fiy w‖ₑ)) ≤
       eLpNorm h (ENNReal.ofReal (p / (p - 1))) (volume.restrict (f '' C)) *
         eLpNorm (fun w => ‖fix w‖ + ‖fiy w‖) (ENNReal.ofReal p) (volume.restrict (f '' C)) := by
-    have key := ENNReal.lintegral_mul_le_Lp_mul_Lq (volume.restrict (f '' C)) hpq hh.enorm hS
+    have key := ENNReal.lintegral_mul_le_Lp_mul_Lq (volume.restrict (f '' C)) hpq hh.eNorm hS
     simp only [Pi.mul_apply] at key
     have hSm : AEStronglyMeasurable (fun w => ‖fix w‖ + ‖fiy w‖) (volume.restrict (f '' C)) :=
       hfix.aestronglyMeasurable.norm.add hfiy.aestronglyMeasurable.norm
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.2 hqpos).ne' ENNReal.ofReal_ne_top hh,
-      eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.2 hppos).ne' ENNReal.ofReal_ne_top hSm,
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (ENNReal.ofReal_pos.2 hqpos).ne' ENNReal.ofReal_ne_top hh,
+      eLpNorm_eq_lintegral_rpow_eNorm_toReal (ENNReal.ofReal_pos.2 hppos).ne' ENNReal.ofReal_ne_top hSm,
       ENNReal.toReal_ofReal hqpos.le, ENNReal.toReal_ofReal hppos.le]
     simp only [hpt]
     exact key
-  obtain ⟨h1, h2⟩ := cr_c_transfer hp hD hD' hf hfd hfi hC hCD (h := fun w => ‖h w‖ₑ) hh.enorm
+  obtain ⟨h1, h2⟩ := cr_c_transfer hp hD hD' hf hfd hfi hC hCD (h := fun w => ‖h w‖ₑ) hh.eNorm
   exact ⟨h1.trans hholder, h2.trans hholder⟩
 
 /-- **D3.** If `hₙ → 0` in `L^q(f '' C)` then `∫_C ‖hₙ (f z)‖ ‖fx z‖ → 0` (and with `fy`). -/
@@ -1190,16 +1190,16 @@ theorem cr_d_d4_memLp_of_bounds {f Gz Gzb fz : ℂ → ℂ} {μ : Measure ℂ}
   have hm : AEStronglyMeasurable (fun z => Gz (f z) * fz z + Gzb (f z) * conj (fz z)) μ :=
     (hGz.mul hfz).add (hGzb.mul (Complex.continuous_conj.comp_aestronglyMeasurable hfz))
   refine memLp_iff.mpr ?_
-  rw [eLpNorm_one_eq_lintegral_enorm hm]
+  rw [eLpNorm_one_eq_lintegral_eNorm hm]
   calc (∫⁻ z, ‖Gz (f z) * fz z + Gzb (f z) * conj (fz z)‖ₑ ∂μ)
       ≤ ∫⁻ z, ‖Gz (f z)‖ₑ * ‖fz z‖ₑ + ‖Gzb (f z)‖ₑ * ‖fz z‖ₑ ∂μ := by
         refine lintegral_mono fun z => ?_
         calc ‖Gz (f z) * fz z + Gzb (f z) * conj (fz z)‖ₑ
-            ≤ ‖Gz (f z) * fz z‖ₑ + ‖Gzb (f z) * conj (fz z)‖ₑ := enorm_add_le _ _
+            ≤ ‖Gz (f z) * fz z‖ₑ + ‖Gzb (f z) * conj (fz z)‖ₑ := eNorm_add_le _ _
           _ = ‖Gz (f z)‖ₑ * ‖fz z‖ₑ + ‖Gzb (f z)‖ₑ * ‖fz z‖ₑ := by
-            rw [enorm_mul, enorm_mul, RCLike.enorm_conj]
+            rw [eNorm_mul, eNorm_mul, RCLike.eNorm_conj]
     _ = (∫⁻ z, ‖Gz (f z)‖ₑ * ‖fz z‖ₑ ∂μ) + ∫⁻ z, ‖Gzb (f z)‖ₑ * ‖fz z‖ₑ ∂μ :=
-        lintegral_add_left' (hGz.enorm.mul hfz.enorm) _
+        lintegral_add_left' (hGz.eNorm.mul hfz.eNorm) _
     _ < ⊤ := ENNReal.add_lt_top.2 ⟨h1, h2⟩
 
 
@@ -1311,7 +1311,7 @@ theorem cr_d_d5ab_bounded_mul_tendsto {p : ℝ≥0∞} (hp : 1 ≤ p) {C : Set �
     _ = ENNReal.ofReal M * ∫⁻ z in C, ‖e m z‖ₑ :=
         lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
     _ = ENNReal.ofReal M * eLpNorm (e m) 1 (volume.restrict C) := by
-        rw [eLpNorm_one_eq_lintegral_enorm (he m)]
+        rw [eLpNorm_one_eq_lintegral_eNorm (he m)]
     _ ≤ ENNReal.ofReal M * (eLpNorm (e m) p (volume.restrict C) * c) :=
         mul_le_mul_right (eLpNorm_le_eLpNorm_mul_rpow_measure_univ hp (he m)) _
 
@@ -1377,11 +1377,11 @@ theorem cr_d_term2_tendsto {f fx fy : ℂ → ℂ} {D : Set ℂ} {p : ℝ≥0∞
   have : IsFiniteMeasure (volume.restrict C) := isFiniteMeasure_restrict.2 hC.measure_lt_top.ne
   have hIx : (∫⁻ z in C, ‖fx z‖ₑ) ≠ ⊤ := by
     have := ((hfL C hCD hC).1.mono_exponent hp).eLpNorm_lt_top
-    rw [eLpNorm_one_eq_lintegral_enorm (hfL C hCD hC).1.aestronglyMeasurable] at this
+    rw [eLpNorm_one_eq_lintegral_eNorm (hfL C hCD hC).1.aestronglyMeasurable] at this
     exact this.ne
   have hIy : (∫⁻ z in C, ‖fy z‖ₑ) ≠ ⊤ := by
     have := ((hfL C hCD hC).2.mono_exponent hp).eLpNorm_lt_top
-    rw [eLpNorm_one_eq_lintegral_enorm (hfL C hCD hC).2.aestronglyMeasurable] at this
+    rw [eLpNorm_one_eq_lintegral_eNorm (hfL C hCD hC).2.aestronglyMeasurable] at this
     exact this.ne
   have hU : TendstoUniformlyOn fm f atTop C :=
     (tendstoLocallyUniformlyOn_iff_forall_isCompact hD).1 hunif C hCD hC
@@ -1539,16 +1539,16 @@ theorem cr_d_d6_pointwise (a a' A b b' B d x : ℂ) :
       (a * (d - x) + (a - a') * x + (a' - A) * x) +
         (b * conj (d - x) + (b - b') * conj x + (b' - B) * conj x) := by
     simp only [map_sub]; ring
-  have e1 : ‖b * conj (d - x)‖ₑ = ‖b‖ₑ * ‖d - x‖ₑ := by rw [enorm_mul, RCLike.enorm_conj]
-  have e2 : ‖(b - b') * conj x‖ₑ = ‖b - b'‖ₑ * ‖x‖ₑ := by rw [enorm_mul, RCLike.enorm_conj]
-  have e3 : ‖(b' - B) * conj x‖ₑ = ‖b' - B‖ₑ * ‖x‖ₑ := by rw [enorm_mul, RCLike.enorm_conj]
+  have e1 : ‖b * conj (d - x)‖ₑ = ‖b‖ₑ * ‖d - x‖ₑ := by rw [eNorm_mul, RCLike.eNorm_conj]
+  have e2 : ‖(b - b') * conj x‖ₑ = ‖b - b'‖ₑ * ‖x‖ₑ := by rw [eNorm_mul, RCLike.eNorm_conj]
+  have e3 : ‖(b' - B) * conj x‖ₑ = ‖b' - B‖ₑ * ‖x‖ₑ := by rw [eNorm_mul, RCLike.eNorm_conj]
   rw [h]
-  refine (enorm_add_le _ _).trans (add_le_add ?_ ?_)
-  · refine (enorm_add_le _ _).trans
-      (add_le_add ((enorm_add_le _ _).trans (add_le_add ?_ ?_)) ?_) <;>
-      simp only [enorm_mul, le_refl]
-  · refine (enorm_add_le _ _).trans
-      (add_le_add ((enorm_add_le _ _).trans (add_le_add e1.le e2.le)) e3.le)
+  refine (eNorm_add_le _ _).trans (add_le_add ?_ ?_)
+  · refine (eNorm_add_le _ _).trans
+      (add_le_add ((eNorm_add_le _ _).trans (add_le_add ?_ ?_)) ?_) <;>
+      simp only [eNorm_mul, le_refl]
+  · refine (eNorm_add_le _ _).trans
+      (add_le_add ((eNorm_add_le _ _).trans (add_le_add e1.le e2.le)) e3.le)
 
 /-- **D6 helper.** Splitting a sum of six `ℝ≥0∞`-valued integrands, five of them a.e.-measurable. -/
 theorem cr_d_d6_lintegral_add6 {μ : Measure ℂ} {a1 a2 a3 b1 b2 b3 : ℂ → ℝ≥0∞}
@@ -1655,7 +1655,7 @@ theorem cr_d_d6_partial_tendsto {C : Set ℂ} (hC : IsCompact C) {f fζ Gz Gzb :
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
     (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [hderiv, hb1, hb2, hb3, hb4] with k hk1 hk2 hk3 hk4 hk5
-  rw [eLpNorm_one_eq_lintegral_enorm (hmeas k)]
+  rw [eLpNorm_one_eq_lintegral_eNorm (hmeas k)]
   calc (∫⁻ z in C, ‖fderiv ℝ (Fk k) z ζ - (Gz (f z) * fζ z + Gzb (f z) * conj (fζ z))‖ₑ)
       ≤ ∫⁻ z in C, (‖Gk k (fm' k z)‖ₑ * ‖fderiv ℝ (fm' k) z ζ - fζ z‖ₑ +
           ‖Gk k (fm' k z) - Gk k (f z)‖ₑ * ‖fζ z‖ₑ + ‖Gk k (f z) - Gz (f z)‖ₑ * ‖fζ z‖ₑ) +
@@ -1784,19 +1784,19 @@ theorem cr_d_hasGenPartials {f g fx fy gx gy fix fiy : ℂ → ℂ} {D D' G : Se
     · filter_upwards [hCk] with k hk
       exact (lintegral_mono_set hk).trans (hbzb k).2.2.1
     · intro k
-      exact ((hmGz k).comp_aemeasurable' (hfmC k)).enorm.mul
-        ((measurable_fderiv_apply_const ℝ (fm (m k)) 1).aemeasurable.sub hfxC.aemeasurable).enorm
+      exact ((hmGz k).comp_aemeasurable' (hfmC k)).eNorm.mul
+        ((measurable_fderiv_apply_const ℝ (fm (m k)) 1).aemeasurable.sub hfxC.aemeasurable).eNorm
     · intro k
       exact (((hmGz k).comp_aemeasurable' (hfmC k)).sub
-        ((hmGz k).comp_aemeasurable' hfC)).enorm.mul hfxC.enorm
+        ((hmGz k).comp_aemeasurable' hfC)).eNorm.mul hfxC.eNorm
     · intro k
-      exact (hGzf k).enorm.mul hfxC.enorm
+      exact (hGzf k).eNorm.mul hfxC.eNorm
     · intro k
-      exact ((hmGzb k).comp_aemeasurable' (hfmC k)).enorm.mul
-        ((measurable_fderiv_apply_const ℝ (fm (m k)) 1).aemeasurable.sub hfxC.aemeasurable).enorm
+      exact ((hmGzb k).comp_aemeasurable' (hfmC k)).eNorm.mul
+        ((measurable_fderiv_apply_const ℝ (fm (m k)) 1).aemeasurable.sub hfxC.aemeasurable).eNorm
     · intro k
       exact (((hmGzb k).comp_aemeasurable' (hfmC k)).sub
-        ((hmGzb k).comp_aemeasurable' hfC)).enorm.mul hfxC.enorm
+        ((hmGzb k).comp_aemeasurable' hfC)).eNorm.mul hfxC.eNorm
   · refine cr_d_d6_partial_tendsto hC I
       (Fk := fun k z => (ψ k z : ℂ) * gn k (fm (m k) z)) (fm' := fun k => fm (m k))
       (Gk := fun k => cr_d_Gz (gn k)) (Gbk := fun k => cr_d_Gzb (gn k))
@@ -1810,19 +1810,19 @@ theorem cr_d_hasGenPartials {f g fx fy gx gy fix fiy : ℂ → ℂ} {D D' G : Se
     · filter_upwards [hCk] with k hk
       exact (lintegral_mono_set hk).trans (hbzb k).2.2.2
     · intro k
-      exact ((hmGz k).comp_aemeasurable' (hfmC k)).enorm.mul
-        ((measurable_fderiv_apply_const ℝ (fm (m k)) I).aemeasurable.sub hfyC.aemeasurable).enorm
+      exact ((hmGz k).comp_aemeasurable' (hfmC k)).eNorm.mul
+        ((measurable_fderiv_apply_const ℝ (fm (m k)) I).aemeasurable.sub hfyC.aemeasurable).eNorm
     · intro k
       exact (((hmGz k).comp_aemeasurable' (hfmC k)).sub
-        ((hmGz k).comp_aemeasurable' hfC)).enorm.mul hfyC.enorm
+        ((hmGz k).comp_aemeasurable' hfC)).eNorm.mul hfyC.eNorm
     · intro k
-      exact (hGzf k).enorm.mul hfyC.enorm
+      exact (hGzf k).eNorm.mul hfyC.eNorm
     · intro k
-      exact ((hmGzb k).comp_aemeasurable' (hfmC k)).enorm.mul
-        ((measurable_fderiv_apply_const ℝ (fm (m k)) I).aemeasurable.sub hfyC.aemeasurable).enorm
+      exact ((hmGzb k).comp_aemeasurable' (hfmC k)).eNorm.mul
+        ((measurable_fderiv_apply_const ℝ (fm (m k)) I).aemeasurable.sub hfyC.aemeasurable).eNorm
     · intro k
       exact (((hmGzb k).comp_aemeasurable' (hfmC k)).sub
-        ((hmGzb k).comp_aemeasurable' hfC)).enorm.mul hfyC.enorm
+        ((hmGzb k).comp_aemeasurable' hfC)).eNorm.mul hfyC.eNorm
 
 /-- **Lemma 13.1** (chain rule (13.3), (13.4) for generalized derivatives).  Let `f` be a
 homeomorphism of `D` onto `D'` such that `f` and `f⁻¹` have `L_p` generalized derivatives
@@ -2922,7 +2922,7 @@ theorem sp_f1_eLpNorm_mul_le {L : Set ℂ} {a u : ℂ → ℂ} {M : ℝ}
       (norm_nonneg _)
   · have h2 := eLpNorm_const_smul_le (c := ‖c‖ * M) (f := fun z => ‖u z‖) (p := 2)
       (μ := volume.restrict L)
-    rw [Real.enorm_eq_ofReal hcM, eLpNorm_norm _ hu] at h2
+    rw [Real.eNorm_eq_ofReal hcM, eLpNorm_norm _ hu] at h2
     exact h2
 
 /-- Post-composition with a continuous map preserves uniform convergence on a compact set. -/
@@ -3041,13 +3041,13 @@ theorem sp_e_psiX_tendsto {ψ f fx : ℂ → ℂ} {fm fxm : ℕ → ℂ → ℂ}
       ≤ ENNReal.ofReal ε * eLpNorm (fxm m) 2 (volume.restrict L) := by
     have h3 := eLpNorm_const_smul_le (c := ε) (f := fun z => ‖fxm m z‖) (p := 2)
       (μ := volume.restrict L)
-    rw [Real.enorm_eq_ofReal hε.le, eLpNorm_norm _ (hfxm m).aestronglyMeasurable] at h3
+    rw [Real.eNorm_eq_ofReal hε.le, eLpNorm_norm _ (hfxm m).aestronglyMeasurable] at h3
     exact h3
   have hBb : eLpNorm (fun z => max M 0 * ‖fxm m z - fx z‖) 2 (volume.restrict L)
       ≤ ENNReal.ofReal (max M 0) * eLpNorm (fun z => fxm m z - fx z) 2 (volume.restrict L) := by
     have h3 := eLpNorm_const_smul_le (c := max M 0) (f := fun z => ‖fxm m z - fx z‖) (p := 2)
       (μ := volume.restrict L)
-    rw [Real.enorm_eq_ofReal hM0,
+    rw [Real.eNorm_eq_ofReal hM0,
       eLpNorm_norm (fun z => fxm m z - fx z) ((hfxm m).sub hfx).aestronglyMeasurable] at h3
     exact h3
   refine hstep.trans (le_trans (add_le_add (hA.trans (mul_le_mul_right hmB _))
@@ -4838,7 +4838,7 @@ theorem t1_quasiMeasurePreserving {g : ℂ → ℂ} {U V : Set ℂ} (hUo : IsOpe
     ContinuousOn.measurable_piecewise hg.1.continuousOn continuousOn_const hUo.measurableSet
   set f : ℂ → ℂ := Function.invFunOn g U with hfdef
   have hf : IsConformalOnto f V U := hg.symm hUo
-  refine ⟨hg₀m, fun s hs0 => ?_⟩
+  refine ⟨hg₀m.aemeasurable, fun s hs0 => ?_⟩
   obtain ⟨t, hst, htm, ht0⟩ := exists_measurable_superset (volume.restrict V) s
   have ht0' : (volume.restrict V) t = 0 := ht0.trans hs0
   have hle : (volume.restrict U).map g₀ s ≤ (volume.restrict U).map g₀ t :=
@@ -4872,13 +4872,14 @@ theorem t1_ae_transport {g : ℂ → ℂ} {U V : Set ℂ} (hUo : IsOpen U) (hVo 
     ∀ᵐ w ∂(volume.restrict U), P (g w) := by
   have hqmp := t1_quasiMeasurePreserving hUo hVo hg
   set g₀ : ℂ → ℂ := U.piecewise g (fun _ => (0 : ℂ)) with hg₀def
+  have hg₀m : Measurable g₀ :=
+    ContinuousOn.measurable_piecewise hg.1.continuousOn continuousOn_const hUo.measurableSet
   have hg₀eq : Set.EqOn g₀ g U := fun w hw => Set.piecewise_eq_of_mem _ _ _ hw
   have hE0 : (volume.restrict V) {z | ¬ P z} = 0 := ae_iff.1 hP
   obtain ⟨T, hsub, hTm, hT0⟩ := exists_measurable_superset (volume.restrict V) {z | ¬ P z}
   have hT0' : (volume.restrict V) T = 0 := hT0.trans hE0
   have hmapT := hqmp.absolutelyContinuous hT0'
-  rw [Measure.map_apply hqmp.measurable hTm,
-    Measure.restrict_apply (hTm.preimage hqmp.measurable)] at hmapT
+  rw [Measure.map_apply hg₀m hTm, Measure.restrict_apply (hTm.preimage hg₀m)] at hmapT
   rw [ae_iff, Measure.restrict_apply' hUo.measurableSet]
   refine measure_mono_null (fun w hw => ?_) hmapT
   simp only [mem_inter_iff, mem_preimage, mem_ofPred_eq] at hw ⊢
@@ -6923,7 +6924,7 @@ theorem abR_c_vertical_integrable {g : ℂ → ℂ} (hdiff : ∀ᵐ z, Different
     ∀ᵐ (x : ℝ) ∂(volume.restrict (Ioo a b)),
       IntervalIntegrable (deriv fun y : ℝ => g ((x : ℂ) + (y : ℂ) * I)) volume c d := by
   have hFm : Measurable fun z => ‖fderiv ℝ g z I‖ₑ :=
-    (measurable_fderiv_apply_const ℝ g I).enorm
+    (measurable_fderiv_apply_const ℝ g I).eNorm
   rw [lintegral_openRect hFm] at hfin
   have hm : Measurable fun x : ℝ => ∫⁻ y in Ioo c d, ‖fderiv ℝ g ((x : ℂ) + (y : ℂ) * I) I‖ₑ :=
     (hFm.comp continuous_rectCoords.measurable).lintegral_prod_right'
@@ -6946,7 +6947,7 @@ theorem abR_c_horizontal_integrable {g : ℂ → ℂ} (hdiff : ∀ᵐ z, Differe
     ∀ᵐ (y : ℝ) ∂(volume.restrict (Ioo c d)),
       IntervalIntegrable (deriv fun x : ℝ => g ((x : ℂ) + (y : ℂ) * I)) volume a b := by
   have hFm : Measurable fun z => ‖fderiv ℝ g z 1‖ₑ :=
-    (measurable_fderiv_apply_const ℝ g 1).enorm
+    (measurable_fderiv_apply_const ℝ g 1).eNorm
   rw [lintegral_openRect_symm hFm] at hfin
   have hc : Continuous fun q : ℝ × ℝ => (q.2 : ℂ) + (q.1 : ℂ) * I := by fun_prop
   have hm : Measurable fun y : ℝ => ∫⁻ x in Ioo a b, ‖fderiv ℝ g ((x : ℂ) + (y : ℂ) * I) 1‖ₑ :=
@@ -7463,7 +7464,7 @@ theorem ab_lower_bound {G : ℂ → ℂ} {K : ℝ} (hG : IsKQC G univ K) (hGs : 
     have h := nf_g_isDoublyConnected_annulusAt 0 hρ0 hρ1
     rwa [gsep_z_annulusAt_zero] at h
   have hAD : closure (toExt (annulus ρ 1)) ⊆ toExt univ :=
-    (nf_e_closure_toExt_subset (isCompact_closedBall (0 : ℂ) 1)
+    (nf_e_closure_toExt_subset (s := annulus ρ 1) (isCompact_closedBall (0 : ℂ) 1)
       fun w hw => mem_closedBall_zero_iff.2 hw.2.le).trans (image_mono (subset_univ _))
   obtain ⟨hB, hAB, -⟩ := thm7_4_dcModulus_quasi_invariance hF hA hAD
   have hBsub : F '' annulus ρ 1 ⊆ unitDisc := by
@@ -7634,12 +7635,12 @@ theorem abW_tendsto_lintegral_dzbar {U : Set ℂ} {K : ℝ} {Gn : ℕ → ℂ �
       ∫⁻ z in C, ‖complexDilatation (Gn n) z‖ₑ * ‖dz (Gn n) z‖ₑ := fun n => by
     refine lintegral_congr_ae ?_
     filter_upwards [ae_restrict_of_ae_restrict_of_subset hCU (abW_ae_dilatation (hG n))] with z hz
-    rw [hz.1, enorm_mul]
+    rw [hz.1, eNorm_mul]
   simp_rw [heq]
   refine abW_lintegral_mul_tendsto_zero
     (b := fun n z => ‖dz (Gn n) z‖ₑ) (B := ENNReal.ofReal K * volume (closedBall (0 : ℂ) M))
-    (fun n => ((measurable_dzbar _).div (measurable_dz _)).enorm.aemeasurable)
-    (fun n => (measurable_dz _).enorm.aemeasurable) (fun n => ?_) ?_
+    (fun n => ((measurable_dzbar _).div (measurable_dz _)).eNorm.aemeasurable)
+    (fun n => (measurable_dz _).eNorm.aemeasurable) (fun n => ?_) ?_
     (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
       (measure_closedBall_lt_top (μ := (volume : Measure ℂ)) (x := (0 : ℂ)) (r := M)).ne)
     (fun n => ?_)
@@ -7647,7 +7648,7 @@ theorem abW_tendsto_lintegral_dzbar {U : Set ℂ} {K : ℝ} {Gn : ℕ → ℂ �
     rw [← ofReal_norm, ← ENNReal.ofReal_one]
     exact ENNReal.ofReal_le_ofReal hz.2.1
   · filter_upwards [ae_restrict_of_ae_restrict_of_subset hCU hμ] with z hz
-    simpa using hz.enorm
+    simpa using hz.eNorm
   · refine (abW_energy (hG n) hCm hCU).trans ?_
     gcongr
     rintro _ ⟨z, hz, rfl⟩
@@ -7699,24 +7700,24 @@ theorem ab_limit_holomorphic {U : Set ℂ} (hU : IsOpen U) (hUb : Bornology.IsBo
     have hT' : Tendsto (fun n => ENNReal.ofReal Cψ * ∫⁻ z in tsupport ψ, ‖dzbar (Gn n) z‖ₑ)
         atTop (𝓝 0) := by
       simpa using ENNReal.Tendsto.const_mul hT (Or.inr ENNReal.ofReal_ne_top)
-    refine tendsto_zero_iff_enorm_tendsto_zero.2
+    refine tendsto_zero_iff_eNorm_tendsto_zero.2
       (tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hT' (fun _ => zero_le)
         fun n => ?_)
     have hsupp : Function.support (fun z => ‖ψ z * dzbar (Gn n) z‖ₑ) ⊆ tsupport ψ := by
       intro z hz
       by_contra hzK
       exact hz (show ‖ψ z * dzbar (Gn n) z‖ₑ = 0 by
-        rw [image_eq_zero_of_notMem_tsupport hzK, zero_mul, enorm_zero])
+        rw [image_eq_zero_of_notMem_tsupport hzK, zero_mul, eNorm_zero])
     calc ‖∫ z in U, Gn n z * dzbar ψ z‖ₑ
         = ‖∫ z in U, ψ z * dzbar (Gn n) z‖ₑ := by
-          rw [abW_ibp (hG n) hψ1 hcψ hsψ, enorm_neg]
-      _ ≤ ∫⁻ z in U, ‖ψ z * dzbar (Gn n) z‖ₑ := enorm_integral_le_lintegral_enorm _
+          rw [abW_ibp (hG n) hψ1 hcψ hsψ, eNorm_neg]
+      _ ≤ ∫⁻ z in U, ‖ψ z * dzbar (Gn n) z‖ₑ := eNorm_integral_le_lintegral_eNorm _
       _ ≤ ∫⁻ z, ‖ψ z * dzbar (Gn n) z‖ₑ := setLIntegral_le_lintegral _ _
       _ = ∫⁻ z in tsupport ψ, ‖ψ z * dzbar (Gn n) z‖ₑ :=
           (setLIntegral_eq_of_support_subset hsupp).symm
       _ ≤ ∫⁻ z in tsupport ψ, ENNReal.ofReal Cψ * ‖dzbar (Gn n) z‖ₑ := by
           refine lintegral_mono fun z => ?_
-          rw [enorm_mul, ← ofReal_norm]
+          rw [eNorm_mul, ← ofReal_norm]
           gcongr
           exact hCψ z
       _ = ENNReal.ofReal Cψ * ∫⁻ z in tsupport ψ, ‖dzbar (Gn n) z‖ₑ :=
@@ -8347,11 +8348,11 @@ theorem ahK_enorm_sub_le {a w ζ : ℂ} (h0 : ζ ≠ 0) (h1 : ζ ≠ 1) (ha : ζ
   have h1' : ζ - 1 ≠ 0 := sub_ne_zero.2 h1
   have ha' : ζ - a ≠ 0 := sub_ne_zero.2 ha
   have hw' : ζ - w ≠ 0 := sub_ne_zero.2 hw
-  rw [ahK_sub_eq h0 h1 ha hw, enorm_mul]
+  rw [ahK_sub_eq h0 h1 ha hw, eNorm_mul]
   gcongr
-  refine enorm_sub_le.trans (le_of_eq ?_)
-  rw [one_div, one_div, mul_inv, mul_inv, enorm_mul, enorm_mul, enorm_inv ha', enorm_inv hw',
-    enorm_inv h0', enorm_inv h1']
+  refine eNorm_sub_le.trans (le_of_eq ?_)
+  rw [one_div, one_div, mul_inv, mul_inv, eNorm_mul, eNorm_mul, eNorm_inv ha', eNorm_inv hw',
+    eNorm_inv h0', eNorm_inv h1']
 
 /-- Far from the four points: `|K_a(ζ) - K_w(ζ)| ≤ 32 R |a - w|/|ζ|³` when `|a|, |w| ≤ R`,
 `1 ≤ R` and `2R < |ζ|`. -/
@@ -8544,7 +8545,7 @@ theorem ahK_lintegral_sub_le {R : ℝ} (hR : 1 ≤ R) :
         ae_restrict_of_ae (ae_ne a), ae_restrict_of_ae (ae_ne w)] with ζ h0 h1 ha' hw'
       exact ahK_enorm_sub_le h0 h1 ha' hw'
     have hm₁ : Measurable fun ζ : ℂ => ‖ζ - a‖ₑ⁻¹ * ‖ζ - w‖ₑ⁻¹ :=
-      ((measurable_id.sub_const a).enorm.inv).mul ((measurable_id.sub_const w).enorm.inv)
+      ((measurable_id.sub_const a).eNorm.inv).mul ((measurable_id.sub_const w).eNorm.inv)
     have i₁ := hC a w (by linarith) (by linarith) hne
     have i₂ := hC 0 1 (by simp; linarith) (by simp; linarith) zero_ne_one
     have h01 : ‖(0 : ℂ) - 1‖ = 1 := by simp
@@ -8557,7 +8558,7 @@ theorem ahK_lintegral_sub_le {R : ℝ} (hR : 1 ≤ R) :
           lintegral_mono_ae hpt
       _ = ‖a - w‖ₑ * ((∫⁻ ζ in closedBall (0 : ℂ) (2 * R), ‖ζ - a‖ₑ⁻¹ * ‖ζ - w‖ₑ⁻¹) +
             ∫⁻ ζ in closedBall (0 : ℂ) (2 * R), ‖ζ - 0‖ₑ⁻¹ * ‖ζ - 1‖ₑ⁻¹) := by
-          rw [lintegral_const_mul' _ _ enorm_ne_top, lintegral_add_left hm₁]
+          rw [lintegral_const_mul' _ _ eNorm_ne_top, lintegral_add_left hm₁]
       _ ≤ ‖a - w‖ₑ * (ENNReal.ofReal (C * (√‖a - w‖)⁻¹) + ENNReal.ofReal C) := by
           gcongr
       _ = ENNReal.ofReal (C * √‖a - w‖ + C * ‖a - w‖) := by
@@ -8611,7 +8612,7 @@ theorem ah_ker_continuous (w : ℂ) :
   have hb := hC a w haR (by linarith) hne
   have hmeas : AEStronglyMeasurable (fun ζ => ahKer a ζ - ahKer w ζ) volume :=
     ((ahK_measurable a).sub (ahK_measurable w)).aestronglyMeasurable
-  rw [integral_norm_eq_lintegral_enorm hmeas]
+  rw [integral_norm_eq_lintegral_eNorm hmeas]
   have hδ' := hδη ‖a - w‖ (by
     rw [Real.dist_eq, sub_zero, abs_of_nonneg (norm_nonneg _)]
     exact lt_of_lt_of_le ha (min_le_left _ _))
@@ -10111,7 +10112,7 @@ theorem ahQ_aestronglyMeasurable_comp_invFunOn {f μ : ℂ → ℂ} {K : ℝ} (h
     obtain ⟨z, hz, hzw⟩ := hw
     exact ⟨z, hz, hzw⟩
   have hqmp : MeasureTheory.QuasiMeasurePreserving (Function.invFunOn f univ) volume volume := by
-    refine ⟨hφm, Measure.AbsolutelyContinuous.mk fun s hsm hs0 => ?_⟩
+    refine ⟨hφm.aemeasurable, Measure.AbsolutelyContinuous.mk fun s hsm hs0 => ?_⟩
     rw [Measure.map_apply hφm hsm]
     have hsub : Function.invFunOn f univ ⁻¹' s ⊆ f '' s := fun w hw =>
       ⟨Function.invFunOn f univ w, hw, hright w⟩
@@ -10357,7 +10358,7 @@ theorem ahT_qmp_inv {f₀ : ℂ → ℂ} (hq : IsQuasiconformal f₀ univ) (himg
     have h := hK.2.2.1.2.2.2
     rw [himg] at h
     exact continuousOn_univ.1 h
-  refine ⟨hcont.measurable, Measure.AbsolutelyContinuous.mk fun s hs hs0 => ?_⟩
+  refine ⟨hcont.measurable.aemeasurable, Measure.AbsolutelyContinuous.mk fun s hs hs0 => ?_⟩
   rw [Measure.map_apply hcont.measurable hs]
   have hsub : Function.invFunOn f₀ univ ⁻¹' s ⊆ f₀ '' s := by
     intro w hw
@@ -10972,7 +10973,7 @@ theorem s13x_rm2_vertical_integrable {g : ℂ → ℂ} {a b c d : ℝ}
     ∀ᵐ (x : ℝ) ∂(volume.restrict (Ioo a b)),
       IntervalIntegrable (deriv fun y : ℝ => g ((x : ℂ) + (y : ℂ) * I)) volume c d := by
   have hFm : Measurable fun z => ‖fderiv ℝ g z I‖ₑ :=
-    (measurable_fderiv_apply_const ℝ g I).enorm
+    (measurable_fderiv_apply_const ℝ g I).eNorm
   rw [lintegral_openRect hFm] at hfin
   have hm : Measurable fun x : ℝ => ∫⁻ y in Ioo c d, ‖fderiv ℝ g ((x : ℂ) + (y : ℂ) * I) I‖ₑ :=
     (hFm.comp continuous_rectCoords.measurable).lintegral_prod_right'
@@ -11075,7 +11076,7 @@ theorem s13x_rm2_horizontal_integrable {g : ℂ → ℂ} {a b c d : ℝ}
     ∀ᵐ (y : ℝ) ∂(volume.restrict (Ioo c d)),
       IntervalIntegrable (deriv fun x : ℝ => g ((x : ℂ) + (y : ℂ) * I)) volume a b := by
   have hFm : Measurable fun z => ‖fderiv ℝ g z 1‖ₑ :=
-    (measurable_fderiv_apply_const ℝ g 1).enorm
+    (measurable_fderiv_apply_const ℝ g 1).eNorm
   rw [lintegral_openRect_symm hFm] at hfin
   have hc : Continuous fun q : ℝ × ℝ => (q.2 : ℂ) + (q.1 : ℂ) * I := by fun_prop
   have hm : Measurable fun y : ℝ => ∫⁻ x in Ioo a b, ‖fderiv ℝ g ((x : ℂ) + (y : ℂ) * I) 1‖ₑ :=
@@ -11325,11 +11326,11 @@ theorem s13x_ho_log_le {G : ℂ → ℂ} {D : Set ℂ} {K : ℝ} (hG : IsKQC G D
     exact h
   have hA : IsDoublyConnected (annulusAt z₀ ρ δ) := nf_g_isDoublyConnected_annulusAt z₀ hρ hρδ
   have hAD : closure (toExt (annulusAt z₀ ρ δ)) ⊆ toExt D :=
-    (nf_e_closure_toExt_subset (isCompact_closedBall z₀ δ)
+    (nf_e_closure_toExt_subset (s := annulusAt z₀ ρ δ) (isCompact_closedBall z₀ δ)
       fun w hw => mem_closedBall_iff_norm.2 hw.2.le).trans (image_mono hD)
   obtain ⟨hB, hAB, -⟩ := thm7_4_dcModulus_quasi_invariance hG hA hAD
   have hBsub : G '' annulusAt z₀ ρ δ ⊆ unitDisc :=
-    (image_mono fun w hw => mem_ball_iff_norm.2 hw.2).trans hsub
+    (image_mono (s := annulusAt z₀ ρ δ) fun w hw => mem_ball_iff_norm.2 hw.2).trans hsub
   have hsep : SeparatesSets (G '' annulusAt z₀ ρ δ) (toExt (sphere 0 1))
       {((0 : ℂ) : ExtPlane), ((r : ℂ) : ExtPlane)} := by
     have h := s13x_ho_separates hGc hGi hρδ hballD hopen hsub (a := z₀) (b := z₂)

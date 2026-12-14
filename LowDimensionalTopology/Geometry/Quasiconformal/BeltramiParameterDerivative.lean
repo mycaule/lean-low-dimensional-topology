@@ -64,7 +64,7 @@ theorem firstVariation_uniform_norm_le (R : ℝ) (_hR : 0 < R) :
       simp only [LiZhongQC.ahK_ker_zero, sub_zero] at h
       have hnn : 0 ≤ C * Real.sqrt ‖w‖ + (C + 32 * Real.pi) * ‖w‖ := by positivity
       have hreal := ENNReal.toReal_le_of_le_ofReal hnn h
-      rw [integral_norm_eq_lintegral_enorm
+      rw [integral_norm_eq_lintegral_eNorm
         (LiZhongQC.ahK_measurable w).aestronglyMeasurable]
       calc _ ≤ C * Real.sqrt ‖w‖ + (C + 32 * Real.pi) * ‖w‖ := hreal
         _ ≤ L := by dsimp only [L]; gcongr

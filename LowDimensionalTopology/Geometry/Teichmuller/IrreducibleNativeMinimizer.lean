@@ -42,8 +42,8 @@ theorem exists_identity_marked_minimizing_sequence
         Tendsto (fun n => displacement R (SourceQCModular.mk a) (σs n).point)
           atTop (𝓝 (infimalDisplacement R (SourceQCModular.mk a))) ∧
         ∀ n, (σs n).IsQC (hs n) ∧
-          ContinuousMap.Homotopic (_root_.toContinuousMap (hs n))
-            (_root_.toContinuousMap a.val) ∧
+          ContinuousMap.Homotopic (ContinuousMap.ofClass (hs n))
+            (ContinuousMap.ofClass a.val) ∧
           displacement R (SourceQCModular.mk a) (σs n).point =
             Real.log ((σs n).nativeDilatation (hs n)).toReal := by
   classical
@@ -198,13 +198,13 @@ theorem elliptic_or_hyperbolic_of_irreducible_originalHomeomorph_of_mumford
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     ∀ q : SourceQCModular.Aut X,
-      ContinuousMap.Homotopic (_root_.toContinuousMap f) (SourceQCModular.continuousMap q) →
+      ContinuousMap.Homotopic (ContinuousMap.ofClass f) (SourceQCModular.continuousMap q) →
         IsElliptic R (SourceQCModular.mk q) ∨ IsHyperbolic R (SourceQCModular.mk q) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   obtain ⟨a, ha⟩ := exists_qc_representative R hg hgenus f hf
-  have ha' : ContinuousMap.Homotopic (_root_.toContinuousMap f)
-      (_root_.toContinuousMap a.val) := by
+  have ha' : ContinuousMap.Homotopic (ContinuousMap.ofClass f)
+      (ContinuousMap.ofClass a.val) := by
     simpa only [SourceQCModular.continuousMap] using ha
   have hirreda : IsIrreducible a.val := (isIrreducible_congr ha').mp hirred
   obtain ⟨p, hp⟩ := exists_native_minimizingPoint_of_irreducible_of_mumford

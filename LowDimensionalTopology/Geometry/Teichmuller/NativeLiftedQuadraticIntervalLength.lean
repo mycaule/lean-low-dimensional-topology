@@ -22,7 +22,7 @@ open Surfaces LiZhongQC
 /-- The native interval length of the actual lifted differential is its original
 coefficient integral on every supplied Lipschitz interval, including at zeros. -/
 theorem liftedQuadraticLengthOn_eq_integral_of_lipschitz
-    {X : Type} [TopologicalSpace X] (R : RiemannSurface X)
+    {X : Type*} [TopologicalSpace X] (R : RiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
     letI := R.toRiemannAtlas.toChartedSpace

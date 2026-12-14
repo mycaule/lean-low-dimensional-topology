@@ -2,7 +2,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.BeltramiComposition
 public import LowDimensionalTopology.Geometry.Teichmuller.RealizedBeltrami
-public import LowDimensionalTopology.Unproved.Teichmuller.QuasiconformalSmoothing
+public import LowDimensionalTopology.Statements.Teichmuller.QuasiconformalSmoothing
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 
@@ -121,7 +121,7 @@ theorem exists_close_marking_of_quasiconformal_smoothing
       let := N.surface.toRiemannAtlas.toChartedSpace
       LiZhongQC.IsKQCRS f K)
     (hhom : ContinuousMap.Homotopic
-      ((_root_.toContinuousMap f).comp M.markingMap) N.markingMap)
+      ((ContinuousMap.ofClass f).comp M.markingMap) N.markingMap)
     (hε : 0 < ε) (hsmall : (K - 1) / (K + 1) + ε < 1) :
     ∃ P : MarkedRiemannSurface.{u, u} R,
       TeichmullerSpace.mk P = TeichmullerSpace.mk N ∧

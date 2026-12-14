@@ -4,7 +4,7 @@ public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandleBoun
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandlePunctureBoundary
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.VanKampenDisc
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.CanonicalHandleBasePoint
-public import LowDimensionalTopology.Unproved.Surfaces.HandleGroupPresentation
+public import LowDimensionalTopology.Statements.Surfaces.HandleGroupPresentation
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 @[expose] public section
 noncomputable section

@@ -222,7 +222,7 @@ theorem schottky_strictCone_transitions (r l : ℝ) (hr : 0<r) (hroot : r^2-2*r-
   rcases b with ⟨b₁,b₂⟩
   cases a₁ <;> cases a₂ <;> cases b₁ <;> cases b₂
   all_goals simp only [Bool.false_eq_true,ite_false,ite_true] at *
-  all_goals try (simp at hab)
+  all_goals simp at hab
   apply Or.inl
   rotate_left
   apply Or.inl
@@ -263,7 +263,7 @@ theorem schottky_strictCone_transitions (r l : ℝ) (hr : 0<r) (hroot : r^2-2*r-
     ring_nf
     field_simp
     ring_nf
-    try nlinarith
+    nlinarith
 
 /-- The critical exact eigenvalue at which the ideal quadrilateral degenerates. -/
 def schottkyThreshold : ℝ:=1+Real.sqrt 2
@@ -296,7 +296,7 @@ theorem schottkyGeneratorsSL_hyperbolic (l : ℝ) (hl1 : 1<l) (b : Bool) :
     nlinarith
   have htrace : (Matrix.trace (schottkyGeneratorsSL l (by linarith) b).val)^2>4 := by
     cases b <;> simp only [schottkyGeneratorsSL,Bool.false_eq_true,ite_false,ite_true,
-      schottkyFirstSL,schottkySecondSL,Matrix.trace_fin_two,Matrix.SpecialLinearGroup.coe_mk,
+      schottkyFirstSL,schottkySecondSL,Matrix.trace_fin_two,
       Matrix.of_apply,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_fin_one]
     · exact hd
     · convert hd using 1; ring

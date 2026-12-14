@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.CanonicalLastPairAxisAlternation
+public import LowDimensionalTopology.Statements.Teichmuller.CanonicalLastPairAxisAlternation
 public import LowDimensionalTopology.Geometry.Teichmuller.NormalizedCanonicalBookCoordinates
 public import LowDimensionalTopology.Geometry.Teichmuller.NormalizedCanonicalProjectiveRelator
 public import Mathlib.Tactic.Linarith

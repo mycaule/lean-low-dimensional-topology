@@ -164,7 +164,7 @@ theorem IsFundamentalDomain.ae_eq_of_between (hD : IsFundamentalDomain G X μ D)
   have hnull : μ (F \ D) = 0 := measure_mono_null
     (by intro x hx; exact ⟨hFC hx.1, hx.2⟩)
     (IsFundamentalDomain.measure_closure_sdiff G X hD)
-  exact (ae_le_set.mpr hnull).antisymm hDF.eventuallySubset
+  exact (ae_subset.mpr hnull).antisymm hDF.eventuallySubset
 
 /-- Measurability modulo null sets suffices without assuming a complete measure. -/
 theorem IsFundamentalDomain.nullMeasurableSet_of_between [OpensMeasurableSpace X]

@@ -87,7 +87,7 @@ theorem hSL_displacement_coefficients (A B : Matrix.SpecialLinearGroup (Fin 2) �
   have hz := congrArg (fun f : ℍ → ℝ => Real.sinh (f z / 2)) h
   change Real.sinh (dist z (A•z) / 2) = Real.sinh (dist z (B•z) / 2) at hz
   rw [hSL_half_displacement_polynomial, hSL_half_displacement_polynomial] at hz
-  have hnorm := (div_left_inj' (show 2*z.im ≠ 0 by positivity)).mp hz
+  have hnorm := (div_left_inj₀ (show 2*z.im ≠ 0 by positivity)).mp hz
   have hsq := congrArg (fun r : ℝ => r ^ 2) hnorm
   rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq] at hsq
   norm_num [Complex.normSq_apply, pow_two, Complex.mul_re, Complex.mul_im,

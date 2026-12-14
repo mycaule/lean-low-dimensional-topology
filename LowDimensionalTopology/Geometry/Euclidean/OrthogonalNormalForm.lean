@@ -587,7 +587,7 @@ theorem exists_orthogonalNormalBasis_by_finrank :
   classical
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro F _ _ _ U hdim
     rcases subsingleton_or_nontrivial F with hsub | hnon
     · have := hsub

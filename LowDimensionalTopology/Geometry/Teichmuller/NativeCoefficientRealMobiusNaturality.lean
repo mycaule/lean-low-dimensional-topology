@@ -52,7 +52,7 @@ theorem normalizedMap_zeroCoefficient (Γ : Subgroup Deck) :
   rw [← LiZhongQC.s33v_fSym_eq]
   exact h.trans hraw
 
-private theorem translation_zeroCoefficient (Γ : Subgroup Deck) (μ : Ball Γ) :
+theorem translation_zeroCoefficient (Γ : Subgroup Deck) (μ : Ball Γ) :
     translation (zeroCoefficient Γ) μ.val.val = μ.val.val := by
   have hinv : normalizedInverse (zeroCoefficient Γ) = id := by
     funext z

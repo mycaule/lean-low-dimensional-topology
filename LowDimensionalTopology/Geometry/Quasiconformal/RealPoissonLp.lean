@@ -72,9 +72,9 @@ private theorem realPoissonIntegral_enorm_rpow_le
     rw [realPoissonIntegral_eq_cauchyMeasure φ ξ hη]
     calc ‖∫ x : ℝ, φ x ∂cauchyMeasure ξ η.toNNReal‖ₑ
         ≤ ∫⁻ x : ℝ, ‖φ x‖ₑ ∂cauchyMeasure ξ η.toNNReal :=
-          enorm_integral_le_lintegral_enorm φ
+          eNorm_integral_le_lintegral_eNorm φ
       _ = eLpNorm' φ 1 (cauchyMeasure ξ η.toNNReal) := by
-          simp only [eLpNorm'_eq_lintegral_enorm, ENNReal.rpow_one, one_div_one]
+          simp only [eLpNorm'_eq_lintegral_eNorm, ENNReal.rpow_one, one_div_one]
       _ ≤ eLpNorm' φ p (cauchyMeasure ξ η.toNNReal) :=
           eLpNorm'_le_eLpNorm'_of_exponent_le zero_lt_one (by linarith)
             (cauchyMeasure ξ η.toNNReal) hφ.aestronglyMeasurable
@@ -82,12 +82,12 @@ private theorem realPoissonIntegral_enorm_rpow_le
       ≤ (eLpNorm' φ p (cauchyMeasure ξ η.toNNReal)) ^ p :=
         ENNReal.rpow_le_rpow hmean hp0.le
     _ = ∫⁻ x : ℝ, ‖φ x‖ₑ ^ p ∂cauchyMeasure ξ η.toNNReal := by
-        rw [eLpNorm'_eq_lintegral_enorm, ← ENNReal.rpow_mul,
+        rw [eLpNorm'_eq_lintegral_eNorm, ← ENNReal.rpow_mul,
           one_div, inv_mul_cancel₀ hp0.ne', ENNReal.rpow_one]
     _ = ∫⁻ x : ℝ, cauchyPDF ξ η.toNNReal x * ‖φ x‖ₑ ^ p := by
         rw [cauchyMeasure_of_scale_ne_zero ξ hγ,
           lintegral_withDensity_eq_lintegral_mul volume
-            (measurable_cauchyPDF ξ η.toNNReal) (hφ.stronglyMeasurable.enorm.pow_const p)]
+            (measurable_cauchyPDF ξ η.toNNReal) (hφ.stronglyMeasurable.eNorm.pow_const p)]
         rfl
 
 /-- The Poisson integral contracts the extended Lp norm on every positive
@@ -104,7 +104,7 @@ theorem realPoissonIntegral_eLpNorm_le
     have hk : Measurable (fun z : ℝ × ℝ => cauchyPDF z.1 η.toNNReal z.2) := by
       unfold cauchyPDF cauchyPDFReal
       fun_prop
-    exact hk.mul ((hφ.stronglyMeasurable.enorm.comp measurable_snd).pow_const p)
+    exact hk.mul ((hφ.stronglyMeasurable.eNorm.comp measurable_snd).pow_const p)
   have htotal :
       (∫⁻ ξ : ℝ, ‖realPoissonIntegral φ ξ η‖ₑ ^ p) ≤ ∫⁻ x : ℝ, ‖φ x‖ₑ ^ p := by
     calc (∫⁻ ξ : ℝ, ‖realPoissonIntegral φ ξ η‖ₑ ^ p)
@@ -123,9 +123,9 @@ theorem realPoissonIntegral_eLpNorm_le
             _ = ‖φ x‖ₑ ^ p := by
                 rw [lintegral_mul_const _ (measurable_cauchyPDF x η.toNNReal),
                   lintegral_cauchyPDF_eq_one x hγ, one_mul]
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.mpr hp0).ne'
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (ENNReal.ofReal_pos.mpr hp0).ne'
       ENNReal.ofReal_ne_top (stronglyMeasurable_realPoissonIntegral hφ η).aestronglyMeasurable,
-    eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.mpr hp0).ne'
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (ENNReal.ofReal_pos.mpr hp0).ne'
       ENNReal.ofReal_ne_top hφ.aestronglyMeasurable,
     ENNReal.toReal_ofReal hp0.le]
   exact ENNReal.rpow_le_rpow htotal (one_div_nonneg.mpr hp0.le)

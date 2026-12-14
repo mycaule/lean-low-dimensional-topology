@@ -312,7 +312,7 @@ theorem halfPlane_area_weight (z : ℂ) :
     (((1 / ‖z.im‖₊) ^ 2 : NNReal) : ℝ≥0∞) = ENNReal.ofReal (1 / z.im ^ 2) := by
   rw [← ENNReal.ofReal_coe_nnreal]
   congr 1
-  simp only [NNReal.coe_pow, NNReal.coe_div, NNReal.coe_one, coe_nnnorm, Real.norm_eq_abs,
+  simp only [NNReal.coe_pow, NNReal.coe_div, NNReal.coe_one, coe_nnNorm, Real.norm_eq_abs,
     div_pow, one_pow, sq_abs]
 
 /-- The two density-defined area notions agree under the actual Cayley change of variables. -/

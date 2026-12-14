@@ -59,15 +59,15 @@ theorem markedGeodesicLength_referenceChangeEquiv
     (analyticHomeomorph_iff_sourceBiholomorphic
       m.surface.toRiemannAtlas n.surface.toRiemannAtlas f).mpr hf
   change ContinuousMap.Homotopic
-    ((_root_.toContinuousMap f).comp
-      (m.markingMap.comp (_root_.toContinuousMap e.symm))) n.markingMap at hhom
+    ((ContinuousMap.ofClass f).comp
+      (m.markingMap.comp (ContinuousMap.ofClass e.symm))) n.markingMap at hhom
   have htransport := hhom.comp
-    (ContinuousMap.Homotopic.refl (_root_.toContinuousMap e))
+    (ContinuousMap.Homotopic.refl (ContinuousMap.ofClass e))
   have hcancel :
-      ((_root_.toContinuousMap f).comp
-        (m.markingMap.comp (_root_.toContinuousMap e.symm))).comp
-          (_root_.toContinuousMap e) =
-        (_root_.toContinuousMap f).comp m.markingMap := by
+      ((ContinuousMap.ofClass f).comp
+        (m.markingMap.comp (ContinuousMap.ofClass e.symm))).comp
+          (ContinuousMap.ofClass e) =
+        (ContinuousMap.ofClass f).comp m.markingMap := by
     ext x
     exact congrArg (fun z => f (m.markingMap z)) (e.symm_apply_apply x)
   rw [hcancel] at htransport

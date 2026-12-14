@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
 
 /-!
 # A reference FN realization retaining one prescribed original geodesic

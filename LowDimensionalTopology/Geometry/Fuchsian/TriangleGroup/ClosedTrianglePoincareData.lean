@@ -159,7 +159,10 @@ theorem closedTriangle_finiteCorner_closure_germ
     filter_upwards [Metric.ball_mem_nhds x hr] with z hz
     have hm:=Set.ext_iff.mp he z
     simpa only [mem_inter_iff,hz,true_and] using hm
-  have hC:=_root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ hG
+  have hC := _root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ (A := T.interior)
+    (B := _root_.LowDimensionalTopology.Geometry.Hyperbolic.properHAngleInterior
+      (T.finiteCornerAtA x ha).rayAB (T.finiteCornerAtA x ha).rayAC)
+    (x := x) hG
   rw [←closedTrianglePoincarePolygon_carrier T] at hC
   exact Metric.eventually_nhds_iff_ball.mp hC
 

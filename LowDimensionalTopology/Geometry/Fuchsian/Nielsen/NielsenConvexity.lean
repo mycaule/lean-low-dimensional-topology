@@ -47,10 +47,10 @@ theorem nielsen_interior_convexHull_subset {A S : Set ℂ} (hconv : Convex ℝ S
 theorem nielsen_ball_subset_of_sphere_subset_closure {S : Set ℂ} (hconv : Convex ℝ S)
     (hcircle : Metric.sphere (0 : ℂ) 1⊆closure S) : Metric.ball (0 : ℂ) 1⊆S := by
   have hclosed : Metric.closedBall (0 : ℂ) 1⊆closure S:=by
-    rw [←convexHull_sphere_eq_closedBall (0 : ℂ) (by norm_num : (0 : ℝ)≤1)]
+    rw [←convexHull_sphere_eq_closedBall (0 : ℂ) 1]
     exact convexHull_min hcircle hconv.closure
   have hspanclosed : closure S⊆(affineSpan ℝ S : Set ℂ):=
-    closure_minimal (subset_affineSpan ℝ S) (affineSpan ℝ S).closed_of_finiteDimensional
+    closure_minimal (subset_affineSpan ℝ S) (affineSpan ℝ S).isClosed_of_finiteDimensional
   have hballspan : Metric.ball (0 : ℂ) 1⊆(affineSpan ℝ S : Set ℂ):=
     Metric.ball_subset_closedBall.trans (hclosed.trans hspanclosed)
   have hspan : affineSpan ℝ S=⊤:=by

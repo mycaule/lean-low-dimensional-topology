@@ -213,7 +213,8 @@ theorem disc_jordan_linear_boundary_halfplane_germ {I O B : Set 𝔻}
     change w ∈ I ∪ O ↔ w ∈ Bᶜ
     rw [hu]
   have hLine : ∀ᶠ y in 𝓝 (0 : ℂ), y ∈ e '' B ↔ inner ℝ n y = 0 := by
-    have hm := angular_openEmbedding_germ e he hB
+    have hm := angular_openEmbedding_germ e he (A := B)
+      (B := {w : 𝔻 | inner ℝ (w : ℂ) n = 0}) (x := 0) hB
     rw [he0] at hm
     filter_upwards [hm,hRange] with y hy hr
     obtain ⟨w,rfl⟩ := hr
@@ -345,8 +346,9 @@ theorem DiscPolygon.normalized_interior_halfPlane_germ {n : ℕ} (P : DiscPolygo
   have hOopen : IsOpen (F '' P.finiteOutside) :=
     F.isOpenMap _ (P.complexOutside_isOpen.preimage Complex.UnitDisc.continuous_coe)
   have hdis : Disjoint (F '' P.interior) (F '' P.finiteOutside) := by
-    apply (Set.disjoint_left.mpr (fun w hwI hwO => hwI.2 hwO)).image
-      F.injective.injOn (subset_univ _) (subset_univ _)
+    have hd : Disjoint P.interior P.finiteOutside :=
+      Set.disjoint_left.mpr (fun _ hwI => hwI.2)
+    exact hd.image F.injective.injOn (subset_univ _) (subset_univ _)
   have hUnion : F '' P.interior ∪ F '' P.finiteOutside = (F '' P.finiteBoundary)ᶜ := by
     rw [← image_union,P.finite_jordan_partition,image_compl_eq F.bijective]
   have h0I : (0 : 𝔻) ∈ frontier (F '' P.interior) := by
@@ -373,7 +375,8 @@ theorem DiscPolygon.meshAngleSumAt_of_boundary_line_germ {n : ℕ} (P : DiscPoly
     apply F.injective
     rw [F.apply_symm_apply,hFz]
   obtain ⟨m,hm,hG⟩ := P.normalized_interior_halfPlane_germ z hzB L hzL hB
-  have hC := _root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ hG
+  have hC := _root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ
+    (A := F '' P.interior) (B := {w : 𝔻 | 0 < inner ℝ (w : ℂ) m}) (x := 0) hG
   have hEq : F '' P.finiteCarrier = closure (F '' P.interior) := by
     rw [P.finiteCarrier_eq_closure,F.image_closure]
   rw [← hEq] at hC

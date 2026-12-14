@@ -787,8 +787,8 @@ theorem eq29_7 {g : ℕ} (hg : 1 < g) (hS : HasGenus S₀ g) {S Sn : Type u} [To
       ∑' i, ∫⁻ z in chartAt ℂ (x i) '' P i,
         ENNReal.ofReal (jacobianQD (-qn') ((((-(K ^ 2) : ℝ)) : ℂ) • qn) (f.symm.trans fn) (x i) z) *
           ENNReal.ofReal ‖(-qn') (x i) z‖ := by
-    rw [← ENNReal.tsum_mul_left, ← ENNReal.tsum_add]
-    exact ENNReal.tsum_le_tsum hpiece
+    rw [← ENNReal.tsum_mul_left, ← tsum_add]
+    exact tsum_le_tsum hpiece
   -- the norm of the terminal differential is `K`
   have hN : quadDiffNorm ((((-(K ^ 2) : ℝ)) : ℂ) • qn) = ENNReal.ofReal K := by
     have h1 : quadDiffNorm qn' = ENNReal.ofReal K * quadDiffNorm qn := s26w_quadDiffNorm_teich hgn

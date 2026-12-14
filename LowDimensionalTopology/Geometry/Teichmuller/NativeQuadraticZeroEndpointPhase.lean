@@ -63,9 +63,9 @@ theorem native_thetaArc_phase_eq_of_zero_endpoints
     have h01 : (0 : ℝ) = 1 :=
       congrArg (fun u : unitInterval => (u : ℝ)) (hαInj hends)
     exact zero_ne_one h01
-  have hαGeo : IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) α :=
+  have hαGeo : IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) α :=
     native_smooth_thetaArc_isPhiGeodesic R q hq hp α θα hαSmooth hαArc
-  have hβGeo : IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) β :=
+  have hβGeo : IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) β :=
     native_smooth_thetaArc_isPhiGeodesic R q hq hp β θβ hβSmooth hβArc
   have htrace : Set.range α = Set.range β :=
     native_quadratic_geodesic_range_eq_of_bigon_inputs

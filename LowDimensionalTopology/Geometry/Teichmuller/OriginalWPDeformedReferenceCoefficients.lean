@@ -108,7 +108,7 @@ local notation "A" => deformedReferenceChangeEquiv R hp hg hgenus hΓ ν
 local notation "f" => deformedReferenceWeilPeterssonCoordinateMap R hp hg hgenus hΓ ν
 local notation "q" => deformedReferenceWeilPeterssonInverseCoordinateMap R hp hg hgenus hΓ ν
 
-private theorem reference_hermitian_pullback (t : E) (ht : t ∈ U) (u v : E) :
+theorem reference_hermitian_pullback (t : E) (ht : t ∈ U) (u v : E) :
     (∑ j, ∑ k, u j * conj (v k) * coeff (basePoint R) j k t) =
       ∑ j, ∑ k, (fderiv ℝ f t u) j * conj ((fderiv ℝ f t v) k) *
         coeffY (basePoint Y) j k (f t) := by

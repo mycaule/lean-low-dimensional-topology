@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
+public import LowDimensionalTopology.Statements.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
 
 /-!
 # The source WP first-variation cancellation in the actual Bers chart

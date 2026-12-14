@@ -799,7 +799,7 @@ theorem stableAxis_positive_generator (H : Subgroup _root_.LowDimensionalTopolog
         hr.ne'))) :
     ∃ l : ℝ, 0 < l ∧ H = Subgroup.zpowers (stableAxisDilation l) := by
   have hc := stableAxis_positive_discrete_isCyclic H hd hp
-  obtain ⟨g, hg⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq_top H).mp hc
+  obtain ⟨g, hg⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq H).mp hc
   obtain ⟨r, hr, hgr⟩ := hp g (hg ▸ Subgroup.mem_zpowers g)
   have hge : g = stableAxisDilation (Real.log r) := by
     rw [hgr]

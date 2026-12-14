@@ -49,7 +49,9 @@ private theorem harmonicMixed_integrands_ae
   simp only [sesquilinearIntegrand, hqa, hra]
 
 include hp in
-private theorem harmonicMixed_joint_integrable
+/-- The literal harmonic coefficients give an absolutely integrable mixed
+kernel on the two original coefficient variables at each pair of anchors. -/
+theorem harmonicMixed_joint_integrable
     (q r : HolomorphicQuadraticDifferential R.toRiemannAtlas) (ζ z : ℍ) :
     Integrable (fun a : ℍ × ℍ => sesquilinearIntegrand
       (NativeHarmonicBeltrami.coefficient R p q) (NativeHarmonicBeltrami.coefficient R p r)

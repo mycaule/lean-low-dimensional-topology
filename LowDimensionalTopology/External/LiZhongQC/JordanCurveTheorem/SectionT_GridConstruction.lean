@@ -32,7 +32,8 @@ Key results:
 - Segment insertion and endpoint selection lemmas for the Jordan curve theorem
 -/
 
-open Set Metric Topology Function
+open Set hiding up
+open Metric Topology Function
 
 namespace JordanCurveTheorem
 
@@ -855,7 +856,7 @@ private theorem along_adj_step (G : Segment) (x : E2)
             subst hkluj
             have hhuj : hEdge (up j) ∉ G.edges := notG _ hm_hm
               (fun h => absurd h (hEdge_ne_vEdge (up j) j))
-              ((hEdge_inj _ _).not.mpr (by simp [left, up, Prod.ext_iff] at *; try omega))
+              ((hEdge_inj _ _).not.mpr (by simp [left, up, Prod.ext_iff] at *; omega))
             have hvuj : vEdge (up j) ∉ G.edges := notG _ hm_vm
               ((vEdge_inj _ _).not.mpr (by simp [up, Prod.ext_iff] at *))
               (fun h => absurd h.symm (hEdge_ne_vEdge (left (up j)) (up j)))

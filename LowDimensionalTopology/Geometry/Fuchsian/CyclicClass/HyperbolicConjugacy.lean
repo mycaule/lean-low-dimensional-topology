@@ -286,7 +286,7 @@ theorem realSLMobius_normalizedNorm_sq (A : Matrix.SpecialLinearGroup (Fin 2) â„
   rw [_root_.LowDimensionalTopology.Geometry.Hyperbolic.realSLMobius, MonoidHom.comp_apply,
     _root_.LowDimensionalTopology.Geometry.Mobius.mobiusNormalizedNorm_specialLinearProjection,
     _root_.LowDimensionalTopology.Geometry.Auxiliary.Algebra.matrixNorm_sq]
-  simp only [Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply,
+  simp only [Matrix.SpecialLinearGroup.map_apply_coe, Matrix.map_apply,
     Complex.ofRealHom_eq_coe, Complex.norm_real, Real.norm_eq_abs, sq_abs]
 
 /-- Uniform trace and separated bounded ideal endpoints give a genuine uniform matrix-norm bound. -/

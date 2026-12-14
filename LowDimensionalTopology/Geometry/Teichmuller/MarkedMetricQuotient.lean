@@ -68,18 +68,18 @@ theorem metricComparisonAut_mem_homotopyIdentity
     (M N : MarkedRiemannSurface.{u, v} R) (h : M.carrier ≃ₜ N.carrier)
     (han : RiemannAnalyticMap M.surface.toRiemannAtlas N.surface.toRiemannAtlas h)
     (hmark : ContinuousMap.Homotopic
-      ((_root_.toContinuousMap h).comp M.markingMap) N.markingMap) :
+      ((ContinuousMap.ofClass h).comp M.markingMap) N.markingMap) :
     metricComparisonAut M N h han ∈ OrientedSurfaceAut.homotopyIdentitySubgroup R := by
   change ContinuousMap.Homotopic (metricComparisonAut M N h han).continuousMap
     (ContinuousMap.id X)
   have hc := (ContinuousMap.Homotopic.refl
-    (_root_.toContinuousMap N.marking.toHomeomorph.symm)).comp hmark
-  have hleft : (_root_.toContinuousMap N.marking.toHomeomorph.symm).comp
-      ((_root_.toContinuousMap h).comp M.markingMap) =
+    (ContinuousMap.ofClass N.marking.toHomeomorph.symm)).comp hmark
+  have hleft : (ContinuousMap.ofClass N.marking.toHomeomorph.symm).comp
+      ((ContinuousMap.ofClass h).comp M.markingMap) =
       (metricComparisonAut M N h han).continuousMap := by
     ext x
     rfl
-  have hright : (_root_.toContinuousMap N.marking.toHomeomorph.symm).comp N.markingMap =
+  have hright : (ContinuousMap.ofClass N.marking.toHomeomorph.symm).comp N.markingMap =
       ContinuousMap.id X := by
     ext x
     exact N.marking.toHomeomorph.symm_apply_apply x
@@ -135,7 +135,7 @@ theorem equivalent_of_correspondingMetric_stronglyEquivalent
   refine ⟨f.toHomeomorph, han, ?_⟩
   change ContinuousMap.Homotopic a.continuousMap (ContinuousMap.id X) at haid
   have hc := (ContinuousMap.Homotopic.refl N.markingMap).comp haid
-  have heq : (_root_.toContinuousMap f.toHomeomorph).comp M.markingMap =
+  have heq : (ContinuousMap.ofClass f.toHomeomorph).comp M.markingMap =
       N.markingMap.comp a.continuousMap := by
     ext x
     change N.marking.toHomeomorph

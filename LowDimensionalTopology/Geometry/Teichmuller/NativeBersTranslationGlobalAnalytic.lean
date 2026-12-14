@@ -84,10 +84,11 @@ theorem differentiableAt_bersTranslation_inverseBersGerm_zero
     fun q => gammaPullback hΓ μ (BersWeighted.ahlforsWeill q)
   have hC0 : C 0 = μ.val := by
     dsimp only [C]
-    rw [map_zero, gammaPullback_zero]
+    rw [(BersWeighted.ahlforsWeill (Γ := deformedGroup hΓ μ)).map_zero,
+      gammaPullback_zero]
   have hPB : DifferentiableAt ℂ (gammaPullback hΓ μ)
       (BersWeighted.ahlforsWeill (0 : BersWeighted.Automorphic (deformedGroup hΓ μ))) := by
-    rw [map_zero]
+    rw [(BersWeighted.ahlforsWeill (Γ := deformedGroup hΓ μ)).map_zero]
     exact (hasFDerivAt_gammaPullback hΓ μ).differentiableAt
   have hC : DifferentiableAt ℂ C 0 :=
     hPB.comp 0 (BersWeighted.ahlforsWeill (Γ := deformedGroup hΓ μ)).differentiableAt

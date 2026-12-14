@@ -246,7 +246,7 @@ theorem primitive_finite_cyclic_full_root_model
     ∃q : _root_.LowDimensionalTopology.Geometry.Mobius.complexMobiusGroup,∀g : _root_.LowDimensionalTopology.Geometry.Mobius.complexMobiusGroup,
       g∈_root_.LowDimensionalTopology.Geometry.DiscreteGroups.Action.Actions.subgroupConjugate q H ↔
         ∃u : ℂˣ,u∈rootsOfUnity (Nat.card H) ℂ ∧ g=_root_.LowDimensionalTopology.Geometry.Mobius.mobiusScaling u := by
-  obtain ⟨g,hg⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq_top H).mp inferInstance
+  obtain ⟨g,hg⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq H).mp inferInstance
   have hgH : g∈H := by rw [←hg];exact Subgroup.mem_zpowers g
   have hg0 : g≠1 := by
     intro he

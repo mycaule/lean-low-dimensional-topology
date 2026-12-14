@@ -5,7 +5,7 @@ public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.AnnularOrigi
 public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.AnnularPairQuotientReflection
 public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.HyperbolicReflectionPencils
 public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.ThreePeripheralMatrices
-public import LowDimensionalTopology.Unproved.Fuchsian.AnnularPairBoundaryRecognition
+public import LowDimensionalTopology.Statements.Fuchsian.AnnularPairBoundaryRecognition
 
 /-!
 # The original annular perpendicular axes lie on the original core frontier

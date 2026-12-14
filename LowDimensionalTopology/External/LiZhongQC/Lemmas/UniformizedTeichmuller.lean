@@ -1963,7 +1963,7 @@ theorem s29_e12_D_ge {X : Type u} [TopologicalSpace X] [ChartedSpace ℂ X] [T2S
       (1 : ℝ≥0∞) * ENNReal.ofReal ‖om (x i) z‖ :=
     s26v_surfaceIntegral_eq_tsum hq (fun _ => (1 : ℝ≥0∞)) hP
   rw [h1]
-  refine ENNReal.tsum_le_tsum fun i => lintegral_mono_ae ?_
+  refine tsum_le_tsum fun i => lintegral_mono_ae ?_
   filter_upwards [utm_d_ae_good hh hq hne (x i) (hP.1 i).2 (utm_d_piece_sub h (hPV i))] with z hz
   obtain ⟨hzE, hq0, hd, hlt, -⟩ := hz
   obtain ⟨-, -, hDeq, -⟩ := s29_e7_pointwise (q' := fun _ _ => (0 : ℂ)) (f := h) (q := om) (x i)
@@ -2345,7 +2345,7 @@ theorem s29_e12_Gsum {X : Type u} [TopologicalSpace X] [ChartedSpace ℂ X] [IsM
     lintegral_finsetSum' _ fun j _ => s29_e12_meas_norm (e.symm _).2 (x i) (hP.1 i).2
       (s29_e12_piece_sub hP i)
   simp only [hint]
-  rw [Summable.tsum_finsetSum (fun j _ => ENNReal.summable)]
+  rw [Summable.tsum_finsetSum (fun j _ => CompleteLattice.summable)]
   exact Finset.sum_congr rfl fun j _ => (s29_e12_psum (e.symm _).2 hP).symm
 
 /-- **The Lipschitz-type estimate for the L¹ norm on `Q(X)`**: `‖ω‖ ≤ ‖ω'‖ + ‖e (ω - ω')‖ · A`,
@@ -2357,8 +2357,8 @@ theorem s29_e12_key {X : Type u} [TopologicalSpace X] [ChartedSpace ℂ X] [IsMa
     quadDiffNorm om.1 ≤ quadDiffNorm om'.1 + ENNReal.ofReal ‖e (om - om')‖ *
       ∑ j : Fin N, quadDiffNorm (e.symm (EuclideanSpace.single j (1 : ℝ))).1 := by
   rw [s29_e12_psum om.2 hP, s29_e12_psum om'.2 hP, ← s29_e12_Gsum e hP, ← ENNReal.tsum_mul_left,
-    ← ENNReal.tsum_add]
-  refine ENNReal.tsum_le_tsum fun i => ?_
+    ← tsum_add]
+  refine tsum_le_tsum fun i => ?_
   rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
     ← lintegral_add_left' (s29_e12_meas_norm om'.2 (x i) (hP.1 i).2 (s29_e12_piece_sub hP i))]
   refine lintegral_mono fun z => ?_
@@ -2464,7 +2464,7 @@ theorem s29_e12_dct {X : ClosedRS.{u}} {g : ℕ}
     exact (ENNReal.sum_lt_top.2 fun j _ => s26_quadDiffNorm_lt_top (e.symm _).2).ne
   have hGfin : ∀ i z, G i z ≠ ⊤ := fun i z => ENNReal.sum_ne_top.2 fun j _ => ENNReal.ofReal_ne_top
   have hgi : ∀ i, ∫⁻ z in chartAt ℂ (x i) '' P i, G i z ≠ ⊤ := fun i =>
-    ne_top_of_le_ne_top hAfin (ENNReal.le_tsum (f := fun i => ∫⁻ z in chartAt ℂ (x i) '' P i, G i z) i)
+    ne_top_of_le_ne_top hAfin (le_tsum (fun i => ∫⁻ z in chartAt ℂ (x i) '' P i, G i z) i)
   have hGmeas : ∀ i, AEMeasurable (G i) (volume.restrict (chartAt ℂ (x i) '' P i)) := fun i =>
     Finset.aemeasurable_fun_sum _ fun j _ =>
       s29_e12_meas_norm (e.symm _).2 (x i) (hP.1 i).2 (s29_e12_piece_sub hP i)
@@ -2533,8 +2533,8 @@ theorem s29_e12_dct {X : ClosedRS.{u}} {g : ℕ}
   have h1 : surfaceIntegral (om n).1 (fun x z =>
         ENNReal.ofReal (dilatationQuotient (localMapExprAt (h n) x z) z)) ≤
       quadDiffNorm (om n).1 + ∑' i, a n i := by
-    rw [s29_e7_D_partition (h n) (om n).2 hP, s29_e12_psum (om n).2 hP, ← ENNReal.tsum_add]
-    refine ENNReal.tsum_le_tsum fun i => ?_
+    rw [s29_e7_D_partition (h n) (om n).2 hP, s29_e12_psum (om n).2 hP, ← tsum_add]
+    refine tsum_le_tsum fun i => ?_
     rw [ha]
     simp only [hF]
     rw [← lintegral_add_left' (s29_e12_meas_norm (om n).2 (x i) (hP.1 i).2 (s29_e12_piece_sub hP i))]

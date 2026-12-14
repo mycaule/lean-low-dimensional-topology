@@ -35,7 +35,7 @@ theorem fuchsianEllipticOrderList_count_eq_fiber_card
   have hc : (List.ofFn f).count m = Fintype.card {i | f i = m} := by
     rw [Fintype.card_subtype]
     simpa only [List.Vector.get_ofFn, List.Vector.toList_ofFn, Set.mem_ofPred_eq] using
-      (Fin.card_filter_univ_eq_vector_get_eq_count m (List.Vector.ofFn f)).symm
+      List.Vector.count_toList m (List.Vector.ofFn f)
   change (List.ofFn f).count m = _
   rw [Nat.card_eq_fintype_card]
   exact hc.trans (Fintype.card_congr (e.subtypeEquiv (fun _ => Iff.rfl)))

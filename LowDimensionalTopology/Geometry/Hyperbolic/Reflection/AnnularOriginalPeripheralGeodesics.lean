@@ -34,7 +34,7 @@ theorem annularDiscPeripheralWord_axis_stabilizer
   have hNE := annularPairReflectionDiscGroup_nonElementary E r x hE hr hin
   obtain ⟨⟨a, _ha, hgen⟩, _⟩ := boundaryHyperbolic_axis_quotient_circle hNE (hB i) M
   have hcyc : IsCyclic (mobiusSetStabilizer G M.carrier) := by
-    exact ((mobiusSetStabilizer G M.carrier).isCyclic_iff_exists_zpowers_eq_top).mpr
+    exact ((mobiusSetStabilizer G M.carrier).isCyclic_iff_exists_zpowers_eq).mpr
       ⟨a, hgen.symm⟩
   have hg : (g i).val ∈ mobiusSetStabilizer G M.carrier :=
     ⟨(g i).property, M.carrier_invariant⟩

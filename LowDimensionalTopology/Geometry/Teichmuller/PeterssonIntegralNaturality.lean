@@ -1,5 +1,5 @@
 module
-public import LowDimensionalTopology.Unproved.Teichmuller.SamePointPeterssonIntegralNaturality
+public import LowDimensionalTopology.Statements.Teichmuller.SamePointPeterssonIntegralNaturality
 public import LowDimensionalTopology.Geometry.Fuchsian.FundamentalDomain.HalfPlaneMeasure
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticPointwisePairing
 @[expose] public section

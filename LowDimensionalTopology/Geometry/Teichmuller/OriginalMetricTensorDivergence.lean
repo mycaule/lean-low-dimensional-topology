@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalSmoothMetricTensorDivergence
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricDivergenceLocal
 
 /-! # The positive native tensor divergence selected by its precise gluing input -/
 
@@ -77,6 +77,31 @@ theorem metricTensorDivergence_unique
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   intro delta hdelta
-  exact (hdiv X R g h).unique hdelta (hdiv X R g h).exists.choose_spec
+  exact hasMetricTensorDivergenceCoordinates_unique R g h delta _ hdelta
+    (hdiv X R g h).exists.choose_spec
+
+open scoped Classical in
+/-- Every original-chart component of the selected covector has the smooth
+local expression computed independently from the original metric and tensor. -/
+theorem metricTensorDivergence_coordinates_contDiffOn
+    (g : SmoothSurfaceMetric R.toRiemannSurface)
+    (hdiv : Unproved.Teichmuller.OriginalSmoothMetricTensorDivergence.{u})
+    (h : SmoothSymmetricTwoTensor R) :
+    let := R.toRiemannAtlas.toChartedSpace
+    let := R.toRiemannAtlas.isRealManifold
+    ∀ (e : OriginalComplexChart R.toRiemannSurface) (i : Fin 2),
+      ContDiffOn ℝ ∞ (fun z => if hz : z ∈ e.val.target then
+        (metricTensorDivergence R g hdiv h).toFun (e.val.symm z)
+          ((SmoothSurfaceEquiv.originalChartDifferentialEquiv e (e.val.symm z)
+            (e.val.map_target hz)).symm (Complex.basisOneI i)) else 0) e.val.target := by
+  let := R.toRiemannAtlas.toChartedSpace
+  let := R.toRiemannAtlas.isRealManifold
+  dsimp only
+  intro e i
+  apply (metricTensorDivergenceLocalCoefficient_contDiffOn R g h e i).congr
+  intro z hz
+  simp only [dite_eq_left hz]
+  exact (hasMetricTensorDivergenceCoordinates_iff_localCoefficient R g h
+    (metricTensorDivergence R g hdiv h)).mp (hdiv X R g h).exists.choose_spec e z hz i
 
 end LowDimensionalTopology.Geometry.Teichmuller

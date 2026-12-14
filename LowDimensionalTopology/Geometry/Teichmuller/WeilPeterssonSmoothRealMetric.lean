@@ -111,7 +111,7 @@ theorem contMDiff_nativeWeilPeterssonRealTangentForm_of_localSmoothness
   let := C
   let : IsManifold RI ω (TeichmullerSpace.{0,0} R) := realManifold
   intro a
-  apply (Bundle.contMDiffAt_section a).mpr
+  apply (Bundle.contMDiffAt_section_iff a).mpr
   apply (contMDiff_nativeWeilPeterssonRealModelForm_of_localSmoothness
     R hp hg hgenus hΓ hfree hsmooth hWP a).congr_of_eventuallyEq
   exact Filter.Eventually.of_forall

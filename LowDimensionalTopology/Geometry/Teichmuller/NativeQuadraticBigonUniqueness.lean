@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.QuadraticGeodesicBigonInput
+public import LowDimensionalTopology.Statements.Teichmuller.QuadraticGeodesicBigonInput
 public import Mathlib.Data.Set.Card
 public import Mathlib.Tactic.FunProp
 public import Mathlib.Tactic.NormNum
@@ -38,8 +38,8 @@ theorem native_quadratic_geodesic_range_eq_of_bigon_inputs
       let qH := upperHalfNativeQuadratic ψ (utm_liftQD_differentiableOn q.property hp)
       letI := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
       ∀ {a b : ℍ} (α β : Path a b), a ≠ b →
-        IsPhiGeodesicRS (qH : ℍ → ℂ → ℂ) α →
-        IsPhiGeodesicRS (qH : ℍ → ℂ → ℂ) β → Set.range α = Set.range β := by
+        IsNativeQuadraticLocalGeodesic (qH : ℍ → ℂ → ℂ) α →
+        IsNativeQuadraticLocalGeodesic (qH : ℍ → ℂ → ℂ) β → Set.range α = Set.range β := by
   classical
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold

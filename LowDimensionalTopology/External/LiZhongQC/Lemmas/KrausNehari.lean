@@ -51,7 +51,7 @@ of `w²` in `G`, i.e. of `w` in the Laurent expansion `Φ = 1/w + g₁ + g₂ w 
 theorem kn_analyticAt_dslope_same {f : ℂ → ℂ} {a : ℂ} (hf : AnalyticAt ℂ f a) :
     AnalyticAt ℂ (dslope f a) a := by
   obtain ⟨p, hp⟩ := hf
-  exact ⟨p.fslope, hp.has_fpower_series_dslope_fslope⟩
+  exact ⟨p.fslope, hp.dslope_fslope⟩
 
 theorem kn_analyticAt_dslope_of_ne {f : ℂ → ℂ} {a b : ℂ} (hf : AnalyticAt ℂ f b) (hb : b ≠ a) :
     AnalyticAt ℂ (dslope f a) b := by
@@ -94,7 +94,7 @@ theorem kn_deriv_dslope_same {f : ℂ → ℂ} {a : ℂ} (hf : AnalyticAt ℂ f 
     deriv (dslope f a) a = deriv (deriv f) a / 2 := by
   obtain ⟨p, hp⟩ := hf
   have h1 : deriv (dslope f a) a = p.coeff 2 := by
-    rw [hp.has_fpower_series_dslope_fslope.deriv, FormalMultilinearSeries.apply_eq_pow_smul_coeff,
+    rw [hp.dslope_fslope.deriv, FormalMultilinearSeries.apply_eq_pow_smul_coeff,
       one_pow, one_smul, FormalMultilinearSeries.coeff_fslope]
   rw [h1, kn_deriv2_eq hp]
   ring
@@ -103,7 +103,7 @@ theorem kn_deriv_dslope_same {f : ℂ → ℂ} {a : ℂ} (hf : AnalyticAt ℂ f 
 theorem kn_deriv2_dslope_same {f : ℂ → ℂ} {a : ℂ} (hf : AnalyticAt ℂ f a) :
     deriv (deriv (dslope f a)) a = deriv (deriv (deriv f)) a / 3 := by
   obtain ⟨p, hp⟩ := hf
-  rw [kn_deriv2_eq hp.has_fpower_series_dslope_fslope, FormalMultilinearSeries.coeff_fslope,
+  rw [kn_deriv2_eq hp.dslope_fslope, FormalMultilinearSeries.coeff_fslope,
     kn_deriv3_eq hp]
   ring
 

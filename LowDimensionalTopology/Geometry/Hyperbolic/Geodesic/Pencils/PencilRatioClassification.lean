@@ -94,7 +94,7 @@ theorem vertical_isDistanceRatioLine_iff (A B : ℝ) (hAB : A≠B) (N : HalfPlan
       change a*Real.sinh ((HalfPlaneLine.vertical A).pointDist z)=
         b*Real.sinh ((HalfPlaneLine.vertical B).pointDist z) at he
       rw [verticalLine_pointDist_sinh,verticalLine_pointDist_sinh,
-        ←mul_div_assoc,←mul_div_assoc,div_left_inj' z.im_ne_zero] at he
+        ←mul_div_assoc,←mul_div_assoc,div_left_inj₀ z.im_ne_zero] at he
       have he2:=congrArg (fun x : ℝ=>x^2) he
       rw [mul_pow,mul_pow,sq_abs,sq_abs] at he2
       nlinarith only [he2]

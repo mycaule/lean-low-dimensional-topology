@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricScaleTwoPointwise
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalSmoothMetricAreaMeasure
 
 /-!
 # The prescribed original area of twice an original metric
@@ -100,7 +100,7 @@ theorem originalMetricArea_scaleTwo
   let : IsFiniteMeasure μ := harea.exists.choose_spec.1
   have hfinite : IsFiniteMeasure ((2 : ℝ≥0∞) • μ) := by
     constructor
-    rw [Measure.smul_apply, smul_eq_mul]
+    rw [smul_apply, smul_eq_mul]
     exact ENNReal.mul_lt_top (by norm_num) (measure_lt_top μ Set.univ)
   have hcandidate : IsFiniteMeasure ((2 : ℝ≥0∞) • μ) ∧
       ∀ p : X,

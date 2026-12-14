@@ -178,11 +178,11 @@ theorem integrableOn_inv_norm_cubic {R : ℝ} (hR : 0 < R) :
     filter_upwards [self_mem_ae_restrict
       ((isOpen_lt continuous_const continuous_norm).measurableSet)] with t ht
     have htpos : 0 < ‖t‖ := lt_trans hR ht
-    rw [Real.enorm_of_nonneg (by positivity), ENNReal.rpow_neg,
+    rw [Real.eNorm_of_nonneg (by positivity), ENNReal.rpow_neg,
       ← ofReal_norm t, show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num,
       ENNReal.rpow_natCast, ← ENNReal.ofReal_pow (norm_nonneg t),
       ENNReal.ofReal_inv_of_pos (by positivity)]
-  rw [hasFiniteIntegral_iff_enorm, lintegral_congr_ae hae,
+  rw [hasFiniteIntegral_iff_eNorm, lintegral_congr_ae hae,
     LiZhongQC.lintegral_compl_ball_enorm_rpow_neg (by norm_num : (2 : ℝ) < 3) hR]
   finiteness
 

@@ -5,7 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.HubbardDecomposition
+public import LowDimensionalTopology.Geometry.Teichmuller.HubbardDecomposition
 
 /-!
 # Empty-family specialization of a Hubbard decomposition

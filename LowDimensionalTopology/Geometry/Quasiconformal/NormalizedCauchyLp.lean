@@ -112,7 +112,7 @@ theorem normalizedCauchyPotential_holder_bound {p : ℝ} (hp : 2 < p) :
       ENNReal.ofReal (1 / π) * (ENNReal.ofReal ‖z₁ - z₂‖ *
         (eLpNorm h (ENNReal.ofReal p) *
           ENNReal.ofReal (C * ‖z₁ - z₂‖ ^ (2 - 2 * q)) ^ (1 / q))) := by
-    rw [normalizedCauchyPotential_sub_eq_integral hp hh z₁ z₂, enorm_mul, hcoef]
+    rw [normalizedCauchyPotential_sub_eq_integral hp hh z₁ z₂, eNorm_mul, hcoef]
     exact mul_le_mul' le_rfl
       (LiZhongQC.enorm_integral_cauchy_sub_le hp hpq hq1 hq2 hh hne)
   have hfin : ENNReal.ofReal (1 / π) * (ENNReal.ofReal ‖z₁ - z₂‖ *
@@ -124,7 +124,7 @@ theorem normalizedCauchyPotential_holder_bound {p : ℝ} (hp : 2 < p) :
           (ENNReal.rpow_ne_top_of_nonneg (div_nonneg zero_le_one hq0.le)
             ENNReal.ofReal_ne_top)))
   have hreal := ENNReal.toReal_mono hfin hkey
-  rw [toReal_enorm] at hreal
+  rw [toReal_eNorm] at hreal
   simp only [ENNReal.toReal_mul,
     ENNReal.toReal_ofReal (by positivity : (0 : ℝ) ≤ 1 / π),
     ENNReal.toReal_ofReal (norm_nonneg _), ← ENNReal.toReal_rpow,

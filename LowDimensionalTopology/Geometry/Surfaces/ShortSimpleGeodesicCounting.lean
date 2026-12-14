@@ -2,7 +2,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.ShortOriginalClosedGeodesics
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.GeodesicDecomposingSystemExistence
-public import LowDimensionalTopology.Unproved.Surfaces.ClosedDecomposingSystemCardinalities
+public import LowDimensionalTopology.Statements.Surfaces.ClosedDecomposingSystemCardinalities
 public import Mathlib.Data.Fintype.Pigeonhole
 
 /-!

@@ -2194,8 +2194,8 @@ theorem isPathConnected_iUnion_of_reflTransGen {X ι : Type*} [TopologicalSpace 
         refine ⟨insert k p, Set.mem_insert_of_mem k hip, Set.mem_insert k p, ?_⟩
         rw [Set.biUnion_insert]
         refine (hs k).union hp ?_
-        exact hjk.mono fun x hx =>
-          ⟨hx.2, Set.mem_iUnion₂.mpr ⟨j, hjp, hx.1⟩⟩
+        obtain ⟨x, hxj, hxk⟩ := hjk
+        exact ⟨x, hxk, Set.mem_iUnion₂.mpr ⟨j, hjp, hxj⟩⟩
   rw [isPathConnected_iff]
   constructor
   · exact Nonempty.elim ‹Nonempty ι› fun i =>
@@ -2404,7 +2404,7 @@ theorem isConnected_carrier : IsConnected J.carrier := by
         apply Relation.ReflTransGen.tail ih
         rw [Nat.cast_succ]
         convert hstep (i + (m : ZMod J.n)) using 1
-        all_goals ring_nf
+        ring_nf
   convert hwalk (j - i).val using 1
   rw [ZMod.natCast_zmod_val]
   ring

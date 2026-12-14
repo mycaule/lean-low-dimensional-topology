@@ -589,7 +589,7 @@ theorem s24q_tq_const (L : Submodule ℤ ℂ) [DiscreteTopology L] {c : ℂ → 
   intro z
   let c' : ℂ → L := fun z => ⟨c z, hL z⟩
   have hc' : Continuous c' := hc.subtype_mk _
-  have := PreconnectedSpace.constant (inferInstance : PreconnectedSpace ℂ) hc' (x := z) (y := 0)
+  have := hc'.isConst_of_preconnectedSpace z 0
   exact congrArg Subtype.val this
 
 /-- Continuous lift through a surjective plane covering. -/

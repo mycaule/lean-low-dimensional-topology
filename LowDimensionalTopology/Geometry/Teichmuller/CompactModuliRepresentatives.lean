@@ -1,13 +1,13 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.RawMetricModuliQuotientRealization
-public import LowDimensionalTopology.Unproved.Teichmuller.PositiveSmoothMarkability
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalPositiveSmoothMarkabilityProof
 
 /-!
 # Compact targets for the book's fixed-reference moduli quotient
 
 The two metric quotient equivalences are already proved and are reused as-is.
-Here the explicit classical marking assumption supplies representatives with
+The proved positive smooth marking theorem supplies representatives with
 exactly the original compact target, in Type 0. No new moduli space is defined.
 -/
 
@@ -25,7 +25,6 @@ variable {X : Type} [TopologicalSpace X]
 equality with any native moduli representative is exactly biholomorphism. -/
 theorem compact_sameGenus_moduli_representative_of_markability
     (R : ClosedRiemannSurface X)
-    (hmark : LowDimensionalTopology.Unproved.Teichmuller.PositiveSmoothMarkability R)
     {Y : Type} [TopologicalSpace Y] (S : ClosedRiemannSurface Y) (g : ℕ)
     (hR : R.HasGenus g) (hS : S.HasGenus g) :
     ∃ (F : SmoothSurfaceEquiv R.toRiemannSurface S.toRiemannSurface)
@@ -41,7 +40,7 @@ theorem compact_sameGenus_moduli_representative_of_markability
           (ModuliSpace.mk M = ModuliSpace.mk N ↔
             ∃ h : Y ≃ₜ N.carrier,
               RiemannAnalyticMap S.toRiemannAtlas N.surface.toRiemannAtlas h) := by
-  obtain ⟨F, hF⟩ := hmark S g hR hS
+  obtain ⟨F, hF⟩ := positiveSmoothMarkability_proved R S g hR hS
   refine ⟨F, hF, ?_⟩
   intro M N
   constructor

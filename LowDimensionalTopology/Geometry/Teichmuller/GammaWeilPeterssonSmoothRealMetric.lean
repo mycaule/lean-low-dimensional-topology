@@ -100,7 +100,7 @@ def gammaWeilPeterssonSmoothRealMetric
       isVonNBounded := gammaWeilPeterssonRealTangentForm_isVonNBounded R hp hg hgenus hΓ hsmooth
       contMDiff := ?_ }
   intro a
-  apply (Bundle.contMDiffAt_section a).mpr
+  apply (Bundle.contMDiffAt_section_iff a).mpr
   apply (contMDiff_gammaWeilPeterssonRealModelForm_of_localSmoothness
     R hp hg hgenus hΓ hsmooth hWP a).congr_of_eventuallyEq
   exact Filter.Eventually.of_forall

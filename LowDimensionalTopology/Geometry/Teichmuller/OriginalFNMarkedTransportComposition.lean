@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
 public import LowDimensionalTopology.Geometry.Teichmuller.MappingClass
 
 /-!
@@ -53,7 +53,7 @@ def comp (t₀₁ : OriginalFNMarkedTransport D₀ m D₁)
   map := t₀₁.map.trans t₁₂.map
   marking_homotopy := by
     change ContinuousMap.Homotopic
-      ((_root_.toContinuousMap t₁₂.map).comp (_root_.toContinuousMap t₀₁.map))
+      ((ContinuousMap.ofClass t₁₂.map).comp (ContinuousMap.ofClass t₀₁.map))
       (n.markingMap.comp m.markingMap)
     exact t₁₂.marking_homotopy.comp t₀₁.marking_homotopy
   cuff_orientation := by

@@ -70,7 +70,7 @@ theorem decode_injective : Function.Injective decode := by
   funext z
   have he := congrFun h (z : ℂ)
   rw [decode_coe, decode_coe] at he
-  exact (div_left_inj' (weight_ne_zero z)).mp he
+  exact (div_left_inj₀ (weight_ne_zero z)).mp he
 
 /-- The decoded function retains the literal weighted size at each actual point. -/
 theorem norm_decode_mul_weight (f : Target) (z : Lower) :

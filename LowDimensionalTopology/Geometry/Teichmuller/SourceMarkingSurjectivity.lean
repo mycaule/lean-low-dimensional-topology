@@ -99,8 +99,8 @@ theorem source_equiv_ofSourceRepresentative :
       (F : SmoothSurfaceEquiv R.toRiemannSurface m.X.toNative.toRiemannSurface)
       (hF : PreservesComplexOrientation R.toRiemannAtlas m.X.toNative.toRiemannAtlas
         F.toHomeomorph),
-      ContinuousMap.Homotopic (_root_.toContinuousMap F.toHomeomorph)
-        (_root_.toContinuousMap m.marking) →
+      ContinuousMap.Homotopic (ContinuousMap.ofClass F.toHomeomorph)
+        (ContinuousMap.ofClass m.marking) →
       LiZhongQC.MarkedRS.Equiv (ofSourceRepresentative (R := R) m F hF).toSource m := by
   dsimp only
   let := R.toRiemannAtlas.toChartedSpace

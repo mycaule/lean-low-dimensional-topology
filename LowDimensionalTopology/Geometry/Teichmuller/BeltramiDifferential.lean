@@ -49,7 +49,7 @@ def Compatible (A : RiemannAtlas X) (μ : Coefficients A) : Prop :=
 
 /-- The coordinate law is complex linear in the coefficient family. -/
 def coefficientSubmodule (A : RiemannAtlas X) : Submodule ℂ (Coefficients A) where
-  carrier := Compatible A
+  carrier := {μ | Compatible A μ}
   zero_mem' := by
     intro e f x hxe hxf
     simp

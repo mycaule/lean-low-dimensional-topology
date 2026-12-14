@@ -30,7 +30,7 @@ variable {X : Type u} [TopologicalSpace X] {R : ClosedRiemannSurface X}
 def Equivalent (M N : MarkedRiemannSurface.{u, v} R) : Prop :=
   ∃ h : M.carrier ≃ₜ N.carrier,
     RiemannAnalyticMap M.surface.toRiemannAtlas N.surface.toRiemannAtlas h ∧
-      ContinuousMap.Homotopic ((_root_.toContinuousMap h).comp M.markingMap) N.markingMap
+      ContinuousMap.Homotopic ((ContinuousMap.ofClass h).comp M.markingMap) N.markingMap
 
 /-- The identity target isomorphism witnesses equivalence to itself. -/
 theorem equivalent_refl (M : MarkedRiemannSurface.{u, v} R) : Equivalent M M := by
@@ -42,8 +42,8 @@ theorem equivalent_symm {M N : MarkedRiemannSurface.{u, v} R}
     (hMN : Equivalent M N) : Equivalent N M := by
   obtain ⟨h, hanalytic, hmark⟩ := hMN
   refine ⟨h.symm, riemannAnalyticMap_homeomorph_symm h hanalytic, ?_⟩
-  have hc := (ContinuousMap.Homotopic.refl (_root_.toContinuousMap h.symm)).comp hmark
-  have hcancel : (_root_.toContinuousMap h.symm).comp ((_root_.toContinuousMap h).comp M.markingMap) =
+  have hc := (ContinuousMap.Homotopic.refl (ContinuousMap.ofClass h.symm)).comp hmark
+  have hcancel : (ContinuousMap.ofClass h.symm).comp ((ContinuousMap.ofClass h).comp M.markingMap) =
       M.markingMap := by
     ext x
     exact h.symm_apply_apply _
@@ -56,7 +56,7 @@ theorem equivalent_trans {M N P : MarkedRiemannSurface.{u, v} R}
   obtain ⟨h, hh, hmark⟩ := hMN
   obtain ⟨k, hk, kmark⟩ := hNP
   refine ⟨h.trans k, hk.comp hh, ?_⟩
-  have hc := (ContinuousMap.Homotopic.refl (_root_.toContinuousMap k)).comp hmark
+  have hc := (ContinuousMap.Homotopic.refl (ContinuousMap.ofClass k)).comp hmark
   exact hc.trans kmark
 
 /-- The actual marked-surface equivalence relation. -/

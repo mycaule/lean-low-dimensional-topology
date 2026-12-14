@@ -127,7 +127,7 @@ theorem contMDiffOn_totalSpaceMk_of_pullback_analyticOn {X : Type*} [Topological
     rw [TangentBundle.trivializationAt_baseSet]
     exact hSsub hy
   intro y₀ hy₀
-  rw [Bundle.Trivialization.contMDiffWithinAt_section _ (h_src_sub_hom hy₀)]
+  rw [Bundle.Trivialization.contMDiffWithinAt_section_iff _ (h_src_sub_hom hy₀)]
   have h_simpl : ∀ y ∈ S,
       (eHom (Bundle.TotalSpace.mk' (ℂ →L[ℂ] ℂ) y (L y))).2 =
         (L y (e.symmL ℂ y 1)) • (ContinuousLinearMap.id ℂ ℂ) := by

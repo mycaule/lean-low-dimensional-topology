@@ -176,7 +176,7 @@ theorem eventually_eq_const_of_deriv_eq_zero {f : ℂ → ℂ} {z₀ : ℂ} (hf 
 theorem analyticAt_dslope {f : ℂ → ℂ} {z₀ : ℂ} (hf : AnalyticAt ℂ f z₀) :
     AnalyticAt ℂ (dslope f z₀) z₀ := by
   obtain ⟨p, hp⟩ := hf
-  exact ⟨p.fslope, hp.has_fpower_series_dslope_fslope⟩
+  exact ⟨p.fslope, hp.dslope_fslope⟩
 
 /-- Two functions continuous at `x` which agree on a punctured neighbourhood of `x` agree at `x`. -/
 theorem eq_of_continuousAt_of_eventuallyEq_nhdsNE {f g : ℂ → ℂ} {x : ℂ} (hf : ContinuousAt f x)
@@ -246,7 +246,7 @@ theorem exists_factor_of_deriv_eq_pow_mul {F e : ℂ → ℂ} {k : ℕ} (hF : An
     have h3 : e 0 = 0 :=
       eq_of_continuousAt_of_eventuallyEq_nhdsNE he.continuousAt continuousAt_const h2
     exact he0 h3
-  obtain ⟨n, g, hg, hg0, hFg⟩ := hF.exists_eventuallyEq_pow_smul_nonzero_iff.2 hne
+  obtain ⟨n, g, hg, hg0, hFg⟩ := hF.exists_eventuallyEq_pow_smul_ne_zero_iff.2 hne
   simp only [sub_zero, smul_eq_mul] at hFg
   -- `n ≠ 0` since `F 0 = 0`
   have hn0 : n ≠ 0 := by

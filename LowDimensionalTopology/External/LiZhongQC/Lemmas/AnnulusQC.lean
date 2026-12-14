@@ -492,14 +492,14 @@ theorem aqc_hasDerivAt_log_norm {γ : ℝ → ℂ} {t : ℝ} {γ' : ℂ} (hγ0 :
 /-- `Real.log` is Lipschitz on `[m, ∞)` for `m > 0`, with constant `1/m`. -/
 theorem aqc_log_lipschitzOnWith (m : ℝ) (hm : 0 < m) :
     LipschitzOnWith (1/m).toNNReal Real.log (Set.Ici m) := by
-  apply Convex.lipschitzOnWith_of_nnnorm_deriv_le (f := Real.log) (s := Set.Ici m)
+  apply Convex.lipschitzOnWith_of_nnNorm_deriv_le (f := Real.log) (s := Set.Ici m)
   · intro x hx
     simp only [mem_Ici] at hx
     exact (Real.hasDerivAt_log (by linarith)).differentiableAt
   · intro x hx
     simp only [mem_Ici] at hx
     have hx0 : (0:ℝ) < x := by linarith
-    rw [Real.deriv_log, ← Real.toNNReal_eq_nnnorm_of_nonneg (by positivity : (0:ℝ) ≤ x⁻¹),
+    rw [Real.deriv_log, ← Real.toNNReal_eq_nnNorm_of_nonneg (by positivity : (0:ℝ) ≤ x⁻¹),
       inv_eq_one_div]
     exact Real.toNNReal_mono (one_div_le_one_div_of_le hm hx)
   · exact convex_Ici m
@@ -539,7 +539,7 @@ theorem aqc_enorm_log_norm_sub_le_rhoLength_interior (γ : LRCurve)
       Real.log ‖γ.toFun t‖ - Real.log ‖γ.toFun s‖ :=
     hKL.absolutelyContinuousOnInterval.integral_deriv_eq_sub
   rw [← hftc, intervalIntegral.integral_of_le hst, hrho]
-  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
   calc ∫⁻ u in Ioc s t, ‖deriv (fun u => Real.log ‖γ.toFun u‖) u‖ₑ
       ≤ ∫⁻ u in Ioc s t, ENNReal.ofReal (1 / ‖γ.toFun u‖) * ‖deriv γ.toFun u‖ₑ := by
         refine setLIntegral_mono_ae' measurableSet_Ioc ?_
@@ -577,13 +577,13 @@ theorem aqc_abs_log_norm_sub_le_rhoLength {γ : LRCurve} {p q : ℂ} (hp0 : p �
     intro s hs hs1
     have ht : Tendsto (fun t => ‖Real.log ‖γ.toFun t‖ - Real.log ‖γ.toFun s‖‖ₑ) (𝓝[<] 1)
         (𝓝 ‖Real.log ‖q‖ - Real.log ‖γ.toFun s‖‖ₑ) :=
-      (continuous_enorm.tendsto _).comp (hlim1.sub_const _)
+      (continuous_eNorm.tendsto _).comp (hlim1.sub_const _)
     refine le_of_tendsto ht ?_
     filter_upwards [Ioo_mem_nhdsLT hs1] with t ht'
     exact aqc_enorm_log_norm_sub_le_rhoLength_interior γ hne hs ht'.1.le ht'.2
   have hstep0 : Tendsto (fun s => ‖Real.log ‖q‖ - Real.log ‖γ.toFun s‖‖ₑ) (𝓝[>] 0)
       (𝓝 ‖Real.log ‖q‖ - Real.log ‖p‖‖ₑ) :=
-    (continuous_enorm.tendsto _).comp (tendsto_const_nhds.sub hlim0)
+    (continuous_eNorm.tendsto _).comp (tendsto_const_nhds.sub hlim0)
   have hfinal : ‖Real.log ‖q‖ - Real.log ‖p‖‖ₑ ≤
       γ.rhoLength (fun z => ENNReal.ofReal (1 / ‖z‖)) := by
     refine le_of_tendsto hstep0 ?_
@@ -1311,13 +1311,13 @@ theorem aqc_isConnected_iInter_antitone {K : ℕ → Set ℂ} (hanti : ∀ n, K 
     intro hem
     apply hnv
     intro z hz
-    exact (hcov z hz).resolve_left (fun hzu => (hem ▸ (⟨hz, hzu⟩ : z ∈ s ∩ u) : (∅ : Set ℂ) z).elim)
+    exact (hcov z hz).resolve_left (fun hzu => (hem ▸ (⟨hz, hzu⟩ : z ∈ s ∩ u) : z ∈ (∅ : Set ℂ)).elim)
   have hBne : (s ∩ v).Nonempty := by
     rw [nonempty_iff_ne_empty]
     intro hem
     apply hnu
     intro z hz
-    exact (hcov z hz).resolve_right (fun hzv => (hem ▸ (⟨hz, hzv⟩ : z ∈ s ∩ v) : (∅ : Set ℂ) z).elim)
+    exact (hcov z hz).resolve_right (fun hzv => (hem ▸ (⟨hz, hzv⟩ : z ∈ s ∩ v) : z ∈ (∅ : Set ℂ)).elim)
   have hABdisj : Disjoint (s ∩ u) (s ∩ v) := by
     rw [Set.disjoint_iff_inter_eq_empty]
     ext z
@@ -1355,7 +1355,7 @@ theorem aqc_isConnected_iInter_antitone {K : ℕ → Set ℂ} (hanti : ∀ n, K 
   have hKN : K N ⊆ U' ∪ V' := by
     intro z hz
     by_contra hzc
-    exact (hN ▸ (⟨hz, hzc⟩ : z ∈ K N ∩ (U' ∪ V')ᶜ) : (∅ : Set ℂ) z).elim
+    exact (hN ▸ (⟨hz, hzc⟩ : z ∈ K N ∩ (U' ∪ V')ᶜ) : z ∈ (∅ : Set ℂ)).elim
   rcases IsPreconnected.subset_or_subset hU'o hV'o hUV'd hKN (hconn N).isPreconnected with h | h
   · have hsU' : s ⊆ U' := (iInter_subset K N).trans h
     have hsub : s ∩ v ⊆ U' ∩ V' := fun z hz => ⟨hsU' hz.1, hBV' hz⟩

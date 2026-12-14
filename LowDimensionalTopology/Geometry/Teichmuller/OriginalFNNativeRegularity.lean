@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalFNNativeSmoothInverse
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNNativeSmoothInverse
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeRealTangentTrivialization
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace

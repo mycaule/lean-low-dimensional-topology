@@ -160,7 +160,7 @@ theorem contMDiff_nativeWeilPeterssonRealFundamentalForm_of_localSmoothness
   let := C
   let : IsManifold RI ω (TeichmullerSpace.{0,0} R) := realManifold
   intro a
-  apply (Bundle.contMDiffAt_section a).mpr
+  apply (Bundle.contMDiffAt_section_iff a).mpr
   simp only [FormInterior.form_trivialization]
   have ht : (chart a) a ∈ (chart a).target :=
     (chart a).map_source (mem_chart_source E a)

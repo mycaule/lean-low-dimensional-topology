@@ -49,7 +49,9 @@ private theorem ambientDerivative_zeroCoefficient {Γ : Subgroup Deck} (μ : Amb
   change (1 : ℂ) / (1 - conj ((0 : Ambient) z) * (0 : Ambient) z) * μ z = μ z
   rw [hzero, Pi.zero_apply, map_zero, zero_mul, sub_zero, div_one, one_mul]
 
-private theorem deformedGroup_zeroCoefficient_projective
+/-- The actual zero coefficient retains precisely the original projective
+deck group, independently of the chosen signs of its matrix lifts. -/
+theorem deformedGroup_zeroCoefficient_projective
     {Γ : Subgroup Deck} (hΓ : LiZhongQC.IsFuchsian Γ) :
     (deformedGroup hΓ (zeroCoefficient Γ)).map Hyperbolic.realSLMobius =
       Γ.map Hyperbolic.realSLMobius := by
@@ -104,21 +106,17 @@ private theorem harmonicProjection_zeroCoefficient_ambient
   rw [BersWeighted.integralOperator_apply, BersWeighted.integralOperator_apply,
     gammaDerivative_val, ambientDerivative_zeroCoefficient]
 
-/-- The selected original native WP form is the literal first-linear pairing
-of its original harmonic tangent representatives in every genuine region. -/
-theorem nativeWeilPeterssonCore_basePoint_integral :
+/-- At the zero coefficient, the actual deformed harmonic inverse gives
+the same ambient class as the original base harmonic inverse. -/
+theorem nonzeroTangentHarmonicEquiv_zeroCoefficient_ambient
+    (P₀ : Fuchsian.HalfPlaneFuchsianGroup
+      ((deformedGroup hΓ ν₀).map Hyperbolic.realSLMobius))
+    (hF₀ : Fuchsian.IsHalfPlaneFundamentalRegion P₀ F) :
     letI := C
-    ∀ v w : TangentSpace TI (basePoint R),
-      (nativeWeilPeterssonCore R hp hg hgenus hΓ hfree hsmooth (basePoint R)).inner w v =
-        WeilPetersson.beltramiPairing F (BH v).val.val (BH w).val.val := by
+    ∀ v : TangentSpace TI (basePoint R),
+      (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν₀ P₀ F hF₀ hsmooth v).val.val =
+        (BH v).val.val := by
   let := C
-  have hgroup := deformedGroup_zeroCoefficient_projective hΓ
-  let P₀ : Fuchsian.HalfPlaneFuchsianGroup
-      ((deformedGroup hΓ ν₀).map Hyperbolic.realSLMobius) := by
-    rw [hgroup]
-    exact P
-  have hF₀ : Fuchsian.IsHalfPlaneFundamentalRegion P₀ F :=
-    halfPlaneRegion_of_group_eq hgroup P₀ P hF
   have hd (v : TangentSpace TI (basePoint R)) :
       mfderiv 𝓘(ℂ, GammaMeasurableBeltrami.Space Γ) TI β 0 (BH v).val = v := by
     apply (BH).injective
@@ -140,6 +138,23 @@ theorem nativeWeilPeterssonCore_basePoint_integral :
       P₀ hF₀ (BH v).val).trans
         (congrArg Subtype.val ((mem_harmonicSubmodule_iff R P p hp F hF (BH v).val).mp
           (BH v).property)))
+  exact hh
+
+/-- The selected original native WP form is the literal first-linear pairing
+of its original harmonic tangent representatives in every genuine region. -/
+theorem nativeWeilPeterssonCore_basePoint_integral :
+    letI := C
+    ∀ v w : TangentSpace TI (basePoint R),
+      (nativeWeilPeterssonCore R hp hg hgenus hΓ hfree hsmooth (basePoint R)).inner w v =
+        WeilPetersson.beltramiPairing F (BH v).val.val (BH w).val.val := by
+  let := C
+  have hgroup := deformedGroup_zeroCoefficient_projective hΓ
+  let P₀ : Fuchsian.HalfPlaneFuchsianGroup
+      ((deformedGroup hΓ ν₀).map Hyperbolic.realSLMobius) := by
+    rw [hgroup]
+    exact P
+  have hF₀ : Fuchsian.IsHalfPlaneFundamentalRegion P₀ F :=
+    halfPlaneRegion_of_group_eq hgroup P₀ P hF
   intro v w
   have hi :
       (nativeWeilPeterssonCore R hp hg hgenus hΓ hfree hsmooth (basePoint R)).inner w v =
@@ -154,6 +169,10 @@ theorem nativeWeilPeterssonCore_basePoint_integral :
     exact hpoint.symm.trans
       (nativeWeilPeterssonCore_integral R hp hg hgenus hΓ hfree hsmooth ν₀ P₀ F hF₀ v w)
   exact hi.trans (congrArg₂
-    (fun μ ν : Ambient => WeilPetersson.beltramiPairing F μ ν) (hh v) (hh w))
+    (fun μ ν : Ambient => WeilPetersson.beltramiPairing F μ ν)
+    (nonzeroTangentHarmonicEquiv_zeroCoefficient_ambient
+      R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ v)
+    (nonzeroTangentHarmonicEquiv_zeroCoefficient_ambient
+      R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ w))
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

@@ -116,9 +116,9 @@ private theorem hasFDerivAt_rieszNormGradient {p : ℝ} (hp : 2 ≤ p) (x : ℂ)
     have h := (LiZhongQC.s15_ra_hasFDerivAt_norm_rpow hx (p - 2)).const_mul p
     rw [show p - 2 - 2 = p - 4 by ring] at h
     convert! h using 1
-    all_goals ext v
-    all_goals simp only [smul_apply, smul_eq_mul]
-    all_goals ring
+    ext v
+    simp only [smul_apply, smul_eq_mul]
+    ring
   convert! hscalar.smul rieszRealInner.hasFDerivAt using 1
 
 private theorem norm_rieszNormHessian_le {p : ℝ} (hp : 2 ≤ p) (x : ℂ) :

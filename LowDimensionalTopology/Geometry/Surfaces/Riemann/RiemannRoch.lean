@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Surfaces.GenusComparison
+public import LowDimensionalTopology.Statements.Surfaces.GenusComparison
 public import LowDimensionalTopology.External.Jacobians.RiemannRoch
 public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.LinearAlgebra.Quotient.Defs

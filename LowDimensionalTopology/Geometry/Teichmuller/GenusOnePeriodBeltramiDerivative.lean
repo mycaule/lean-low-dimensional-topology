@@ -50,7 +50,7 @@ theorem torusCoverBeltramiValue_injective (τ : ℍ) :
     have hh := congrFun h z
     change μ.coeff E ⟨E.val (p z), E.val.map_source hE⟩ * conj d / d =
       ν.coeff E ⟨E.val (p z), E.val.map_source hE⟩ * conj d / d at hh
-    exact mul_right_cancel₀ hdc ((div_left_inj' hd).mp hh)
+    exact mul_right_cancel₀ hdc ((div_left_inj₀ hd).mp hh)
   have hcoeff :
       μ.coeff e ⟨e.val (p z), e.val.map_source he⟩ =
         ν.coeff e ⟨e.val (p z), e.val.map_source he⟩ := by

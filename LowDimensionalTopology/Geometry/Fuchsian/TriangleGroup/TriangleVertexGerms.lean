@@ -95,7 +95,11 @@ theorem triangleVertex_local_closed_germ (T : _root_.LowDimensionalTopology.Geom
           _root_.LowDimensionalTopology.Geometry.Hyperbolic.properHAngleInterior (triangleVertexFirstRay T i) (triangleVertexSecondRay T i):=⟨hz,h⟩
       rw [←he] at hh
       exact hh.2
-  obtain ⟨s,hs,hc⟩:=Metric.eventually_nhds_iff_ball.mp (_root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ hG)
+  obtain ⟨s,hs,hc⟩ := Metric.eventually_nhds_iff_ball.mp
+    (_root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ (A := T.interior)
+      (B := _root_.LowDimensionalTopology.Geometry.Hyperbolic.properHAngleInterior
+        (triangleVertexFirstRay T i) (triangleVertexSecondRay T i))
+      (x := triangleOppositeVertex T i) hG)
   refine ⟨s,hs,?_⟩
   intro z hz
   rw [finiteTrianglePoincarePolygon_carrier]

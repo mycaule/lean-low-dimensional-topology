@@ -225,7 +225,6 @@ theorem ClosedDiscTriangle.idealExtension_area_add (T : ClosedDiscTriangle) (w :
       apply hx
       rw [← hlevel]
       exact he
-    apply propext
     rw [mem_union,hLow x,hHigh x,U.mem_halfPlaneInterior_iff]
     exact triangle_area_split_inequalities t ht0 ht1 _ _ hne
   have hd : Disjoint T.halfPlaneInterior V.halfPlaneInterior := by
@@ -599,7 +598,6 @@ theorem ClosedDiscTriangle.halfPlane_closedCarrier_area_eq_interior (T : ClosedD
   have hn2 : (T.halfPlaneCoordinate z).2 ≠ 0 := fun he => hC ((T.halfPlaneCoordinate_first_line z).mp he)
   have hn3 : (T.halfPlaneCoordinate z).1 + (T.halfPlaneCoordinate z).2 ≠ 1 :=
     fun he => hA ((T.halfPlaneCoordinate_opposite_line z).mp he)
-  apply propext
   rw [T.mem_closedCarrier_iff_coordinate,T.mem_halfPlaneInterior_iff]
   change (0 ≤ (T.halfPlaneCoordinate z).1 ∧ 0 ≤ (T.halfPlaneCoordinate z).2 ∧
     (T.halfPlaneCoordinate z).1 + (T.halfPlaneCoordinate z).2 ≤ 1) ↔ _

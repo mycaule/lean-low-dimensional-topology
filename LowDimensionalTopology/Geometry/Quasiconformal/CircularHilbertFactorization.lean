@@ -2,7 +2,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Quasiconformal.CircularHilbertAnalyticSquare
 public import LowDimensionalTopology.Geometry.Quasiconformal.CircularHilbertSmoothLpExtension
-public import LowDimensionalTopology.Unproved.Quasiconformal.RealDirectionalHilbert
+public import LowDimensionalTopology.Statements.Quasiconformal.RealDirectionalHilbert
 
 /-!
 # The factorization in the original planar Lp

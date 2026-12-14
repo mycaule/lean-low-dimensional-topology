@@ -524,31 +524,10 @@ theorem dyadicPentagonBaseQuad_mem_closure_iff (z : ℍ) : z ∈ closure dyadicP
     · exact (torusCircleQ_klein_nonneg_iff 1 2 z).mp h₃
 
 theorem dyadicPentagonPentagon_frontier_null : volume (frontier dyadicPentagonPentagon) = 0 :=
-  torus_null_frontier_inter _ _ (torusVertical_gt_frontier_null 1)
-    (torus_null_frontier_inter _ _ (torusVertical_lt_frontier_null 2)
-      (torus_null_frontier_inter _ _ (torusCircleQ_pos_frontier_null 1 (7 / 5) (by norm_num))
-        (torus_null_frontier_inter _ _ (torusCircleQ_pos_frontier_null (4 / 3) (3 / 2) (by norm_num))
-          (torusCircleQ_pos_frontier_null (10 / 7) 2 (by norm_num)))))
+  parabolicFord_hConvex_frontier_volume_zero dyadicPentagonPentagon_hConvex
 
-theorem dyadicPentagonBaseQuad_frontier_null : volume (frontier dyadicPentagonBaseQuad) = 0 := by
-  have hn₀ : {z : ℍ | 1 < Complex.normSq (z : ℂ)} = {z | 0 < torusCircleQ (-1) 1 z} := by
-    ext z
-    dsimp [torusCircleQ]
-    constructor <;> intro h <;> linarith
-  have hn₁ : {z : ℍ | Complex.normSq (z : ℂ) < 4} = {z | torusCircleQ (-2) 2 z < 0} := by
-    ext z
-    dsimp [torusCircleQ]
-    constructor <;> intro h <;> linarith
-  have hnull₀ : volume (frontier ({z : ℍ | 1 < Complex.normSq (z : ℂ)} : Set ℍ)) = 0 := by
-    rw [hn₀]
-    exact torusCircleQ_pos_frontier_null (-1) 1 (by norm_num)
-  have hnull₁ : volume (frontier ({z : ℍ | Complex.normSq (z : ℂ) < 4} : Set ℍ)) = 0 := by
-    rw [hn₁]
-    exact torusCircleQ_neg_frontier_null (-2) 2 (by norm_num)
-  exact torus_null_frontier_inter _ _
-    (torus_null_frontier_inter _ _ hnull₀ hnull₁)
-    (torus_null_frontier_inter _ _ (torusCircleQ_pos_frontier_null (-2) (-1) (by norm_num))
-      (torusCircleQ_pos_frontier_null 1 2 (by norm_num)))
+theorem dyadicPentagonBaseQuad_frontier_null : volume (frontier dyadicPentagonBaseQuad) = 0 :=
+  parabolicFord_hConvex_frontier_volume_zero dyadicPentagonBaseQuad_hConvex
 
 def dyadicPentagonCenter : ℍ := _root_.LowDimensionalTopology.Geometry.Hyperbolic.metricProbe 0 (Real.sqrt 2) (by positivity)
 

@@ -28,28 +28,28 @@ local notation "AutR" =>
 
 private theorem isOfFinOrder_mk_of_homotopic_periodic_homeomorph
     (a : AutR) (h : X ≃ₜ X)
-    (hhom : ContinuousMap.Homotopic (_root_.toContinuousMap a.val)
-      (_root_.toContinuousMap h)) (hperiodic : IsOfFinOrder h) :
+    (hhom : ContinuousMap.Homotopic (ContinuousMap.ofClass a.val)
+      (ContinuousMap.ofClass h)) (hperiodic : IsOfFinOrder h) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     IsOfFinOrder (SourceQCModular.mk a) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
-  have hOne : (_root_.toContinuousMap (1 : X ≃ₜ X)) = ContinuousMap.id X := by
+  have hOne : (ContinuousMap.ofClass (1 : X ≃ₜ X)) = ContinuousMap.id X := by
     ext x
     exact Homeomorph.one_apply x
   have hMul (u v : X ≃ₜ X) :
-      (_root_.toContinuousMap (u * v)) =
-        (_root_.toContinuousMap u).comp (_root_.toContinuousMap v) := by
+      (ContinuousMap.ofClass (u * v)) =
+        (ContinuousMap.ofClass u).comp (ContinuousMap.ofClass v) := by
     ext x
     exact Homeomorph.mul_apply u v x
   have hhomQC : ContinuousMap.Homotopic (SourceQCModular.continuousMap a)
-      (_root_.toContinuousMap h) := by
+      (ContinuousMap.ofClass h) := by
     simpa only [SourceQCModular.continuousMap] using hhom
   obtain ⟨n, hn, hpow⟩ := hperiodic.exists_pow_eq_one
   have hpowers (k : ℕ) :
       ContinuousMap.Homotopic (SourceQCModular.continuousMap (a ^ k))
-        (_root_.toContinuousMap (h ^ k)) := by
+        (ContinuousMap.ofClass (h ^ k)) := by
     induction k with
     | zero =>
         simpa only [pow_zero, SourceQCModular.continuousMap_one, hOne] using
@@ -75,7 +75,7 @@ theorem exists_minimalComplexStructure_of_homotopic_positive_periodic_of_nielsen
     (hperiodic : letI := R.toRiemannAtlas.toChartedSpace
       letI := R.toRiemannAtlas.isManifold
       ∃ h : X ≃ₜ X, IsOrientationPreservingRS h ∧ IsOfFinOrder h ∧
-        ContinuousMap.Homotopic (_root_.toContinuousMap f) (_root_.toContinuousMap h)) :
+        ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass h)) :
     ∃ σ : PositiveComplexStructure R, IsMinimalComplexStructure R f σ := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold

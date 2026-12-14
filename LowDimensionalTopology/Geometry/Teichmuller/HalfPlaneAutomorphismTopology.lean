@@ -28,7 +28,7 @@ abbrev HalfPlaneAnalyticAut :=
 
 /-- Forget only the analyticity and inverse data, retaining the actual map. -/
 def HalfPlaneAnalyticAut.toContinuousMap (f : HalfPlaneAnalyticAut) :
-    C(UpperHalfPlane, UpperHalfPlane) := _root_.toContinuousMap f.val
+    C(UpperHalfPlane, UpperHalfPlane) := ContinuousMap.ofClass f.val
 
 /-- The source compact-open topology on the actual analytic automorphism group. -/
 instance halfPlaneAnalyticAutTopology : TopologicalSpace HalfPlaneAnalyticAut :=

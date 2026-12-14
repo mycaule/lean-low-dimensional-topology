@@ -29,7 +29,7 @@ theorem annularPairReflectionDiscGroup_nonElementary (E r x : ℝ)
       norm_num [A0, C0, CE, reflectionProductSL, HalfPlaneLine.reflectionScale,
         HalfPlaneLine.reflectionMatrix, circleReflectionMatrix,
         Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_two]
-    all_goals field_simp [hE0.ne']
+    field_simp [hE0.ne']
   have ha1 : A1.val = (1 / r) • !![r ^ 2 - x ^ 2, x; -x, 1] := by
     ext i j
     fin_cases i <;> fin_cases j <;>

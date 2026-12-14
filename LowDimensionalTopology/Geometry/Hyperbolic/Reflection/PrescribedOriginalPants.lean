@@ -8,11 +8,11 @@ namespace LowDimensionalTopology.Geometry.Hyperbolic
 open Set Fuchsian Surfaces
 noncomputable section
 
-/-- Two explicit prerequisites give prescribed ordered original boundary geodesics
-on the same actual annular quotient, with its pants core and all frontier components. -/
+/-- The explicit boundary-recognition prerequisite gives prescribed ordered
+original boundary geodesics on the same actual annular quotient, with its
+proved pants core and all frontier components. -/
 theorem exists_prescribed_original_annular_pants
     (hRecognition : LowDimensionalTopology.Unproved.Fuchsian.AnnularPairBoundaryRecognition)
-    (hDiscs : LowDimensionalTopology.Unproved.Surfaces.ThreeSphericalDiscs)
     (a1 a2 a3 : ℝ) (ha1 : 0 < a1) (ha2 : 0 < a2) (ha3 : 0 < a3) :
     ∃ E r x : ℝ, ∃ hE : 1 < E, ∃ hr : 0 < r,
       ∃ hin : 1 + r < x, ∃ hout : x + r < E,
@@ -50,7 +50,7 @@ theorem exists_prescribed_original_annular_pants
   have hsig := annularPair_hasNielsenSignature_of_boundaryRecognition
     hRecognition E r x hE hr hin hout
   have hcore := annularPair_originalCore_isPants_and_closedCore_compact
-    hRecognition hDiscs E r x hE hr hin hout
+    hRecognition E r x hE hr hin hout
   dsimp only at hcore
   have hproj : ∀ i, cayleyMobius * realSLMobius (A i) * cayleyMobius⁻¹ =
       (annularDiscPeripheralWord E r x hE hr hin hout i).val := by

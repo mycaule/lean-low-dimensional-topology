@@ -832,7 +832,7 @@ theorem contMDiffOn_totalSpaceMk_L_inner {X : Type*} [TopologicalSpace X] [T2Spa
     exact innerChartOpen_subset_source x₀ hx₀ hy
   -- Reduce section smoothness to coordinate-function smoothness via the iff.
   intro y₀ hy₀
-  rw [Trivialization.contMDiffWithinAt_section _ (h_inner_sub_hom hy₀)]
+  rw [Trivialization.contMDiffWithinAt_section_iff _ (h_inner_sub_hom hy₀)]
   -- Goal: ContMDiffWithinAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ →L[ℂ] ℂ) ω
   --   (fun x => (eHom ⟨x, L x⟩).2) (innerChartOpen x₀) y₀
   -- By hom_trivializationAt_apply, (eHom ⟨x, L x⟩).2 = inCoordinates ... x₀ x x₀ x (L x).

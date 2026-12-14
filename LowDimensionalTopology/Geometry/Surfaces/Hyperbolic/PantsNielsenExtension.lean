@@ -102,6 +102,10 @@ private theorem lift_stable : MobiusStableSet M.group S := by
   · exact Or.inl (congrArg (fun V : Set (D).carrier => Subtype.val '' V) h)
   · exact Or.inr (Set.disjoint_image_of_injective Subtype.val_injective h)
 
+/-- Translates of the actual selected original lift are identical or disjoint. -/
+theorem pantsNielsenLiftCarrier_stable : MobiusStableSet M.group S :=
+  lift_stable M P z
+
 private def originalLift : MobiusStableSubset D :=
   ⟨S, pantsNielsenLiftCarrier_subset M P z, lift_stable M P z⟩
 local notation "S₀" => originalLift M P z
@@ -158,6 +162,13 @@ private theorem original_image (hconn : IsPathConnected P) : (S₀).quotientImag
     change mobiusDomainProjection D u = M.homeomorph p
     rw [← hup]
     exact (M.homeomorph.apply_symm_apply _).symm
+
+/-- The actual selected lift has exactly the same projected original pants image. -/
+theorem pantsNielsenLiftCarrier_quotientImage (hconn : IsPathConnected P) :
+    (⟨S, pantsNielsenLiftCarrier_subset M P z,
+      pantsNielsenLiftCarrier_stable M P z⟩ : MobiusStableSubset D).quotientImage =
+        M.homeomorph '' P :=
+  original_image M P z hconn
 
 private def liftOrbitHomeomorph : (S₀).Quotient ≃ₜ (S₁).Quotient :=
   Homeomorph.Quotient.congrRight fun _ _ => by

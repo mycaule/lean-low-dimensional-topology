@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.QuadraticSmoothCarrierInputs
+public import LowDimensionalTopology.Statements.Teichmuller.QuadraticSmoothCarrierInputs
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeLiftedQuadraticIntervalLength
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticProjectionDistance
 
@@ -20,7 +20,9 @@ open scoped Topology ENNReal NNReal ContDiff Manifold
 namespace LowDimensionalTopology.Geometry.Teichmuller
 open Surfaces LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
 
-private theorem native_length_eq_reparam_of_lipschitz
+/-- A continuous monotone change of parameter preserves the actual weighted
+length when both original path expressions are Lipschitz. -/
+theorem native_length_eq_reparam_of_lipschitz
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :

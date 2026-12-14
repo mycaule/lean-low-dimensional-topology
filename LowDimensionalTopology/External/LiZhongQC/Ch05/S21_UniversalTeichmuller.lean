@@ -791,7 +791,7 @@ theorem ut_s_pt_symm (a b : ℂ) : ‖(a - b) / (1 - conj b * a)‖₊ = ‖(b -
   have h : 1 - conj a * b = conj (1 - conj b * a) := by
     rw [map_sub, map_one, map_mul, Complex.conj_conj, mul_comm]
   apply NNReal.eq
-  rw [coe_nnnorm, coe_nnnorm, norm_div, norm_div, norm_sub_rev a b, h, Complex.norm_conj]
+  rw [coe_nnNorm, coe_nnNorm, norm_div, norm_div, norm_sub_rev a b, h, Complex.norm_conj]
 
 /-- `‖(μ - ν)/(1 - ν̄μ)‖_∞ = ‖(ν - μ)/(1 - μ̄ν)‖_∞` (`|1 - ν̄μ| = |1 - μ̄ν|`, so both quotients vanish at the same
 points). -/
@@ -801,7 +801,7 @@ theorem ut_d_symm (μ ν : ℂ → ℂ) : dilatationDiffNorm μ ν = dilatationD
 /-- `‖(μ - μ)/(1 - μ̄μ)‖_∞ = 0`. -/
 theorem ut_d_self (μ : ℂ → ℂ) : dilatationDiffNorm μ μ = 0 := by
   have h0 : essSup (fun _ : ℂ => (0 : ℝ≥0∞)) (volume.restrict upperHalf) = 0 := essSup_const_bot
-  simp only [dilatationDiffNorm, sub_self, zero_div, nnnorm_zero, ENNReal.coe_zero, h0, ENNReal.toReal_zero]
+  simp only [dilatationDiffNorm, sub_self, zero_div, nnNorm_zero, ENNReal.coe_zero, h0, ENNReal.toReal_zero]
 
 /-- The clamp `t ↦ max 0 (min 1 t)` is `1`-Lipschitz. -/
 theorem ut_s_clamp_lip (t t₀ : ℝ) : |max 0 (min 1 t) - max 0 (min 1 t₀)| ≤ |t - t₀| := by
@@ -850,7 +850,7 @@ theorem ut_d_scale_le (μ : BeltramiH) {k : ℝ} (hk0 : 0 ≤ k) (hk1 : k < 1) (
     rwa [Measure.restrict_univ] at h
   filter_upwards [ae_restrict_of_ae hae] with z hz
   simp only [ut_scale]
-  rw [← enorm_eq_nnnorm, ← ofReal_norm]
+  rw [← eNorm_eq_nnNorm, ← ofReal_norm]
   apply ENNReal.ofReal_le_ofReal
   calc _ ≤ |max 0 (min 1 t) - max 0 (min 1 t₀)| * k / (1 - k ^ 2) :=
         ut_s_pt_scale _ hk1 hz (le_max_left _ _) (max_le zero_le_one (min_le_left _ _))
@@ -1386,7 +1386,7 @@ theorem ut2_zh_ae_eq_of_dilatationDiffNorm_eq_zero {μ ν : ℂ → ℂ} {k : �
   have h0 := ut2_zh_ae_eq_zero_of_essSup_toReal_eq_zero ENNReal.ofReal_ne_top hc h
   filter_upwards [h0, ae_restrict_of_ae hμ, ae_restrict_of_ae hν] with z hz h1 h2
   exact ut2_zh_eq_of_quot_eq_zero (h1.trans_lt hk1) (h2.trans_lt hk1)
-    (nnnorm_eq_zero.1 (ENNReal.coe_eq_zero.1 hz))
+    (nnNorm_eq_zero.1 (ENNReal.coe_eq_zero.1 hz))
 
 /-- Two functions vanishing on the closed lower half-plane which agree a.e. on `ℍ` agree a.e. on `ℂ`. -/
 theorem ut2_zh_ae_eq_of_ae_eq_upperHalf {μ ν : ℂ → ℂ} (hμ0 : ∀ z : ℂ, z.im ≤ 0 → μ z = 0)
@@ -2259,7 +2259,7 @@ theorem bB_disc_psi_le_one (μ₁ μ₂ : BeltramiH) (hd : 0 < UniversalTeichmul
   filter_upwards [hae] with z hz
   by_cases hi : 0 < z.im
   · have h1 := ENNReal.toReal_mono hne (hz hi)
-    rw [ENNReal.coe_toReal, coe_nnnorm] at h1
+    rw [ENNReal.coe_toReal, coe_nnNorm] at h1
     rw [bB_disc_psi, norm_div, Complex.norm_real, Real.norm_of_nonneg hd.le, div_le_one hd]
     exact h1
   · rw [bB_disc_psi_zero (fun z hz => μ₁.2.2 z hz) (fun z hz => μ₂.2.2 z hz) _ (not_lt.1 hi), norm_zero]
@@ -2834,7 +2834,7 @@ theorem aw_ext_affine_conformal {p q : ℂ} (hq : q ≠ 0) :
       (by fun_prop : DifferentiableAt ℂ (fun w : ℂ => 0 * w + q) w) (hden w)).differentiableWithinAt
   · have h := hxy
     simp only [zero_mul, zero_add] at h
-    rw [div_left_inj' hq] at h
+    rw [div_left_inj₀ hq] at h
     linear_combination h
   · show (1 * (w * q + p) + -p) / (0 * (w * q + p) + q) = w
     rw [div_eq_iff (hden _)]

@@ -3,7 +3,7 @@ module
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeQCModularComparison
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeModularProperAction
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeModularDisplacementTypes
-public import LowDimensionalTopology.Unproved.Teichmuller.NativeMumfordSequentialCompactness
+public import LowDimensionalTopology.Statements.Teichmuller.NativeMumfordSequentialCompactness
 public import Mathlib.Data.Fintype.Pigeonhole
 public import Mathlib.Order.Filter.AtTopBot.Tendsto
 public import Mathlib.Order.Interval.Finset.Basic

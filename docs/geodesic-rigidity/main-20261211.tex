@@ -1,0 +1,1624 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\cS}{\mathbb S^1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\title{Geodesic maps between closed hyperbolic surfaces}
+\date{}
+
+\begin{document}
+\begin{abstract}
+We prove that a bijection between closed hyperbolic surfaces is an
+isometry if it maps every complete geodesic onto a complete geodesic.
+The proof does not require continuity or any condition on the inverse
+map. Central projections give countably many rational formulas for
+addition in a coordinate on a short geodesic arc. The projectivized
+unit groups of two-dimensional commutative algebras provide a common
+group law modulo a countable subgroup. The only possible group law is
+addition. An argument involving two pencils of lines then extends the
+result on the arc to a global isometry.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $S$ and $T$ be closed, connected, orientable hyperbolic surfaces.
+In this paper a geodesic means the point set of a complete geodesic,
+rather than a parametrized curve. In particular, a geodesic need not
+be simple or closed. We call a bijection $f:S\to T$ a geodesic map if
+$f$ maps every geodesic of $S$ onto a geodesic of $T$.
+
+\begin{theorem}\label{thm:main}
+Every geodesic map between closed, connected, orientable hyperbolic
+surfaces is an isometry.
+\end{theorem}
+
+A related result for compact hyperbolic surfaces with boundary was
+proved by Yang \cite{Yang}, under the assumption that both the map and
+its inverse preserve geodesics. Theorem \ref{thm:main} concerns closed
+surfaces and requires geodesic preservation only in the forward
+direction.
+
+The Klein model is particularly useful for this problem. In this
+model geodesics lie on projective lines. On the quotient surface,
+however, a geodesic can return to a small disk many times. As a
+result, central projection need not give a single projective formula
+for the restriction of $f$ to an arc. Instead, there is a countable
+family of possible formulas, determined by the deck transformations.
+
+We first use central projections to express local addition on a
+geodesic arc. Each formula is a fractional linear function of one
+variable, with coefficients affine in the other variable. The
+commutativity of source translations then leads to a common
+one-dimensional algebraic group. This step belongs to a familiar
+family of questions: see Acz\'el, Belousov, and Hossz\'u \cite{ABH}
+on generalized associativity, Brawley, Gao, and Mills \cite{BGM} on
+rational associative operations, and Bays and Breuillard \cite{BB}
+on group configurations and algebraic relations. Here the small
+degree of the rational formulas allows us to work directly with
+two-dimensional algebras.
+
+The common group can be additive, split multiplicative, or a circle
+group. We rule out the last two by comparing powers of a fractional
+linear function. In the additive case, the identity expressing a
+square in terms of addition and inversion, related to Hua's method
+\cite{Hua}, leads to a countable family of affine formulas. This
+produces a countable projective cover of the map on an arc.
+Finally, the geometry of two pencils of lines turns this local cover
+into a single projective map on a disk, which descends to the required
+isometry.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Geodesics in the Klein model}
+
+Write
+\[
+ S=\Gamma\backslash D,\qquad T=\Gamma'\backslash D',
+\]
+where $D,D'\subset\RP^2$ are Klein disks. Let $\pi$ and $\pi'$ be the
+covering maps. The deck groups are countable and act by projective
+transformations preserving their disks. We write
+\[
+ C_L=\pi(L\cap D),\qquad C'_M=\pi'(M\cap D')
+\]
+for projective lines $L,M$ meeting the corresponding disks.
+
+\begin{lemma}\label{lem:carriers}
+Let $X=\Lambda\backslash\Omega$ be a closed hyperbolic surface,
+where $\Omega$ is a Klein disk. Two projective lines meeting
+$\Omega$ determine the same geodesic of $X$ if and only if they
+are deck translates of each other. Two distinct geodesics of $X$
+have at most countably many common points.
+\end{lemma}
+
+Throughout the proof, $f:S\to T$ is a geodesic map. Injectivity of
+$f$ implies injectivity of the induced map on geodesics. Whenever
+the image of a subset of one source geodesic has uncountably many
+points on a target geodesic, Lemma \ref{lem:carriers} identifies
+that target geodesic with the image of the source geodesic.
+
+Choose an open segment of $L\cap D$ on which $\pi$ is injective,
+and choose a line $M$ representing $f(C_L)$. For each point of the
+segment choose a lift of its image on $M\cap D'$. In projective
+coordinates this gives an injective function
+\[
+ h:I\longrightarrow\R,
+ \qquad \pi'(h(t))=f(\pi(t)),
+\]
+where $I$ is an open real interval in an affine chart of $L$.
+We take the affine chart on $M$ to contain $M\cap D'$. We call $h$
+a lift of the restriction of $f$ to the arc. All choices of such
+lifts will be allowed.
+
+A projectivity between two projective lines is the map induced by
+an invertible linear map between their two-dimensional coordinate
+spaces. Its expression in affine coordinates is fractional linear.
+For two distinct lines $L_1,L_2$ and a point $p$ outside both lines,
+the central projection
+\[
+ \rho_p^{L_1,L_2}(x)=(p\vee x)\cap L_2
+\]
+is a projectivity. Here $p\vee x$ denotes the line through the two
+points. A family of lines through a fixed point is called a pencil
+of lines.
+
+\subsection{Countable graph covers}
+
+\begin{definition}
+A map $u:X\to Y$ has a countable graph cover by maps of a given class
+if there are countably many maps $u_i$ of that class, with possibly
+different domains, such that for every $x\in X$ at least one $u_i$
+is defined at $x$ and satisfies $u(x)=u_i(x)$.
+\end{definition}
+
+A countable projective graph cover uses projectivities of the
+ambient projective lines or planes. A countable analytic graph
+cover on a subset of $\R$ uses real-analytic functions defined on
+open intervals. A countable affine graph cover of a real function
+uses functions $t\mapsto at+b$.
+
+For a map $k:I\to\RP^1$ on an open interval about zero, we shall
+need the following local condition. For every sufficiently small
+open interval $I_1$ about zero contained in $I$, there are a
+nonempty open interval $J$ with $\overline J\subset I_1$ and a
+neighborhood $\mathcal G$ of the identity in $\PGL(2,\R)$ such that
+$g(J)\subset I_1$ for every $g\in\mathcal G$ and, for each fixed
+$g\in\mathcal G$, the relation
+\begin{equation}\label{eq:local-projective}
+ k(gt)=M_{g,n}k(t)\quad(t\in J)
+\end{equation}
+has a countable family of projective witnesses $M_{g,n}$.
+The index $n$ may depend on $t$. The neighborhood may always be
+made smaller, so that its elements are defined in the source
+affine chart on $J$.
+
+We will use the following elementary observation.
+\begin{lemma}\label{lem:coordinate-change}
+Suppose $k(t)=\varphi_i(h(t))$ pointwise, where the $\varphi_i$ form
+a countable family of projectivities. If $h$ satisfies
+\eqref{eq:local-projective}, then so does $k$.
+If $h$ is injective, every fiber of $k$ is countable.
+\end{lemma}
+\begin{proof}
+If $h(gt)=N_jh(t)$ and the charts at $gt,t$ are $\varphi_i,\varphi_l$,
+respectively, then
+\[
+ k(gt)=\varphi_iN_j\varphi_l^{-1}k(t).
+\]
+There are countably many triples of indices. For a fixed value of
+$k$, each chart can realize it at most once when $h$ is injective.
+\end{proof}
+
+\section{Projective formulas on a geodesic arc}\label{sec:local}
+
+\subsection{Central projections on the quotient}
+
+\begin{lemma}\label{lem:projection-cover}
+Consider a central projection between two actual source lines with
+distinct geodesics. Suppose the center and the short input and
+output arcs lie in a disk on which $\pi$ is injective, and the
+center is outside both actual lines. Choose lifts of the two
+restrictions of $f$ on fixed target lines. Their values at
+corresponding points are related by a countable family of target
+projectivities.
+
+If the center projects outside both entire source geodesics, the
+projectivities can all be obtained from the central projections of
+the image connectors, with the appropriate deck transformations.
+\end{lemma}
+\begin{proof}
+The connector through the center and the input point varies
+injectively with the input. Only countably many of these actual
+lines can be lifts of either of the two source geodesics. Also the
+two endpoints can coincide only at the intersection of the source
+lines. All other connectors have a geodesic distinct from the
+two endpoint geodesics, and the center and endpoints are distinct
+on the quotient.
+
+Fix a lift $A$ of the image of the center and target lines $M_1,M_2$
+for the endpoint geodesics. For a valid connector, take its image
+line through $A$. Its two endpoints are on $\delta M_1$ and
+$\epsilon M_2$ for suitable $\delta,\epsilon\in\Gamma'$.
+The point $A$ is outside both lines: otherwise the connector,
+which also contains the corresponding distinct endpoint, would
+be one of those lines, contrary to injectivity of the map on
+geodesics. The two lines are distinct for the same reason.
+The endpoint correspondence is therefore
+\[
+ \epsilon^{-1}\rho_A^{\delta M_1,\epsilon M_2}\delta.
+\]
+The deck labels give a countable list. At each of the countably
+many discarded inputs, add a projectivity sending the chosen
+input value to the chosen output value.
+
+If the center projects outside both geodesics, none of the
+connector geodesics equals an endpoint geodesic. The formula
+then applies at every input. At an input which is the intersection
+of the two source lines, the projection maps the point to itself.
+The common image point can be lifted on the image connector,
+and the two deck labels identify it with the chosen lifts on
+the two target lines. The argument that $A$ is outside both
+lines uses only that each endpoint differs from the center.
+\end{proof}
+
+\begin{lemma}\label{lem:local-conjugacy}
+Every lift $h$ of the restriction of $f$ to an embedded arc satisfies
+\eqref{eq:local-projective} on arbitrarily small subarcs.
+\end{lemma}
+\begin{proof}
+Work in a small embedded convex disk about a point of the arc on
+$L$. Choose two distinct points $o_1,o_2$ of $L$ in this disk,
+away from a short closed interval of inputs. Choose lines $N_1,N_2$
+through $o_1,o_2$, respectively, close to $L$ and with pairwise
+distinct geodesics, also distinct from $C_L$. This is possible by
+Lemma \ref{lem:carriers} and countability of the deck groups.
+Choose a point $p$ off the three lines and close enough that the
+central projections of the input interval onto both $N_j$ remain
+in the disk.
+
+For each $j$, the two projections
+\[
+ L\xrightarrow{p}N_j\xrightarrow{q}L
+\]
+give the identity when $q=p$. As $q$ varies near $p$, their
+compositions cover a neighborhood of the identity in the subgroup
+of projectivities fixing $o_j$. Indeed, a projectivity
+$N_j\to L$ taking $o_j$ to itself is a central projection whenever
+its center is outside the lines. Near the projection from $p$, the
+center is recovered continuously as the intersection of the
+connectors of two distinct pairs of corresponding points. The
+projection from this center agrees with the given projectivity
+at those two points and at $o_j$, so they are equal. This proves
+the local assertion about the neighborhood.
+
+Use projective coordinates on $L$ in which $o_1=0$ and
+$o_2=\infty$. Every projectivity sufficiently close to the identity
+can be written as $g=g_2\circ g_1$, where
+\[
+ g(t)=\frac{at+b}{ct+1},\qquad
+ g_1(t)=\frac{t}{ct+1},\qquad
+ g_2(t)=(a-bc)t+b.
+\]
+The map $g_1$ fixes $0$, and $g_2$ fixes
+$\infty$; both are close to the identity. Thus four central
+projections suffice. Shrink the parameter neighborhoods and the
+input interval so that the four projections remain in the embedded
+disk and the final point belongs to the original arc. This follows
+from continuity of central projection and compactness of the
+closed input interval.
+
+Apply Lemma \ref{lem:projection-cover} to the four projections,
+using fixed target line representatives and any lifts on the
+intermediate arcs. For each fixed $g$, the compositions of four
+choices from countable families give the countable projective
+witnesses for $h(gt)$ in terms of $h(t)$. The construction works
+inside any prescribed smaller open source interval.
+\end{proof}
+
+\subsection{Local addition}
+
+We use a central projection formula in homogeneous coordinates.
+If $B$ is the center and the target line is given by a row vector
+$\ell$, then the projection of the point represented by $v$ is
+represented by
+\begin{equation}\label{eq:projection-matrix}
+  (\ell B)v-(\ell v)B.
+\end{equation}
+After fixing frames for the two lines, the entries of the
+$2\times 2$ matrix of the projection are homogeneous linear
+functions of the coordinates of $B$. The matrix is nonsingular
+when the center avoids both lines.
+
+\begin{proposition}\label{prop:addition}
+There are a source affine coordinate on an embedded arc, a number
+$\varepsilon>0$, a countable real-closed subfield $A\subset\R$,
+and countably many affine matrix pencils
+\[
+ M_i(U)=U X_i+Y_i,\qquad X_i,Y_i\in\Mat_2(A),
+\]
+such that for every $|a|,|b|<\varepsilon$ there is an $i$ satisfying
+\begin{equation}\label{eq:addition-cover}
+ \det M_i(h(a))\ne0,\qquad
+ h(a+b)=M_i(h(a))h(b).
+\end{equation}
+The equality is an equality of projective points. The interval of
+definition of $h$ contains $(-2\varepsilon,2\varepsilon)$.
+\end{proposition}
+\begin{proof}
+Choose a point of $L$ in the given arc which lies on no distinct
+deck translate of $L$. There are only countably many points to
+avoid. Take a transverse line through this point, with a different
+geodesic, and choose a short positive segment on it. Let $c$ lie
+on the segment and let $N$ be the line through $c$ parallel to $L$.
+We may require that $C_N$ be distinct from $C_L$ and from the
+geodesic of the transverse line, and that $\pi c\notin C_L$:
+each condition excludes only countably many choices of $c$.
+
+Choose affine coordinates with the original point at $(0,0)$,
+$L$ given by $y=0$, and $c=(0,1)$, so that $N$ is given by $y=1$.
+The coordinate scales can be chosen inside a small embedded disk.
+Choose $0<\theta<1$, close to $2/3$, and put
+\[
+ K=\{y=\theta\},\quad p=(0,\theta),\quad
+ \lambda=\frac{\theta-1}{\theta}.
+\]
+Again only countably many choices of $\theta$ need to be excluded
+to make $C_K,C_L,C_N$ pairwise distinct, to have
+$\pi p\notin C_L\cup C_N$, and to have $\pi c\notin C_K$.
+For the conditions on $p$ use the countable intersections with
+the transverse geodesic; for the last condition use the countable
+fiber over $\pi c$. The coordinate configuration and all the
+short arcs used below fit inside the embedded disk.
+
+Projection from $p$ sends $(b,0)$ to $(\lambda b,1)$.
+Projection from $c$ sends $(a,0)$ to
+\[
+ q(a)=((1-\theta)a,\theta)\in K.
+\]
+Finally, projection from $q(a)$ sends $(\lambda b,1)$ back to
+$(a+b,0)$: the return from $(s,1)$ has first coordinate
+\[
+ \frac{\theta s-(1-\theta)a}{\theta-1}.
+\]
+These projections are defined and remain in the disk when
+$|a|,|b|<\varepsilon$ for sufficiently small $\varepsilon$.
+
+There are countably many parameters $a$ for which
+$\pi q(a)\in C_L\cup C_N$, since the arc of $K$ is injectively
+parametrized and its geodesic is distinct from both of these.
+For all other parameters, the three projections just constructed
+have the stronger property in Lemma \ref{lem:projection-cover}.
+The parameter projection expresses a chosen lift $B$ of
+$f(\pi q(a))$ on a fixed target line for $C_K$ as one of
+countably many projective linear expressions $H_j(h(a))$ in
+homogeneous coordinates. The first projection of the input
+gives a countable family of fixed projectivities from the
+target line for $C_L$ to that for $C_N$. The return projection
+uses the variable center $B$.
+
+Fixing all the deck labels, the two input projections therefore
+compose to a projectivity from the target trace line to itself
+with a matrix linear in the homogeneous coordinates of $B$.
+This follows from \eqref{eq:projection-matrix}: the fixed matrices
+before and after the return projection preserve linear dependence
+on $B$. Substituting $B=H_j(h(a))$ gives a matrix affine in $h(a)$
+in the chosen affine coordinate. Every realizing word has
+nonsingular matrix at the actual parameter. The deck labels and
+the index $j$ form a countable set.
+
+For each exceptional $a$, use Lemma \ref{lem:local-conjugacy}
+on an interval about zero. Its identity neighborhood contains
+all translations $b\mapsto b+a$ with $|a|$ sufficiently small.
+Shrinking $\varepsilon$ if necessary, we get countably many
+projectivities for the return at each exceptional parameter.
+Include these as constant matrix pencils. The complete list
+is countable. The subfield generated by its coefficients and
+then real-closed inside $\R$ is countable. Pencils with identically zero determinant can
+be discarded since they never give a witness. This proves
+\eqref{eq:addition-cover} with that field as $A$.
+\end{proof}
+
+\section{A common algebraic group}\label{sec:algebra}
+
+We now work with an injective function $h:I\to\R$ satisfying
+\eqref{eq:addition-cover} over a countable real-closed field $A$.
+The argument of this section is algebraic.
+
+\subsection{Quadratic algebras and projective unit groups}
+
+For a nonscalar $C\in\Mat_2(A)$, the Cayley--Hamilton theorem gives
+a two-dimensional commutative algebra
+\[
+ \mathcal B=A[C]=AI+AC.
+\]
+Its centralizer in $\Mat_2(A)$ is exactly $\mathcal B$.
+Indeed, a nonscalar operator on a two-dimensional space has a
+cyclic vector $v$, meaning that $v,Cv$ are linearly independent.
+An operator commuting with $C$ is determined by its value on $v$,
+and this value can be attained by a unique operator $rI+sC$.
+
+For a field extension $L/A$, set
+\[
+ H_{\mathcal B}(L)
+ =(\mathcal B\otimes_A L)^\times/L^\times
+ \ \subset\ \PGL(2,L).
+\]
+The notation $L^\times$ here denotes the scalar units. This is the
+group of nonsingular points of the projective line
+$\mathbb P(\mathcal B\otimes_A L)$. It is a one-dimensional
+commutative algebraic group over $A$.
+The real points are denoted $H_{\mathcal B}(\R)$; its $A$-points,
+$H_{\mathcal B}(A)$, form a countable subgroup.
+
+\begin{lemma}\label{lem:quadratic-groups}
+Up to conjugacy by $\PGL(2,A)$, the projective unit groups above
+are exactly the following three groups, with the indicated
+parameters:
+\begin{equation}\label{eq:three-groups}
+\begin{aligned}
+ K_+(s)&=\left[\begin{pmatrix}1&s\\0&1\end{pmatrix}\right],
+       &&s\in\R,\\
+ K_\times(s)&=\left[\begin{pmatrix}s&0\\0&1\end{pmatrix}\right],
+       &&s\in\R^\times,\\
+ K_\circ(s)&=\left[\begin{pmatrix}1&-s\\s&1\end{pmatrix}\right],
+       &&s\in\RP^1.
+\end{aligned}
+\end{equation}
+Their parameter laws are $s+t$, $st$, and $(s+t)/(1-st)$,
+respectively, with the last interpreted projectively. Each
+parameterization extends to a projective isomorphism from the
+parameter line to the projective line of the algebra. The
+classification is over $A$: its $A$-points have the indicated
+parameters with $\R$ replaced by $A$. The same classification
+over any real-closed field follows from the proof below.
+\end{lemma}
+\begin{proof}
+The algebra is isomorphic to $A[T]/(m_C(T))$, where $m_C$ is the
+quadratic minimal polynomial. Since $A$ is real closed, the
+three cases are
+\[
+ A[e]/(e^2),\qquad A\times A,\qquad A(\sqrt{-1}).
+\]
+They correspond to a repeated root, two distinct roots, and an
+irreducible quadratic, respectively. The cyclic-vector map
+$\mathcal B\to A^2$, $Q\mapsto Qv$, identifies the given action
+with the regular representation of the algebra. In the dual
+number basis $(e,1)$, in the two idempotent basis of $A\times A$,
+and in the basis $(1,\sqrt{-1})$, multiplication by an element
+has precisely the matrix forms in \eqref{eq:three-groups}, after
+division by a nonzero scalar. The three algebras are distinct:
+they have, respectively, a nonzero nilpotent, a nontrivial
+idempotent with zero divisors but no nonzero nilpotent, and
+no zero divisors. Taking the projective class of multiplication
+by an element is linear in its two homogeneous coordinates.
+This proves the statement and the parameter laws.
+\end{proof}
+
+We use the terminology additive group, split torus, and nonsplit
+torus for these cases. In the third case the real parameter group
+is identified with the unit circle by
+\begin{equation}\label{eq:cayley}
+ s\longmapsto\frac{1+is}{1-is},\qquad \infty\longmapsto-1.
+\end{equation}
+This is the map $[z]\mapsto z/\overline z$ on
+$\C^\times/\R^\times$. Its kernel is trivial and every point
+of the unit circle has a square root on the unit circle, so
+it is an isomorphism. In the parameter $s$ it is a complex
+projectivity. For background on algebraic tori,
+see Milne \cite{Milne}.
+
+\begin{lemma}\label{lem:pencil-coset}
+Let $M(U)=UX+Y$ be a matrix pencil over $A$ with nonzero
+determinant polynomial. Suppose its rational projective class
+is nonconstant. Then there are a quadratic algebra
+$\mathcal B\subset\Mat_2(A)$, a fixed $P\in\PGL(2,A)$, and a
+projective parameter change $\varphi\in\PGL(2,A)$ such that
+\begin{equation}\label{eq:pencil-coset}
+ [M(U)]=P K(\varphi(U)).
+\end{equation}
+Here $K$ is the parameterization of $H_{\mathcal B}$ in
+Lemma \ref{lem:quadratic-groups}, including its fixed conjugacy.
+The projective line spanned by the pencil has nonsingular locus
+equal to the left coset $P H_{\mathcal B}$. The group
+$H_{\mathcal B}$ depends only on the pencil's rational projective
+class.
+\end{lemma}
+\begin{proof}
+Choose $s\in A$ at which $M(s)$ is nonsingular. Normalization gives
+\[
+ M(s)^{-1}M(U)=I+(U-s)C,\qquad C=M(s)^{-1}X.
+\]
+The matrix $C$ is nonscalar. Thus the normalized line is exactly
+$\mathbb P(A[C])$, and its nonsingular points form $H_{A[C]}$.
+The nonsingular locus of the original line is the left coset
+$[M(s)]H_{A[C]}$. A left coset determines its subgroup by taking
+all quotients $P_1^{-1}P_2$ of two of its elements. The rational
+projective class determines the original projective line, so
+the group is intrinsic to the pencil. The normalized pencil and
+$K$ are both projective parameterizations of the same projective
+line, giving the projectivity $\varphi$ in \eqref{eq:pencil-coset}.
+\end{proof}
+
+We identify pencils that give the same rational projective
+curve. Pencils that are constant as projective curves are
+allowed in \eqref{eq:addition-cover}; the associated group in
+Lemma \ref{lem:pencil-coset} is defined only for nonconstant ones.
+
+\begin{lemma}\label{lem:square}
+Suppose two nonconstant matrix pencils $M(U),N(V)$ satisfy
+\begin{equation}\label{eq:square}
+ C_1(V)M(U)=D_1(U)N(V)
+\end{equation}
+as rational projectivities, where $C_1,D_1$ are rational
+projective curves over $A$. Then the two groups associated
+with $M,N$ in Lemma \ref{lem:pencil-coset} are the same subgroup
+of $\PGL(2)$.
+\end{lemma}
+\begin{proof}
+Choose admissible $s,t\in A$ and normalize the two pencils by
+$M(s),N(t)$. Evaluate \eqref{eq:square} at $U=s$ and at $V=t$
+and substitute the resulting expressions for $C_1(V)$ and
+$D_1(U)$. Cancellation yields the commutation identity
+\[
+ (M(s)^{-1}M(U))(N(t)^{-1}N(V))
+ =(N(t)^{-1}N(V))(M(s)^{-1}M(U)).
+\]
+This is an identity in the projective group. Write the normalized
+matrix representatives as $I+(U-s)C$ and $I+(V-t)D$. The traces
+of their products in either order are equal, and the common trace
+is nonzero as a rational function (its value at $(s,t)$ is $2$).
+Thus the two products are equal as matrices, not just up to scalar.
+Comparing the coefficient of $(U-s)(V-t)$ gives $CD=DC$.
+
+By the centralizer calculation, $D\in A[C]$; since $D$ is nonscalar,
+$A[D]=A[C]$. The projective unit groups are therefore equal.
+\end{proof}
+
+\subsection{Algebraic independence and a common subgroup}
+
+Two elementary consequences of \eqref{eq:addition-cover}
+will be used. First, if $u=h(a)$, $v=h(b)$, and $p=h(a+b)$, then
+for every field $F\subset\R$ containing $A$,
+\begin{equation}\label{eq:fields}
+ F(u,v)=F(u,p)=F(v,p).
+\end{equation}
+Indeed, a witnessing pencil at $u$ is a projectivity over $A(u)$
+taking $v$ to $p$. Its inverse gives $v$ from $u,p$. Interchanging
+$a,b$ gives the corresponding statement with $v$ fixed.
+
+Second, if $u,v,w$ are algebraically independent over $A$ and
+rational projectivities $R(U,V),S(U,V)$ over $A$ satisfy
+$R(u,v)w=S(u,v)w$ at nonsingular specializations, then $R=S$
+as rational projectivities. Equality of the two homogeneous
+output vectors up to scalar is expressed by their determinant.
+After clearing denominators it is a polynomial equation in
+$u,v,w$ over $A$. It is therefore an identity in independent
+variables. The rational projectivities agree on a generic
+projective point, so they are equal. We will also use the
+one-parameter version with an algebraically independent pair.
+
+\begin{lemma}\label{lem:common-base}
+There are a small symmetric interval $V=(-\delta,\delta)$,
+points $x_0,a_0\in V$ with $w_0=h(x_0)$ and $u_0=h(a_0)$
+algebraically independent over $A$, and a quadratic algebra
+$\mathcal B$ over $A$ with the following property. Put
+\[
+ A_*=A(w_0,u_0),\qquad
+ E=\{t\in V:h(t)\text{ is algebraic over }A_*\}.
+\]
+The set $E$ is countable, and for each $t\in V\setminus E$
+the equation
+\[
+ h(x_0+t)=B_t(h(t))h(x_0)
+\]
+has a unique realizing rational projective curve from the
+list of pencils, with nonsingular value at $h(t)$. Each such $B_t$ is nonconstant and has the
+same associated group $H=H_{\mathcal B}$.
+\end{lemma}
+\begin{proof}
+Take $0<\delta<\varepsilon/10$. This ensures that all translation
+squares below, including their intermediate inputs, are within
+the domain of \eqref{eq:addition-cover}. Since $h$ is injective
+and $A$ is countable, choose $x_0,a_0\in V$ such that
+$w_0=h(x_0)$ and $u_0=h(a_0)$ are algebraically independent over
+$A$. The field $A_*$ is countable, as is the set of real
+numbers algebraic over it. Injectivity of $h$ gives the
+countability of $E$.
+
+Choose a witnessing pencil $M$ for the translation by $a_0$
+at $x_0$. A constant pencil at $x_0$ would put $h(x_0+a_0)$
+in $A(w_0)$, and then \eqref{eq:fields} would put $u_0$ there
+too. Hence $M$ is nonconstant. Let $H$ be its associated group.
+
+For $t\notin E$, put $v=h(t)$ and choose a witnessing pencil
+$B$ for the translation by $t$ at $x_0$. The same field argument
+shows that $B$ is nonconstant. Using witnesses for the other
+two sides of the commuting translation square gives
+\[
+ C_1(v)M(u_0)w_0
+ =h(x_0+a_0+t)
+ =D_1(u_0)B(v)w_0.
+\]
+The three values $u_0,v,w_0$ are algebraically independent over
+$A$. By generic evaluation this is the rational identity
+\eqref{eq:square}, with $N=B$. Lemma \ref{lem:square} proves
+that $B$ has the same group $H$. If two pencils realize the
+equation at $x_0,t$, the one-parameter generic-evaluation
+argument, applied to $v,w_0$, identifies their rational curves.
+\end{proof}
+
+\subsection{The quotient group law}
+
+\begin{theorem}\label{thm:common-group}
+There exist a smaller interval $V$ about zero, a group $H$ of
+one of the three types in \eqref{eq:three-groups}, a countable
+exceptional set $E\subset V$, and a function $k:V\to\RP^1$
+with the following properties.
+\begin{enumerate}
+\item $k(t)$ is a valid group parameter, and is pointwise of
+      the form $\varphi_i(h(t))$ for a fixed countable family
+      of projectivities. In particular, its fibers are countable.
+\item Put $\alpha(t)=K(k(t))\in H(\R)$ and let
+      $q:H(\R)\to H(\R)/H(A)$ be the quotient map. For each
+      $a\in V\setminus E$ and all but countably many $b$ with
+      $b,a+b\in V$,
+      \begin{equation}\label{eq:generic-law}
+       (q\alpha)(a+b)=(q\alpha)(a)(q\alpha)(b).
+      \end{equation}
+\item If $h$ satisfies \eqref{eq:local-projective}, then so does
+      $k$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Take the data of Lemma \ref{lem:common-base}. For each distinct
+nonconstant pencil $B_t$ in its conclusion choose once and
+for all a factorization
+\[
+ B_t(U)=P_tK(\varphi_t(U))
+\]
+as in Lemma \ref{lem:pencil-coset}. The same parameterization
+$K$ of $H$ is used for every pencil. Set
+$k(t)=\varphi_t(h(t))$ for $t\notin E$. This is a valid group
+parameter, since the actual matrix is nonsingular. At each
+$t\in E$ take the identity parameter. Add one projectivity for
+each of these countably many assignments. Lemma
+\ref{lem:coordinate-change} gives assertions 1 and 3.
+
+Fix $a\notin E$ and write $u=h(a)$. Exclude the countably many
+$b$ for which $v=h(b)$ is algebraic over $A_*(u)$. For any
+remaining $b$ with $c=a+b\in V$, the numbers $u,v$ are
+algebraically independent over $A_*$. Equation \eqref{eq:fields}
+shows that $h(c)$ is transcendental over $A_*$, so $a,b,c$
+all lie outside $E$. Also $u,v,w_0$ are algebraically
+independent over $A$.
+
+The commuting translation square at $x_0$ now gives, by
+generic evaluation,
+\begin{equation}\label{eq:common-square}
+ C_1(V)B_a(U)=D_1(U)B_b(V)
+\end{equation}
+as rational projectivities over $A$.
+Write $A_U=K(\varphi_a(U))$ and $A_V=K(\varphi_b(V))$. Because
+these two values lie in the same commutative group, the equation
+becomes
+\[
+ C_1(V)P_a A_V^{-1}=D_1(U)P_b A_U^{-1}.
+\]
+The two sides depend on different independent variables.
+Their common value is a constant projectivity $P$ over $A$;
+one may evaluate at any admissible parameter in $A$ to see this.
+Consequently the product in \eqref{eq:common-square} is
+$P A_U A_V$.
+
+Choose a witness for addition at $(a,b)$, and write
+$h(c)=R(u,v)$, where $R(U,V)$ is its rational expression over $A$.
+The base pencil for $c$ gives $h(x_0+c)=B_c(R(u,v))w_0$.
+Comparing this with the preceding common product at $u,v,w_0$
+and using generic evaluation once more yields
+\[
+ P_c K(\varphi_c(R(U,V)))=P A_U A_V.
+\]
+The constant projectivity $P_c^{-1}P$ belongs to $H(A)$.
+Indeed, evaluation at an admissible pair in $A^2$ expresses
+it as a product of elements of $H(A)$. Such a pair exists
+because $A$ is infinite and all required denominators and
+determinants are nonzero rational functions. Evaluate the
+identity at $(u,v)$ to obtain
+\[
+ \alpha(c)=P_c^{-1}P\,\alpha(a)\alpha(b).
+\]
+Taking the quotient by $H(A)$ proves \eqref{eq:generic-law}.
+The quotient here is the ordinary quotient of abelian groups.
+\end{proof}
+
+\section{Rigidity of the local group law}\label{sec:rigidity}
+
+\subsection{From a generic law to a local homomorphism}
+
+A map from an interval about zero to a group is called a local
+homomorphism if it respects addition whenever both arguments and
+their sum lie in the interval. We first remove the exceptional
+parameters in \eqref{eq:generic-law} by enlarging the countable
+subgroup.
+
+\begin{lemma}\label{lem:complete-defect}
+Let $G$ be an abelian group, written multiplicatively, and let
+$\alpha:I\to G$ be a map on an open interval about zero. Suppose
+$C\le G$ is countable and there is a countable $E\subset I$ such
+that, for every fixed $x\notin E$,
+\[
+ \alpha(x+y)\alpha(x)^{-1}\alpha(y)^{-1}\in C
+\]
+for all but countably many $y$ with $y,x+y\in I$. Then there are
+a smaller interval $J$ about zero and a countable subgroup
+$C'\supset C$ such that the image of $\alpha|_J$ in $G/C'$
+is a local homomorphism.
+\end{lemma}
+\begin{proof}
+Let $\beta:I\to G/C$ be the image of $\alpha$. Take a symmetric
+interval $J=(-r,r)$ with $(-12r,12r)\subset I$; write $mJ$ for
+$(-mr,mr)$. First we show
+\begin{equation}\label{eq:good-addition}
+ \beta(x+y)=\beta(x)\beta(y)
+ \quad(x,y,x+y\in 5J\setminus E).
+\end{equation}
+Choose $z\in J$ so that the assumed identities hold at
+$(x+y,z),(y,z),(x,y+z)$. Each of these requirements excludes
+only countably many $z$, and all the arguments lie in $I$.
+Then
+\[
+ \beta(x+y)\beta(z)=\beta(x+y+z)
+ =\beta(x)\beta(y+z)=\beta(x)\beta(y)\beta(z).
+\]
+
+For $t\in J$, define
+\[
+ \widetilde\beta(t)=\beta(t+s)\beta(s)^{-1},
+ \qquad s\in J,\quad s,t+s\notin E.
+\]
+The value is independent of the choice of $s$, even if $s$ is
+allowed in $2J$. To compare two choices $s_1,s_2$, choose $z\in J$
+so that $z,t+z,t+s_i+z$ all avoid $E$. By
+\eqref{eq:good-addition},
+\[
+ \beta(t+s_i)\beta(z)
+ =\beta(t+s_i+z)=\beta(s_i)\beta(t+z).
+\]
+Both ratios thus equal $\beta(t+z)\beta(z)^{-1}$.
+For $t\notin E$, the same identity \eqref{eq:good-addition}
+shows $\widetilde\beta(t)=\beta(t)$.
+
+If $t,u,t+u\in J$, choose $s\in J$ with
+$s,u+s,t+u+s\notin E$. Using the base $u+s$ for $t$ and the base
+$s$ for $u$ gives
+\[
+ \widetilde\beta(t)\widetilde\beta(u)
+ =\frac{\beta(t+u+s)}{\beta(u+s)}
+  \frac{\beta(u+s)}{\beta(s)}
+ =\widetilde\beta(t+u).
+\]
+For each $e\in E\cap J$, fix an admissible $s_e$ and adjoin to
+$C$ the element
+$\alpha(e)\alpha(s_e)\alpha(e+s_e)^{-1}$.
+The generated group $C'$ is countable. In $G/C'$ the map
+$\alpha$ agrees on all of $J$ with the image of
+$\widetilde\beta$, and hence is a local homomorphism.
+\end{proof}
+
+\subsection{The split and nonsplit tori}
+
+\begin{proposition}\label{prop:exclude-tori}
+Let $I$ be an open interval containing zero and let
+$\eta:I\to G$ have countable fibers, where $G$ is either
+$\R^\times$ or $\cS$. Suppose there is a countable subgroup
+$C\le G$ such that the image of $\eta$ in $G/C$ is a local
+homomorphism. Then there is no nonempty open interval $J\subset I$
+and identity neighborhood $\mathcal G$ as in
+\eqref{eq:local-projective} on which $\eta$ has the countable
+projective witnesses, where $\cS$ is identified with $\RP^1$
+by \eqref{eq:cayley}.
+\end{proposition}
+\begin{proof}
+View both groups as subgroups of $\C^\times$. In the circle case,
+conjugation by \eqref{eq:cayley} takes the target projectivities
+to complex fractional linear transformations. Let
+$\overline\eta:I\to G/C$ be the quotient map of $\eta$.
+
+Choose an interval $J$ and an identity neighborhood
+$\mathcal G$ from \eqref{eq:local-projective}. For a sufficiently
+large positive integer $n$, the map
+\[
+ g(t)=\frac{n+1}{n}t
+\]
+belongs to $\mathcal G$. There are countably many complex
+projectivities $M_i$ such that $\eta(gx)=M_i(\eta(x))$ for some
+$i$ at each $x\in J$.
+
+Put $t=x/n$. All points $kt$, $0\le k\le n+1$, belong to $I$
+because $0,x,gx\in I$. Repeated local addition yields
+\[
+ \overline\eta(x)=\overline\eta(t)^n,\qquad
+ \overline\eta(gx)=\overline\eta(t)^{n+1}.
+\]
+It follows that for some $d\in C$,
+\[
+ \eta(gx)^n=d\,\eta(x)^{n+1}.
+\]
+Write $M_i(z)=(A_i z+B_i)/(C_i z+D_i)$, with
+$A_iD_i-B_iC_i\ne0$. For every $z=\eta(x)$ with $x\in J$
+one of the pairs $(i,d)$ therefore gives the equation
+\[
+ (A_i z+B_i)^n-dz^{n+1}(C_i z+D_i)^n=0.
+\]
+The denominator is nonzero at the actual input. For each fixed
+pair this is a nonzero polynomial: its first term has degree
+at most $n$ and its second has degree $2n+1$ if $C_i\ne0$,
+or $n+1$ otherwise. There are only finitely many roots for
+each pair. Thus $\eta(J)$ is countable, contradicting
+countability of its fibers.
+\end{proof}
+
+\subsection{Lifting the additive law}
+
+For an additive real function, working modulo a countable
+subgroup is natural; see Frantzikinakis \cite{Frantzikinakis}.
+Here we need an additive injection lifting the local law.
+
+\begin{lemma}\label{lem:additive-lift}
+Let $h:I\to\R$ have countable fibers on an open interval
+containing zero. If the set of local additive errors
+\[
+ \{h(x+y)-h(x)-h(y):x,y,x+y\in I\}
+\]
+is countable, there exist a smaller interval $I_0$ about zero,
+an additive injection $B:\R\to\R$, and a countable set
+$W_0\subset\R$ such that
+\begin{equation}\label{eq:lift}
+ h(t)-B(t)\in W_0\qquad(t\in I_0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $W$ be the $\Q$-linear span of the error set. It is countable.
+The image $k$ of $h$ in $\R/W$ is a local additive map, and
+$k(0)=0$. Take a symmetric interval $I_0\subset I$ about zero.
+For $x\in\R$, define $\beta(x)=n k(x/n)$ for any positive
+integer $n$ with $x/n\in I_0$. This is independent of $n$:
+for two choices $m,n$, repeated local addition gives
+\[
+ k(x/n)=m k(x/(mn)),\qquad
+ k(x/m)=n k(x/(mn)).
+\]
+A common sufficiently large $n$ for $x,y,x+y$ proves that
+$\beta$ is additive, and it extends $k|_{I_0}$.
+
+Choose a $\Q$-linear section of $\R\to\R/W$ and lift $\beta$
+to a $\Q$-linear map $A_0:\R\to\R$. Then
+$h(t)-A_0(t)\in W$ on $I_0$. Its kernel $K_0$ is countable:
+$K_0\cap I_0$ is contained in $h^{-1}(W)$, and every element
+of $K_0$ is an integer multiple of an element of $K_0\cap I_0$.
+
+Choose a $\Q$-linear complement $U_0$ to $K_0$. It has
+uncountable dimension because $\R$ is uncountable and $K_0$
+is countable. Split $U_0=V\oplus V_0$, with $V$ of countably
+infinite dimension. Since $A_0$ is injective on $U_0$, both
+$K_0\oplus V$ and $A_0(V)$ have countably infinite dimension.
+Choose a linear isomorphism $K_0\oplus V\to A_0(V)$, use it
+to define $B$ on $K_0\oplus V$, and let $B=A_0$ on $V_0$.
+The images of the two summands have zero intersection, so
+$B$ is injective. The map $B-A_0$ has countable range, contained
+in $A_0(V)$. This proves \eqref{eq:lift}.
+\end{proof}
+
+\subsection{Transported inversion and analytic covers}
+
+\begin{lemma}\label{lem:inversion}
+Let $B:\R\to\R$ be an additive injection, and put $U=B(\R)$.
+If $B$ satisfies the local projective condition
+\eqref{eq:local-projective} on one nonempty bounded interval
+$J$, for an identity neighborhood $\mathcal G$, then the map
+\[
+ J_B:U\setminus\{0\}\longrightarrow U\setminus\{0\},
+ \qquad J_B(B(x))=B(1/x)
+\]
+has a countable projective graph cover.
+\end{lemma}
+\begin{proof}
+For $q\in\Q^\times$ and $b\in\R$, additivity gives
+\[
+ B(qx+b)=qB(x)+B(b).
+\]
+Thus the transport by $B$ of every rational-slope affine
+projectivity is the restriction to $U$ of a genuine affine
+projectivity.
+
+Fix $t_0\in J$ and write $j(t)=1/t$. For a nonzero rational
+$\rho$, let
+\[
+ C_\rho(t)=1+\rho(t-t_0),\qquad
+ D_\rho(v)=t_0-\frac{v-1}{\rho}.
+\]
+Both are rational-slope affine maps, and
+\[
+ g_\rho=D_\rho\circ j\circ C_\rho,\qquad
+ g_\rho(t)=t_0+\frac{t-t_0}{1+\rho(t-t_0)}.
+\]
+As $\rho\to0$, $g_\rho$ tends to the identity in $\PGL(2,\R)$.
+Choose a sufficiently small nonzero rational $\rho$ so that
+$g_\rho\in\mathcal G$ and $V=C_\rho(J)$ avoids zero.
+The interval $V$ contains $1$.
+
+Using the local projective cover for $g_\rho$ and the affine
+transport identities for $C_\rho^{-1}$ and $D_\rho^{-1}$,
+we obtain countably many projectivities $M_i$ such that
+\[
+ B(1/z)\in\{M_i(B(z)):i\in\mathbb N\}
+ \qquad(z\in V).
+\]
+For arbitrary $x\ne0$, choose $q\in\Q^\times$ with $qx\in V$.
+Then for some $i$,
+\[
+ B(1/x)=qB(1/(qx))=qM_i(qB(x)).
+\]
+The resulting projectivities, indexed by $q,i$, give the desired
+cover.
+\end{proof}
+
+\begin{lemma}\label{lem:additive-analytic}
+Let $U$ be an uncountable additive subgroup of $\R$ and let
+$F:U\to\R$ be additive. If $F$ has a countable analytic graph
+cover, then there is a unique $\lambda\in\R$ such that
+$F-\lambda\id_U$ has countable range.
+\end{lemma}
+\begin{proof}
+Write the covering functions as $r_i:I_i\to\R$. Choose one,
+denoted $r:I_*\to\R$, which agrees with $F$ on an uncountable
+subset $X\subset U\cap I_*$. For each $h\in U$, additivity
+and countability give an index $i$ for which
+\[
+ r_i(z+h)=r(z)+F(h)
+\]
+holds on an uncountable subset of $X$. Both sides are analytic
+on the interval $I_*\cap(I_i-h)$. Since this subset has an
+accumulation point in the interval, the equality holds throughout
+the interval.
+
+For each $h$, choose such an index $i$ and a rational
+$t\in I_*\cap(I_i-h)$. There are only countably many pairs
+$(i,t)$. One pair therefore occurs for uncountably many $h$.
+Differentiation gives $r_i'(t+h)=r'(t)$ for all these $h$.
+The analytic identity theorem makes $r_i'$ constant on $I_i$;
+the translation identity then makes $r'$ constant on $I_*$.
+Write its slope as $\lambda$.
+
+For every $h\in U$, the corresponding $r_i$ is now affine of
+slope $\lambda$, again by the identity theorem. Comparing
+intercepts gives $F(h)-\lambda h$ as a difference of intercepts
+from a countable list. This proves countability of its range.
+If two scalars have this property, their difference times $U$
+is countable, so the scalars are equal.
+\end{proof}
+
+\begin{theorem}\label{thm:inversion-rigidity}
+Let $B:\R\to\R$ be an additive injection and put $U=B(\R)$.
+If the transported inversion $J_B$ of Lemma \ref{lem:inversion}
+has a countable analytic graph cover, there are a nonzero
+$c\in\R$ and an additive function $E:\R\to\R$ of countable
+range such that
+\[
+ B(x)=cx+E(x)\qquad(x\in\R).
+\]
+The scalar $c$ is unique.
+\end{theorem}
+\begin{proof}
+Put $b_1=B(1)$ and define $S:U\to U$ by $S(B(x))=B(x^2)$.
+The elementary identity
+\[
+ x^2=\left(\frac1x-\frac1{x+1}\right)^{-1}-x
+ \qquad(x\ne0,-1)
+\]
+recovers the square from addition and inversion. Compare Hua
+\cite{Hua}. By transporting this identity we get
+\[
+ S(y)=J_B\bigl(J_B(y)-J_B(y+b_1)\bigr)-y
+ \qquad(y\ne0,-b_1).
+\]
+All actual arguments of inversion are nonzero and lie in $U$.
+Sums, differences, and compositions of the covering analytic
+functions are analytic on their open domains, which are
+countable unions of open intervals. Substitution in the
+identity, with two extra constant functions at the exceptional
+inputs, gives a countable analytic cover of $S$.
+
+For each $a\in\R$, put $u=B(a)$ and define the additive map
+\[
+ F_a(y)=B(aB^{-1}(y))
+       =\frac{S(y+u)-S(y)-S(u)}2
+ \qquad(y\in U).
+\]
+It has a countable analytic graph cover. By Lemma
+\ref{lem:additive-analytic} there is a unique scalar
+$\lambda(a)$ such that
+\[
+ F_a(y)=\lambda(a)y+e_a(y),
+\]
+where $e_a$ is additive with countable range. We have the
+exact identities
+\[
+ F_{a+b}=F_a+F_b,\qquad
+ F_{ab}=F_a\circ F_b,\qquad F_1=\id_U.
+\]
+The error in the composition is
+$\lambda(a)e_b(y)+e_a(F_b(y))$, which has countable range.
+Uniqueness of the scalar part therefore gives
+\[
+ \lambda(a+b)=\lambda(a)+\lambda(b),\qquad
+ \lambda(ab)=\lambda(a)\lambda(b),\qquad \lambda(1)=1.
+\]
+Thus $\lambda$ is a unital field endomorphism of $\R$.
+It preserves positivity because every positive real number is
+a nonzero square. It fixes $\Q$ and preserves order, so density
+of the rationals gives $\lambda(a)=a$ for every $a$.
+In particular,
+\begin{equation}\label{eq:polarization}
+ S(y+u)-S(y)-S(u)=2ay+2e_a(y),
+ \qquad u=B(a).
+\end{equation}
+
+We now apply Lemma \ref{lem:additive-analytic} a second time,
+to the inverse additive map $B^{-1}:U\to\R$.
+Write $r_i:I_i\to\R$ for the analytic cover of $S$ and choose
+one branch $r:I_*\to\R$ which agrees with $S$ on an
+uncountable set $X$.
+For fixed $u=B(a)$, partition $X$ according to a branch for
+$S(y+u)$ and the countably many values of $e_a(y)$. Some part
+is uncountable. By \eqref{eq:polarization} and the identity
+theorem, for some $i$ and $d\in\R$ we have
+\[
+ r_i(z+u)-r(z)=2az+d
+ \quad(z\in I_*\cap(I_i-u)),
+\]
+where the interval is nonempty. Choose distinct rational points
+$s,t$ in this interval and subtract the two equalities:
+\begin{equation}\label{eq:inverse-cover}
+ B^{-1}(u)=
+ \frac{r_i(t+u)-r_i(s+u)-r(t)+r(s)}{2(t-s)}.
+\end{equation}
+For fixed $i,s,t$ with $s,t\in I_*$ the right side is analytic
+on its open interval of definition
+$(I_i-s)\cap(I_i-t)$. The countably many choices give an
+analytic graph cover of $B^{-1}$.
+
+Lemma \ref{lem:additive-analytic} gives
+$B^{-1}(u)=pu+e(u)$ on $U$, where $e$ has countable range
+and is additive. Since $B^{-1}$ has uncountable range, $p\ne0$.
+Substitution of $u=B(x)$ yields
+\[
+ B(x)=\frac{x}{p}-\frac{e(B(x))}{p}.
+\]
+The second summand is additive with countable range. Uniqueness
+follows because a nonzero scalar multiple of $\R$ is uncountable.
+\end{proof}
+
+\begin{proposition}\label{prop:additive-rigidity}
+Let $h:I\to\R$ have countable fibers on an open interval
+containing zero and satisfy \eqref{eq:local-projective}.
+Suppose the local additive errors of $h$ form a countable
+set. Then on a smaller interval about zero there are
+$c\ne0$ and a countable $D_0\subset\R$ such that
+\[
+ h(t)\in\{ct+d:d\in D_0\}.
+\]
+\end{proposition}
+\begin{proof}
+Use Lemma \ref{lem:additive-lift} to get $B,W_0$ and
+\eqref{eq:lift}. Choose an interval and identity neighborhood
+for \eqref{eq:local-projective} inside $I_0$. If
+$h(gt)=M h(t)$ and the two errors in \eqref{eq:lift} at
+$t,gt$ are $d,e$, then
+\[
+ B(gt)=\tau_{-e}M\tau_d B(t),\qquad \tau_d(y)=y+d.
+\]
+There are countably many such projectivities for each $g$.
+Lemma \ref{lem:inversion} gives a projective graph cover of
+$J_B$. Restrict the projectivities to the intervals on which
+they take finite values to obtain an analytic graph cover.
+Theorem \ref{thm:inversion-rigidity} gives $B=c\id_\R+E$.
+Together with \eqref{eq:lift} this proves the result, with
+$D_0=E(\R)+W_0$.
+\end{proof}
+
+\section{From an arc to a global isometry}\label{sec:global}
+
+The previous sections will give a countable projective graph cover
+on one geodesic arc. We now prove that such a cover is sufficient.
+The essential geometric fact is a property of maps obtained from
+two pencils of lines.
+
+\subsection{Two projective correspondences of pencils}
+
+For a point $a\in\RP^2$, denote by $\mathcal P_a$ its pencil of
+lines, viewed as a projective line.
+
+\begin{lemma}\label{lem:two-pencils}
+Let $a,b$ be distinct source points and $A,B$ distinct target
+points. Let
+\[
+ \Phi:\mathcal P_a\to\mathcal P_A,\qquad
+ \Psi:\mathcal P_b\to\mathcal P_B
+\]
+be projectivities. Consider the rational map
+\begin{equation}\label{eq:pencil-map}
+ R(x)=\Phi(a\vee x)\cap\Psi(b\vee x)
+\end{equation}
+on the open domain where the indicated joins and meet are defined.
+Then either $R$ agrees there with a nonsingular projectivity,
+or there is a set of at most three source points such that
+every source line with a nonempty open segment mapped into a
+target line contains one of these points.
+\end{lemma}
+\begin{proof}
+Take the line $a\vee b$ as the source line at infinity and
+$A\vee B$ as the target line at infinity. Choose affine
+coordinates so that the pencils of $a,A$ are the pencils
+of vertical lines and those of $b,B$ are the pencils of
+horizontal lines. On the affine domain the two pencil
+correspondences have the form
+\[
+ R(x,y)=(\varphi(x),\psi(y)),
+\]
+where $\varphi,\psi$ are fractional linear transformations.
+If both fix infinity, this is an invertible affine map, hence
+a projectivity. The two maps agree wherever \eqref{eq:pencil-map}
+is defined, by the rational identity.
+
+Otherwise consider a source line containing neither $a$ nor $b$.
+It has the equation $y=mx+d$ with $m\ne0$. On an open segment
+away from the poles, its image is the graph
+\[
+ Y=\psi(m\varphi^{-1}(X)+d).
+\]
+The right side is a nonconstant fractional linear function of
+$X$. If an open part of the graph lies in a target line, that
+line is not vertical and the fractional linear function is
+affine by the rational identity principle. It therefore fixes
+infinity as a projectivity of the line. Write $\xi=\varphi^{-1}(\infty)$ and
+$\zeta=\psi^{-1}(\infty)$ for the two poles. The condition is
+that the projectivity $x\mapsto mx+d$ sends $\xi$ to $\zeta$.
+If just one pole is infinity, this is impossible. If both
+poles are finite, it says $m\xi+d=\zeta$: the source line
+contains $(\xi,\zeta)$. The case of two infinite poles was
+the projective case. Lines containing $a$ or $b$ were already
+allowed. This proves the claim.
+\end{proof}
+
+\subsection{Obtaining a projective cover of a disk}
+
+\begin{lemma}\label{lem:arc-to-disk}
+Suppose the lift $h$ of the restriction of $f$ to an embedded
+open arc of a line $L$ has a countable projective graph cover.
+Then there are a nonempty embedded convex open disk
+$U\Subset D$ and countably many projectivities
+$P_i\in\PGL(3,\R)$ such that every $x\in U$ has an index $i$
+with
+\[
+ P_i x\in D',\qquad f(\pi x)=\pi'(P_i x).
+\]
+\end{lemma}
+\begin{proof}
+Let $M$ be the target line of $h$, and let $Q_i:L\to M$ be
+its covering projectivities.
+
+Choose two centers $a,b\in D$ with distinct quotient points
+outside $C_L$, and a small embedded convex disk $U$, disjoint
+from $L$ and $a\vee b$, such that
+\[
+ p_a(x)=(a\vee x)\cap L,\qquad
+ p_b(x)=(b\vee x)\cap L
+\]
+lie in the given source arc for every $x\in U$. To obtain such a
+configuration, choose two distinct points of the arc and a
+nearby point off $L$, then take centers on the two connecting
+lines. The conditions on projections into the arc are open.
+The full inverse image of $C_L$ is a countable union of lines;
+it is meager in $D$. The centers can therefore be perturbed
+to avoid it and to have distinct quotient points, and the disk
+can be chosen around the point off $L$.
+
+There are at most countably many geodesics of $S$ through
+$\pi a,\pi b$: a lift through $a$ must contain one of the
+countably many deck translates of $b$. Remove their lifts from
+$U$, and let $X$ be the remaining subset. Thus $U\setminus X$
+is contained in a countable union of projective lines. For
+$x\in X$ the two connector geodesics through $a,x$ and $b,x$
+are distinct.
+
+Fix target lifts $A_a,A_b$ of $f(\pi a),f(\pi b)$.
+The arc cover and the lifting argument for connectors give a
+lift of $f(\pi x)$ of the form
+\begin{equation}\label{eq:two-join}
+ R_{i,j,\delta,\epsilon,\gamma}(x)
+ = (A_a\vee\delta Q_i p_a(x))
+   \cap\gamma(A_b\vee\epsilon Q_j p_b(x))
+\end{equation}
+for some $i,j$ and $\delta,\epsilon,\gamma\in\Gamma'$.
+Indeed, take the first image connector through $A_a$ and
+an occurrence on it of $f(\pi x)$. The other connector has
+a lift through $A_b$, and a deck transformation aligns an
+occurrence of $f(\pi x)$ on that lift with the first occurrence.
+The joins are defined since both target centers project outside
+the image of $C_L$. The two target lines are distinct because
+the source connector geodesics are distinct. In particular,
+the actual meet lies in $D'$.
+
+There are countably many maps in \eqref{eq:two-join}.
+Each has the form \eqref{eq:pencil-map}: the first
+pencil correspondence is obtained by intersecting with $L$,
+applying $\delta Q_i$, and joining to $A_a$, and the second is
+defined in the same way using $\epsilon Q_j$ and $\gamma$.
+These are projectivities of pencils since the source and
+target centers lie outside the corresponding trace lines.
+The target centers $A_a,\gamma A_b$ are distinct.
+
+Collect the projective maps among these branches as $P_i$.
+For every other branch, take its finite set of exceptional
+centers from Lemma \ref{lem:two-pencils}. Their union $E$
+is countable. We show first that the $P_i$ cover $f\circ\pi$
+on $U\setminus E$.
+
+Fix $x\in U\setminus E$. Apart from countably many lines
+through $x$, a line $N$ through $x$ meets $X$ uncountably
+and has no open segment mapped into a line by any of the
+nonprojective branches. The first assertion follows because
+$U\setminus X$ is contained in a countable union of lines;
+the second follows from the finite exceptional centers of
+each nonprojective branch.
+
+On the uncountable set $N\cap X$, some single branch $R$
+agrees, after applying $\pi'$, with $f\circ\pi$ at uncountably
+many points. These image lifts lie on countably many lifts
+of the same target geodesic $f(C_N)$. Some fixed target line
+therefore contains uncountably many values of $R$ on $N$.
+A rational map restricted to a projective line satisfies a
+target line equation identically if it satisfies it at
+infinitely many distinct points at which it is defined:
+clear the denominators and use the one-variable polynomial
+identity. Hence $R$ maps an open segment of $N$ into a line.
+By our choice of $N$ it must be one of the $P_i$. Lemma
+\ref{lem:carriers} yields
+\begin{equation}\label{eq:carrier-agreement}
+ f(C_N)=C'_{P_iN},
+\end{equation}
+since agreement takes place at uncountably many points of
+the embedded source disk.
+
+Choose a lift $z\in D'$ of $f(\pi x)$. For every one of the
+uncountably many lines $N$ just considered, \eqref{eq:carrier-agreement}
+gives $z\in\delta P_iN$ for some $i,\delta\in\Gamma'$.
+Equivalently, $N$ contains $P_i^{-1}\delta^{-1}z$. If none
+of these countably many points were $x$, this would permit
+only countably many lines through $x$. Thus for some pair
+$x=P_i^{-1}\delta^{-1}z$, and consequently
+$P_i x\in D'$ and $\pi'(P_i x)=f(\pi x)$.
+
+Finally any line meeting $U$ meets $U\setminus E$ uncountably.
+On an uncountable subset of it one fixed $P_i$ must give
+agreement, so \eqref{eq:carrier-agreement} holds for every
+such line with a suitable $i$. Applying the same incidence
+argument to the pencil through any $x\in E\cap U$ proves
+agreement at those points as well.
+\end{proof}
+
+\subsection{A single projectivity}
+
+\begin{lemma}\label{lem:single-projectivity}
+Let $U\Subset D$ be an embedded convex open disk. If
+$f\circ\pi|_U$ has a countable projective graph cover in the
+sense of Lemma \ref{lem:arc-to-disk}, then one projectivity
+$P$ satisfies
+\[
+ P(U)\subset D',\qquad f(\pi x)=\pi'(Px)\quad(x\in U).
+\]
+\end{lemma}
+\begin{proof}
+Identify covering projectivities which differ by left
+multiplication by an element of $\Gamma'$. This preserves their
+domains of agreement since the deck group preserves $D'$.
+For distinct remaining indices put
+\[
+ E_{ij\delta}=\{x\in U:P_i x=\delta P_j x\},
+ \qquad\delta\in\Gamma'.
+\]
+Each is contained in a finite union of proper projective
+subspaces, being the projectivized eigenspaces of a nonscalar
+matrix. Their countable union $E$ is meager. Every
+$x\in U\setminus E$ has a unique covering index $i$.
+
+For every line $N$ meeting $U$, one covering projectivity
+agrees on an uncountable subset of $N\cap U$; hence
+\eqref{eq:carrier-agreement} holds for some index.
+Fix $x\in U\setminus E$ with index $i$. If
+$f(C_N)=C'_{P_jN}$ for a line $N$ through $x$ and $j\ne i$,
+then $P_i x\in\delta P_jN$ for some $\delta\in\Gamma'$.
+Thus $N$ contains $P_j^{-1}\delta^{-1}P_i x$, a point
+different from $x$. For each $j,\delta$ this permits at most
+one line. Therefore for all but countably many lines through
+$x$, the identity \eqref{eq:carrier-agreement} holds with $i$.
+
+Suppose $x,y\in U\setminus E$ have distinct indices $i,j$.
+For all $z\in U\setminus(x\vee y)$ outside countably many
+lines through $x$ or $y$, the two carrier identities hold for
+$x\vee z$ with $i$ and $y\vee z$ with $j$.
+Some covering $P_k z$ is a lift of $f(\pi z)$, so there are
+$\delta,\epsilon\in\Gamma'$ satisfying
+\begin{equation}\label{eq:incidences}
+ P_k z\in\delta P_i(x\vee z),\qquad
+ P_k z\in\epsilon P_j(y\vee z).
+\end{equation}
+For fixed $k,\delta,\epsilon$, these are closed algebraic
+incidence conditions on the open set $U\setminus(x\vee y)$.
+
+Their common locus has empty interior. Otherwise there is an
+open set on which both hold. Fix a line $N$ in the pencil
+through $x$ meeting this open set. As $z$ varies on an interval
+in $N$, the first incidence forces $P_kN=\delta P_iN$.
+Taking two distinct such lines gives $P_k x=\delta P_i x$,
+which forces $k=i$ since $x\notin E$. The same argument at
+$y$ forces $k=j$. This is impossible.
+Hence the countably many sets \eqref{eq:incidences} are nowhere
+dense. Together with the countably many exceptional lines
+they would cover the nonempty open set $U\setminus(x\vee y)$,
+contrary to the Baire category theorem.
+
+It follows that all $x\in U\setminus E$ have one index.
+Write $P$ for its projectivity. Density gives
+$P(U)\subset\overline{D'}$; since $P(U)$ is open and
+$\operatorname{int}\overline{D'}=D'$, we have $P(U)\subset D'$.
+
+For any $x\in E\cap U$, all but countably many lines through
+$x$ meet $U\setminus E$ uncountably. Indeed, only countably
+many are line components of $E$, and other lines meet each
+component at at most one point. On these lines
+$f(C_N)=C'_{PN}$. For a lift $z$ of $f(\pi x)$, the same
+countable-point pencil argument as in Lemma \ref{lem:arc-to-disk}
+shows $x=P^{-1}\delta^{-1}z$ for some $\delta$. Thus agreement
+with $P$ extends to all of $U$.
+\end{proof}
+
+\subsection{Descent and global extension}
+
+\begin{proposition}\label{prop:global}
+If a lift of the restriction of a geodesic map $f:S\to T$
+to a nonempty embedded geodesic arc has a countable projective
+graph cover, then $f$ is a hyperbolic isometry.
+\end{proposition}
+\begin{proof}
+By Lemmas \ref{lem:arc-to-disk} and \ref{lem:single-projectivity},
+one projectivity $P$ maps an embedded disk $U$ into $D'$ and
+satisfies $f\circ\pi=\pi'\circ P$ there. Every line $N$ meeting
+$U$ then satisfies $f(C_N)=C'_{PN}$.
+
+For $\gamma\in\Gamma$, consider the nonempty open family
+of lines meeting both $U$ and $\gamma^{-1}U$. For each of
+these lines $N$, the source geodesics of $N$ and $\gamma N$
+coincide. Their image lines $PN$ and $P\gamma N$ therefore
+differ by a target deck transformation:
+\[
+ P\gamma N=\delta PN,\qquad\delta\in\Gamma'.
+\]
+For fixed $\delta$ this is a closed condition in the open
+family of lines. By the Baire theorem one $\delta$ works on
+a nonempty open family. The projectivity
+$P^{-1}\delta^{-1}P\gamma$ fixes all these lines. In the dual
+projective plane a nonscalar matrix has its fixed points
+in finitely many proper projective subspaces. Thus this
+projectivity is the identity and
+\begin{equation}\label{eq:deck-inclusion}
+ P\Gamma P^{-1}\subset\Gamma'.
+\end{equation}
+
+Take $x_0\in U$. Since $S$ is compact, the $\Gamma$-orbit of
+$x_0$ is at bounded hyperbolic distance from every point of $D$.
+Every $\xi\in\partial D$ is therefore the limit of a sequence
+of distinct orbit points $\gamma_n x_0$, by following a
+geodesic ray to $\xi$. Equation \eqref{eq:deck-inclusion}
+gives
+\[
+ P\gamma_n x_0=(P\gamma_nP^{-1})Px_0\in D'.
+\]
+These are distinct orbit points of $\Gamma'$. Proper
+discontinuity excludes an accumulation point in $D'$, so
+their limit $P\xi$ lies on $\partial D'$.
+Thus $P(\partial D)\subset\partial D'$. Both are nondegenerate
+projective conics; two such conics with infinitely many common
+points are equal. It follows that $P(\partial D)=\partial D'$.
+As $Px_0\in D'$, we have $P(D)=D'$. The Klein distance is
+given by the cross ratio of two interior points and the two
+endpoints of their chord. Hence $P:D\to D'$ is a hyperbolic
+isometry.
+
+By \eqref{eq:deck-inclusion}, the map
+$F_P:S\to T$ given by $F_P(\pi x)=\pi'(Px)$ is well defined
+and is a local isometry. For any $p\in S$ choose a lift
+$x\in D$ of $p$ and a lift $z\in D'$ of $f(p)$. There are
+uncountably many lines through $x$ meeting $U$. For every
+one of them $f(C_N)=C'_{PN}$, so $N$ contains
+$P^{-1}\delta^{-1}z$ for some $\delta\in\Gamma'$. Unless
+one of these countably many points equals $x$, they account
+for only countably many lines. Hence $f(p)=F_P(p)$ for
+every $p$. The local isometry $F_P=f$ is bijective, so it
+is an isometry: the map and its local inverse preserve
+lengths of curves and therefore distances.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Choose the lift $h$ and its local addition cover from
+Proposition \ref{prop:addition}. Lemma \ref{lem:local-conjugacy}
+gives the local projective condition on every sufficiently
+small interval. Theorem \ref{thm:common-group} gives a
+countable family of projective coordinate changes, a group
+$H$ of one of the three types in \eqref{eq:three-groups}, and
+a map $k$ to its parameter group with countable fibers.
+The map $k$ inherits the local projective condition. Its
+group-valued version $\alpha=K\circ k$ satisfies the generic
+quotient law \eqref{eq:generic-law}.
+
+Apply Lemma \ref{lem:complete-defect} with $C=H(A)$.
+On a smaller interval the image of $\alpha$ in $H(\R)/C'$
+is a local homomorphism, for a countable subgroup $C'$.
+If $H$ is split multiplicative, use its $\R^\times$
+parameter. If it is nonsplit, use the unit-circle parameter
+\eqref{eq:cayley}. In each case Proposition
+\ref{prop:exclude-tori} gives a contradiction. Thus $H$
+is additive.
+
+The function $k$ is now real valued, has countable fibers,
+and has countably many local additive errors.
+Proposition \ref{prop:additive-rigidity} gives a nonzero
+$c$ and a countable set $D_0\subset\R$ such that
+$k(t)\in\{ct+d:d\in D_0\}$ on a nonempty interval.
+Since each actual value of $k(t)$ is $\varphi_i(h(t))$
+for a projectivity from the fixed countable family in
+Theorem \ref{thm:common-group}, we get
+\[
+ h(t)\in\{\varphi_i^{-1}(ct+d):i\in\mathbb N,\ d\in D_0\}.
+\]
+All the indicated maps are projectivities because $c\ne0$.
+This is a countable projective graph cover on a nonempty
+embedded geodesic arc. Proposition \ref{prop:global} completes
+the proof.
+\end{proof}
+
+\section{Related results}\label{sec:related}
+
+The following two results describe related forms of the algebraic
+and analytic arguments above.
+
+\subsection{Birational group isotopy}
+
+For a rational operation, being an isotope of a group means that
+after separate coordinate changes in its two arguments and its
+value it becomes a group law.
+
+\begin{proposition}\label{prop:isotopy}
+Let $A$ be a real-closed field. Suppose
+$R(U,W)\in A(U,W)$ is of bidegree at most $(1,1)$ and has
+degree exactly one in each variable over the rational function
+field of the other variable. Then there exist projectivities
+$\alpha,\beta,\gamma\in\PGL(2,A)$ and one of the three group laws
+$*$ of Lemma \ref{lem:quadratic-groups} such that
+\[
+ R(U,W)=\gamma^{-1}\bigl(\alpha(U)*\beta(W)\bigr)
+\]
+as rational functions. For a family of such operations whose
+matrix pencils have the same projective unit group, the
+second-input chart $\beta$ can be chosen common to the family.
+\end{proposition}
+\iffalse
+\begin{proof}
+Write $R(U,W)=M(U)W$ for an affine matrix pencil over $A$.
+The degree-one condition in $W$ makes its determinant nonzero;
+the degree-one condition in $U$ makes the projective curve
+nonconstant. Lemma \ref{lem:pencil-coset} gives
+$M(U)=P K(\alpha(U))$ for the projective unit group of a
+quadratic algebra $\mathcal B$.
+
+Choose a cyclic vector $v$ for the regular representation
+of $\mathcal B$, so that $Q\mapsto Qv$ identifies the algebra
+with the target coordinate space. The projective
+parameterization $s\mapsto K(s)[v]$ extends to a projectivity
+of the whole parameter line onto the target line. Let $\beta$
+be its inverse. On the open orbit of the units,
+\[
+ \beta(K(s)W)=s*\beta(W).
+\]
+Take $\gamma=\beta\circ P^{-1}$ to obtain the claimed rational
+identity. A common algebra and a common parameterization allow
+the same cyclic vector and $\beta$ for every pencil.
+\end{proof}
+\fi
+
+\subsection{Continuous graph covers in the bijective case}
+
+\begin{proposition}\label{prop:continuous-variant}
+Let $B:\R\to\R$ be an additive bijection. If the transported
+inversion $J_B$ has a countable graph cover by continuous
+functions defined on open intervals, then
+$B(x)=cx+E(x)$ for a unique $c\ne0$ and an additive function
+$E$ of countable range.
+\end{proposition}
+
+The full real domain allows one to use a theorem of Natkaniec
+\cite[Theorem 5 and Corollary 6]{Natkaniec}: an additive
+function on $\R$ whose graph is covered by countably many
+continuous functions on $\R$ differs from a scalar multiple
+of the identity by a function of countable range.
+
+\iffalse
+\begin{proof}
+A continuous function on an open interval can be restricted
+to countably many compact subintervals covering its domain,
+then extended continuously to $\R$ by the endpoint values.
+Thus the quoted theorem also applies to countable interval
+covers of an additive function on $\R$.
+
+Repeat the construction of $S$ and $F_a$ in Theorem
+\ref{thm:inversion-rigidity}, using continuous rather than
+analytic functions. Since $B$ is bijective, the domain $U$
+is all of $\R$. Natkaniec's theorem gives the unique scalar
+part of each $F_a$. The same field-endomorphism argument
+proves \eqref{eq:polarization}.
+
+Choose one branch $r$ agreeing with $S$ on a nonmeager set
+$X$, possible because $\R$ is a Baire space. For each
+$u=B(a)$, split $X$ according to the branch for $S(y+u)$
+and the countable error in \eqref{eq:polarization}. One
+part is nonmeager. On that part the continuous equality
+$r_i(y+u)-r(y)=2ay+d$ holds. Its zero set is relatively
+closed in the open interval $I_*\cap(I_i-u)$; if it had
+empty interior there, it would be meager in $\R$.
+The equality therefore holds on a nonempty open interval.
+
+Choosing distinct rational points $s,t$ in this interval
+and subtracting again gives \eqref{eq:inverse-cover}.
+The right sides form a countable continuous graph cover
+of $B^{-1}$ on all of $\R$. Natkaniec's theorem gives
+$B^{-1}(u)=pu+e(u)$ with countable error. Since $B^{-1}$
+has uncountable range, $p\ne0$. Substitution of $u=B(x)$
+gives the conclusion and uniqueness as before.
+\end{proof}
+\fi
+
+\begin{thebibliography}{99}
+
+\bibitem{ABH}
+J. Acz\'el, V. D. Belousov, and M. Hossz\'u,
+\emph{Generalized associativity and bisymmetry on quasigroups},
+Acta Math. Acad. Sci. Hungar. \textbf{11} (1960), 127--136.
+\href{https://doi.org/10.1007/BF02020630}{doi:10.1007/BF02020630}.
+
+\bibitem{BB}
+M. Bays and E. Breuillard,
+\emph{Projective geometries arising from Elekes--Szab\'o problems},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{54} (2021), 627--681.
+\href{https://arxiv.org/abs/1806.03422}{arXiv:1806.03422}.
+
+\bibitem{BGM}
+J. V. Brawley, S. Gao, and D. Mills,
+\emph{Associative rational functions in two variables},
+in Finite Fields and Applications, Springer, Berlin, 2001,
+43--56.
+\href{https://doi.org/10.1007/978-3-642-56755-1_5}
+{doi:10.1007/978-3-642-56755-1\_5}.
+
+\bibitem{Frantzikinakis}
+N. Frantzikinakis,
+\emph{Additive functions modulo a countable subgroup of $\R$},
+Colloq. Math. \textbf{95} (2003), 117--122.
+\href{https://doi.org/10.4064/cm95-1-9}{doi:10.4064/cm95-1-9}.
+
+\bibitem{Hua}
+L.-K. Hua,
+\emph{On the automorphisms of a sfield},
+Proc. Natl. Acad. Sci. USA \textbf{35} (1949), 386--389.
+\href{https://doi.org/10.1073/pnas.35.7.386}{doi:10.1073/pnas.35.7.386}.
+
+\bibitem{Milne}
+J. S. Milne,
+\emph{Algebraic Groups: The Theory of Group Schemes of Finite Type
+over a Field},
+Cambridge Studies in Advanced Mathematics, vol. 170,
+Cambridge University Press, Cambridge, 2017.
+
+\bibitem{Natkaniec}
+T. Natkaniec,
+\emph{On additive countably continuous functions},
+Publ. Math. Debrecen \textbf{79} (2011), 1--6.
+\href{https://doi.org/10.5486/PMD.2011.4818}{doi:10.5486/PMD.2011.4818}.
+
+\bibitem{Yang}
+W. Yang,
+\emph{Bi-geodesic mappings between hyperbolic surfaces with boundary},
+\href{https://arxiv.org/abs/2503.18716}{arXiv:2503.18716} (2025).
+
+\end{thebibliography}
+\end{document}

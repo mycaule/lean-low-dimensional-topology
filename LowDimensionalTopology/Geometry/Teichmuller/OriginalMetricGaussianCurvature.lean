@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalSmoothMetricGaussianCurvature
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalSmoothMetricGaussianCurvature
 
 /-!
 # Gaussian curvature and the two original metric slices

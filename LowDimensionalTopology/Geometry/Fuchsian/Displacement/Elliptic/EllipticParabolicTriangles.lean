@@ -370,7 +370,7 @@ theorem elliptic_pair_parabolic_product_positive_triangle
     mul_ne_zero (Real.sin_pos_of_pos_of_lt_pi hδ.1 (by linarith only [hδ.2, Real.pi_pos])).ne'
       (Real.sin_pos_of_pos_of_lt_pi hε.1 (by linarith only [hε.2, Real.pi_pos])).ne'
   have hprod : Real.cos T.gamma * Real.cos T.alpha = Real.cos δ * Real.cos ε := by
-    have hh := (div_left_inj' hden).mp (hDgeo.symm.trans hDorig)
+    have hh := (div_left_inj₀ hden).mp (hDgeo.symm.trans hDorig)
     linarith only [hh]
   have hcδ : 0 ≤ Real.cos δ := Real.cos_nonneg_of_neg_pi_div_two_le_of_le
     (by linarith only [hδ.1, Real.pi_pos]) hδ.2

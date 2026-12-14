@@ -128,7 +128,7 @@ theorem reference_fixedLogDilatations_eq {R : Surface.{u}} {R1 : Surface.{w}}
       ext x
       change f (m.marking (e.symm (e x))) = f (m.marking x)
       rw [e.symm_apply_apply]
-    have hn : (_root_.toContinuousMap
+    have hn : (ContinuousMap.ofClass
         ((referenceMarked e he n).marking : R1.carrier ≃ₜ n.target.carrier)).comp
         (e : C(R.carrier, R1.carrier)) =
         (n.marking : C(R.carrier, n.target.carrier)) := by
@@ -138,7 +138,7 @@ theorem reference_fixedLogDilatations_eq {R : Surface.{u}} {R1 : Surface.{w}}
     change ContinuousMap.Homotopic
       ((((referenceMarked e he m).marking.trans f : R1.carrier ≃ₜ n.target.carrier) :
         C(R1.carrier, n.target.carrier)).comp (e : C(R.carrier, R1.carrier)))
-      ((_root_.toContinuousMap
+      ((ContinuousMap.ofClass
         ((referenceMarked e he n).marking : R1.carrier ≃ₜ n.target.carrier)).comp
         (e : C(R.carrier, R1.carrier))) at hback
     rw [hm, hn] at hback

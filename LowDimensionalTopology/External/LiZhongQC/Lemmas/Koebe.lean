@@ -711,7 +711,7 @@ theorem kb_koebe_transform_ineq {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f (
     have h' : f ((ζ₁ + z) / (1 + (starRingEnd ℂ) z * ζ₁))
         = f ((ζ₂ + z) / (1 + (starRingEnd ℂ) z * ζ₂)) := by
       simp only at h
-      rw [div_left_inj' hc0] at h
+      rw [div_left_inj₀ hc0] at h
       linear_combination h
     exact hTinj hζ₁ hζ₂ (hinj (hTmaps hζ₁) (hTmaps hζ₂) h')
   have hF0 : (fun ζ => (f ((ζ + z) / (1 + (starRingEnd ℂ) z * ζ)) - f z) /
@@ -961,7 +961,7 @@ theorem kb_ka_normalize {ψ : ℂ → ℂ} (hψ : DifferentiableOn ℂ ψ (ball 
     kb_deriv_ne_zero_of_injOn isOpen_ball hψ hinj (mem_ball_self one_pos)
   refine ⟨ha, hψ.div_const _, ?_, by simp only [h0, zero_div], ?_⟩
   · intro z hz z' hz' h
-    exact hinj hz hz' ((div_left_inj' ha).1 h)
+    exact hinj hz hz' ((div_left_inj₀ ha).1 h)
   · rw [deriv_div_const, div_self ha]
 
 /-- Koebe 1/4, unnormalized: a univalent `ψ` with `ψ 0 = 0` omitting `w` has `|ψ'(0)| ≤ 4|w|`. -/
@@ -972,7 +972,7 @@ theorem koebe_quarter_of_not_mem {ψ : ℂ → ℂ} (hψ : DifferentiableOn ℂ 
   have hmem : w / deriv ψ 0 ∉ ball (0 : ℂ) (1 / 4) := by
     intro hball
     obtain ⟨z, hz, hfz⟩ := koebe_quarter hf hfinj hf0 hf1 hball
-    exact hw ⟨z, hz, (div_left_inj' ha).1 hfz⟩
+    exact hw ⟨z, hz, (div_left_inj₀ ha).1 hfz⟩
   rw [mem_ball_zero_iff, not_lt, norm_div, le_div_iff₀ (norm_pos_iff.2 ha)] at hmem
   linarith
 

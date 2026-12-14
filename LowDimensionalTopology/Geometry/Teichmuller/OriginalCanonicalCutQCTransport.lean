@@ -1,7 +1,7 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalCanonicalCutQCPositiveTransport
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalGeneratorMarkingComparison
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalCanonicalCutQCPositiveTransport
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalGeneratorMarkingComparison
 public import LowDimensionalTopology.Geometry.Teichmuller.SourceMarking
 
 /-!

@@ -87,7 +87,7 @@ theorem equivalent_of_beltramiCoefficient_eq
     (M.marking.beltrami_eq_iff_exists_analytic_homeomorph N.marking
       M.orientation_preserving N.orientation_preserving).1 ht
   refine ⟨e, he, ?_⟩
-  have hmaps : (_root_.toContinuousMap e).comp M.markingMap = N.markingMap := by
+  have hmaps : (ContinuousMap.ofClass e).comp M.markingMap = N.markingMap := by
     ext x
     exact hmark x
   rw [hmaps]

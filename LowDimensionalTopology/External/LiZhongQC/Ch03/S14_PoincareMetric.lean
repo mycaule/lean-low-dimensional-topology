@@ -207,7 +207,7 @@ theorem hasDerivAt_logRatio {s : ℝ} (h₁ : -1 < s) (h₂ : s < 1) :
 /-- On `[0, M]` with `M < 1` the primitive is Lipschitz, with constant `1 + 1/(1-M)`. -/
 theorem lipschitzOn_logRatio {M : ℝ} (hM0 : 0 ≤ M) (hM1 : M < 1) :
     LipschitzOnWith (Real.toNNReal (1 + 1 / (1 - M))) logRatio (Icc 0 M) := by
-  refine (convex_Icc (0 : ℝ) M).lipschitzOnWith_of_nnnorm_hasDerivWithin_le
+  refine (convex_Icc (0 : ℝ) M).lipschitzOnWith_of_nnNorm_hasDerivWithin_le
     (f' := fun s => 2 / (1 - s ^ 2)) (fun s hs => ?_) (fun s hs => ?_)
   · exact (hasDerivAt_logRatio (by linarith [hs.1]) (by linarith [hs.2])).hasDerivWithinAt
   · obtain ⟨hs0, hsM⟩ := hs
@@ -227,7 +227,7 @@ theorem lipschitzOn_logRatio {M : ℝ} (hM0 : 0 ≤ M) (hM1 : M < 1) :
         rw [div_le_one hsp]
         linarith
       linarith
-    rw [← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal _ (by positivity),
+    rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal _ (by positivity),
       Real.norm_eq_abs, abs_of_pos (by positivity)]
     exact hle
 
@@ -418,7 +418,7 @@ def segCurve (w : ℂ) : LRCurve where
     refine LipschitzWith.of_dist_le_mul fun a b => ?_
     rw [Complex.dist_eq, ← sub_mul, ← Complex.ofReal_sub, norm_mul, Complex.norm_real,
       Real.norm_eq_abs, Real.dist_eq]
-    simp [mul_comm, coe_nnnorm]
+    simp [mul_comm, coe_nnNorm]
 
 @[simp] theorem segCurve_apply (w : ℂ) (t : ℝ) : (segCurve w).toFun t = (t : ℂ) * w := rfl
 
@@ -607,7 +607,7 @@ theorem isPathIn_segCurve {s : ℝ} (hs₀ : 0 ≤ s) (hs₁ : s < 1) :
   refine ⟨⟨‖(s : ℂ)‖₊, ?_⟩, by simp, by simp, ?_⟩
   · refine LipschitzOnWith.of_dist_le_mul fun a _ b _ => le_of_eq ?_
     rw [segCurve_apply, segCurve_apply, Complex.dist_eq, ← sub_mul, ← Complex.ofReal_sub,
-      norm_mul, Complex.norm_real, Real.norm_eq_abs, Real.dist_eq, coe_nnnorm, mul_comm]
+      norm_mul, Complex.norm_real, Real.norm_eq_abs, Real.dist_eq, coe_nnNorm, mul_comm]
   · rintro _ ⟨t, ht, rfl⟩
     refine mem_ball_zero_iff.mpr ?_
     rw [segCurve_norm ht.1, Complex.norm_real, Real.norm_of_nonneg hs₀]
@@ -4433,7 +4433,8 @@ theorem mphi_wE_halfPeriod_sub_latPt_ne (j : Fin 3) (v : Fin 2 → ℤ) {w : ℂ
 theorem mphi_wE_summand_differentiableOn (j : Fin 3) (v : Fin 2 → ℤ) :
     DifferentiableOn ℂ (mphi_wE_summand j v) {w : ℂ | 0 < w.im} := by
   have hhp : Differentiable ℂ (fun w => mphi_wE_halfPeriod j w) := by
-    fin_cases j <;> (simp [mphi_wE_halfPeriod]; try fun_prop)
+    fin_cases j <;> simp [mphi_wE_halfPeriod]
+    fun_prop
   have h1 : DifferentiableOn ℂ (fun w => 1 / (mphi_wE_halfPeriod j w - mphi_wE_latPt v w) ^ 2)
       {w : ℂ | 0 < w.im} := by
     refine DifferentiableOn.div (differentiableOn_const 1) ?_
@@ -5567,6 +5568,7 @@ theorem mphi_deriv_modularPhi_div_tendsto :
     have h2 := mphi_differentiableOn_Gq hε hε1
     exact differentiableOn_id.sub (h1.div h2 hG)
   have hU : IsOpen {w : ℂ | 0 < w.im ∧ qf w ∈ Metric.ball (0 : ℂ) ε} := by
+    change IsOpen ({w : ℂ | 0 < w.im} ∩ (qf ⁻¹' Metric.ball (0 : ℂ) ε))
     refine (isOpen_lt continuous_const Complex.continuous_im).inter ?_
     exact Metric.isOpen_ball.preimage (by rw [hqf]; fun_prop)
   -- the derivative formula on `U`

@@ -5,7 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
 
 /-!
 # Evaluation of the prescribed original phase at marked coordinates

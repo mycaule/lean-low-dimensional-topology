@@ -183,7 +183,7 @@ theorem native_finite_horizontal_cycle_isPhiGeodesic
           (∀ i : Fin (n + 1), 0 < i.val → i.val < n → ψ (δ (cuts i) : ℂ) = 0) →
           (∀ i : Fin n, IsHorizontalArc ψ (fun u : ℝ => (δ.extend u : ℂ))
             (cuts i.castSucc : ℝ) (cuts i.succ : ℝ)) →
-          IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) δ := by
+          IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) δ := by
   classical
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
@@ -193,6 +193,7 @@ theorem native_finite_horizontal_cycle_isPhiGeodesic
   let := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
   dsimp only
   intro a δ hSmooth hi n hn cuts hc h0 h1 hz hh
+  refine ⟨?_, Or.inr (nativePathHasNoPause_of_injOn_Ico δ hi)⟩
   let : NeZero n := ⟨hn.ne'⟩
   by_cases hn1 : n = 1
   · subst n
@@ -201,8 +202,8 @@ theorem native_finite_horizontal_cycle_isPhiGeodesic
       change IsHorizontalArc ψ (fun u : ℝ => (δ.extend u : ℂ))
         (cuts 0 : ℝ) (cuts (Fin.last 1) : ℝ) at h
       simpa only [h0, h1, Set.Icc.coe_zero, Set.Icc.coe_one] using h
-    apply native_smooth_thetaArc_isPhiGeodesic R q hq hp δ 0 hSmooth
-    simpa only [Complex.ofReal_zero, neg_zero, zero_mul, Complex.exp_zero, one_mul] using hH
+    exact (native_smooth_thetaArc_isPhiGeodesic R q hq hp δ 0 hSmooth (by
+      simpa only [Complex.ofReal_zero, neg_zero, zero_mul, Complex.exp_zero, one_mul] using hH)).1
   have hcover (v : ℝ) (hv0 : 0 ≤ v) (hv1 : v < 1) :
       ∃ i : Fin n, (cuts i.castSucc : ℝ) ≤ v ∧ v < (cuts i.succ : ℝ) := by
     let J : Finset (Fin (n + 1)) := Finset.univ.filter fun j => v < (cuts j : ℝ)

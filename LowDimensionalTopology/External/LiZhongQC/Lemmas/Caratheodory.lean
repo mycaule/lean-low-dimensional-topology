@@ -84,7 +84,7 @@ theorem sq_arcLength_le (f : ℂ → ℂ) (z₀ : ℂ) (ρ : ℝ) :
   unfold arcLength
   have hmeas : AEMeasurable (fun θ : ℝ => ‖deriv f (circleMap z₀ ρ θ)‖ₑ * ENNReal.ofReal ρ)
       (volume.restrict {θ : ℝ | θ ∈ Ioc (-π) π ∧ circleMap z₀ ρ θ ∈ unitDisc}) :=
-    (((measurable_deriv f).comp (continuous_circleMap z₀ ρ).measurable).enorm.mul_const _).aemeasurable
+    (((measurable_deriv f).comp (continuous_circleMap z₀ ρ).measurable).eNorm.mul_const _).aemeasurable
   have h1 := sq_lintegral_le_measure_univ_mul_lintegral_sq (volume.restrict _) hmeas
   rw [Measure.restrict_apply_univ] at h1
   have hA : volume {θ : ℝ | θ ∈ Ioc (-π) π ∧ circleMap z₀ ρ θ ∈ unitDisc}
@@ -154,7 +154,7 @@ theorem lintegral_Ioo_indicator_eq_arc (z₀ : ℂ) (ρ : ℝ) (G : ℂ → ℝ�
     Measure.restrict_restrict (hD.preimage (continuous_circleMap z₀ ρ).measurable)]
   refine setLIntegral_congr ?_
   rw [inter_comm]
-  exact ae_eq_set_inter Ioo_ae_eq_Ioc (ae_eq_refl _)
+  exact ae_eq_set_inter (s' := circleMap z₀ ρ ⁻¹' unitDisc) Ioo_ae_eq_Ioc .rfl
 
 /-! ### The length–area estimate on `(δ, √δ)` -/
 
@@ -178,7 +178,7 @@ theorem exists_radius_sq_arcLength_lt {Ω : Set ℂ} (hΩ : Bornology.IsBounded 
     obtain ⟨R, hR⟩ := hΩ.subset_closedBall (0 : ℂ)
     exact lt_of_le_of_lt (measure_mono hR) measure_closedBall_lt_top
   -- polar coordinates: `Area = ∫₀^∞ J(ρ) dρ`
-  have hpolar := lintegral_unitDisc_eq_polar z₀ ((measurable_deriv f).enorm.pow_const 2)
+  have hpolar := lintegral_unitDisc_eq_polar z₀ ((measurable_deriv f).eNorm.pow_const 2)
   simp_rw [lintegral_Ioo_indicator_eq_arc] at hpolar
   rw [harea] at hpolar
   -- the interval `(δ, √δ)`
@@ -225,7 +225,9 @@ theorem exists_radius_sq_arcLength_lt {Ω : Set ℂ} (hΩ : Bornology.IsBounded 
       _ ≤ ENNReal.ofReal (2 * π) * ∫⁻ ρ in Ioi (0 : ℝ),
             ∫⁻ θ in {θ : ℝ | θ ∈ Ioc (-π) π ∧ circleMap z₀ ρ θ ∈ unitDisc},
               ‖deriv f (circleMap z₀ ρ θ)‖ₑ ^ 2 * ENNReal.ofReal ρ :=
-          mul_le_mul_right (lintegral_mono_set fun ρ hρ => hδ0.trans hρ.1) _
+          mul_le_mul_right (lintegral_mono_set
+            (show Ioo δ (Real.sqrt δ) ⊆ Ioi (0 : ℝ) from
+              Ioo_subset_Ioi_self.trans (Ioi_subset_Ioi hδ0.le))) _
       _ = ENNReal.ofReal (2 * π) * volume Ω := by rw [← hpolar]
   have hb0 : 0 ≤ b := le_trans (by positivity) hb.le
   -- the left side is `ofReal b · log(√δ/δ) = ofReal (b · log(1/δ) / 2)`

@@ -6,6 +6,7 @@ See THIRD_PARTY_NOTICES.md for the pinned source and retained license.
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticProjectionDistance
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticLocalGeodesic
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticSubintervalLiftLength
 
 /-!
@@ -138,5 +139,41 @@ theorem isPhiGeodesicRS_actualLift
   · exact le_trans
       (iInf_le (fun η : Path (δ.extend s) (δ.extend t) =>
         phiLengthPath (qH : UpperHalfPlane → ℂ → ℂ) η) β) hβ
+
+/-- The actual uniformizing lift preserves the corrected native clock as well
+as the original local length condition. -/
+theorem isNativeQuadraticLocalGeodesic_actualLift
+    {X : Type} [TopologicalSpace X] (R : RiemannSurface X)
+    (q : HolomorphicQuadraticDifferential R.toRiemannAtlas)
+    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
+    letI := R.toRiemannAtlas.toChartedSpace
+    letI := R.toRiemannAtlas.isManifold
+    ∀ hp : IsUniformization Γ p,
+      let qH := upperHalfNativeQuadratic (utm_liftQD (q : X → ℂ → ℂ) p)
+        (utm_liftQD_differentiableOn q.property hp)
+      letI := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
+      ∀ {a b : X} (γ : Path a b) (c : C(unitInterval, UpperHalfPlane))
+        (_hc : ∀ u, p (c u) = γ u),
+        IsNativeQuadraticLocalGeodesic (q : X → ℂ → ℂ) γ →
+        let δ : Path (c 0) (c 1) := ⟨c, rfl, rfl⟩
+        IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) δ := by
+  let := R.toRiemannAtlas.toChartedSpace
+  let := R.toRiemannAtlas.isManifold
+  intro hp
+  let := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
+  dsimp only
+  intro a b γ c hc hγ
+  refine ⟨isPhiGeodesicRS_actualLift R q hp γ c hc hγ.1, ?_⟩
+  rcases hγ.2 with hconst | hno
+  · left
+    intro u
+    exact hp.1.const_of_comp c.continuous
+      (fun v w => (hc v).trans ((hconst v).trans ((hconst w).symm.trans (hc w).symm))) u 0
+  · right
+    intro s t hst
+    obtain ⟨u, hu, hne⟩ := hno s t hst
+    refine ⟨u, hu, ?_⟩
+    intro heq
+    exact hne ((hc u).symm.trans ((congrArg p heq).trans (hc s)))
 
 end LowDimensionalTopology.Geometry.Teichmuller

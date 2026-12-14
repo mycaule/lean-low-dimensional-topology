@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.DeformedReferenceHarmonicNaturality
+public import LowDimensionalTopology.Statements.Teichmuller.DeformedReferenceHarmonicNaturality
 public import LowDimensionalTopology.Geometry.Teichmuller.DeformedReferenceHarmonicAmbient
 public import LowDimensionalTopology.Geometry.Teichmuller.DeformedReferenceGeometricWitness
 

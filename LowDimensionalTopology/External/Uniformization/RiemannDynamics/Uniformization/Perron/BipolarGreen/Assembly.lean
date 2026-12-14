@@ -783,7 +783,7 @@ theorem not_bddAbove_image_greenFamily_of_compactSpace [CompactSpace M]
       Set.mem_compl_singleton_iff.mpr (hDavoid z (hBsub hz.1)).1
     have hfr : ∀ z ∈ closure A \ A, ContinuousAt w z ∧ w z ≤ B₀ := by
       rintro z ⟨hzc, hzA⟩
-      have hzD : z ∈ Dρ := hDρcl.closure_subset_iff.mpr
+      have hzD : z ∈ Dρ := (hDρcl.closure_subset_iff (s := A)).mpr
         (fun u hu ↦ hBDρ hu.1) hzc
       by_cases hzcar : z ∈ (DN n).closedCarrier
       · have hzKw : z ∉ Kw := fun hmem ↦ (hKws hmem) hzcar

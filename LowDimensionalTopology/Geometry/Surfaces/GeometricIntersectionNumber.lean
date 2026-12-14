@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Surfaces.ClosedCurveIntersectionGeometry
+public import LowDimensionalTopology.Statements.Surfaces.ClosedCurveIntersectionGeometry
 public import Mathlib.Data.ENat.Lattice
 public import Mathlib.Data.Set.Card
 
@@ -10,6 +10,9 @@ public import Mathlib.Data.Set.Card
 All actual simple representatives in the two prescribed free classes are
 allowed. Infinite point intersections retain their extended-natural value.
 The natural-valued minimum uses the explicit original representative geometry.
+The separate `Geometry.Surfaces.ClosedCurveIntersectionGeometry` module proves
+that geometry by `closedCurveIntersectionGeometry R hg hgenus`.
+The explicit proof argument is retained for compatibility with existing consumers.
 -/
 
 @[expose] public section

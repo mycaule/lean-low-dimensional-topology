@@ -1954,7 +1954,7 @@ theorem s18v_a_ftc_interior (γ : LRCurve) {F : ℂ → ℝ} {KF : ℝ≥0} (hF 
   have hftc : ∫ u in s..t, deriv (fun u => F (γ.toFun u)) u = F (γ.toFun t) - F (γ.toFun s) :=
     hKL.absolutelyContinuousOnInterval.integral_deriv_eq_sub
   rw [← hftc, intervalIntegral.integral_of_le hst]
-  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
   calc ∫⁻ u in Ioc s t, ‖deriv (fun u => F (γ.toFun u)) u‖ₑ
       ≤ ∫⁻ u in Ioc s t, ρ (γ.toFun u) * ‖deriv γ.toFun u‖ₑ := by
         refine setLIntegral_mono_ae' measurableSet_Ioc ?_
@@ -1976,12 +1976,12 @@ theorem s18v_a_ftc (γ : LRCurve) {F : ℂ → ℝ} {KF : ℝ≥0} (hF : Lipschi
     intro s hs hs1
     have ht : Tendsto (fun t => ‖F (γ.toFun t) - F (γ.toFun s)‖ₑ) (𝓝[<] 1)
         (𝓝 ‖b - F (γ.toFun s)‖ₑ) :=
-      (continuous_enorm.tendsto _).comp (hb.sub_const _)
+      (continuous_eNorm.tendsto _).comp (hb.sub_const _)
     refine le_of_tendsto ht ?_
     filter_upwards [Ioo_mem_nhdsLT hs1] with t ht'
     exact s18v_a_ftc_interior γ hF hbd hs ht'.1.le ht'.2
   have hstep0 : Tendsto (fun s => ‖b - F (γ.toFun s)‖ₑ) (𝓝[>] 0) (𝓝 ‖b - a‖ₑ) :=
-    (continuous_enorm.tendsto _).comp (tendsto_const_nhds.sub ha)
+    (continuous_eNorm.tendsto _).comp (tendsto_const_nhds.sub ha)
   have hfinal : ‖b - a‖ₑ ≤ γ.rhoLength ρ := by
     refine le_of_tendsto hstep0 ?_
     filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with s hs'
@@ -2031,7 +2031,7 @@ theorem s18v_a_annulus_deriv (γ : ℝ → ℂ) (c : ℂ) {r R : ℝ} (hr : 0 < 
         show Real.log (max r (min R ‖γ u - c‖)) ≤ Real.log (max r (min R ‖γ s - c‖))
         rw [max_eq_left (min_le_of_right_le hlo)]
         exact Real.log_le_log hr (le_max_left _ _)
-    rw [hmin.deriv_eq_zero, enorm_zero]
+    rw [hmin.deriv_eq_zero, eNorm_zero]
     exact zero_le
   by_cases hhi : R ≤ ‖γ u - c‖
   · have hmax : IsLocalMax (fun s => Real.log (max r (min R ‖γ s - c‖))) u :=
@@ -2039,7 +2039,7 @@ theorem s18v_a_annulus_deriv (γ : ℝ → ℂ) (c : ℂ) {r R : ℝ} (hr : 0 < 
         show Real.log (max r (min R ‖γ s - c‖)) ≤ Real.log (max r (min R ‖γ u - c‖))
         rw [min_eq_left hhi, max_eq_right hrR.le]
         exact Real.log_le_log (lt_of_lt_of_le hr (le_max_left _ _)) (max_le hrR.le (min_le_left _ _))
-    rw [hmax.deriv_eq_zero, enorm_zero]
+    rw [hmax.deriv_eq_zero, eNorm_zero]
     exact zero_le
   push Not at hlo hhi
   have hmem : γ u ∈ annulusAt c r R := ⟨hlo, hhi⟩
@@ -2049,7 +2049,7 @@ theorem s18v_a_annulus_deriv (γ : ℝ → ℂ) (c : ℂ) {r R : ℝ} (hr : 0 < 
   have hev : (fun s => Real.log (max r (min R ‖γ s - c‖))) =ᶠ[𝓝 u] fun s => Real.log ‖γ s - c‖ := by
     filter_upwards [hu.continuousAt.preimage_mem_nhds (isOpen_annulusAt.mem_nhds hmem)] with s hs
     rw [min_eq_right hs.2.le, max_eq_right hs.1.le]
-  rw [(hlog.congr_of_eventuallyEq hev).deriv, indicator_of_mem hmem, Real.enorm_eq_ofReal_abs]
+  rw [(hlog.congr_of_eventuallyEq hev).deriv, indicator_of_mem hmem, Real.eNorm_eq_ofReal_abs]
   have hbound : |(deriv γ u / (γ u - c)).re| ≤ ‖deriv γ u‖ / ‖γ u - c‖ := by
     rw [← norm_div]
     exact Complex.abs_re_le_norm _
@@ -2189,7 +2189,7 @@ theorem s18v_a_disc_deriv (γ : ℝ → ℂ) {p c : ℂ} {r d : ℝ} (hpc : ‖p
       show min d ‖γ s - p‖ ≤ min d ‖γ u - p‖
       rw [min_eq_left hhi]
       exact min_le_left _ _
-    rw [hmax.deriv_eq_zero, enorm_zero]
+    rw [hmax.deriv_eq_zero, eNorm_zero]
     exact zero_le
   push Not at hhi
   have hmem : γ u ∈ ball c (r + d) := by
@@ -2201,7 +2201,7 @@ theorem s18v_a_disc_deriv (γ : ℝ → ℂ) {p c : ℂ} {r d : ℝ} (hpc : ‖p
     have h := (s18v_a_cap_lipschitz p d).dist_le_mul (γ a) (γ u)
     rwa [NNReal.coe_one, Real.dist_eq, dist_eq_norm] at h) hu
   rw [one_mul] at hL
-  rw [Real.enorm_eq_ofReal_abs, ← ofReal_norm]
+  rw [Real.eNorm_eq_ofReal_abs, ← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal hL
 
 /-- **Disc metric.**  If side `0` of `Q` lies in `closedBall c r` and every finite point of side `2` is at

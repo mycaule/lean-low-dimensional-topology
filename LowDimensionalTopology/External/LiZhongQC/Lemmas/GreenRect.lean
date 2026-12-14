@@ -93,7 +93,7 @@ theorem integrableOn_conj {F : ℂ → ℂ} {s : Set ℂ} (h : IntegrableOn F s)
     IntegrableOn (fun ζ => conj (F ζ)) s := by
   refine ⟨Complex.continuous_conj.comp_aestronglyMeasurable h.1, ?_⟩
   have hn : ∀ ζ : ℂ, ‖conj (F ζ)‖ₑ = ‖F ζ‖ₑ := by
-    intro ζ; simp [enorm_eq_nnnorm]
+    intro ζ; simp [eNorm_eq_nnNorm]
   simpa only [MeasureTheory.HasFiniteIntegral, hn] using h.2
 
 /-- **(11.10) on a rectangle.**  The integral of `f` over the boundary *with respect to `dz̄`*

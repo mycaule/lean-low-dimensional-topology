@@ -77,7 +77,7 @@ theorem equal_three_probe_distances {z w : ℍ}
   rw [UpperHalfPlane.cosh_dist', UpperHalfPlane.cosh_dist'] at h₃'
   norm_num [metricProbe] at h₃'
   rw [hy] at h₃'
-  have he := (div_left_inj' (by positivity : 2 * w.im ≠ 0)).mp h₃'
+  have he := (div_left_inj₀ (by positivity : 2 * w.im ≠ 0)).mp h₃'
   apply UpperHalfPlane.ext
   apply Complex.ext
   · change z.re = w.re

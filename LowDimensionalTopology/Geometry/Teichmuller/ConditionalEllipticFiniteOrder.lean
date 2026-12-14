@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.EllipticFiniteOrder
-public import LowDimensionalTopology.Unproved.Teichmuller.FiniteCyclicNielsenRealization
+public import LowDimensionalTopology.Statements.Teichmuller.FiniteCyclicNielsenRealization
 public import Mathlib.Data.ZMod.QuotientGroup
 
 @[expose] public section
@@ -44,9 +44,9 @@ theorem exists_common_fixedPoint_of_finite_cyclic_realization
   · exact (analyticHomeomorph_iff_sourceBiholomorphic
       M.surface.toRiemannAtlas M.surface.toRiemannAtlas (ρ c).val).mp (ρ c).property
   · have hh := (hmark c f hf').comp
-      (ContinuousMap.Homotopic.refl (_root_.toContinuousMap f.val.symm))
+      (ContinuousMap.Homotopic.refl (ContinuousMap.ofClass f.val.symm))
     have hcancel : (M.markingMap.comp (SourceQCModular.continuousMap f)).comp
-        (_root_.toContinuousMap f.val.symm) = M.markingMap := by
+        (ContinuousMap.ofClass f.val.symm) = M.markingMap := by
       ext x
       exact congrArg M.marking.toHomeomorph (f.val.apply_symm_apply x)
     rw [hcancel] at hh

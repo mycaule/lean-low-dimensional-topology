@@ -20,6 +20,12 @@ Thus subdivision induces the identity on small-chain homology as well as ordinar
 This is needed when replacing a bounding chain by a sufficiently fine subdivision while
 keeping the correction to its already-small boundary inside the small-chain complex.
 
+Local compatibility: the small-chain push-forward and its two inclusion lemmas below are
+retained from this project's earlier TauCeti `Small/Chains.lean` at Git commit `43971ea`.
+The pinned newer TauCeti replaces that API by affinely stable subcomplexes. Keeping the
+old construction beside this retained consumer preserves its original operators without
+changing or rebuilding the shared newer `Small/Chains.lean` adaptation.
+
 The restricted operators commute with the inclusion and with maps of covered spaces.
 No openness or covering hypothesis is needed for these preservation statements.
 
@@ -32,7 +38,7 @@ public section
 
 noncomputable section
 
-open CategoryTheory Limits Convexity Simplicial AlgebraicTopology
+open CategoryTheory Limits Convexity Simplicial AlgebraicTopology Finsupp
 
 universe w v u
 
@@ -42,6 +48,48 @@ open AffineChain
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] (R : C)
   {X : TopCat.{w}} {ι : Type*} (U : ι → Set X)
+
+namespace AffineChain
+
+/-- Push an affine chain forward along a small singular simplex, with values in the
+small-chain complex. Every resulting simplex has image inside the original simplex. -/
+def smallSingularChain {m : ℕ} (σ : (X.smallSingularSubcomplex U : SSet) _⦋m⦌) (k : ℕ) :
+    ((Fin (k + 1) → StdSimplex ℝ (Fin (m + 1))) →₀ ℤ) →ₗ[ℤ]
+      (R ⟶ ((X.smallSingularSubcomplex U : SSet).chainComplex R).X k) :=
+  linearCombination ℤ fun v ↦ (X.smallSingularSubcomplex U : SSet).ιChainComplex
+    ⟨(X.toSSetObjEquiv _).symm
+      ((X.toSSetObjEquiv _ σ.val).comp (StdSimplex.continuousAffineMapMk v)), by
+      rw [TopCat.mem_smallSingularSubcomplex_iff, Equiv.apply_symm_apply]
+      exact X.exists_range_comp_affineMapMk_subset_of_mem_smallSingularSubcomplex
+        U σ.property v⟩
+
+@[simp]
+lemma smallSingularChain_single {m k : ℕ}
+    (σ : (X.smallSingularSubcomplex U : SSet) _⦋m⦌)
+    (v : Fin (k + 1) → StdSimplex ℝ (Fin (m + 1))) (a : ℤ) :
+    smallSingularChain R U σ k (single v a) = a •
+      (X.smallSingularSubcomplex U : SSet).ιChainComplex
+        ⟨(X.toSSetObjEquiv _).symm
+          ((X.toSSetObjEquiv _ σ.val).comp (StdSimplex.continuousAffineMapMk v)), by
+          rw [TopCat.mem_smallSingularSubcomplex_iff, Equiv.apply_symm_apply]
+          exact X.exists_range_comp_affineMapMk_subset_of_mem_smallSingularSubcomplex
+            U σ.property v⟩ := by
+  simp [smallSingularChain]
+
+/-- The retained small-chain push-forward agrees with the ordinary one after inclusion. -/
+@[reassoc (attr := simp)]
+lemma smallSingularChain_ι {m k : ℕ}
+    (σ : (X.smallSingularSubcomplex U : SSet) _⦋m⦌)
+    (c : (Fin (k + 1) → StdSimplex ℝ (Fin (m + 1))) →₀ ℤ) :
+    smallSingularChain R U σ k c ≫
+        (SSet.chainComplexMap (X.smallSingularSubcomplex U).ι R).f k =
+      singularChain R (X.toSSetObjEquiv _ σ.val) k c := by
+  induction c using Finsupp.induction_linear with
+  | zero => simp
+  | add c d hc hd => simp only [map_add, Preadditive.add_comp, hc, hd]
+  | single v a => simp
+
+end AffineChain
 
 -- The chain inclusion is the coproduct map induced by an injective map of simplices.
 local instance (n : ℕ) :

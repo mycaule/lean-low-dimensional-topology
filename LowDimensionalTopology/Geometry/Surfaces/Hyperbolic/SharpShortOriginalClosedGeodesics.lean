@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Surfaces.ShortGeodesicCriticalPair
+public import LowDimensionalTopology.Statements.Surfaces.ShortGeodesicCriticalPair
 public import Mathlib.Order.Bounds.Basic
 
 /-!

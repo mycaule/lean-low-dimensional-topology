@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalSmoothMetricAreaMeasure
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricTensorPairing
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 

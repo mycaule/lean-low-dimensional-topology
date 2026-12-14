@@ -251,7 +251,7 @@ theorem squareAnchor_memLp_two (ζ : ℍ) :
     fun_prop
   exact (memLp_two_iff_integrable_sq_norm hm.aestronglyMeasurable).2 hflat
 
-private theorem squareAmbient_mul_memLp_two (b : Ambient) (f : ℍ → ℂ)
+theorem squareAmbient_mul_memLp_two (b : Ambient) (f : ℍ → ℂ)
     (hf : MemLp f 2 flatArea) :
     MemLp (fun ξ => b ξ * f ξ) 2 flatArea ∧
       (∫ ξ : ℍ, ‖b ξ * f ξ‖ ^ 2 ∂flatArea) ≤
@@ -421,7 +421,7 @@ theorem bilinear_eq_squareCross (u v : ℍ → ℂ) (ζ z : ℍ) :
   rw [he]
   field_simp [hπ]
 
-private theorem square_upperExtension_integral (u : ℍ → ℂ) :
+theorem square_upperExtension_integral (u : ℍ → ℂ) :
     (∫ ξ : ℂ, ‖upperExtension u ξ‖ ^ 2) = ∫ η : ℍ, ‖u η‖ ^ 2 ∂flatArea := by
   let f : ℂ → ℝ := fun ξ => ‖upperExtension u ξ‖ ^ 2
   have he : upperHalf.indicator f = f := by

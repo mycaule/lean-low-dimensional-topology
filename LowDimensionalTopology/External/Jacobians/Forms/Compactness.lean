@@ -271,7 +271,7 @@ theorem localRep_contMDiffOn {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ 
     hα.clm_bundle_apply (contMDiffOn_frame x₀)
   intro y hy
   have h := happ y hy
-  rw [contMDiffWithinAt_section] at h
+  rw [contMDiffWithinAt_section_iff] at h
   have heqPt : ∀ x : X,
       ((trivializationAt ℂ (Bundle.Trivial X ℂ) y) ⟨x, localRep α x₀ x⟩).2 = localRep α x₀ x := by
     intro x

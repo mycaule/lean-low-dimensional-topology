@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.WolpertLengthContractionCoordinates
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalWeilPeterssonFormCartan
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalWeilPeterssonFormCartan
 
 /-!
 # Original WP coefficient invariance from length duality and Cartan

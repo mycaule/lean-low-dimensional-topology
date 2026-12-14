@@ -2,7 +2,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRescaledRealTwistCoordinate
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonLocalCoefficients
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalFNMarkedGluing
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNMarkedGluing
 
 /-!
 # The same original FN coordinates on the native quotient

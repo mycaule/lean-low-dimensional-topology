@@ -134,7 +134,6 @@ theorem finite_puncture_map_continuous {X Y : Type*}
     have heq:𝓝[Aᶜ] a=𝓝[≠] a:=by
       apply nhdsWithin_eq_iff_eventuallyEqSet.mpr
       filter_upwards [hA.sdiff.isClosed.isOpen_compl.mem_nhds (show a∉A\{a} by simp)] with x hx
-      apply propext
       change (x∉A)↔x≠a
       constructor
       · intro hxA h;subst x;exact hxA ha

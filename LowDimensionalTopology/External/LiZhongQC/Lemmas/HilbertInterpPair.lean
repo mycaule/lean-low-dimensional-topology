@@ -122,7 +122,7 @@ theorem eLpNorm_famPair_eq_rpow {s : MeasureTheory.SimpleFunc ℂ ℂ} {p₀ p�
     intro a
     rw [famPair_apply, ← ofReal_norm, norm_famCoeffPair]
     by_cases hsa : s a = 0
-    · simp only [hsa, ite_eq_left, ENNReal.ofReal_zero, enorm_zero]
+    · simp only [hsa, ite_eq_left, ENNReal.ofReal_zero, eNorm_zero]
       rw [ENNReal.zero_rpow_of_pos (by linarith : (0:ℝ) < q),
         ENNReal.zero_rpow_of_pos (by linarith : (0:ℝ) < p)]
     · rw [ite_eq_right hsa,

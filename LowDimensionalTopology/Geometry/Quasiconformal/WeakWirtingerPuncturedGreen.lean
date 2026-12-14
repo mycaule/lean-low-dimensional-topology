@@ -78,7 +78,7 @@ theorem annular_green_of_distributional_wirtinger
   have hbsub : ball (0 : ℂ) ε ⊆ ball 0 R := ball_subset_ball hεR.le
   have hsplit : (∫ z in ball (0 : ℂ) R, v z) = (∫ z in ball (0 : ℂ) ε, v z) +
       ∫ z in ball (0 : ℂ) R \ ball 0 ε, v z := by
-    rw [← setIntegral_union (Set.disjoint_left.mpr (fun _ hx hy => hy.2 hx))
+    rw [← setIntegral_union Set.disjoint_sdiff_right
       (measurableSet_ball.diff measurableSet_ball) (hi.mono_set hbsub)
       (hi.mono_set sdiff_subset), union_sdiff_cancel hbsub]
   have heq : EqOn v h (ball (0 : ℂ) R \ ball 0 ε) := by

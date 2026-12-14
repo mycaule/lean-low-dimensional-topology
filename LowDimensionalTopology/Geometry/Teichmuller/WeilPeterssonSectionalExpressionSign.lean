@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.WeilPeterssonPrincipalValueSecondVariation
+public import LowDimensionalTopology.Statements.Teichmuller.WeilPeterssonPrincipalValueSecondVariation
 public import Mathlib.Tactic.Linarith
 
 /-!

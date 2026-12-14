@@ -31,7 +31,8 @@ open Surfaces GammaMeasurableBeltrami LiZhongQC
 universe u
 variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X) (p : ℍ → X)
 
-private theorem actual_point_parameter_variation
+/-- The actual active-axis normalized family has the normalized integral first variation. -/
+theorem actual_point_parameter_variation
     {Γ : Subgroup Deck}
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (z : ℂ) :
@@ -83,7 +84,8 @@ private theorem actual_point_parameter_variation
   rw [hdot, hzero] at hd
   exact hd
 
-private theorem actual_active_variation_eq_normalized
+/-- The actual active normalized first variation is the original upper-half-plane normalized Cauchy integral. -/
+theorem actual_active_variation_eq_normalized
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) :
     ahVar (fun w : ℂ => if w.im < 0 then 0 else harmonicPlane R p q w) =
       normalizedCauchyTOn upperHalf (harmonicPlane R p q) := by

@@ -6,7 +6,7 @@ retained in the external source and THIRD_PARTY_NOTICES.md.
 -/
 module
 
-public import LowDimensionalTopology.Unproved.Quasiconformal.SmoothBeltramiRegularity
+public import LowDimensionalTopology.Statements.Quasiconformal.SmoothBeltramiRegularity
 public import LowDimensionalTopology.External.LiZhongQC.Ch02.S12_Existence
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Normed.Operator.Banach

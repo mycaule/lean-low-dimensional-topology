@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Topology.CircleHomeomorphHomotopyDichotomy
+public import LowDimensionalTopology.Statements.Topology.CircleHomeomorphHomotopyDichotomy
 public import Mathlib.Topology.Homeomorph.Lemmas
 
 /-!
@@ -28,7 +28,7 @@ theorem EssentialSimpleCircle.freeClass_eq_of_range_eq_of_circleHomeomorphHomoto
   let ed : Circle ≃ₜ Set.range d.val := d.isClosedEmbedding.isEmbedding.toHomeomorph
   let e : Circle ≃ₜ Circle :=
     ec.trans ((Homeomorph.setCongr h).trans ed.symm)
-  have hcomp : d.val.comp (_root_.toContinuousMap e) = c.val := by
+  have hcomp : d.val.comp (ContinuousMap.ofClass e) = c.val := by
     ext z
     exact congrArg Subtype.val (ed.apply_symm_apply ((Homeomorph.setCongr h) (ec z)))
   apply (c.freeClass_eq_iff d).2

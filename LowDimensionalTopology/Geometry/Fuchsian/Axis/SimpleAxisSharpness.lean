@@ -379,7 +379,7 @@ theorem realSL_commutatorTrace_actual (A B : Matrix.SpecialLinearGroup (Fin 2) �
       Matrix.SpecialLinearGroup.coe_mul,Matrix.SpecialLinearGroup.coe_inv,
       Matrix.adjugate_fin_two,Matrix.mul_apply,Fin.sum_univ_two,
       Matrix.of_apply,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_fin_one]
-    simp only [Matrix.SpecialLinearGroup.map_apply_coe,RingHom.mapMatrix_apply,Matrix.map_apply]
+    simp only [Matrix.SpecialLinearGroup.map_apply_coe,Matrix.map_apply]
     have hcast (x : ℝ) : Complex.ofRealHom x=(x:ℂ) := rfl
     simp only [hcast]
     push_cast

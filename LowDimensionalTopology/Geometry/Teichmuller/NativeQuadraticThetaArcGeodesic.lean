@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticLocalGeodesic
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticProjectionDistance
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticPiecewiseSmoothPath
 
@@ -37,7 +38,7 @@ theorem native_smooth_thetaArc_isPhiGeodesic
         HasPiecewiseSmoothChartSubdivision upperHalfNativeSurface L →
         IsHorizontalArc (fun z => Complex.exp (-(θ : ℂ) * Complex.I) * ψ z)
           (fun t : ℝ => (L.extend t : ℂ)) 0 1 →
-        IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) L := by
+        IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) L := by
   classical
   let := R.t2Space
   let := R.connectedSpace
@@ -67,6 +68,8 @@ theorem native_smooth_thetaArc_isPhiGeodesic
     upperHalfNativeSurface qH L hSmooth
   obtain ⟨K, hK⟩ := nativeH_lipschitz_of_length_lt_top
     (qH : UpperHalfPlane → ℂ → ℂ) L hLfinite
+  refine ⟨?_, Or.inr (nativePathHasNoPause_of_deriv_ne_zero L
+    (fun z : UpperHalfPlane => (z : ℂ)) (fun t ht => (hTheta t ht).2.1))⟩
   intro _t₀ _ht₀
   refine ⟨2, by norm_num, ?_⟩
   intro s hs t ht _hlo hst _hhi

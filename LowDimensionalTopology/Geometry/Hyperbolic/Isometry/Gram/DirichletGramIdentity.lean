@@ -33,7 +33,8 @@ theorem complexBivariate_eq_zero_of_upperHalfPlane_eval_zero (P : Polynomial (Po
       change Auxiliary.Analysis.complexBivariateEval P ((x:ℂ)+(y:ℂ)*Complex.I).im ((x:ℂ)+(y:ℂ)*Complex.I).re=0 at he
       simpa [Auxiliary.Analysis.complexBivariateEval] using he
     exact Set.Ioi_infinite (0:ℝ) (hf.subset hsub)
-  apply Polynomial.ext
+  apply AddMonoidAlgebra.ext
+  apply Finsupp.ext
   intro n
   apply hreal
   intro x

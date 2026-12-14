@@ -25,7 +25,7 @@ theorem enn_pow_eLpNorm_eq_lintegral {p : ℝ} (hp : 1 < p) (f : α → ℂ)
     simp only [Ne, ENNReal.ofReal_eq_zero, not_le]
     linarith
   have hpnetop : ENNReal.ofReal p ≠ ⊤ := ENNReal.ofReal_ne_top
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hpne0 hpnetop hf, ENNReal.toReal_ofReal hp0,
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hpne0 hpnetop hf, ENNReal.toReal_ofReal hp0,
     ← ENNReal.rpow_mul, one_div, inv_mul_cancel₀ (by linarith : p ≠ 0), ENNReal.rpow_one]
 
 /-- Bridge to the real Bochner integral: `∫ ‖f x‖ ^ p ∂μ = ((eLpNorm f p μ) ^ p).toReal`. -/

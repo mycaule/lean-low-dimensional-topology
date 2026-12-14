@@ -2,7 +2,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.RectangleEndpointIntegral
 public import LowDimensionalTopology.Geometry.Teichmuller.RectangleEqualityIngredients
-public import LowDimensionalTopology.Unproved.Quasiconformal.RectangleExtremalBeltrami
+public import LowDimensionalTopology.Statements.Quasiconformal.RectangleExtremalBeltrami
 
 /-!
 # The equality case of the general rectangle length-area estimate

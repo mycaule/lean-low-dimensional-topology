@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
+public import LowDimensionalTopology.Statements.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
 public import Mathlib.Tactic.Ring
 
 /-!

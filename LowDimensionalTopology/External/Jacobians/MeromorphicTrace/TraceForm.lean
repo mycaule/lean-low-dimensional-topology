@@ -1233,7 +1233,7 @@ theorem sub_div_deriv_tendsto_zero {F : ℂ → ℂ} {w₀ z₀ : ℂ}
   have hne0 : ¬ ∀ᶠ w in 𝓝 w₀, (fun w => F w - z₀) w = 0 := by
     simpa [sub_eq_zero] using hnc
   obtain ⟨e, g, hg, hg0, hFg⟩ :=
-    (hFsub.exists_eventuallyEq_pow_smul_nonzero_iff).mpr hne0
+    (hFsub.exists_eventuallyEq_pow_smul_ne_zero_iff).mpr hne0
   -- `e ≥ 1`, write `e = d + 1`.
   have he : e ≠ 0 := by
     rintro rfl

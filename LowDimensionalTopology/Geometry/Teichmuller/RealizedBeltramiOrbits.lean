@@ -62,14 +62,14 @@ theorem markingComparison_mem_homotopyIdentity_iff
     (M N : MarkedRiemannSurface.{u, v} R) (h : M.carrier ≃ₜ N.carrier)
     (hh : RiemannAnalyticMap M.surface.toRiemannAtlas N.surface.toRiemannAtlas h) :
     markingComparison M N h hh ∈ OrientedSurfaceAut.homotopyIdentitySubgroup R ↔
-      ContinuousMap.Homotopic ((_root_.toContinuousMap h).comp M.markingMap) N.markingMap := by
+      ContinuousMap.Homotopic ((ContinuousMap.ofClass h).comp M.markingMap) N.markingMap := by
   constructor
   · intro ha
     change ContinuousMap.Homotopic (markingComparison M N h hh).continuousMap
       (ContinuousMap.id X) at ha
     have hc := (ContinuousMap.Homotopic.refl N.markingMap).comp ha
     have hleft : N.markingMap.comp (markingComparison M N h hh).continuousMap =
-        (_root_.toContinuousMap h).comp M.markingMap := by
+        (ContinuousMap.ofClass h).comp M.markingMap := by
       ext x
       exact N.marking.toHomeomorph.apply_symm_apply _
     rw [hleft] at hc
@@ -78,8 +78,8 @@ theorem markingComparison_mem_homotopyIdentity_iff
     change ContinuousMap.Homotopic (markingComparison M N h hh).continuousMap
       (ContinuousMap.id X)
     have hc := (ContinuousMap.Homotopic.refl
-      (_root_.toContinuousMap N.marking.toHomeomorph.symm)).comp hhom
-    have hcancel : (_root_.toContinuousMap N.marking.toHomeomorph.symm).comp N.markingMap =
+      (ContinuousMap.ofClass N.marking.toHomeomorph.symm)).comp hhom
+    have hcancel : (ContinuousMap.ofClass N.marking.toHomeomorph.symm).comp N.markingMap =
         ContinuousMap.id X := by
       ext x
       exact N.marking.toHomeomorph.symm_apply_apply x

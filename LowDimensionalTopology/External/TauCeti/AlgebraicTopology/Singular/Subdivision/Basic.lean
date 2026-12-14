@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/AlgebraicTopology/Singular/Subdivision/Basic.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -9,6 +13,9 @@ public import Mathlib.AlgebraicTopology.SingularHomology.Basic
 public import Mathlib.GroupTheory.Perm.Fin
 public import LowDimensionalTopology.External.TauCeti.Geometry.Convex.ConvexSpace.Barycenter
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # Barycentric subdivision of singular chains
@@ -75,7 +82,7 @@ lemma vertex_decomposeFin'Symm_succ (j : Fin (n + 2)) (π : Perm (Fin (n + 1)))
     (k : Fin (n + 1)) :
     vertex (Perm.decomposeFin'Symm j π) k.succ = (vertex π k).map j.succAbove := by
   rw [vertex, vertex, ← Fin.coe_succAboveEmb, StdSimplex.map_subBarycenter]
-  apply StdSimplex.subBarycenter_congr
+  congr 1
   rw [← Fin.map_succEmb_Ici, Finset.map_map, Finset.map_map]
   congr 1
 
@@ -85,7 +92,7 @@ lemma vertex_mul_swap (π : Perm (Fin (n + 2))) (k : Fin (n + 1)) {t : Fin (n + 
     (ht : t ≠ k.succ) :
     vertex (π * swap k.castSucc k.succ) t = vertex π t := by
   rw [vertex, vertex]
-  apply StdSimplex.subBarycenter_congr
+  congr 1
   rw [Perm.mul_def, Equiv.trans_toEmbedding, ← Finset.map_map]
   congr 1
   ext i

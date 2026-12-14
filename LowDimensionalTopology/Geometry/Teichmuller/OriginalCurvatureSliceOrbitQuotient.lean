@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalHyperbolicMetricConformalNormalization
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalHyperbolicMetricConformalNormalization
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalCurvatureSliceScaleTwo
 public import LowDimensionalTopology.Geometry.Teichmuller.RawMetricStrongQuotientRealization
 

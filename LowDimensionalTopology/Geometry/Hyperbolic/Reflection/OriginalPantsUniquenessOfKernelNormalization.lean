@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Surfaces.OwnPantsKernelNormalizationUnoriented
+public import LowDimensionalTopology.Statements.Surfaces.OwnPantsKernelNormalizationUnoriented
 public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.NormalizedPantsKernelEquivalence
 
 /-! Conditional uniqueness of the original pants from their intrinsic cuff lengths.

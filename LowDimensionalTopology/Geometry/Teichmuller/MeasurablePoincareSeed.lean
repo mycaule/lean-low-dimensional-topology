@@ -129,7 +129,7 @@ theorem seed_phiArea_lt_top_of_integrableOn {S : Set ℂ} (hS : MeasurableSet S)
           ∫⁻ w in upperHalf, ∫⁻ ζ in S, ENNReal.ofReal ‖h36p_c_K f ζ w‖ := by
         refine lintegral_mono fun w => ?_
         simp_rw [ofReal_norm]
-        exact enorm_integral_le_lintegral_enorm _
+        exact eNorm_integral_le_lintegral_eNorm _
       _ = ∫⁻ ζ in S, ∫⁻ w in upperHalf, ENNReal.ofReal ‖h36p_c_K f ζ w‖ :=
         lintegral_lintegral_swap
           (kernel_product_aemeasurable hf.aestronglyMeasurable).norm.ennreal_ofReal

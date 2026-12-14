@@ -380,7 +380,7 @@ theorem orderFourDiagnostic_metric_gap :
 theorem orderFourDiagnosticRotation_order : orderOf (_root_.LowDimensionalTopology.Geometry.Hyperbolic.realSLMobius orderFourDiagnosticRotation) = 4 := by
   have hs : orderFourDiagnosticRotation^2 = -(_root_.LowDimensionalTopology.Geometry.Hyperbolic.axisHalfTurnSL 1 (by norm_num)) := by
     ext i j
-    all_goals fin_cases i <;> fin_cases j
+    fin_cases i <;> fin_cases j
     all_goals norm_num [pow_two, orderFourDiagnosticRotation,
       _root_.LowDimensionalTopology.Geometry.Hyperbolic.hRotationSL,
       _root_.LowDimensionalTopology.Geometry.Hyperbolic.axisHalfTurnSL,
@@ -480,7 +480,7 @@ def modelGroup : Subgroup _root_.LowDimensionalTopology.Geometry.Mobius.complexM
 
 theorem modelHalfTurn_eq : modelHalfTurn= -(_root_.LowDimensionalTopology.Geometry.Hyperbolic.axisHalfTurnSL (1/3) (by norm_num)) := by
   ext i j
-  all_goals fin_cases i <;> fin_cases j
+  fin_cases i <;> fin_cases j
   all_goals norm_num [modelHalfTurn,pow_two,orderFourDiagnosticRotation,
     orderFourDiagnosticA,_root_.LowDimensionalTopology.Geometry.Hyperbolic.hRotationSL,_root_.LowDimensionalTopology.Geometry.Fuchsian.hLogDilationSL,_root_.LowDimensionalTopology.Geometry.Hyperbolic.axisHalfTurnSL,
     Matrix.SpecialLinearGroup.coe_mul,Matrix.mul_apply,Fin.sum_univ_two,

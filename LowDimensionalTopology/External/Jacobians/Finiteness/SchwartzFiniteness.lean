@@ -127,7 +127,7 @@ theorem finiteDimensional_quotient_range_add_compact [CompleteSpace E] [Complete
   -- A finite-dimensional `S` whose `δ`-neighbourhood absorbs `K` of the unit ball.
   obtain ⟨S, hSfin, hSnet⟩ := exists_finiteDim_approx K hK hδpos
   have : FiniteDimensional ℂ S := hSfin
-  have hSclosed : IsClosed (S : Set F) := S.closed_of_finiteDimensional
+  have hSclosed : IsClosed (S : Set F) := S.isClosed_of_finiteDimensional
   -- The continuous quotient map `q : F →L[ℂ] F ⧸ S` (well-defined since `S` is closed).
   set q : F →L[ℂ] (F ⧸ S) := S.mkQ.mkContinuous 1 (fun w => by
     simpa using (Submodule.Quotient.norm_mk_le S w)) with hqdef

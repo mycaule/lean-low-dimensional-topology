@@ -126,9 +126,9 @@ theorem Equivalent.liftUniverses {M N : MarkedRiemannSurface.{u, v} R}
       Homeomorph.ulift.isLocalHomeomorph Homeomorph.ulift.isLocalHomeomorph
       h h' hh h'.continuous (fun _ => rfl)
   · have hpre := hhom.comp (ContinuousMap.Homotopic.refl
-      (_root_.toContinuousMap (Homeomorph.ulift : ULift.{v, u} X ≃ₜ X)))
+      (ContinuousMap.ofClass (Homeomorph.ulift : ULift.{v, u} X ≃ₜ X)))
     exact (ContinuousMap.Homotopic.refl
-      (_root_.toContinuousMap
+      (ContinuousMap.ofClass
         (Homeomorph.ulift.symm : N.carrier ≃ₜ ULift.{u, v} N.carrier))).comp hpre
 
 /-- Lift projection homeomorphisms also reflect marked equivalence. Their
@@ -144,8 +144,8 @@ theorem equivalent_of_liftUniverses {M N : MarkedRiemannSurface.{u, v} R}
   · exact N.surface.ulift_analytic.comp
       (hh.comp (riemannAnalyticMap_homeomorph_symm pM M.surface.ulift_analytic))
   · have hpre := hhom.comp (ContinuousMap.Homotopic.refl
-      (_root_.toContinuousMap (Homeomorph.ulift.symm : X ≃ₜ ULift.{v, u} X)))
-    exact (ContinuousMap.Homotopic.refl (_root_.toContinuousMap pN)).comp hpre
+      (ContinuousMap.ofClass (Homeomorph.ulift.symm : X ≃ₜ ULift.{v, u} X)))
+    exact (ContinuousMap.Homotopic.refl (ContinuousMap.ofClass pN)).comp hpre
 
 end MarkedRiemannSurface
 

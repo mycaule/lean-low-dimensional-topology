@@ -54,7 +54,7 @@ theorem nativeWP_vectorFieldCoordinates_contDiffOn :
   intro W
   have hcoords (q : T) : ContMDiffAt RI RI ∞ (fun r : T => D r (W r)) q := by
     let e := trivializationAt E (TangentSpace RI) q
-    apply ((Bundle.contMDiffAt_section q).mp (W.contMDiff q)).congr_of_eventuallyEq
+    apply ((Bundle.contMDiffAt_section_iff q).mp (W.contMDiff q)).congr_of_eventuallyEq
     filter_upwards [e.open_baseSet.mem_nhds
       (mem_baseSet_trivializationAt E (TangentSpace RI) q)] with r hr
     change (D r).toContinuousLinearMap (W r) = (e ⟨r, W r⟩).2

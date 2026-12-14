@@ -50,7 +50,7 @@ theorem exists_minimalComplexStructure_iff_periodic_or_irreducible
     letI := R.toRiemannAtlas.isManifold
     (∃ σ : PositiveComplexStructure R, IsMinimalComplexStructure R f σ) ↔
       (∃ h : X ≃ₜ X, IsOrientationPreservingRS h ∧ IsOfFinOrder h ∧
-        ContinuousMap.Homotopic (_root_.toContinuousMap f) (_root_.toContinuousMap h)) ∨
+        ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass h)) ∨
       IsIrreducible f := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold

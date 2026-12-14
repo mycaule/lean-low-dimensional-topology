@@ -26,7 +26,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (e : X ≃ₜ m.carrier)
     (he : letI := R.toRiemannAtlas.toChartedSpace
       letI := m.surface.toRiemannAtlas.toChartedSpace; LiZhongQC.IsQCRS e)
-    (hmark : ContinuousMap.Homotopic m.markingMap (_root_.toContinuousMap e))
+    (hmark : ContinuousMap.Homotopic m.markingMap (ContinuousMap.ofClass e))
 
 include hmark in
 /-- The actual inverse reference change cancels the supplied reference marking
@@ -47,13 +47,13 @@ theorem originalFN_referenceChange_composed_marking
   apply Quot.sound
   refine ⟨Homeomorph.refl n.carrier, LiZhongQC.isBiholomorphic_id, ?_⟩
   have h := (ContinuousMap.Homotopic.refl n.markingMap).comp
-    (hmark.comp (ContinuousMap.Homotopic.refl (_root_.toContinuousMap e.symm)))
+    (hmark.comp (ContinuousMap.Homotopic.refl (ContinuousMap.ofClass e.symm)))
   have hcancel : n.markingMap.comp
-      ((_root_.toContinuousMap e).comp (_root_.toContinuousMap e.symm)) = n.markingMap := by
+      ((ContinuousMap.ofClass e).comp (ContinuousMap.ofClass e.symm)) = n.markingMap := by
     ext y
     exact congrArg n.markingMap (e.apply_symm_apply y)
   change ContinuousMap.Homotopic
-    (n.markingMap.comp (m.markingMap.comp (_root_.toContinuousMap e.symm))) n.markingMap
+    (n.markingMap.comp (m.markingMap.comp (ContinuousMap.ofClass e.symm))) n.markingMap
   simpa only [hcancel] using h
 
 variable {e₀ : X ≃ₜ PolygonQuotient g}

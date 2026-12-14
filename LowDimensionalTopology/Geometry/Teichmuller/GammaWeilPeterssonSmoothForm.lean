@@ -79,7 +79,7 @@ theorem contMDiff_gammaWeilPeterssonRealFundamentalForm_of_localSmoothness
       (fun a => TotalSpace.mk' (E [⋀^Fin 2]→L[ℝ] ℝ) a (realForm a)) := by
   let := C; let := mΓ; let := CG; let : IsManifold RI ω TG := realManifold
   intro b
-  apply (Bundle.contMDiffAt_section b).mpr
+  apply (Bundle.contMDiffAt_section_iff b).mpr
   simp only [FormInterior.form_trivialization]
   have ht : (chart b) b ∈ (nchart ((D).symm b)).target := by
     rw [← gammaWeilPeterssonCoordinateChart_target_eq_native R hp hg hgenus hΓ hsmooth b]

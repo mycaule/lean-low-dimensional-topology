@@ -103,7 +103,7 @@ private theorem upper_homeomorph_symm_contDiffOn
     rw [hL]
     exact (hf.differentiableAt hn).hasFDerivAt
   have hs : HasStrictFDerivAt (liftToC E) (L : ℂ →L[ℝ] ℂ) x :=
-    hf.hasStrictFDerivAt' hfd hn
+    hf.hasStrictFDerivAt hfd hn
   have hleft : ∀ᶠ w in 𝓝 x, liftToC E.symm (liftToC E w) = w := by
     filter_upwards [isOpen_upperHalf.mem_nhds hx] with w hw
     have hw' : 0 < w.im := hw

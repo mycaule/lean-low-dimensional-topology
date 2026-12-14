@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalWPDeformedReferenceCoefficients
-public import LowDimensionalTopology.Unproved.Teichmuller.WeilPeterssonDeformedReferenceRealCurvatureNaturality
+public import LowDimensionalTopology.Statements.Teichmuller.WeilPeterssonDeformedReferenceRealCurvatureNaturality
 
 /-!
 # Lowering the actual reference-change curvature identity

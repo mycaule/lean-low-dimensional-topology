@@ -77,7 +77,6 @@ theorem discLocalAngularFraction_eq_radial_measure_of_frontier_null
         polygonDirectionMeasure Q := by
     apply measure_congr
     filter_upwards [(measure_eq_zero_iff_ae_notMem.mp hNull)] with u hu
-    apply propext
     constructor
     · rintro ⟨r,hrS,hrBall⟩
       have hrt : r.val<t.val:=by
@@ -222,7 +221,6 @@ theorem discLocalAngularFraction_interior_eq_of_frontier_radial_null
   let r : Ioo (0 : ℝ) 1:=⟨R.val/2,⟨div_pos R.property.1 (by norm_num),by nlinarith [R.property.2]⟩⟩
   have hr : r.val<R.val:=by dsimp [r];linarith [R.property.1]
   filter_upwards [measure_eq_zero_iff_ae_notMem.mp hNull] with u hu
-  apply propext
   change discRadialPoint r u∈interior S ↔discRadialPoint r u∈S
   constructor
   · intro h;exact interior_subset h

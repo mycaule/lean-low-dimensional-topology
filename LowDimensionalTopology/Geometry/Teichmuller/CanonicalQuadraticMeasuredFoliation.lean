@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticFoliationAtlas
-public import LowDimensionalTopology.Unproved.Teichmuller.CanonicalQuadraticTransverseMeasureExistence
+public import LowDimensionalTopology.Statements.Teichmuller.CanonicalQuadraticTransverseMeasureExistence
 
 /-!
 # Conditional canonical measured foliations of the same differential

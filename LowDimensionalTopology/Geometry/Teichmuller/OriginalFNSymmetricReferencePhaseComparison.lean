@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalFNCompatibleDeformedSymmetricReference
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNCompatibleDeformedSymmetricReference
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNMarkedTransportComposition
 
 /-!
@@ -52,8 +52,8 @@ theorem exists_originalFN_symmetric_reference_circlePhase_comparison
       ∃ (F : SmoothSurfaceEquiv R.toRiemannSurface Yν.toRiemannSurface)
         (hF : PreservesComplexOrientation
           R.toRiemannAtlas Yν.toRiemannAtlas F.toHomeomorph),
-        ContinuousMap.Homotopic (_root_.toContinuousMap F.toHomeomorph)
-          (_root_.toContinuousMap eν) ∧
+        ContinuousMap.Homotopic (ContinuousMap.ofClass F.toHomeomorph)
+          (ContinuousMap.ofClass eν) ∧
         let mν : MarkedRiemannSurface.{0, 0} R :=
           { carrier := (deformedTargetSource R hgenus hΓ hp ν).carrier
             topology := inferInstance

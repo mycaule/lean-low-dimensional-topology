@@ -147,9 +147,9 @@ theorem finitePolygon_native_supported_line_germ
     rw [←_root_.LowDimensionalTopology.Geometry.Hyperbolic.closedKleinCoordinate_disc_inclusion]
     exact mem_image_of_mem _root_.LowDimensionalTopology.Geometry.Hyperbolic.closedKleinCoordinate (subset_closure (mem_image_of_mem _root_.LowDimensionalTopology.Geometry.Hyperbolic.discToClosedModel hz))
   have hOpen:=complex_jordan_supported_line_germ hm hI hO hd hu hxI hboundI he
-  have hClosed:=_root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ hOpen
-  change ∀ᶠy in 𝓝 (_root_.LowDimensionalTopology.Geometry.Hyperbolic.halfPlaneKleinCoordinate x),
-    y∈closure (_root_.LowDimensionalTopology.Geometry.Hyperbolic.kleinCoordinate '' Q.interior) ↔ y∈closure {y : ℂ|inner ℝ m y<t} at hClosed
+  have hClosed := angular_closure_germ
+    (A := kleinCoordinate '' Q.interior) (B := {y : ℂ | inner ℝ m y < t})
+    (x := halfPlaneKleinCoordinate x) hOpen
   rw [complex_support_cut_closure hm t] at hClosed
   have hbody : closure (_root_.LowDimensionalTopology.Geometry.Hyperbolic.kleinCoordinate '' Q.interior)=Q.kleinBody :=
     Q.closedKlein_image_closedCarrier.symm

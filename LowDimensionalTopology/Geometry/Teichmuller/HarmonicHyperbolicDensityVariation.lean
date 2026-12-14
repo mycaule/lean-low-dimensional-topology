@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.CanonicalHarmonicEichlerJets
+public import LowDimensionalTopology.Statements.Teichmuller.CanonicalHarmonicEichlerJets
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Calculus.FDeriv.Pow
 public import Mathlib.Analysis.Calculus.Deriv.Inv

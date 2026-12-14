@@ -868,7 +868,7 @@ theorem eq19_2_ode {D : Set ℂ} (hD : IsOpen D) (hDc : IsConnected D) (hDs : Is
       have hn := hD.mem_nhds hy.1
       have h : HasDerivAt (fun z => w₁ z / w₂ z) _ y :=
         (hw₁.differentiableAt hn).hasDerivAt.div (hw₂.differentiableAt hn).hasDerivAt hy2
-      rw [h.deriv, div_left_inj' (pow_ne_zero 2 hy2)]
+      rw [h.deriv, div_left_inj₀ (pow_ne_zero 2 hy2)]
       linear_combination -hW y hy.1
     have hfa : AnalyticAt ℂ (fun z => w₁ z / w₂ z) z := (han₁ z hz).div (han₂ z hz) h2
     refine ⟨hfa, ?_, ?_⟩
@@ -901,7 +901,7 @@ theorem eq19_2_ode {D : Set ℂ} (hD : IsOpen D) (hDc : IsConnected D) (hDs : Is
       have hn := hD.mem_nhds hy.1
       have h : HasDerivAt (fun y => w₂ y / w₁ y) _ y :=
         (hw₂.differentiableAt hn).hasDerivAt.div (hw₁.differentiableAt hn).hasDerivAt hy1
-      rw [h.deriv, div_left_inj' (pow_ne_zero 2 hy1)]
+      rw [h.deriv, div_left_inj₀ (pow_ne_zero 2 hy1)]
       linear_combination hW y hy.1
     have hG0 : (fun y => w₂ y / w₁ y) z = 0 := by simp [h2]
     have hG' : deriv (fun y => w₂ y / w₁ y) z ≠ 0 := by
@@ -1585,7 +1585,7 @@ theorem knr_holomorphic_bound {F : ℂ → ℂ} (hd : DifferentiableOn ℂ F uni
     have he' : (F ∘ blaschke (-z)) w₁ = (F ∘ blaschke (-z)) w₂ := by
       have := he
       simp only [hF₂] at this
-      rwa [div_left_inj' hF₁', sub_left_inj] at this
+      rwa [div_left_inj₀ hF₁', sub_left_inj] at this
     exact hF₁inj hw₁ hw₂ he'
   have hF₂0 : F₂ 0 = 0 := by
     simp [hF₂]

@@ -772,7 +772,9 @@ theorem IsConvexFuchsianPolygon.ordinary_ideal_angle_tangent_cone
   let : Finite I:=Finite.of_injective (fun i:I=>(⟨i.val,i.property.1⟩:s)) (by
     intro a b h
     exact Subtype.ext (congrArg (fun i:s=>i.val) h))
-  have hdir:=_root_.LowDimensionalTopology.Geometry.Polygon.euclideanLocalDirections_congr_germ hGerm
+  have hdir := euclideanLocalDirections_congr_germ (x := ξ)
+    (S := closure ((fun x : P.domain.carrier => (P.finiteCoordinate x : ℂ)) '' D))
+    (T := {z : ℂ | ‖z‖ ≤ 1 ∧ ∀ i : I, inner ℝ (n i) (kleinFormula z - ξ) ≤ 0}) hGerm
   have hAE:=ordinary_finite_cut_directions_ae ξ hξnorm n hnq
   have hmeasure:polygonDirectionMeasure (_root_.LowDimensionalTopology.Geometry.Polygon.euclideanLocalDirections
       {z:ℂ | ‖z‖≤1 ∧ ∀i:I,inner ℝ (n i) (_root_.LowDimensionalTopology.Geometry.Hyperbolic.kleinFormula z-ξ)≤0} ξ)=
@@ -781,7 +783,6 @@ theorem IsConvexFuchsianPolygon.ordinary_ideal_angle_tangent_cone
     by
       apply measure_congr
       filter_upwards [hAE] with u hu
-      apply propext
       exact hu
   refine ⟨s,n,hnq,?_⟩
   unfold fuchsianPolygonEuclideanIdealAngle _root_.LowDimensionalTopology.Geometry.Polygon.euclideanLocalAngle
@@ -804,7 +805,9 @@ theorem IsConvexFuchsianPolygon.ordinary_ideal_ray_membership_eventual_ae
   let : Finite I:=Finite.of_injective (fun i:I=>(⟨i.val,i.property.1⟩:s)) (by
     intro a b h
     exact Subtype.ext (congrArg (fun i:s=>i.val) h))
-  have hdir:=_root_.LowDimensionalTopology.Geometry.Polygon.euclideanLocalDirections_congr_germ hGerm
+  have hdir := euclideanLocalDirections_congr_germ (x := ξ)
+    (S := closure ((fun x : P.domain.carrier => (P.finiteCoordinate x : ℂ)) '' D))
+    (T := {z : ℂ | ‖z‖ ≤ 1 ∧ ∀ i : I, inner ℝ (n i) (kleinFormula z - ξ) ≤ 0}) hGerm
   have hPoint:=ordinary_finite_cut_point_eventual_ae ξ hξnorm n hnq
   have hAngle:=ordinary_finite_cut_directions_ae ξ hξnorm n hnq
   filter_upwards [hPoint,hAngle] with u huP huA
@@ -1101,11 +1104,12 @@ theorem IsConvexFuchsianPolygon.ordinary_ideal_directions_nullMeasurable
       intro i
       exact (isOpen_lt ((continuous_const.inner continuous_subtype_val).sub
         (continuous_const.mul (continuous_const.inner continuous_subtype_val))) continuous_const).measurableSet
-  have hdir:=_root_.LowDimensionalTopology.Geometry.Polygon.euclideanLocalDirections_congr_germ hGerm
+  have hdir := euclideanLocalDirections_congr_germ (x := ξ)
+    (S := closure ((fun x : P.domain.carrier => (P.finiteCoordinate x : ℂ)) '' D))
+    (T := {z : ℂ | ‖z‖ ≤ 1 ∧ ∀ i : I, inner ℝ (n i) (kleinFormula z - ξ) ≤ 0}) hGerm
   have hAE:=ordinary_finite_cut_directions_ae ξ hξnorm n hnq
   apply hCm.nullMeasurableSet.congr
   filter_upwards [hAE] with u hu
-  apply propext
   rw [hdir]
   exact hu.symm
 
@@ -1169,7 +1173,6 @@ theorem IsConvexFuchsianPolygon.ordinary_ideal_incident_angle_sum
   have hUnion:(⋃g∈s,f g) =ᵐ[polygonDirectionMeasure]
       {u:Circle | 0 ≤ inner ℝ (u:ℂ) (-ξ)}:=by
     filter_upwards [hStable,hNotTangent] with u hu hutan
-    apply propext
     have hIff:((u∈⋃g∈s,f g) ↔ inner ℝ ξ (u:ℂ)<0):=by
       constructor
       · intro hum
@@ -1627,7 +1630,6 @@ theorem ordinary_orthonormal_quadrant_angle (n m:ℂ) (hn:‖n‖=1) (hm:‖m‖
     filter_upwards [measure_eq_zero_iff_ae_notMem.mp hN,measure_eq_zero_iff_ae_notMem.mp hM] with u hu hv
     change inner ℝ (u:ℂ) n≠0 at hu
     change inner ℝ (u:ℂ) m≠0 at hv
-    apply propext
     have hu':inner ℝ n (u:ℂ)≠0:=by simpa only [real_inner_comm] using hu
     have hv':inner ℝ m (u:ℂ)≠0:=by simpa only [real_inner_comm] using hv
     exact ⟨fun h=>⟨h.1.le,h.2.le⟩,
@@ -1692,7 +1694,9 @@ theorem IsConvexFuchsianPolygon.ordinary_ideal_tangential_trace
     rw [mem_fuchsianPolygonIdealBoundary,hz,hfix,z.norm_coe]
     simp only [le_refl,true_and,and_true]
     exact forall_congr' hzCuts
-  · have hDir:=_root_.LowDimensionalTopology.Geometry.Polygon.euclideanLocalDirections_congr_germ hGerm
+  · have hDir := euclideanLocalDirections_congr_germ (x := (u : ℂ))
+      (S := closure ((fun x : P.domain.carrier => (P.finiteCoordinate x : ℂ)) '' D))
+      (T := {z : ℂ | ‖z‖ ≤ 1 ∧ ∀ i : I, inner ℝ (n i) (kleinFormula z - (u : ℂ)) ≤ 0}) hGerm
     have hAE:=ordinary_finite_cut_directions_ae (u:ℂ) u.norm_coe n hnq
     filter_upwards [hAE] with v hv
     rw [hDir]
@@ -1967,7 +1971,7 @@ theorem IsConvexFuchsianPolygon.ordinary_ideal_angle_topology
         polygonDirectionMeasure C:=by
       apply measure_congr
       filter_upwards [hDir] with v hv
-      exact propext hv
+      exact hv
     exact congrArg (fun r:ENNReal=>2*Real.pi*r.toReal) hm
   have hProfile:=ordinary_tangential_cone_angle_profile u c hc
   change (IsEmpty I∧2*Real.pi*(polygonDirectionMeasure C).toReal=Real.pi)∨
@@ -2745,7 +2749,7 @@ theorem IsConvexFuchsianPolygon.ordinary_right_angle_free_endpoint
         polygonDirectionMeasure C:=by
       apply measure_congr
       filter_upwards [hDir] with v hv
-      exact propext hv
+      exact hv
     exact (congrArg (fun r:ENNReal=>2*Real.pi*r.toReal) hM).symm.trans hAngle
   have hProfile:=ordinary_tangential_cone_angle_profile u c hc
   change (IsEmpty I∧2*Real.pi*(polygonDirectionMeasure C).toReal=Real.pi)∨

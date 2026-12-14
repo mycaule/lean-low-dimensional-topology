@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Hyperbolic.AnnularReflectionTorsion
+public import LowDimensionalTopology.Statements.Hyperbolic.AnnularReflectionTorsion
 public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.AnnularFullMirrorQuotientAction
 public import LowDimensionalTopology.Geometry.Fuchsian.FundamentalDomain.NativeIsometryDiscontinuity
 public import LowDimensionalTopology.Geometry.DiscreteGroups.Domain.MobiusDiscontinuity

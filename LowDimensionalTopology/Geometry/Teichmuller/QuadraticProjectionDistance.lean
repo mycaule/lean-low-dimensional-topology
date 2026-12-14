@@ -74,7 +74,7 @@ theorem nativeH_lipschitz_of_length_lt_top
 
 /-- The actual projection does not increase the length of a supplied lifted path. -/
 theorem actualUniformizingProjection_pathLength_le
-    {X : Type} [TopologicalSpace X] (R : RiemannSurface X)
+    {X : Type*} [TopologicalSpace X] (R : RiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
     letI := R.toRiemannAtlas.toChartedSpace

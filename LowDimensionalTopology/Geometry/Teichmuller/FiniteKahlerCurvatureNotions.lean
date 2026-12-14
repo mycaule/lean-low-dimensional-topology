@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateCurvature
+public import LowDimensionalTopology.Statements.Teichmuller.FiniteKahlerCoordinateCurvature
 
 /-! Generic finite-coordinate curvature notions.
 The metric is `g = 2 Re h`; source directions are Hermitian unit vectors.

@@ -13,7 +13,6 @@ open LowDimensionalTopology.Geometry.Fuchsian
 /-- The recognized annular group has a pants core and compact closed core on its own quotient. -/
 theorem annularPair_originalCore_isPants_and_closedCore_compact
     (hRecognition : LowDimensionalTopology.Unproved.Fuchsian.AnnularPairBoundaryRecognition)
-    (hDiscs : LowDimensionalTopology.Unproved.Surfaces.ThreeSphericalDiscs)
     (E r x : ℝ) (hE : 1 < E) (hr : 0 < r)
     (hin : 1 + r < x) (hout : x + r < E) :
     let P := (annularPairReflectionHalfPlaneData E r x hE hr hin hout).cayleyData
@@ -25,7 +24,7 @@ theorem annularPair_originalCore_isPants_and_closedCore_compact
   dsimp only
   have hSig := annularPair_hasNielsenSignature_of_boundaryRecognition
     hRecognition E r x hE hr hin hout
-  exact ⟨threeBoundaryOpenCore_isHyperbolicPairOfPants hDiscs hSig,
+  exact ⟨threeBoundaryOpenCore_isHyperbolicPairOfPants hSig,
     isCompact_threeBoundaryClosedCore hSig⟩
 
 end LowDimensionalTopology.Geometry.Hyperbolic

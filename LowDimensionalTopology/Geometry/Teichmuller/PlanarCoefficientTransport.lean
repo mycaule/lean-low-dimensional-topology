@@ -60,7 +60,7 @@ theorem normalizedEquiv_quasiMeasurePreserving (ν : MeasurableBeltramiBall) :
   have hI := LiZhongQC.thm7_2_inv hK
   rw [(MeasurableBeltramiBall.normalizedSolution_spec ν).1.2.1,
     invFunOn_normalizedMap ν] at hI
-  refine ⟨(normalizedMap ν).continuous.measurable,
+  refine ⟨(normalizedMap ν).continuous.measurable.aemeasurable,
     Measure.AbsolutelyContinuous.mk fun s hs hs0 => ?_⟩
   change (Measure.map (normalizedMap ν) volume) s = 0
   rw [Measure.map_apply (normalizedMap ν).continuous.measurable hs]

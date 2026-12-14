@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/CategoryTheory/InducedCategory.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -7,6 +11,9 @@ module
 
 public import Mathlib.CategoryTheory.EqToHom
 public import Mathlib.CategoryTheory.InducedCategory
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # Retracting a category onto an induced category
@@ -68,14 +75,12 @@ the identity of the induced category. -/
 theorem inducedFunctor_comp_retraction (hr : ∀ s, r (F s) = s)
     (he : ∀ s, (e (F s)).hom = eqToHom (congrArg F (hr s)).symm) :
     inducedFunctor F ⋙ retraction F r e = 𝟭 _ := by
-  have hinv (s : S) : (e (F s)).inv = eqToHom (congrArg F (hr s)) := by
-    rw [← cancel_mono (e (F s)).hom, Iso.inv_hom_id, he, eqToHom_trans, eqToHom_refl]
+  have hinv (s : S) : (e (F s)).inv = eqToHom (congrArg F (hr s)) := Iso.inv_ext (by simp [he])
   -- `hr` restated as an equality of objects of the induced category, not of `S`.
   have hobj (s : InducedCategory C F) : (inducedFunctor F ⋙ retraction F r e).obj s = s := hr s
   refine Functor.ext hobj fun s t f ↦ ?_
   ext
-  simp only [Functor.comp_map, inducedFunctor_map, retraction_map_hom, Functor.id_map,
-    InducedCategory.comp_hom, InducedCategory.eqToHom_hom, inducedFunctor_obj, hinv, he]
+  simp [hinv, he]
   -- The two sides differ only in how the endpoints of the `eqToHom`s are written.
   rfl
 

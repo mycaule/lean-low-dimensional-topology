@@ -1657,7 +1657,7 @@ variable {H:Subgroup Mobius.complexMobiusGroup} {P:UnitDiscFuchsianGroup H}
   (hv:∀p,J.IsVertexPoint p↔p∈Polygon.discPolygonKleinPlane '' nielsenCanonicalBoundaryMarks hD hNE hFG)
   {n:ℕ} (S:Polygon.CyclicDiscPolygonSupportData n)
   (hr:S.toCenteredData.kleinRegion=fuchsianPolygonCompactKlein P (D∩fuchsianNielsenCore P hNE))
-local notation "Q" => D∩fuchsianNielsenCore P hNE
+local notation "Q" => min D (fuchsianNielsenCore P hNE)
 local notation "K" => Hyperbolic.discClosedModelClosure (P.finiteCoordinate '' Q)
 local notation "Pcap" => nielsenCappedPresentation hD hNE hFG hfin w hwD hwN J hc hv
 local notation "valid" => nielsenCappedPresentation_valid hD hNE hFG hfin w hwD hwN J hc hv
@@ -1749,7 +1749,7 @@ variable {H:Subgroup Mobius.complexMobiusGroup} {P:UnitDiscFuchsianGroup H}
   (hv:∀p,J.IsVertexPoint p↔p∈Polygon.discPolygonKleinPlane '' nielsenCanonicalBoundaryMarks hD hNE hFG)
   {n:ℕ} (S:Polygon.CyclicDiscPolygonSupportData n)
   (hr:S.toCenteredData.kleinRegion=fuchsianPolygonCompactKlein P (D∩fuchsianNielsenCore P hNE))
-local notation "Q" => D∩fuchsianNielsenCore P hNE
+local notation "Q" => min D (fuchsianNielsenCore P hNE)
 local notation "K" => Hyperbolic.discClosedModelClosure (P.finiteCoordinate '' Q)
 local notation "Pcap" => nielsenCappedPresentation hD hNE hFG hfin w hwD hwN J hc hv
 local notation "valid" => nielsenCappedPresentation_valid hD hNE hFG hfin w hwD hwN J hc hv
@@ -1895,7 +1895,7 @@ variable {H:Subgroup Mobius.complexMobiusGroup} {P:UnitDiscFuchsianGroup H}
   (hv:∀p,J.IsVertexPoint p↔p∈Polygon.discPolygonKleinPlane '' nielsenCanonicalBoundaryMarks hD hNE hFG)
   {n:ℕ} (S:Polygon.CyclicDiscPolygonSupportData n)
   (hr:S.toCenteredData.kleinRegion=fuchsianPolygonCompactKlein P (D∩fuchsianNielsenCore P hNE))
-local notation "Q" => D∩fuchsianNielsenCore P hNE
+local notation "Q" => min D (fuchsianNielsenCore P hNE)
 local notation "K" => Hyperbolic.discClosedModelClosure (P.finiteCoordinate '' Q)
 local notation "Pcap" => nielsenCappedPresentation hD hNE hFG hfin w hwD hwN J hc hv
 local notation "valid" => nielsenCappedPresentation_valid hD hNE hFG hfin w hwD hwN J hc hv
@@ -1979,7 +1979,7 @@ variable {H:Subgroup Mobius.complexMobiusGroup} {P:UnitDiscFuchsianGroup H}
   (hv:∀p,J.IsVertexPoint p↔p∈Polygon.discPolygonKleinPlane '' nielsenCanonicalBoundaryMarks hD hNE hFG)
   {n:ℕ} (S:Polygon.CyclicDiscPolygonSupportData n)
   (hr:S.toCenteredData.kleinRegion=fuchsianPolygonCompactKlein P (D∩fuchsianNielsenCore P hNE))
-local notation "Q" => D∩fuchsianNielsenCore P hNE
+local notation "Q" => min D (fuchsianNielsenCore P hNE)
 local notation "K" => Hyperbolic.discClosedModelClosure (P.finiteCoordinate '' Q)
 local notation "Pcap" => nielsenCappedPresentation hD hNE hFG hfin w hwD hwN J hc hv
 local notation "valid" => nielsenCappedPresentation_valid hD hNE hFG hfin w hwD hwN J hc hv
@@ -2094,7 +2094,7 @@ variable {H:Subgroup Mobius.complexMobiusGroup} {P:UnitDiscFuchsianGroup H}
   (hv:∀p,J.IsVertexPoint p↔p∈Polygon.discPolygonKleinPlane '' nielsenCanonicalBoundaryMarks hD hNE hFG)
   {n:ℕ} (S:Polygon.CyclicDiscPolygonSupportData n)
   (hr:S.toCenteredData.kleinRegion=fuchsianPolygonCompactKlein P (D∩fuchsianNielsenCore P hNE))
-local notation "Q" => D∩fuchsianNielsenCore P hNE
+local notation "Q" => min D (fuchsianNielsenCore P hNE)
 local notation "K" => Hyperbolic.discClosedModelClosure (P.finiteCoordinate '' Q)
 local notation "Pcap" => nielsenCappedPresentation hD hNE hFG hfin w hwD hwN J hc hv
 local notation "valid" => nielsenCappedPresentation_valid hD hNE hFG hfin w hwD hwN J hc hv
@@ -2213,7 +2213,7 @@ variable {H:Subgroup Mobius.complexMobiusGroup} {P:UnitDiscFuchsianGroup H}
   (hv:∀p,J.IsVertexPoint p↔p∈Polygon.discPolygonKleinPlane '' nielsenCanonicalBoundaryMarks hD hNE hFG)
   {n:ℕ} (S:Polygon.CyclicDiscPolygonSupportData n)
   (hr:S.toCenteredData.kleinRegion=fuchsianPolygonCompactKlein P (D∩fuchsianNielsenCore P hNE))
-local notation "Q" => D∩fuchsianNielsenCore P hNE
+local notation "Q" => min D (fuchsianNielsenCore P hNE)
 local notation "K" => Hyperbolic.discClosedModelClosure (P.finiteCoordinate '' Q)
 local notation "Pcap" => nielsenCappedPresentation hD hNE hFG hfin w hwD hwN J hc hv
 local notation "valid" => nielsenCappedPresentation_valid hD hNE hFG hfin w hwD hwN J hc hv
@@ -2389,7 +2389,7 @@ variable {H:Subgroup Mobius.complexMobiusGroup} {P:UnitDiscFuchsianGroup H}
   (hv:∀p,J.IsVertexPoint p↔p∈Polygon.discPolygonKleinPlane '' nielsenCanonicalBoundaryMarks hD hNE hFG)
   {n:ℕ} (S:Polygon.CyclicDiscPolygonSupportData n)
   (hr:S.toCenteredData.kleinRegion=fuchsianPolygonCompactKlein P (D∩fuchsianNielsenCore P hNE))
-local notation "Q" => D∩fuchsianNielsenCore P hNE
+local notation "Q" => min D (fuchsianNielsenCore P hNE)
 local notation "K" => Hyperbolic.discClosedModelClosure (P.finiteCoordinate '' Q)
 local notation "Pcap" => nielsenCappedPresentation hD hNE hFG hfin w hwD hwN J hc hv
 local notation "valid" => nielsenCappedPresentation_valid hD hNE hFG hfin w hwD hwN J hc hv
@@ -2525,7 +2525,7 @@ variable {H:Subgroup Mobius.complexMobiusGroup} {P:UnitDiscFuchsianGroup H}
   (hv:∀p,J.IsVertexPoint p↔p∈Polygon.discPolygonKleinPlane '' nielsenCanonicalBoundaryMarks hD hNE hFG)
   {n:ℕ} (S:Polygon.CyclicDiscPolygonSupportData n)
   (hr:S.toCenteredData.kleinRegion=fuchsianPolygonCompactKlein P (D∩fuchsianNielsenCore P hNE))
-local notation "Q" => D∩fuchsianNielsenCore P hNE
+local notation "Q" => min D (fuchsianNielsenCore P hNE)
 local notation "K" => Hyperbolic.discClosedModelClosure (P.finiteCoordinate '' Q)
 local notation "Pcap" => nielsenCappedPresentation hD hNE hFG hfin w hwD hwN J hc hv
 local notation "valid" => nielsenCappedPresentation_valid hD hNE hFG hfin w hwD hwN J hc hv
@@ -2685,7 +2685,7 @@ variable {H:Subgroup Mobius.complexMobiusGroup} {P:UnitDiscFuchsianGroup H}
   (hv:∀p,J.IsVertexPoint p↔p∈Polygon.discPolygonKleinPlane '' nielsenCanonicalBoundaryMarks hD hNE hFG)
   {n:ℕ} (S:Polygon.CyclicDiscPolygonSupportData n)
   (hr:S.toCenteredData.kleinRegion=fuchsianPolygonCompactKlein P (D∩fuchsianNielsenCore P hNE))
-local notation "Q" => D∩fuchsianNielsenCore P hNE
+local notation "Q" => min D (fuchsianNielsenCore P hNE)
 local notation "K" => Hyperbolic.discClosedModelClosure (P.finiteCoordinate '' Q)
 local notation "Pcap" => nielsenCappedPresentation hD hNE hFG hfin w hwD hwN J hc hv
 local notation "valid" => nielsenCappedPresentation_valid hD hNE hFG hfin w hwD hwN J hc hv

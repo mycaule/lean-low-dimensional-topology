@@ -2,7 +2,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalBorderedHyperbolicInput
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalModelConvexCore
-public import LowDimensionalTopology.Unproved.Teichmuller.HubbardDecomposition
+public import LowDimensionalTopology.Geometry.Teichmuller.HubbardDecomposition
 public import Mathlib.Topology.Homotopy.Basic
 
 /-!

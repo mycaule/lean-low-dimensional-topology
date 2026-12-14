@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalTeichmullerReflectionWPIsometry
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalTeichmullerReflectionWPIsometry
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMarkedReflectionAnalytic
 public import LowDimensionalTopology.Geometry.Teichmuller.GammaWeilPeterssonFundamentalForm
 public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars

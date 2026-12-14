@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/Topology/CWComplex/Classical/Skeleton/Neighborhood.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -9,6 +13,9 @@ public import Mathlib.Topology.CWComplex.Classical.Subcomplex
 public import Mathlib.Topology.Homotopy.Basic
 public import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.Ball.Radial.Push
 public import LowDimensionalTopology.External.TauCeti.Topology.CWComplex.Classical.Skeleton.CellDeformation
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # The skeleton with the cores of its top cells removed
@@ -163,8 +170,9 @@ private lemma radialPushMap_of_norm_eq_one (n : ℕ) (t : I) (y : Fin n → ℝ)
 
 private lemma norm_radialPushMap_le_one (n : ℕ) (t : I) (y : Fin n → ℝ) (hy : ‖y‖ ≤ 1) :
     ‖radialPushMap n (t, y)‖ ≤ 1 :=
-  norm_radialPush_le_one (by norm_num) (by norm_num) t hy
+  norm_radialPush_le_one t hy
 
+omit [T2Space X] in
 /-- Through the characteristic map of an `n`-cell, the radial push of the cells is the radial
 push of the closed unit ball. -/
 private lemma cellDeformation_radialPushMap_map {n : ℕ} (t : I) (j : cell C n) {y : Fin n → ℝ}
@@ -274,7 +282,7 @@ lemma skeletonNeighborhoodHomotopy_mem {n : ℕ} (t : I)
     cellDeformation_radialPushMap_map t j hy.le]
   have hz : ‖y‖ ≤ ‖radialPush 2⁻¹ t y‖ :=
     norm_le_norm_radialPush (by norm_num) (by norm_num) t hy.le
-  rcases (norm_radialPush_le_one (r := 2⁻¹) (by norm_num) (by norm_num) t hy.le).lt_or_eq with
+  rcases (norm_radialPush_le_one (r := 2⁻¹) t hy.le).lt_or_eq with
       hz1 | hz1
   · refine mem_skeletonNeighborhood.2 ⟨map_mem_skeletonLT_succ j hz1.le, fun i w hw h ↦ ?_⟩
     obtain ⟨-, rfl⟩ := (map_eq_map_iff (hw.trans (by norm_num)) hz1).1 h

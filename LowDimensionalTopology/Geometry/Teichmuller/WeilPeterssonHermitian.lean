@@ -133,6 +133,6 @@ theorem nativeQuadratic_completeSpace :
     nativeQuadraticInnerProductSpace R p hp F hF hFne
   let : FiniteDimensional ℂ (HolomorphicQuadraticDifferential R.toRiemannAtlas) :=
     R.finiteDimensional_holomorphicQuadraticDifferential
-  exact FiniteDimensional.complete ℂ (HolomorphicQuadraticDifferential R.toRiemannAtlas)
+  exact FiniteDimensional.completeSpace ℂ (HolomorphicQuadraticDifferential R.toRiemannAtlas)
 
 end LowDimensionalTopology.Geometry.Teichmuller.WeilPetersson

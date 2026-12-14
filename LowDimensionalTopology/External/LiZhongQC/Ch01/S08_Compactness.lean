@@ -146,7 +146,7 @@ theorem nf_b_enorm_sub_le_lintegral {γ : LRCurve} (hγ : γ.IsClosedCurve) {a b
   conv_lhs => rw [← ofReal_norm]
   rw [← hgba, ← Real.norm_of_nonneg hnn, ofReal_norm, ← hftc,
     intervalIntegral.integral_of_le hab]
-  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
   rw [← setLIntegral_congr Ioo_ae_eq_Ioc]
   refine setLIntegral_mono_ae' measurableSet_Ioo ?_
   filter_upwards [hA] with u hu huI
@@ -1891,7 +1891,7 @@ theorem qcl_l_log_sub_le_lintegral {γ : LRCurve} (hγ : γ.IsClosedCurve) (ζ :
     hKL.absolutelyContinuousOnInterval.integral_deriv_eq_sub
   have hA := LocallyLipschitzOn.ae_differentiableAt_Ioo γ.locallyLipschitzOn
   rw [← hftc, intervalIntegral.integral_of_le hcd, ← Real.norm_eq_abs, ofReal_norm]
-  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
   rw [← setLIntegral_congr Ioo_ae_eq_Ioc]
   refine setLIntegral_mono_ae' measurableSet_Ioo ?_
   filter_upwards [hA] with u hu huI
@@ -2626,14 +2626,16 @@ theorem qcl_w_lift_change_eq_of_conformal {A : ℂ → ℂ} {U : Set ℂ} (hU : 
   have hAαcont : ContinuousOn (fun t => A (α t)) (Icc (0:ℝ) 1) := hA.continuousOn.comp hαcont hαmapsto
   set H : ℝ → ℝ → ℂ := fun s t => (1 - s) * (A (α t) - A p) + s * (deriv A p * (α t - p)) with hHdef
   have hHcont : ContinuousOn (Function.uncurry H) (Icc (0:ℝ) 1 ×ˢ Icc (0:ℝ) 1) := by
+    have hsnd : MapsTo Prod.snd (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) (Icc 0 1) :=
+      Set.mapsTo_snd_prod
     have hpart1 : ContinuousOn (fun q : ℝ × ℝ => (1 - (q.1:ℂ)) * (A (α q.2) - A p))
         (Icc (0:ℝ) 1 ×ˢ Icc (0:ℝ) 1) :=
       (continuousOn_const.sub (Complex.continuous_ofReal.comp continuous_fst).continuousOn).mul
-        ((hAαcont.comp continuousOn_snd (fun q hq => hq.2)).sub continuousOn_const)
+        ((hAαcont.comp continuousOn_snd hsnd).sub continuousOn_const)
     have hpart2 : ContinuousOn (fun q : ℝ × ℝ => (q.1 : ℂ) * (deriv A p * (α q.2 - p)))
         (Icc (0:ℝ) 1 ×ˢ Icc (0:ℝ) 1) :=
       (Complex.continuous_ofReal.comp continuous_fst).continuousOn.mul
-        (continuousOn_const.mul ((hαcont.comp continuousOn_snd (fun q hq => hq.2)).sub continuousOn_const))
+        (continuousOn_const.mul ((hαcont.comp continuousOn_snd hsnd).sub continuousOn_const))
     have hHeq : (Function.uncurry H) = fun q : ℝ × ℝ =>
         (1 - (q.1:ℂ)) * (A (α q.2) - A p) + (q.1 : ℂ) * (deriv A p * (α q.2 - p)) := by
       funext ⟨s, t⟩

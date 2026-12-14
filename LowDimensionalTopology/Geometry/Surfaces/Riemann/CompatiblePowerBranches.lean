@@ -47,7 +47,7 @@ theorem analytic_local_coordinate_change_lifts_equal_powers
   let h := dslope f 0
   have hh : AnalyticAt ℂ h 0 := by
     obtain ⟨p, hp⟩ := hf
-    exact hp.has_fpower_series_dslope_fslope.analyticAt
+    exact hp.dslope_fslope.analyticAt
   have hh0 : h 0 ≠ 0 := by simpa only [h, dslope_same] using hdf
   obtain ⟨R, hR, hR0, hpow⟩ := analytic_unit_exists_root_at_zero h hh hh0 n hn
   let g : ℂ → ℂ := fun z => z * R (z ^ n)

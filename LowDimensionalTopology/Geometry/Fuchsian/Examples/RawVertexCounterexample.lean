@@ -620,7 +620,7 @@ theorem sideSet_injective : Function.Injective sideSet := by
   have hB:=congrArg (fun s:Set ℍ=>vertexB∈s) hij
   fin_cases i <;>fin_cases j
   all_goals try rfl
-  all_goals try norm_num [sideSet,vertexA,vertexB] at hA
+  all_goals norm_num [sideSet,vertexA,vertexB] at hA
   all_goals norm_num [sideSet,vertexA,vertexB] at hB
 
 def sideIndex : Fin 3≃polygon.Side:=Equiv.ofBijective

@@ -36,7 +36,7 @@ namespace LowDimensionalTopology.Geometry.Teichmuller
 
 open Surfaces Surfaces.HandlePresentation Hyperbolic Mobius
 
-private theorem boundary_forward_limit
+theorem boundary_forward_limit
     (A D : Matrix.SpecialLinearGroup (Fin 2) ℝ) (B : ℍ ≃ₜ ℍ)
     (G : LiZhongQC.ExtPlane → LiZhongQC.ExtPlane)
     (hG : LiZhongQC.IsHomeoExtension (LiZhongQC.liftToC B)
@@ -149,7 +149,7 @@ theorem NormalizedCanonicalFuchsianModel.exists_normalized_comparison_lift
     let := n.surface.toRiemannAtlas.toChartedSpace
     LiZhongQC.IsKQCRS h K →
       ContinuousMap.Homotopic
-        ((_root_.toContinuousMap h).comp m.markingMap) n.markingMap →
+        ((ContinuousMap.ofClass h).comp m.markingMap) n.markingMap →
       ∃ (B : ℍ ≃ₜ ℍ) (G : LiZhongQC.ExtPlane → LiZhongQC.ExtPlane),
         LiZhongQC.IsNormalizedLift P.model.halfPlaneCover Q.model.halfPlaneCover h B G ∧
         LiZhongQC.IsKQC (LiZhongQC.liftToC B) LiZhongQC.upperHalf K ∧

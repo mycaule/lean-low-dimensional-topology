@@ -84,7 +84,7 @@ theorem elementary_unitTranslation_generator (H : Subgroup
     (P : HalfPlaneFuchsianGroup H) (hH : _root_.LowDimensionalTopology.Geometry.DiscreteGroups.IsElementary H) (hT :
       _root_.LowDimensionalTopology.Geometry.DiscreteGroups.mobiusTranslation 1∈H) :
     ∃t : ℝ,t≠0 ∧ H=Subgroup.zpowers (_root_.LowDimensionalTopology.Geometry.Hyperbolic.realSLMobius (_root_.LowDimensionalTopology.Geometry.Hyperbolic.hTranslationSL t)) := by
-  obtain ⟨f,hf⟩:=(Subgroup.isCyclic_iff_exists_zpowers_eq_top H).mp
+  obtain ⟨f,hf⟩:=(Subgroup.isCyclic_iff_exists_zpowers_eq H).mp
     (elementary_unitTranslation_isCyclic H P hH hT)
   have hfH : f∈H := by rw [←hf];exact Subgroup.mem_zpowers f
   obtain ⟨A,hA⟩:=mobius_preserves_halfPlane_exists_SL f (P.preserves ⟨f,hfH⟩)

@@ -113,6 +113,7 @@ def hyperbolicBookCoordinates : Set (ℝ × ℝ × ℝ) :=
   {v | 0 < v.2.1 ∧ 2 < |v.1 + v.2.2|}
 
 theorem isOpen_hyperbolicBookCoordinates : IsOpen hyperbolicBookCoordinates := by
+  simp only [hyperbolicBookCoordinates, Set.ofPred_and]
   apply IsOpen.inter
   · exact isOpen_lt continuous_const (continuous_fst.comp continuous_snd)
   · exact isOpen_lt continuous_const (continuous_fst.add

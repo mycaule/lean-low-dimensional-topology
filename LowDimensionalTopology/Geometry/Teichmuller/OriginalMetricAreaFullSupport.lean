@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalSmoothMetricAreaMeasure
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.MeasureTheory.Measure.OpenPos
 

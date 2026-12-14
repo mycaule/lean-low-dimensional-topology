@@ -173,7 +173,7 @@ private theorem displacement_eq_log_of_extremal_refl
     (hext : letI := R.toRiemannAtlas.toChartedSpace
       IsExtremalInHomotopyClass f)
     (a : AutR)
-    (hfa : ContinuousMap.Homotopic (_root_.toContinuousMap f) (_root_.toContinuousMap a.val)) :
+    (hfa : ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass a.val)) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     displacement R (SourceQCModular.mk a) (PositiveComplexStructure.refl R).point =
@@ -221,11 +221,11 @@ theorem absolutelyExtremal_iff_conformal_or_teichmuller_square
   let σ₀ := PositiveComplexStructure.refl R
   obtain ⟨a, ha, hcomparison, _hexists⟩ :=
     originalHomeomorph_minimizer_comparison R hg hgenus f hf
-  have hfa : ContinuousMap.Homotopic (_root_.toContinuousMap f)
-      (_root_.toContinuousMap a.val) := by
+  have hfa : ContinuousMap.Homotopic (ContinuousMap.ofClass f)
+      (ContinuousMap.ofClass a.val) := by
     simpa only [SourceQCModular.continuousMap] using ha
-  have hfasq : ContinuousMap.Homotopic (_root_.toContinuousMap (f.trans f))
-      (_root_.toContinuousMap (a * a).val) := hfa.comp hfa
+  have hfasq : ContinuousMap.Homotopic (ContinuousMap.ofClass (f.trans f))
+      (ContinuousMap.ofClass (a * a).val) := hfa.comp hfa
   have hclass : SourceQCModular.mk (a * a) = SourceQCModular.mk a ^ 2 := by
     rw [pow_two]
     rfl

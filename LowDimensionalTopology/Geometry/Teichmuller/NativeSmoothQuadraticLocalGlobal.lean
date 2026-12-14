@@ -1,7 +1,8 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.QuadraticSmoothCarrierInputs
-public import LowDimensionalTopology.Unproved.Teichmuller.QuadraticGeodesicSourceSmoothTrace
+public import LowDimensionalTopology.Statements.Teichmuller.QuadraticSmoothCarrierInputs
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticMinimumNormalization
+public import LowDimensionalTopology.Statements.Teichmuller.QuadraticGeodesicSourceSmoothTrace
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticLiftedFiniteMinimum
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticFiniteTraceLength
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeLiftedQuadraticIntervalLength
@@ -109,6 +110,13 @@ private theorem isPhiGeodesic_subpath_of_lt
   · obtain ⟨η, _, hη⟩ := s25i_subpath_length (q := q) δ hx.1 hxy hy.2
     exact (iInf_le (fun ζ : Path (δ.extend x) (δ.extend y) => phiLengthPath q ζ) η).trans hη
 
+private theorem isNativeQuadraticLocalGeodesic_subpath_of_lt
+    {S : Type} [TopologicalSpace S] [ChartedSpace ℂ S] (q : S → ℂ → ℂ)
+    {a b : S} (γ : Path a b) (hγ : IsNativeQuadraticLocalGeodesic q γ)
+    (s t : unitInterval) (hst : s < t) :
+    IsNativeQuadraticLocalGeodesic q (γ.subpath s t) :=
+  ⟨isPhiGeodesic_subpath_of_lt q γ hγ.1 s t hst, hγ.2.subpath s t hst⟩
+
 private theorem native_geodesic_hasIntervalFibers
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
@@ -122,7 +130,7 @@ private theorem native_geodesic_hasIntervalFibers
         (utm_liftQD_differentiableOn q.property hp)
       letI := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
       ∀ {a b : UpperHalfPlane} (L : Path a b),
-        IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) L → NativePathHasIntervalFibers L := by
+        IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) L → NativePathHasIntervalFibers L := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   intro hp
@@ -132,10 +140,10 @@ private theorem native_geodesic_hasIntervalFibers
   dsimp only
   intro a b L hgeo s t hst heq u hu
   rcases lt_or_eq_of_le hst with hlt | rfl
-  · have hδ := isPhiGeodesic_subpath_of_lt (qH : UpperHalfPlane → ℂ → ℂ) L hgeo s t hlt
+  · have hδ := isNativeQuadraticLocalGeodesic_subpath_of_lt (qH : UpperHalfPlane → ℂ → ℂ) L hgeo s t hlt
     let δLoop : Path (L s) (L s) := (L.subpath s t).cast rfl heq
-    have hloopGeo : IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) δLoop := by
-      simpa only [δLoop, IsPhiGeodesicRS, phiLengthOn, Path.extend_cast] using hδ
+    have hloopGeo : IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) δLoop :=
+      hδ.cast rfl heq
     have hconst := nativeQuadraticGeodesic_loop_constant_of_polygon_inputs
       R q hq hextract hangle hp (L s) δLoop hloopGeo
     have hmem : L u ∈ Set.range (L.subpath s t) := by
@@ -147,17 +155,14 @@ private theorem native_geodesic_hasIntervalFibers
   · have hus : u = s := le_antisymm hu.2 hu.1
     rw [hus]
 
-/-- On the source-smooth carrier, local geodesicity is equivalent to the
-actual global minimum, under the explicit geometric and classical inputs. -/
-theorem native_sourceSmooth_isPhiGeodesic_iff_globalMinimizer
-    (hArc : NativeCommonMonotoneArc) (happrox : NativeQuadraticSmoothCofinality)
+/-- Smooth cofinality converts the actual smooth minimum to a minimum among
+all original paths; arbitrary paused clocks remain allowed here. -/
+theorem native_sourceSmooth_globalMinimizer_isAllPathMinimum
+    (happrox : NativeQuadraticSmoothCofinality)
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (g : ℕ) (hg : 2 ≤ g) (hgenus : R.HasGenus g)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
-    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X}
-    (hbigon : QuadraticGeodesicBigonExtraction R q hq (Γ := Γ) (p := p))
-    (hextract : QuadraticGeodesicFinitePolygonExtraction R q hq (Γ := Γ) (p := p))
-    (hangle : QuadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p := p)) :
+    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     ∀ hp : IsUniformization Γ p,
@@ -165,10 +170,9 @@ theorem native_sourceSmooth_isPhiGeodesic_iff_globalMinimizer
         (utm_liftQD_differentiableOn q.property hp)
       letI := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
       ∀ {a b : UpperHalfPlane} (L : Path a b),
-        HasPiecewiseSmoothChartSubdivision upperHalfNativeSurface L →
-        (IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) L ↔
-          IsGlobalQuadraticMinimizer upperHalfNativeSurface qH L) := by
-  classical
+        IsGlobalQuadraticMinimizer upperHalfNativeSurface qH L →
+        ∀ δ : Path a b, phiLengthPath (qH : UpperHalfPlane → ℂ → ℂ) L ≤
+          phiLengthPath (qH : UpperHalfPlane → ℂ → ℂ) δ := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   intro hp
@@ -176,59 +180,31 @@ theorem native_sourceSmooth_isPhiGeodesic_iff_globalMinimizer
     (utm_liftQD_differentiableOn q.property hp)
   let := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
   dsimp only
-  intro a b L hSmooth
-  constructor
-  · intro hgeo
-    by_cases hab : a = b
-    · subst b
-      have hconst := nativeQuadraticGeodesic_loop_constant_of_polygon_inputs
-        R q hq hextract hangle hp a L hgeo
-      have hL : L = Path.refl a := by
-        apply Path.ext
-        funext u
-        exact hconst u
-      rw [hL]
-      exact isGlobalQuadraticMinimizer_refl upperHalfNativeSurface qH a
-    · obtain ⟨κ, hκGeo, hκFinite, hκMin⟩ :=
-        exists_native_lifted_finite_geodesic_minimum R q hq hp a b
-      have htrace : Set.range L = Set.range κ :=
-        native_quadratic_geodesic_range_eq_of_bigon_inputs
-          R q hq hbigon hangle hp L κ hab hgeo hκGeo
-      have hLFib := native_geodesic_hasIntervalFibers R q hq hextract hangle hp L hgeo
-      have hκFib := native_geodesic_hasIntervalFibers R q hq hextract hangle hp κ hκGeo
-      have hlen := native_finite_sameTrace_length_eq_of_common_arc hArc R q hp
-        L κ hab (quadraticLengthPath_lt_top_of_piecewiseSmooth
-          upperHalfNativeSurface qH L hSmooth) hκFinite hLFib hκFib htrace
-      apply (isGlobalQuadraticMinimizer_iff_length_le upperHalfNativeSurface qH L).mpr
-      refine ⟨hSmooth, fun δ _hδ => ?_⟩
-      rw [hlen]
-      exact hκMin δ
-  · intro hmin
-    have hdist : piecewiseSmoothQuadraticDistance upperHalfNativeSurface qH a b =
-        phiDistRS (qH : UpperHalfPlane → ℂ → ℂ) a b := by
-      apply le_antisymm
-      · change piecewiseSmoothQuadraticDistance upperHalfNativeSurface qH a b ≤
-          ⨅ δ : Path a b, phiLengthPath (qH : UpperHalfPlane → ℂ → ℂ) δ
-        refine le_iInf fun δ => ENNReal.le_of_forall_pos_le_add fun ε hε hδfin => ?_
-        obtain ⟨η, hηSmooth, hη⟩ :=
-          happrox R g hg hgenus q hq (Γ := Γ) (p := p) hp δ hδfin ε hε
-        exact (piecewiseSmoothQuadraticDistance_le_length upperHalfNativeSurface qH η hηSmooth).trans hη
-      · exact phiDistRS_le_piecewiseSmoothQuadraticDistance upperHalfNativeSurface qH a b
-    have hfinite := quadraticLengthPath_lt_top_of_piecewiseSmooth upperHalfNativeSurface qH L hSmooth
-    have hall : ∀ δ : Path a b,
-        phiLengthPath (qH : UpperHalfPlane → ℂ → ℂ) L ≤
-          phiLengthPath (qH : UpperHalfPlane → ℂ → ℂ) δ := by
-      intro δ
-      rw [hmin.2, hdist]
-      exact iInf_le (fun η : Path a b => phiLengthPath (qH : UpperHalfPlane → ℂ → ℂ) η) δ
-    exact native_finite_allPathMinimum_isPhiGeodesic R q hq hp L hfinite hall
+  intro a b L hmin
+  have hdist : piecewiseSmoothQuadraticDistance upperHalfNativeSurface qH a b =
+      phiDistRS (qH : UpperHalfPlane → ℂ → ℂ) a b := by
+    apply le_antisymm
+    · change piecewiseSmoothQuadraticDistance upperHalfNativeSurface qH a b ≤
+        ⨅ δ : Path a b, phiLengthPath (qH : UpperHalfPlane → ℂ → ℂ) δ
+      refine le_iInf fun δ => ENNReal.le_of_forall_pos_le_add fun ε hε hδfin => ?_
+      obtain ⟨η, hηSmooth, hη⟩ :=
+        happrox R g hg hgenus q hq (Γ := Γ) (p := p) hp δ hδfin ε hε
+      exact (piecewiseSmoothQuadraticDistance_le_length upperHalfNativeSurface qH η hηSmooth).trans hη
+    · exact phiDistRS_le_piecewiseSmoothQuadraticDistance upperHalfNativeSurface qH a b
+  have hall : ∀ δ : Path a b,
+      phiLengthPath (qH : UpperHalfPlane → ℂ → ℂ) L ≤
+        phiLengthPath (qH : UpperHalfPlane → ℂ → ℂ) δ := by
+    intro δ
+    rw [hmin.2, hdist]
+    exact iInf_le (fun η : Path a b => phiLengthPath (qH : UpperHalfPlane → ℂ → ℂ) η) δ
+  exact hall
 
-/-- The actual finite geodesic trace has a source-smooth shortest representative
-with the unique local-geodesic range, using only its precise trace regularity. -/
-theorem native_sourceSmooth_lifted_geodesic_exists_unique_minimum
-    (hArc : NativeCommonMonotoneArc)
+/-- On the source-smooth carrier, native local geodesicity is equivalent to
+the actual global minimum together with its explicit clock condition. -/
+theorem native_sourceSmooth_isPhiGeodesic_iff_globalMinimizer
+    (hArc : NativeCommonMonotoneArc) (happrox : NativeQuadraticSmoothCofinality)
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
-    (g : ℕ) (_hg : 2 ≤ g) (_hgenus : R.HasGenus g)
+    (g : ℕ) (hg : 2 ≤ g) (hgenus : R.HasGenus g)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X}
     (hregular : QuadraticGeodesicSourceSmoothTrace R q hq (Γ := Γ) (p := p))
@@ -241,10 +217,80 @@ theorem native_sourceSmooth_lifted_geodesic_exists_unique_minimum
       let qH := upperHalfNativeQuadratic (utm_liftQD (q : X → ℂ → ℂ) p)
         (utm_liftQD_differentiableOn q.property hp)
       letI := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
+      ∀ {a b : UpperHalfPlane} (L : Path a b),
+        HasPiecewiseSmoothChartSubdivision upperHalfNativeSurface L →
+        (IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) L ↔
+          IsGlobalQuadraticMinimizer upperHalfNativeSurface qH L ∧
+            NativeQuadraticPathClock L) := by
+  classical
+  let := R.toRiemannAtlas.toChartedSpace
+  let := R.toRiemannAtlas.isManifold
+  intro hp
+  let qH := upperHalfNativeQuadratic (utm_liftQD (q : X → ℂ → ℂ) p)
+    (utm_liftQD_differentiableOn q.property hp)
+  let := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
+  dsimp only
+  intro a b L hSmooth
+  constructor
+  · intro hgeo
+    refine ⟨?_, hgeo.2⟩
+    by_cases hab : a = b
+    · subst b
+      have hconst := nativeQuadraticGeodesic_loop_constant_of_polygon_inputs
+        R q hq hextract hangle hp a L hgeo
+      have hL : L = Path.refl a := by
+        apply Path.ext
+        funext u
+        exact hconst u
+      rw [hL]
+      exact isGlobalQuadraticMinimizer_refl upperHalfNativeSurface qH a
+    · obtain ⟨γ, hγFinite, hγMin⟩ :=
+        exists_native_lifted_finite_minimum R q hq hp a b
+      obtain ⟨κ, hκSmooth, hκGeo, hκMin, _hκTrace⟩ :=
+        normalize_native_finite_minimum R q hq hregular hp γ hab hγFinite hγMin
+      have hκFinite := quadraticLengthPath_lt_top_of_piecewiseSmooth
+        upperHalfNativeSurface qH κ hκSmooth
+      have htrace : Set.range L = Set.range κ :=
+        native_quadratic_geodesic_range_eq_of_bigon_inputs
+          R q hq hbigon hangle hp L κ hab hgeo hκGeo
+      have hLFib := native_geodesic_hasIntervalFibers R q hq hextract hangle hp L hgeo
+      have hκFib := native_geodesic_hasIntervalFibers R q hq hextract hangle hp κ hκGeo
+      have hlen := native_finite_sameTrace_length_eq_of_common_arc hArc R q hp
+        L κ hab (quadraticLengthPath_lt_top_of_piecewiseSmooth
+          upperHalfNativeSurface qH L hSmooth) hκFinite hLFib hκFib htrace
+      apply (isGlobalQuadraticMinimizer_iff_length_le upperHalfNativeSurface qH L).mpr
+      refine ⟨hSmooth, fun δ _hδ => ?_⟩
+      rw [hlen]
+      exact hκMin δ
+  · rintro ⟨hmin, hclock⟩
+    have hfinite := quadraticLengthPath_lt_top_of_piecewiseSmooth
+      upperHalfNativeSurface qH L hSmooth
+    have hall := native_sourceSmooth_globalMinimizer_isAllPathMinimum
+      happrox R g hg hgenus q hq hp L hmin
+    exact ⟨native_finite_allPathMinimum_isPhiGeodesic R q hq hp L hfinite hall, hclock⟩
+
+/-- The actual finite geodesic trace has a source-smooth shortest representative
+with the unique local-geodesic range, using only its precise trace regularity. -/
+theorem native_sourceSmooth_lifted_geodesic_exists_unique_minimum
+    (_hArc : NativeCommonMonotoneArc)
+    {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
+    (g : ℕ) (_hg : 2 ≤ g) (_hgenus : R.HasGenus g)
+    (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
+    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X}
+    (hregular : QuadraticGeodesicSourceSmoothTrace R q hq (Γ := Γ) (p := p))
+    (hbigon : QuadraticGeodesicBigonExtraction R q hq (Γ := Γ) (p := p))
+    (_hextract : QuadraticGeodesicFinitePolygonExtraction R q hq (Γ := Γ) (p := p))
+    (hangle : QuadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p := p)) :
+    letI := R.toRiemannAtlas.toChartedSpace
+    letI := R.toRiemannAtlas.isManifold
+    ∀ hp : IsUniformization Γ p,
+      let qH := upperHalfNativeQuadratic (utm_liftQD (q : X → ℂ → ℂ) p)
+        (utm_liftQD_differentiableOn q.property hp)
+      letI := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
       ∀ a b : UpperHalfPlane, a ≠ b → ∃ δ : Path a b,
-        IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) δ ∧
+        IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) δ ∧
         IsGlobalQuadraticMinimizer upperHalfNativeSurface qH δ ∧
-        ∀ η : Path a b, IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) η →
+        ∀ η : Path a b, IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) η →
           Set.range δ = Set.range η := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
@@ -254,20 +300,10 @@ theorem native_sourceSmooth_lifted_geodesic_exists_unique_minimum
   let := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
   dsimp only
   intro a b hab
-  obtain ⟨γ, hγGeo, hγFinite, hγMin⟩ :=
-    exists_native_lifted_finite_geodesic_minimum R q hq hp a b
-  have hγFib := native_geodesic_hasIntervalFibers R q hq hextract hangle hp γ hγGeo
-  obtain ⟨δ, hδSmooth, hδFib, htrace⟩ :=
-    hregular hp γ hab hγFinite hγGeo hγFib
-  have hδFinite := quadraticLengthPath_lt_top_of_piecewiseSmooth
-    upperHalfNativeSurface qH δ hδSmooth
-  have hlength := native_finite_sameTrace_length_eq_of_common_arc hArc R q hp
-    δ γ hab hδFinite hγFinite hδFib hγFib htrace
-  have hδMin (η : Path a b) :
-      phiLengthPath (qH : UpperHalfPlane → ℂ → ℂ) δ ≤
-        phiLengthPath (qH : UpperHalfPlane → ℂ → ℂ) η :=
-    hlength.trans_le (hγMin η)
-  have hδGeo := native_finite_allPathMinimum_isPhiGeodesic R q hq hp δ hδFinite hδMin
+  obtain ⟨γ, hγFinite, hγMin⟩ :=
+    exists_native_lifted_finite_minimum R q hq hp a b
+  obtain ⟨δ, hδSmooth, hδGeo, hδMin, _htrace⟩ :=
+    normalize_native_finite_minimum R q hq hregular hp γ hab hγFinite hγMin
   have hδSmoothMin : IsGlobalQuadraticMinimizer upperHalfNativeSurface qH δ :=
     (isGlobalQuadraticMinimizer_iff_length_le upperHalfNativeSurface qH δ).mpr
       ⟨hδSmooth, fun η _hη => hδMin η⟩

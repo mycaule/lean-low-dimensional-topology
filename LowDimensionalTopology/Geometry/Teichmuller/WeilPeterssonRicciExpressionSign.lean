@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.WeilPeterssonMixedKernelControl
+public import LowDimensionalTopology.Statements.Teichmuller.WeilPeterssonMixedKernelControl
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonCoordinateFrame
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Basic.Complex.BigOperators

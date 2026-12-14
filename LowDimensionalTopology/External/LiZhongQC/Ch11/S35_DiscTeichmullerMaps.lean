@@ -384,7 +384,7 @@ theorem a35_len_affine (ρ : ℂ → ℝ≥0∞) {f g : ℝ → ℂ} {k m p q : 
   have h1 : g u = f (k + m * u) := (hfg u hu).eq_of_nhds
   have h2 : deriv g u = m • deriv f (k + m * u) := by
     rw [(hfg u hu).deriv_eq, a35_deriv_affine]
-  rw [h1, h2, enorm_smul, Real.enorm_eq_ofReal_abs]
+  rw [h1, h2, eNorm_smul, Real.eNorm_eq_ofReal_abs]
   ring
 
 /-- Gluing Lipschitz bounds on `[a, m]` and `[m, b]` into one on `[a, b]`. -/
@@ -605,9 +605,9 @@ theorem a35_arc_deriv_norm (ζ : ℂ) (r ψ₁ ψ₂ v : ℝ) :
 
 /-- The arc is Lipschitz on `[0, 1]`. -/
 theorem a35_arc_lip (ζ : ℂ) (r ψ₁ ψ₂ : ℝ) : ∃ K, LipschitzOnWith K (a35_arc ζ r ψ₁ ψ₂) (Icc 0 1) := by
-  refine ⟨Real.toNNReal (|r| * |ψ₂ - ψ₁|), (lipschitzWith_of_nnnorm_deriv_le
+  refine ⟨Real.toNNReal (|r| * |ψ₂ - ψ₁|), (lipschitzWith_of_nnNorm_deriv_le
     (fun v => (a35_arc_hasDerivAt ζ r ψ₁ ψ₂ v).differentiableAt) fun v => ?_).lipschitzOnWith⟩
-  rw [← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal _ (by positivity), a35_arc_deriv_norm]
+  rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal _ (by positivity), a35_arc_deriv_norm]
 
 /-- The `ρ`-length of an arc in `Δ` is at most the `ρ`-length of `Δ ∩ {|z - ζ| = r}`. -/
 theorem a35_arc_len {ζ : ℂ} {r ψ₁ ψ₂ : ℝ} (hr : 0 < r)
@@ -736,13 +736,13 @@ theorem a35_rayLength_pos {φ : ℂ → ℂ} (hφ : ContinuousOn φ unitDisc) {c
     exact ENNReal.continuous_ofReal.comp_continuousOn (Real.continuous_sqrt.comp_continuousOn h1.norm)
   have hmeas : AEMeasurable (fun t => phiDensity φ (c t) * ‖deriv c t‖ₑ)
       (volume.restrict (Ioo a b)) :=
-    (hρ.aemeasurable measurableSet_Ioo).mul (measurable_deriv c).enorm.aemeasurable
+    (hρ.aemeasurable measurableSet_Ioo).mul (measurable_deriv c).eNorm.aemeasurable
   have hpos : ∀ t ∈ Ioo a b, 0 < phiDensity φ (c t) * ‖deriv c t‖ₑ := by
     intro t ht
     obtain ⟨_, hd0, hφ0, _, _⟩ := hH t (hsub ht)
     refine ENNReal.mul_pos ?_ ?_
     · exact (ENNReal.ofReal_pos.2 (Real.sqrt_pos.2 (norm_pos_iff.2 hφ0))).ne'
-    · exact (enorm_pos.2 hd0).ne'
+    · exact (eNorm_pos.2 hd0).ne'
   unfold rayLength
   rw [pos_iff_ne_zero, Ne, lintegral_eq_zero_iff' hmeas]
   intro h0
@@ -764,7 +764,7 @@ theorem a35_cross_left {f : ℝ → ℂ} {ζ : ℂ} {r x₀ : ℝ} (hx₀ : 0 < 
     (hlim.eventually (ball_mem_nhds ζ hr)).mono fun t ht => by rwa [dist_eq_norm] at ht
   obtain ⟨t, ht1, ht2⟩ := (h1.and (Ioo_mem_nhdsGT hx₀)).exists
   have hg : ContinuousOn (fun s => ‖f s - ζ‖) (Icc t x₀) :=
-    ((hf.mono fun s hs => ⟨ht2.1.trans_le hs.1, hs.2⟩).sub continuousOn_const).norm
+    ((hf.mono (Set.Icc_subset_Ioc_left ht2.1)).sub continuousOn_const).norm
   obtain ⟨x, hx', hxr⟩ := intermediate_value_Icc ht2.2.le hg ⟨ht1.le, hx⟩
   exact ⟨x, ⟨ht2.1.trans_le hx'.1, hx'.2⟩, hxr⟩
 
@@ -777,7 +777,7 @@ theorem a35_cross_right {f : ℝ → ℂ} {ζ : ℂ} {r x₀ : ℝ} (hx₀ : x�
     (hlim.eventually (ball_mem_nhds ζ hr)).mono fun t ht => by rwa [dist_eq_norm] at ht
   obtain ⟨t, ht1, ht2⟩ := (h1.and (Ioo_mem_nhdsLT hx₀)).exists
   have hg : ContinuousOn (fun s => ‖f s - ζ‖) (Icc x₀ t) :=
-    ((hf.mono fun s hs => ⟨hs.1, hs.2.trans_lt ht2.2⟩).sub continuousOn_const).norm
+    ((hf.mono (Set.Icc_subset_Ico_right ht2.2)).sub continuousOn_const).norm
   obtain ⟨x, hx', hxr⟩ := intermediate_value_Icc' ht2.1.le hg ⟨ht1.le, hx⟩
   exact ⟨x, ⟨hx'.1, hx'.2.trans_lt ht2.2⟩, hxr⟩
 
@@ -1464,7 +1464,7 @@ theorem s35v_c_rayLength_neg (φ : ℂ → ℂ) {c τ : ℝ → ℂ} (hτ : ∀ 
       = ∫⁻ x in (Neg.neg : ℝ → ℝ) ⁻¹' Ioo s t, phiDensity φ (c (-x)) * ‖deriv c (-x)‖ₑ := by
         rw [hpre]
         refine lintegral_congr fun x => ?_
-        rw [deriv_comp_neg c x, enorm_neg]
+        rw [deriv_comp_neg c x, eNorm_neg]
     _ = ∫⁻ y in Ioo s t, phiDensity φ (c y) * ‖deriv c y‖ₑ :=
         (Measure.measurePreserving_neg (volume : Measure ℝ)).setLIntegral_comp_preimage_emb
           measurableEmbedding_neg (fun y => phiDensity φ (c y) * ‖deriv c y‖ₑ) (Ioo s t)
@@ -3660,7 +3660,7 @@ theorem integrableOn_norm_of_admissible {φ : ℂ → ℂ} (hφ : φ ∈ integra
   have hφm : AEStronglyMeasurable (fun z => ‖φ z‖) (volume.restrict unitDisc) :=
     (hφ.1.1.continuousOn.norm).aestronglyMeasurable measurableSet_ball
   have hφfin : HasFiniteIntegral (fun z => ‖φ z‖) (volume.restrict unitDisc) := by
-    rw [MeasureTheory.hasFiniteIntegral_iff_enorm]
+    rw [MeasureTheory.hasFiniteIntegral_iff_eNorm]
     have hrw : ∀ z : ℂ, ‖‖φ z‖‖ₑ = ENNReal.ofReal ‖φ z‖ := by
       intro z
       rw [← ofReal_norm, Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _)]
@@ -3787,7 +3787,7 @@ theorem m35_essSup_lt_one {f : ℂ → ℂ} (hf : IsQuasiconformal f unitDisc) :
       ≤ ENNReal.ofReal ((K - 1) / (K + 1)) := by
         refine essSup_le_of_ae_le _ ?_
         filter_upwards [hμ] with z hz
-        rw [← ENNReal.ofReal_coe_nnreal, coe_nnnorm]
+        rw [← ENNReal.ofReal_coe_nnreal, coe_nnNorm]
         exact ENNReal.ofReal_le_ofReal hz
     _ < 1 := ENNReal.ofReal_lt_one.2 hc1
 
@@ -4041,7 +4041,7 @@ theorem eq35_8 {κ : ℂ → ℂ}
   have hφm : AEStronglyMeasurable (fun z => ‖φ z‖) (volume.restrict unitDisc) :=
     (hφcont.norm).aestronglyMeasurable measurableSet_ball
   have hφfin : HasFiniteIntegral (fun z => ‖φ z‖) (volume.restrict unitDisc) := by
-    rw [MeasureTheory.hasFiniteIntegral_iff_enorm]
+    rw [MeasureTheory.hasFiniteIntegral_iff_eNorm]
     have hrw : ∀ z : ℂ, ‖‖φ z‖‖ₑ = ENNReal.ofReal ‖φ z‖ := by
       intro z
       rw [← ofReal_norm, Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _)]
@@ -4093,7 +4093,7 @@ theorem m35_le_maxDilatation {f : ℂ → ℂ} (hf : IsQuasiconformal f unitDisc
   have hkle : beltramiNormDisc (complexDilatation f) ≤ (K₁ - 1) / (K₁ + 1) := by
     refine ENNReal.toReal_le_of_le_ofReal hc0 (essSup_le_of_ae_le _ ?_)
     filter_upwards [hμ] with z hz
-    rw [← ENNReal.ofReal_coe_nnreal, coe_nnnorm]
+    rw [← ENNReal.ofReal_coe_nnreal, coe_nnNorm]
     exact ENNReal.ofReal_le_ofReal hz
   set k := beltramiNormDisc (complexDilatation f)
   rw [← ENNReal.ofReal_toReal hfin]
@@ -4408,7 +4408,6 @@ theorem integral_phi_kappa_sq_ge {κ φ : ℂ → ℂ} (hφ : φ ∈ integrableQ
   have hEB : ({z ∈ unitDisc | ‖κ z‖ ≤ k'} : Set ℂ) =ᵐ[volume]
       (unitDisc ∩ {z | ‖hκm.mk κ z‖ ≤ k'} : Set ℂ) := by
     filter_upwards [hmk] with z hz
-    apply propext
     constructor
     · rintro ⟨hzΔ, hzk⟩
       refine ⟨hzΔ, ?_⟩
@@ -4696,7 +4695,6 @@ theorem norm_integral_div_sub_le {κ φ : ℂ → ℂ} (hφ : φ ∈ integrableQ
   have hEB : ({z ∈ unitDisc | ‖κ z‖ ≤ k'} : Set ℂ) =ᵐ[volume]
       (unitDisc ∩ {z | ‖hκm.mk κ z‖ ≤ k'} : Set ℂ) := by
     filter_upwards [hmk] with z hz
-    apply propext
     constructor
     · rintro ⟨hzΔ, hzk⟩
       refine ⟨hzΔ, ?_⟩
@@ -8721,7 +8719,7 @@ theorem m35_integrableOn_norm_of_phiArea_lt_top {g : ℂ → ℂ} (hg : Continuo
   have hm : AEStronglyMeasurable (fun z => ‖g z‖) (volume.restrict unitDisc) :=
     hg.norm.aestronglyMeasurable measurableSet_ball
   have hfin : HasFiniteIntegral (fun z => ‖g z‖) (volume.restrict unitDisc) := by
-    rw [MeasureTheory.hasFiniteIntegral_iff_enorm]
+    rw [MeasureTheory.hasFiniteIntegral_iff_eNorm]
     have hrw : ∀ z : ℂ, ‖‖g z‖‖ₑ = ENNReal.ofReal ‖g z‖ := by
       intro z
       rw [← ofReal_norm, Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _)]

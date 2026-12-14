@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.QuadraticHorizontalCycleCarrier
+public import LowDimensionalTopology.Statements.Teichmuller.QuadraticHorizontalCycleCarrier
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeFiniteHorizontalCycle
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticGeodesicPolygonConsumers
 
@@ -45,7 +45,7 @@ theorem native_horizontal_leaf_loop_false
   intro a C hC
   obtain ⟨δ, _htrace, hδinj, hSmooth, n, hn, cuts, hcuts, h0, h1, hzeros, hhorizontal⟩ :=
     hcarrier hp C hC
-  have hgeo : IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) δ := by
+  have hgeo : IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) δ := by
     exact native_finite_horizontal_cycle_isPhiGeodesic hzero R q hq hp δ
       hSmooth hδinj n hn cuts hcuts h0 h1 hzeros hhorizontal
   have hconstant : ∀ u : unitInterval, δ u = a := by

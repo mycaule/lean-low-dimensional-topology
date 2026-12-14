@@ -34,12 +34,12 @@ theorem measuredFoliationRegularPieceCost_scale_iff
   constructor
   · rintro (⟨α, hα, hm⟩ | ⟨hleaf, hm⟩)
     · refine ⟨F.transverse.measure α Set.univ, Or.inl ⟨α, hα, rfl⟩, ?_⟩
-      simpa only [scaleSingularMeasuredFoliation, Measure.smul_apply, smul_eq_mul] using hm
+      simpa only [scaleSingularMeasuredFoliation, smul_apply, smul_eq_mul] using hm
     · exact ⟨0, Or.inr ⟨hleaf, rfl⟩, by simpa only [mul_zero] using hm⟩
   · rintro ⟨u, hu, hm⟩
     rcases hu with ⟨α, hα, hu⟩ | ⟨hleaf, hu⟩
     · refine Or.inl ⟨α, hα, ?_⟩
-      simpa only [scaleSingularMeasuredFoliation, Measure.smul_apply, smul_eq_mul, hu]
+      simpa only [scaleSingularMeasuredFoliation, smul_apply, smul_eq_mul, hu]
         using hm
     · exact Or.inr ⟨hleaf, by simpa only [hu, mul_zero] using hm⟩
 

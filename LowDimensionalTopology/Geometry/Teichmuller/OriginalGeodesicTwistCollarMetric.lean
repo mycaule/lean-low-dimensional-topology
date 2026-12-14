@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalGeodesicIntrinsicLiftDistance
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalGeodesicIntrinsicLiftDistance
 public import LowDimensionalTopology.Geometry.Hyperbolic.Metric.HypercycleDistance
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalSimpleClosedGeodesic
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalClosedLengthSpectrum

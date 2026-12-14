@@ -17,11 +17,17 @@ def modularClosedShiftedPolygon (a : ℝ) : Set ℍ:=
   {z | a≤z.re ∧ z.re≤a+1 ∧ 1≤Complex.normSq (z:ℂ) ∧ 1≤Complex.normSq ((z:ℂ)-1)}
 
 theorem modularClosedShiftedPolygon_isClosed (a : ℝ) : IsClosed (modularClosedShiftedPolygon a) := by
+  change IsClosed ({z : ℍ | a ≤ z.re} ∩
+    ({z : ℍ | z.re ≤ a + 1} ∩
+      {z : ℍ | 1 ≤ Complex.normSq (z : ℂ) ∧ 1 ≤ Complex.normSq ((z : ℂ) - 1)}))
   apply IsClosed.inter (isClosed_le continuous_const UpperHalfPlane.continuous_re)
   apply IsClosed.inter (isClosed_le UpperHalfPlane.continuous_re continuous_const)
   exact (isClosed_le (f:=fun _ : ℍ=>(1:ℝ)) (g:=fun z=>Complex.normSq (z:ℂ)) continuous_const (by fun_prop)).inter (isClosed_le (f:=fun _ : ℍ=>(1:ℝ)) (g:=fun z=>Complex.normSq ((z:ℂ)-1)) continuous_const (by fun_prop))
 
 theorem modularShiftedPolygon_isOpen (a : ℝ) : IsOpen (modularShiftedPolygon a) := by
+  change IsOpen ({z : ℍ | a < z.re} ∩
+    ({z : ℍ | z.re < a + 1} ∩
+      {z : ℍ | 1 < Complex.normSq (z : ℂ) ∧ 1 < Complex.normSq ((z : ℂ) - 1)}))
   apply IsOpen.inter (isOpen_lt continuous_const UpperHalfPlane.continuous_re)
   apply IsOpen.inter (isOpen_lt UpperHalfPlane.continuous_re continuous_const)
   exact (isOpen_lt (f:=fun _ : ℍ=>(1:ℝ)) (g:=fun z=>Complex.normSq (z:ℂ)) continuous_const (by fun_prop)).inter (isOpen_lt (f:=fun _ : ℍ=>(1:ℝ)) (g:=fun z=>Complex.normSq ((z:ℂ)-1)) continuous_const (by fun_prop))

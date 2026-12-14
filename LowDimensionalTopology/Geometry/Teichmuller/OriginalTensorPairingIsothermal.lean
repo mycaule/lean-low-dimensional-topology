@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricTensorPairing
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalSmoothMetricAreaMeasure
 public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.NormNum

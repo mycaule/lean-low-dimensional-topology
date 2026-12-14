@@ -1,0 +1,122 @@
+{
+  "repository": "https://github.com/google-deepmind/formal-papers",
+  "commit": "4573418837ba257bb7b870b5536c64527b803642",
+  "license": "Apache-2.0",
+  "source_entrypoint": "PaperLib.Topology.SurfaceMappingClass.CellularComplex",
+  "purpose": "Actual classification of arbitrary closed orientable topological surfaces, supplying native genus witnesses for the original Riemann surfaces.",
+  "files": [
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/CellularSurface.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/CellularSurface.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/CellularSurface.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/TriangulationToDisk.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/TriangulationToDisk.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/TriangulationToDisk.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/DiskCutPaste.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/DiskCutPaste.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/DiskCutPaste.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/LowGenusQuotients.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/LowGenusQuotients.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/LowGenusQuotients.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/PolygonWordReduction.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/PolygonWordReduction.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/PolygonWordReduction.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/StdTriangleBary.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/StdTriangleBary.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/StdTriangleBary.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/SurfaceOrientation.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/SurfaceOrientation.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/SurfaceOrientation.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/SurfaceClassification.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/SurfaceClassification.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/SurfaceClassification.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/StripQuad.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/StripQuad.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/StripQuad.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/AnnulusSpanning.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/AnnulusSpanning.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/AnnulusSpanning.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/SurfaceGraphCore.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/SurfaceGraphCore.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/SurfaceGraphCore.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/SurfaceGraph.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/SurfaceGraph.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/SurfaceGraph.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/CubicTruncation.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/CubicTruncation.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/CubicTruncation.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/CubicSurfaceGraph.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/CubicSurfaceGraph.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/CubicSurfaceGraph.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/PlanarRails.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/PlanarRails.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/PlanarRails.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/EdgeTwoSides.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/EdgeTwoSides.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/EdgeTwoSides.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/ConnectedCubicGraph.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/ConnectedCubicGraph.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/ConnectedCubicGraph.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/EdgeTwoFaces.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/EdgeTwoFaces.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/EdgeTwoFaces.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/VertexSectors.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/VertexSectors.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/VertexSectors.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/FaceBoundary.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/FaceBoundary.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/FaceBoundary.jsonl"
+    },
+    {
+      "upstream": "PaperLib/Topology/SurfaceMappingClass/CellularComplex.lean",
+      "local": "LowDimensionalTopology/External/PaperLib/Topology/SurfaceMappingClass/CellularComplex.lean",
+      "annotations": "LowDimensionalTopology/External/PaperLib/annotations/Topology/SurfaceMappingClass/CellularComplex.jsonl"
+    }
+  ],
+  "adaptations": [
+    "Project-local import prefixes; original mathematical declarations, visibility and package autoImplicit=false retained."
+  ],
+  "source_checkout_compiled": false,
+  "shared_dependencies_modified_or_compiled": false,
+  "dependencies": "Lean and Mathlib v4.36.0",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "verification": "All 21 project-local modules strictly compiled with administrator Lean/Mathlib 4.36, warningAsError=true; all 2398 declarations including private/generated have only propext, Classical.choice and Quot.sound. No compatibility proof changes were needed."
+}

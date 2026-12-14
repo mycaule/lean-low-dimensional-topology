@@ -82,10 +82,10 @@ theorem eLpNorm_re_im_rpow_le_complex {φ : ℝ → ℂ} (hφ : Continuous φ)
     eLpNorm_eq_eLpNorm' (ENNReal.ofReal_pos.mpr hp0).ne' ENNReal.ofReal_ne_top
       hφ.aestronglyMeasurable]
   simp only [ENNReal.toReal_ofReal hp0.le]
-  rw [← lintegral_rpow_enorm_eq_rpow_eLpNorm' hp0,
-    ← lintegral_rpow_enorm_eq_rpow_eLpNorm' hp0,
-    ← lintegral_rpow_enorm_eq_rpow_eLpNorm' hp0,
-    ← lintegral_add_left (hRe.stronglyMeasurable.enorm.pow_const p)]
+  rw [← lintegral_rpow_eNorm_eq_rpow_eLpNorm' hp0,
+    ← lintegral_rpow_eNorm_eq_rpow_eLpNorm' hp0,
+    ← lintegral_rpow_eNorm_eq_rpow_eLpNorm' hp0,
+    ← lintegral_add_left (hRe.stronglyMeasurable.eNorm.pow_const p)]
   exact lintegral_mono fun x => complex_enorm_rpow_re_im_le hp (φ x)
 
 /-- The squared component-norm sum is controlled by the norm of the

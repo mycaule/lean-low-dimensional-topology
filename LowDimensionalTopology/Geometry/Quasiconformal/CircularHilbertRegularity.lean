@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Quasiconformal.RealDirectionalHilbert
+public import LowDimensionalTopology.Statements.Quasiconformal.RealDirectionalHilbert
 public import Mathlib.Analysis.Calculus.BumpFunction.Normed
 public import Mathlib.Analysis.Complex.Isometry
 public import Mathlib.MeasureTheory.Integral.Prod

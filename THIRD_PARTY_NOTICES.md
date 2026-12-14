@@ -1,24 +1,31 @@
 # 来源与致谢
 
+2026-11-26 的 Lean／Mathlib v4.36.0 迁移对下述已保留的第三方代码作兼容适配：更新 Mathlib 公开 API 名称、显式标注所需的 `noncomputable`，并调整受新版接口影响的证明步骤。各组件的来源记录列出原作者、来源提交、许可证和适配说明。
+
 ## Mathlib4
 
 本项目以 [Mathlib4](https://github.com/leanprover-community/mathlib4) 为必需依赖。
-准确版本与提交见 `lakefile.toml` 和 `lake-manifest.json`。Mathlib 按 Apache License 2.0 发布，
+[Lake 配置](lakefile.toml)指定 Mathlib v4.36.0，[依赖清单](lake-manifest.json)固定对应提交及传递依赖。Mathlib 按 Apache License 2.0 发布，
 版权归相应贡献者所有；Lake 管理的外部依赖不被重新署名为本项目原创代码。
 群、矩阵、四元数、分析、拓扑、度量和流形等基础广泛复用其公开 API，感谢相应上游贡献者。
 
-## Archon
+## Takhtajan–Teo WP 形式化
 
-形式化工具使用 [frenzymath/Archon](https://github.com/frenzymath/Archon)，按 Apache License 2.0 发布。
-开发中采用的版本为 `0.3.3`，固定提交为
-[`3fe2618870808d8c20912ab8b5aff80af275a1de`](https://github.com/frenzymath/Archon/tree/3fe2618870808d8c20912ab8b5aff80af275a1de)；
-完整工具源码保存在 `.internal/archon/upstream/`，保留
-Copyright 2026 FrenzyMath、[完整许可证](https://github.com/frenzymath/Archon/blob/3fe2618870808d8c20912ab8b5aff80af275a1de/LICENSE)与
-[上游第三方声明](https://github.com/frenzymath/Archon/blob/3fe2618870808d8c20912ab8b5aff80af275a1de/THIRD_PARTY_NOTICES.md)，不在本项目重新署名。
-内置 lean4-skills（Copyright (c) 2025 Lean 4 Theorem Proving Skill Contributors）和
-lean-lsp-mcp（Copyright (c) 2025 Oliver Dressler）为 MIT 许可的修改版；各自完整许可证随源码保留。
-准确来源、逐文件原始及本地哈希、树内符号链接、三个构建缓存文件的排除及本地适配边界见
-`.internal/archon/source-manifest.json` 和 `.internal/archon/NOTICE.md`。
+拟共形解变分与调和 Beltrami 微分的部分声明和证明复用
+[xiaodaonaoyangyang-prog/takhtajan_teo_wp](https://github.com/xiaodaonaoyangyang-prog/takhtajan_teo_wp/tree/8f343944cb72613d5e5b76e23e6717ee06079637)，
+固定版本 `8f343944cb72613d5e5b76e23e6717ee06079637`，Apache-2.0。
+感谢原仓库贡献者；所选原始文件、实际内容及本地适配见
+[来源说明](LowDimensionalTopology/External/TakhtajanTeo/NOTICE.md)，
+[完整许可证](LowDimensionalTopology/External/TakhtajanTeo/LICENSE)随源码保留。
+
+## Historical Archon tooling
+
+The previous development workflow used [frenzymath/Archon](https://github.com/frenzymath/Archon),
+version `0.3.3`, commit `3fe2618870808d8c20912ab8b5aff80af275a1de` (Apache-2.0,
+Copyright 2026 FrenzyMath). Its bundled lean4-skills and lean-lsp-mcp carried
+MIT notices for their respective contributors and Oliver Dressler.
+The legacy tool/runtime implementation is not included in this mathematical project.
+Subsequent development used Archon Horizon. Building this library requires neither tool.
 
 ## Tau Ceti
 
@@ -32,7 +39,27 @@ lean-lsp-mcp（Copyright (c) 2025 Oliver Dressler）为 MIT 许可的修改版�
 本轮从同一固定提交另选取 van Kampen 商呈示及圆周楔和基本群所需的 46 个模块；
 作者、逐文件原始与本地哈希及 import 修改见
 [扩展清单](LowDimensionalTopology/External/TauCeti/VK_EXTENSION_UPSTREAM.json) 与
-[补充致谢](LowDimensionalTopology/External/TauCeti/NOTICE.VK.md)。它们尚待当前工具链编译与公理审计。
+[补充致谢](LowDimensionalTopology/External/TauCeti/NOTICE.VK.md)。
+
+本分支另保存三个 Tau Ceti 模块的静态候选。代码采用 Apache-2.0 许可，
+保留 The Tau Ceti contributors 的版权与作者标记。完整许可随项目保存。[LICENSE](LowDimensionalTopology/External/TauCeti/LICENSE)
+
+- `Topology/MetricSpace/Orbit/Quotient.lean` 取自提交 `d99245820701158b6963b6129926b5e130c9314a` 的同名上游模块。
+  选取 `MulAction.orbitRel.Quotient` 下的 `instPseudoMetricSpace`、`dist_mk_mk_eq_infDist`
+  和 `dist_mk_mk` 及其辅助证明。移除加法生成属性，并公开实例的归约接口。
+  [上游源码](https://github.com/TauCetiProject/TauCeti/blob/d99245820701158b6963b6129926b5e130c9314a/TauCeti/Topology/MetricSpace/Orbit/Quotient.lean) · [选段说明](LowDimensionalTopology/External/TauCeti/NOTICE.ORBIT_METRIC.md)
+- `Topology/Compactification/OnePoint/PGLTriples.lean` 合并提交 `d91980bdc255e6e50506be147ad9bcb88eb9fcc0` 的两处选段。
+  `ProjectiveLine.lean` 提供 `TauCeti.scalar_smul_onePoint_eq_self`、
+  `TauCeti.mem_center_of_smul_zero_one_infty_eq_self`、`OnePoint.instMulActionPGL`、
+  `OnePoint.pglMk_smul`、`OnePoint.equivProjectivization_symm_toGL_smul` 和
+  `OnePoint.instIsMultiplyPretransitiveGL`。`MultipleTransitivity.lean` 提供
+  `OnePoint.exists_smul_zero_one_infty_eq` 和 `OnePoint.existsUnique_pgl_smul_zero_one_infty_eq`。
+  [ProjectiveLine.lean](https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/Topology/Compactification/OnePoint/ProjectiveLine.lean) · [MultipleTransitivity.lean](https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/Topology/Compactification/OnePoint/MultipleTransitivity.lean) · [选段说明](LowDimensionalTopology/External/TauCeti/NOTICE.PGL_TRIPLES.md)
+- `LinearAlgebra/Matrix/Commute.lean` 取自提交 `d91980bdc255e6e50506be147ad9bcb88eb9fcc0` 的同名上游模块。
+  保留 `TauCeti.mem_range_scalar_fin_two_iff`、`TauCeti.commute_fin_two_iff_entries`、
+  `TauCeti.commute_fin_two_iff` 和 `TauCeti.commute_of_commute_fin_two` 的完整证明，
+  将证明依赖 `Mathlib.Tactic.LinearCombination` 改为公开导入并更新导入旁说明。
+  [上游源码](https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/LinearAlgebra/Matrix/Commute.lean)
 
 ## LeanPool
 
@@ -41,6 +68,15 @@ lean-lsp-mcp（Copyright (c) 2025 Oliver Dressler）为 MIT 许可的修改版�
 Álvaro Begué 的 Schoenflies 与 Jordan 曲线发展、Rado Kirov 的路径和复曲面基础等代码保留原作者、版权头及许可证。
 具体原始文件、Git 对象、本地兼容修改和声明对应见 [总来源记录](LowDimensionalTopology/External/LeanPool/UPSTREAM.json)
 及各子目录的 NOTICE、UPSTREAM 清单，完整许可见 [LICENSE](LowDimensionalTopology/External/LeanPool/LICENSE)。
+
+本轮为原三闭圆盘的完整环境匹配，另选取同一 Lean Pool 的固定提交
+`dfedc5af120a65cceeb2fc10f2f6c3973ab085fe` 的223个 GraphMinor 数学模块，
+包括 MohammadTaghi Hajiaghayi、Mahdi JafariRaviz 的 `exists_disc_family_match`。
+原作者／版权头、Apache-2.0完整许可保留。只调整 import 前缀和129行import公开性，
+保留原section及private helper body透明性，不改数学陈述或证明体。
+[本地来源清单](LowDimensionalTopology/External/LeanPool/GraphMinor/source-manifest.json) 与
+[适配说明](LowDimensionalTopology/External/LeanPool/GraphMinor/NOTICE.md) 记录精确范围；
+223模块及原桥／五消费者229模块8062声明的完整公理审计通过，仅标准三公理。
 
 ## Uniformization 依赖
 
@@ -53,6 +89,12 @@ lean-lsp-mcp（Copyright (c) 2025 Oliver Dressler）为 MIT 许可的修改版�
 
 ## Quasiconformal analysis
 
+[GenusOnePeriodicAffineQC](LowDimensionalTopology/Geometry/Teichmuller/GenusOnePeriodicAffineQC.lean)
+沿用已有 LiZhongQC 固定来源的周期误差界、仿射复合与可注入QC极限定理，
+将原 `TorusAffineSharpDistortion` 的缩放论证提为公共接口；新增有界误差推出线性部分可注入的证明。
+没有引入新的依赖版本或额外第三方代码副本，原作者及许可证继续保留。
+
+
 拟共形分析与可测黎曼映射定理复用 Wu Xiaobin 的
 [Li-Zhong-QC-formalization](https://github.com/xiaodaonaoyangyang-prog/Li-Zhong-QC-formalization/tree/1c0d5473c020b66ed5106331a38a61536760b9b2)，
 固定提交 `1c0d5473c020b66ed5106331a38a61536760b9b2`，Apache-2.0。
@@ -61,7 +103,7 @@ lean-lsp-mcp（Copyright (c) 2025 Oliver Dressler）为 MIT 许可的修改版�
 不移入上游 `References` 目录。扩展的逐文件来源和验证状态见
 [扩展来源记录](LowDimensionalTopology/External/LiZhongQC/PROVENANCE_EXTENSION.md)。
 感谢 harfe、Kai Lam 及 Douady–Earle 源码贡献者；次级固定提交与完整许可证随目录保留。
-同一固定来源另选取 Bers 复流形与全纯族所需的 6 个模块，精确来源及待验证状态见
+同一固定来源另选取 Bers 复流形与全纯族所需的 6 个模块，移植时的来源和状态见
 [Bers 来源记录](LowDimensionalTopology/External/LiZhongQC/BERS_UPSTREAM.json)。
 其中 Jordan 曲线代码的次级来源为
 [epfl-lara/jordan-curve-theorem](https://github.com/epfl-lara/jordan-curve-theorem/tree/e442525a662e9e3beb8205b9fa1fc99509076ded/HOLLight-Lean)，
@@ -197,6 +239,52 @@ lean-lsp-mcp（Copyright (c) 2025 Oliver Dressler）为 MIT 许可的修改版�
   从标准线性射线改用于同一实际曲线的非恒定径向参数，随后组合现成连续单射单调性、
   单位根及余弦接口得到两条实际水平射线的分离。上游许可证 Apache-2.0 已完整保留。
 
+- [SensePreservingLocalWinding.lean](LowDimensionalTopology/Geometry/Auxiliary/Analysis/SensePreservingLocalWinding.lean)
+  适配 Wu Xiaobin（Copyright 2026）同一固定提交
+  [LiZhongQC/Ch01/S08_Compactness.lean](https://github.com/xiaodaonaoyangyang-prog/Li-Zhong-QC-formalization/blob/1c0d5473c020b66ed5106331a38a61536760b9b2/LiZhongQC/Ch01/S08_Compactness.lean)
+  的像四边形构造及任意闭曲线绕数运输，沿用 Apache-2.0 许可。
+  本地以已证局部绕数与共形运输取代收敛论证，用于同一拟共形映射下原规范切割的保向性。
+
+- [PositiveLocalWindingInverse.lean](LowDimensionalTopology/Geometry/Auxiliary/Analysis/PositiveLocalWindingInverse.lean) 与 [SensePreservingDenseLocalWinding.lean](LowDimensionalTopology/Geometry/Auxiliary/Analysis/SensePreservingDenseLocalWinding.lean)
+  适配 Wu Xiaobin（Copyright 2026）同一固定提交
+  [LiZhongQC/Ch01/S08_Compactness.lean](https://github.com/xiaodaonaoyangyang-prog/Li-Zhong-QC-formalization/blob/1c0d5473c020b66ed5106331a38a61536760b9b2/LiZhongQC/Ch01/S08_Compactness.lean)
+  的对数同伦与像四边形论证，沿用 Apache-2.0；本地补出实际逆映射的正绕数及稠密正绕数点判据，
+  用于原正环带完整扭曲的保向性，包括两条固定边界圆。
+
+- 本批原 Jordan 边界次序与有限边界 Green 公式的适配使用同一 Wu Xiaobin 固定版本
+  `1c0d5473c020b66ed5106331a38a61536760b9b2`（Apache-2.0）的实际绕数、
+  Carathéodory 边界延拓、Cauchy–Pompeiu 与紧支局部化证明。
+  [ConformalClosedDiscLogIncrement.lean](LowDimensionalTopology/Geometry/Auxiliary/Analysis/ConformalClosedDiscLogIncrement.lean)、
+  [JordanUniformizerDiscCoordinates.lean](LowDimensionalTopology/Geometry/Quasiconformal/JordanUniformizerDiscCoordinates.lean)
+  及 [FiniteBoundaryLocalization.lean](LowDimensionalTopology/Geometry/Quasiconformal/FiniteBoundaryLocalization.lean)
+  保留原始来源；有限边界的 Fubini／零面积装配和原端点射线论证由本项目给出。
+- [OriginalMirrorReferenceMobius.lean](LowDimensionalTopology/Geometry/Teichmuller/OriginalMirrorReferenceMobius.lean)
+  使用同一版本的实际拟共形提升和共形半平面自同构识别，保持给定反射与实际所选覆盖；
+  未假设原 WP 等距性。
+
+- [HolomorphicParameterZeroPersistence.lean](LowDimensionalTopology/Geometry/SeveralComplexVariables/HolomorphicParameterZeroPersistence.lean)
+  适配同一 Wu Xiaobin 固定版本的 `RiemannMapping.hurwitz_injOn` 中倒数最大模论证；
+  后续横向导数与原零集解析圆盘使用 Mathlib 及已保留归属的原局部解析图册，未移入 Weierstrass 预备定理。
+  相关单射全纯 Jacobian 消费者沿用原域、原函数及原坐标，保留 Apache-2.0 来源。
+
+- [CanonicalAxisJordanClosure.lean](LowDimensionalTopology/Geometry/Teichmuller/CanonicalAxisJordanClosure.lean)
+  和 [CanonicalAxisSeparationCore.lean](LowDimensionalTopology/Geometry/Teichmuller/CanonicalAxisSeparationCore.lean)
+  适配同一 Wu Xiaobin 固定版本的 `StdGenLink2.lean` 中实际直线的 Jordan 闭合与端点分离证明；
+  保留原作者与 Apache-2.0 许可，Cayley 连续性及边界接口改用本项目已有证明。
+  原标记的弦、共同径向基路与覆盖变换词另由本项目原曲面接口追踪，没有替换给定标记。
+
+- [CanonicalHandleChordSimplicity.lean](LowDimensionalTopology/Geometry/Teichmuller/CanonicalHandleChordSimplicity.lean)
+  适配同一 Wu Xiaobin 固定版本 `StdGenChordLoops.lean` 的径向路径与边界纤维论证，
+  保留 Apache-2.0 归属；本地使用原多边形商的既有边界纤维接口，保持给定弦及完整周期。
+
+- 本轮原弦交叉与单纯提升的适配使用同一固定版本（Apache-2.0）：
+  `CanonicalHandleChordGerms.lean` 对应 `StdGenChordLoops.s83sg_chord_chart`，
+  `CanonicalChordCoveringCrossing.lean` 对应 `StdGenLift.s83sg_lift_cross`，
+  `CanonicalChordLiftSimplicity.lean` 使用 `StdGenGroup` 的整数特征与原覆盖提升论证。
+  `QuadraticFiniteMinimumFibers.lean` 复用 `S25_QuadraticDifferentials` 的拼接与有限长度消去证明；
+  `SmoothQuasiconformalGenusZero.lean` 保留 `LowGenusQC` 的实际 Möbius 同伦代表及其共形性。
+  本地适配保持原曲面、原标记、原迹与实际伸缩常数，出处同时保留在对应源码中。
+
 感谢 Wu Xiaobin；完整许可继续保留于
 [LiZhongQC/LICENSE](LowDimensionalTopology/External/LiZhongQC/LICENSE)。
 
@@ -228,3 +316,125 @@ Teichmüller 扩展另含 11 个模块，其归属和独立来源核验范围见
   [LiZhongQC/Ch07/S25_QuadraticDifferentials.lean](https://github.com/xiaodaonaoyangyang-prog/Li-Zhong-QC-formalization/blob/1c0d5473c020b66ed5106331a38a61536760b9b2/LiZhongQC/Ch07/S25_QuadraticDifferentials.lean)
   中 `s25g_straight_seg` 的虚部均值定理论证；保留同一实际参数，配合连续单射的实部单调性证明局部线段像等式。
   自然坐标与逆映射直接复用现成公共接口，未重证其存在性。上游 Apache-2.0 许可证已完整保留。
+
+## Elliptic interior regularity
+
+光滑 Beltrami 正则性复用 Alejandro Soto Franco 的
+[EllipticPDE](https://github.com/alejandro-soto-franco/EllipticPDE)，固定提交
+`0ccb4cf910ea8f14c63247869d2f640203e03a4f`，Apache-2.0。
+选取 `Regularity.Local.Evans` 的 123 个直接及传递证明依赖模块，保留原作者、版权头和完整许可；
+本地调整 import 前缀并移除五处全局 unusedSectionVars 诊断关闭选项。
+原始文件与实际修改见 [UPSTREAM](LowDimensionalTopology/External/EllipticPdes/UPSTREAM.json)，
+致谢与完整许可见 [NOTICE](LowDimensionalTopology/External/EllipticPdes/NOTICE.md)
+及 [LICENSE](LowDimensionalTopology/External/EllipticPdes/LICENSE)。
+本项目另证原 Beltrami 系数的真实椭圆矩阵、任意原 C1 解的弱方程，以及几乎处处光滑代表与该同一连续函数的逐点一致性。
+
+## ReasLib / optpku stacks
+
+[AnalyticOpenMapping](LowDimensionalTopology/Geometry/Surfaces/Riemann/AnalyticOpenMapping.lean)
+的一维局部开映射二分论证适配自 Zichen Wang、Zaiwen Wen 的 ReasLib，
+[固定提交](https://github.com/optpku/stacks/tree/e2299cf97f975b08e7b5b59202ed00adc80ff6b7)
+`e2299cf97f975b08e7b5b59202ed00adc80ff6b7`，Apache-2.0。
+源码保留作者与许可证头；本地将结论连接到本项目原黎曼图册、已有恒等定理及真实亚纯球面映射。
+未引入该仓库为依赖，也未复制其依赖或构建产物。
+
+## Compact fundamental groups
+
+[CompactFundamentalGroup](LowDimensionalTopology/External/DifferentialGeometry/CompactFundamentalGroup.lean)
+复用 Bennett Chow、OpenAI 的 [qinz1yang/differential-geometry](https://github.com/qinz1yang/differential-geometry)，
+固定提交 `13c41a632efb8fbf93101c8a20f2a9214ab33240`，Apache-2.0。
+仅合并五个实际有限生成证明模块及四个必要路径辅助模块中的选定定义；原作者、版权头与完整
+[LICENSE](LowDimensionalTopology/External/DifferentialGeometry/LICENSE)均保留。
+具体来源路径与本地 Mathlib 4.36／可见性／局部 transparency 适配见
+[归属说明](LowDimensionalTopology/External/DifferentialGeometry/README.md)。
+未引入原仓库为依赖，未下载或重建共享工具链；原有限穿孔载体不被误称为紧空间。
+
+
+## PaperLib: standard pants and Baer isotopy (2026-12-08)
+
+复用 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
+固定提交 `e40841e338ca701766205118b02a9f4339ceef94` 的标准双曲 pants、Baer 同痕和所需曲面模型代码，
+原作者为 The PaperLib contributors，采用 Apache-2.0 许可。保留原始版权、作者、数学参考文献，
+以及逐模块的书目注记。
+[来源、适配说明和完整许可](LowDimensionalTopology/External/PaperLib/NOTICE.md) ·
+[固定模块清单](LowDimensionalTopology/External/PaperLib/UPSTREAM.json)。
+
+其 Tau Ceti 传递依赖按上游 manifest 固定为 `d91980bdc255e6e50506be147ad9bcb88eb9fcc0`，
+保留 The Tau Ceti contributors 与各文件原作者归属、次级来源及 Apache-2.0 许可。
+本项目所需的既有摘段扩充为该提交的完整模块，并保持旧入口与实际消费者的验证。
+
+2026-12-09 延续：同一 PaperLib 固定版本新增 simple-curve intersection 及其证明依赖，
+连同原 bibliographic annotations 和 28 个同版 Tau Ceti 依赖。实际 primitive
+period／essential circle 适配说明位于各桥接文件头。
+
+2026-12-09 切割 collar／Euler 延续：另选取 Tau Ceti
+`d5573ad059a8028aea4cb19c15fa53e5197803b2` 的 7 个完整模块，适配
+Lean/Mathlib 4.36.0，保留各文件版权、数学文献、次级来源与 Apache-2.0
+许可。具体模块及版本差异见 [NOTICE.CUT_COLLARS](LowDimensionalTopology/External/TauCeti/NOTICE.CUT_COLLARS.md)
+与 [UPSTREAM.CUT_COLLARS](LowDimensionalTopology/External/TauCeti/UPSTREAM.CUT_COLLARS.json)。
+
+2026-12-09 第四批另使用 TauCeti 同一固定版本的 `Topology.Maps.IsInducing`、
+`Topology.CWComplex.Classical.Image`、`Sigma` 及边界 chart transfer 证明，
+以构造真实 cut collars 和有限不交并的 CW/Euler 桥。具体原路径、作者及
+4.36 适配继续记于 [CUT_COLLARS 清单](LowDimensionalTopology/External/TauCeti/UPSTREAM.CUT_COLLARS.json)。
+
+本轮用于真实 circle collars 的 TauCeti 最小闭包再含 OnePoint.UnitBall、
+CWComplex.Classical.Sphere.Basic 与 Circle；保留上游实际 CW 构造与 Hatcher 文献。
+仅将恒等圆—球面同胚内联，避免扩大依赖；详见同一 CUT_COLLARS 清单。
+
+2026-12-10 定向延续：复用同一 PaperLib 传递版本 `d91980bdc255e6e50506be147ad9bcb88eb9fcc0`
+的 TauCeti 光滑图册与局部同调定向代码，补入15个所需模块，保持全部原作者、数学引用和 Apache-2.0 许可。
+它们将实际图册 Jacobian 与局部定向运输联系起来；本项目负责原黎曼图册和实际标记的桥接。
+确切来源和本地适配见 [定向来源说明](LowDimensionalTopology/External/TauCeti/NOTICE.ORIENTATION.md)
+及[逐文件清单](LowDimensionalTopology/External/TauCeti/UPSTREAM.ORIENTATION.json)。
+
+
+## PaperLib 闭可定向曲面分类（2026-12-10 续轮）
+
+本轮复用 [Google DeepMind formal-papers](https://github.com/google-deepmind/formal-papers/tree/4573418837ba257bb7b870b5536c64527b803642)
+的21个胞腔构造与曲面分类模块，固定版本 `4573418837ba257bb7b870b5536c64527b803642`。
+感谢 PaperLib 贡献者；原 Apache-2.0 许可、源码署名与全部对应次级文献 annotations 均保留。
+实际依赖闭包、版本区别、本地导入适配及只读来源政策见
+[分类来源说明](LowDimensionalTopology/External/PaperLib/NOTICE.CELLULAR_CLASSIFICATION.md)
+和[逐文件清单](LowDimensionalTopology/External/PaperLib/UPSTREAM.CELLULAR_CLASSIFICATION.json)。
+
+
+## OpenAI math: local quotient topology（2026-12-11）
+
+有限边界商的局部同胚构造复用 [OpenAI math](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68)，
+固定提交 `231fff3d84657fd4e36282e32c099d048bbe6b68`，Apache-2.0。
+仅移植 `OAI/Yamabe/Manifolds/AtlasLocalHomeomorphism.lean` 与
+`OAI/Yamabe/Surgery/BlockQuotientTopology.lean`，保留上游完整许可证及实际来源记录，
+调整本项目导入和当前 Lean/Mathlib 的 elaboration。
+具体范围与本地适配见 [NOTICE](LowDimensionalTopology/External/OpenAIMath/NOTICE.md)，
+[LICENSE](LowDimensionalTopology/External/OpenAIMath/LICENSE) 随源码保存。
+这些模块提供一般商空间拓扑；实际 pants 的边界配对、局部扇区、解析过渡、亏格和标记仍由本项目证明。
+
+## PaperLib 的凸性、等变链复形与不变环（2026-12-12）
+
+本轮另使用 [Google DeepMind formal-papers 的 PaperLib](https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib)。
+Copyright (c) 2026 The PaperLib contributors. All rights reserved.
+原项目按 [Apache-2.0](LowDimensionalTopology/External/PaperLib/LICENSE) 发布。以下列出具体改写范围，原数学参考资料见对应 Lean 文件。
+
+| 上游源文件 | 本项目中的适配 |
+| --- | --- |
+| [Decomposable.lean](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Probability/SetValuedMartingale/Decomposable.lean) | [ContinuousMidpointConvexity](LowDimensionalTopology/Geometry/Auxiliary/Analysis/ContinuousMidpointConvexity.lean) 采用闭集中点凸性的二进有理数逼近证明，应用于实平面中的上图集。 |
+| [AugComplex/Basic.lean](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/AlgebraicTopology/Equivariant/AugComplex/Basic.lean) | [AlternatingDoldObstruction](LowDimensionalTopology/Geometry/Auxiliary/Topology/AlternatingDoldObstruction.lean) 分开处理差分与范数算子，将链级下降论证用于任意素数阶作用。 |
+| [GoingDown.lean](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/RingTheory/Invariant/GoingDown.lean) | [FiniteFixedRingNormal](LowDimensionalTopology/Geometry/Teichmuller/FiniteFixedRingNormal.lean) 使用不变环整闭性的分式域证明，适配原生 Mathlib 不变环。 |
+| [Reynolds.lean](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/RingTheory/Invariant/Reynolds.lean) | [FiniteFixedRingNoetherian](LowDimensionalTopology/Geometry/Teichmuller/FiniteFixedRingNoetherian.lean) 使用群阶可逆性的转移及理想升链下降，直接在不变环构造平均。 |
+
+绕数、Baer 同痕、标准双曲曲面和测地多边形等还调用了本项目已署名的 PaperLib 模块。
+其固定版本与原有引文沿用各自来源说明。外部目录只作源码查阅，编译和审计针对本项目中的证明。
+
+## 复解析隐函数、曲面粘合与内蕴距离（2026-12-12 第二轮）
+
+以下适配保留 Apache-2.0 许可和原作者信息。各文件头列明版本和改动。
+
+| 上游与原文件 | 本库中的改动 |
+| --- | --- |
+| Google DeepMind [formal-papers / AnalyticImplicit](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/Calculus/AnalyticImplicit.lean)，The PaperLib contributors | [AnalyticGermImplicit](LowDimensionalTopology/Geometry/Teichmuller/AnalyticGermImplicit.lean) 取局部复解析隐函数部分，适配本机 Mathlib 的逆函数定理。 |
+| Google DeepMind [formal-papers / ClosedGluing](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Topology/Metrizable/ClosedGluing.lean)，The PaperLib contributors | [ClosedAdjunction](LowDimensionalTopology/Geometry/Surfaces/ClosedAdjunction.lean) 取沿闭子集粘合时的商空间、接缝等价和闭嵌入部分。 |
+| [LeanPool / Cuffs](https://github.com/LeanPool/lean-pool/blob/dfedc5af120a65cceeb2fc10f2f6c3973ab085fe/LeanPool/GraphMinor/Surface/Cuffs.lean)，MohammadTaghi Hajiaghayi、Mahdi JafariRaviz 及 Lean Pool contributors | [CompactBoundaryCuffs](LowDimensionalTopology/Geometry/Surfaces/CompactBoundaryCuffs.lean) 将有限边界圆周分解推广到本身可能非紧而边界紧的曲面。 |
+| Tau Ceti [Variation](https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/Topology/Path/Variation.lean) 和 [Intrinsic/Basic](https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/Topology/MetricSpace/Intrinsic/Basic.lean)，The Tau Ceti contributors | [OriginalRegionLengthTriangle](LowDimensionalTopology/Geometry/Surfaces/Hyperbolic/OriginalRegionLengthTriangle.lean) 改写路径变差拼接和下确界比较，用于指定开区域中的内蕴长度。 |
+
+Dehn 环带的核心曲线校直还复用了本库已有的 PaperLib 环境同痕证明，来源见[标准裤面与 Baer 同痕的来源说明](LowDimensionalTopology/External/PaperLib/NOTICE.md)。

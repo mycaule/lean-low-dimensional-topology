@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/AlgebraicTopology/Singular/Subdivision/Small/Relative.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -8,6 +12,9 @@ module
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.Homology.Restrict
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Relative
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Equiv
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # The relative small-chain theorem
@@ -52,6 +59,10 @@ of the family `U`, as a subcomplex of the ambient simplicial set of the singular
 restricted to it. -/
 def smallSingularSubcomplex : (toSSetPair.obj P).right.Subcomplex :=
   P.fst.smallSingularSubcomplex U
+
+/-- The small subcomplex of a topological pair is the small subcomplex of its ambient space. -/
+lemma smallSingularSubcomplex_eq :
+    P.smallSingularSubcomplex U = P.fst.smallSingularSubcomplex U := (rfl)
 
 @[simp]
 lemma mem_smallSingularSubcomplex_iff {n : SimplexCategoryᵒᵖ}

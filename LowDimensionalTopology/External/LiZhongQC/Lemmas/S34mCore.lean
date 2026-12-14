@@ -194,7 +194,7 @@ theorem s34m_ratio_props {D : Set ℂ} (hD : IsOpen D) (hDc : IsConnected D) {y�
       have hn := hD.mem_nhds hy.1
       have h : HasDerivAt (fun z => y₁ z / y₂ z) _ y :=
         (hw₁.differentiableAt hn).hasDerivAt.div (hw₂.differentiableAt hn).hasDerivAt hy2
-      rw [h.deriv, div_left_inj' (pow_ne_zero 2 hy2)]
+      rw [h.deriv, div_left_inj₀ (pow_ne_zero 2 hy2)]
       linear_combination -hW y hy.1
     have hfa : AnalyticAt ℂ (fun z => y₁ z / y₂ z) z := (han₁ z hz).div (han₂ z hz) h2
     refine ⟨hfa, ?_, ?_⟩
@@ -226,7 +226,7 @@ theorem s34m_ratio_props {D : Set ℂ} (hD : IsOpen D) (hDc : IsConnected D) {y�
       have hn := hD.mem_nhds hy.1
       have h : HasDerivAt (fun y => y₂ y / y₁ y) _ y :=
         (hw₂.differentiableAt hn).hasDerivAt.div (hw₁.differentiableAt hn).hasDerivAt hy1
-      rw [h.deriv, div_left_inj' (pow_ne_zero 2 hy1)]
+      rw [h.deriv, div_left_inj₀ (pow_ne_zero 2 hy1)]
       linear_combination hW y hy.1
     have hG0 : (fun y => y₂ y / y₁ y) z = 0 := by simp [h2]
     have hG' : deriv (fun y => y₂ y / y₁ y) z ≠ 0 := by

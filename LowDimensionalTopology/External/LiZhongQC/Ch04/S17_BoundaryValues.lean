@@ -304,7 +304,7 @@ theorem ba_injOn_of_contDiff {f : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ 1 
       rw [he']
       exact ContinuousLinearEquiv.coe_ofBijective _ _ _
     rw [heq]
-    exact hf.hasStrictFDerivAt one_ne_zero
+    exact hf.hasStrictFDerivAt_fderiv one_ne_zero
   refine ⟨(hstrict.toOpenPartialHomeomorph f).source,
     (hstrict.toOpenPartialHomeomorph f).open_source.mem_nhds
       hstrict.mem_toOpenPartialHomeomorph_source, ?_⟩

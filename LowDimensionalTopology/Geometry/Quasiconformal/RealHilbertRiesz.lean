@@ -3,7 +3,7 @@ module
 public import LowDimensionalTopology.Geometry.Quasiconformal.RealHilbertRealInput
 public import LowDimensionalTopology.Geometry.Quasiconformal.RieszComponentNormComparison
 public import LowDimensionalTopology.Geometry.Quasiconformal.RieszComplexificationConstant
-public import LowDimensionalTopology.Unproved.Quasiconformal.RealDirectionalHilbert
+public import LowDimensionalTopology.Statements.Quasiconformal.RealDirectionalHilbert
 public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring

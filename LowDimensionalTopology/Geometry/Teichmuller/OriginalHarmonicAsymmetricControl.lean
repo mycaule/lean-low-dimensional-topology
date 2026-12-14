@@ -50,7 +50,9 @@ private theorem norm_sub_center_le_of_holomorphic_bound
 universe u
 variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X) (p : ℍ → X)
 
-private theorem asymmetric_lower_jets
+/-- The actual asymmetric family and its first three lower spatial derivatives are
+holomorphic in the parameter and space, with common local bounds. -/
+theorem asymmetric_lower_jets
     {Γ : Subgroup Deck}
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) :

@@ -1106,7 +1106,7 @@ theorem cosine_sq_nat_angle_bound (n m : ℕ) (hn : 2 ≤ n) (hm1 : 1 ≤ m) (hm
   constructor
   · rintro (h | h)
     · left
-      have hh : Real.pi * (m : ℝ) = Real.pi := (div_left_inj' hnR.ne').mp h
+      have hh : Real.pi * (m : ℝ) = Real.pi := (div_left_inj₀ hnR.ne').mp h
       have hval : (m : ℝ) = 1 := by
         apply mul_left_cancel₀ Real.pi_ne_zero
         simpa using hh
@@ -1115,7 +1115,7 @@ theorem cosine_sq_nat_angle_bound (n m : ℕ) (hn : 2 ≤ n) (hm1 : 1 ≤ m) (hm
       have hangle : Real.pi - Real.pi / n = Real.pi * ((n : ℝ) - 1) / n := by
         field_simp
       rw [hangle] at h
-      have hh : Real.pi * (m : ℝ) = Real.pi * ((n : ℝ) - 1) := (div_left_inj' hnR.ne').mp h
+      have hh : Real.pi * (m : ℝ) = Real.pi * ((n : ℝ) - 1) := (div_left_inj₀ hnR.ne').mp h
       have hval := mul_left_cancel₀ Real.pi_ne_zero hh
       exact_mod_cast (show (m : ℝ) + 1 = n by linarith)
   · rintro (rfl | h)

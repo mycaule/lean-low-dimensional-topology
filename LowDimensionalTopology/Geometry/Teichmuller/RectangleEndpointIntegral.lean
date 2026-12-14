@@ -56,7 +56,7 @@ private theorem rectangle_inner_side_norm_bound {r K : ℝ} {h G : ℂ → ℂ}
   calc ENNReal.ofReal ‖∫ z in openRect t (r - t) t (1 - t), partialX h z‖
       = ‖∫ z in openRect t (r - t) t (1 - t), partialX h z‖ₑ := ofReal_norm _
     _ ≤ ∫⁻ z in openRect t (r - t) t (1 - t), ‖partialX h z‖ₑ :=
-        enorm_integral_le_lintegral_enorm (partialX h)
+        eNorm_integral_le_lintegral_eNorm (partialX h)
     _ ≤ ∫⁻ z in rectangle r 1, ‖partialX h z‖ₑ :=
         lintegral_mono_set ((openRect_subset_closedRect t (r - t) t (1 - t)).trans hR)
     _ = ∫⁻ z in rectangle r 1, ENNReal.ofReal ‖dz h z + dzbar h z‖ := by

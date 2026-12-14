@@ -165,7 +165,8 @@ theorem modular_subtendedAngle_of_round_exterior_germ
     rw [←himage]
     exact ((_root_.LowDimensionalTopology.Geometry.Hyperbolic.hConvex_iff_cayley_discHConvex S).mp hS).isometry_image hF
   have hzero : (0 : 𝔻) ∈ E '' S := ⟨w,hwS,hEw⟩
-  have hgerm := _root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_homeomorph_germ E hG
+  have hgerm := angular_homeomorph_germ E (A := S)
+    (B := {z : ℍ | 1 ≤ Complex.normSq (z : ℂ)}) (x := w) hG
   rw [hEw] at hgerm
   have hgerm' : ∀ᶠ u in 𝓝 (0 : 𝔻),
       u ∈ E '' S ↔ u ∈ {u : 𝔻 | 0 ≤ inner ℝ (u : ℂ) Complex.I} := by

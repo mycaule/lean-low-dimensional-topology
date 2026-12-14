@@ -7,7 +7,8 @@ public import LowDimensionalTopology.Geometry.Teichmuller.CompactGenusModuliTopo
 
 The map retains each actual native marked target and uses the existing
 mapping class group action. Its fibers are already known. Only
-surjectivity onto all compact targets uses positive smooth markability.
+surjectivity onto all compact targets uses the proved positive smooth
+markability theorem internally.
 This is a set equivalence for the one fixed reference, with no analytic
 space or reference-independence assertion.
 -/
@@ -55,31 +56,28 @@ theorem toCompactGenusModuli_injective (R : ClosedRiemannSurface X)
     ((TeichmullerSpace.toCompactGenusModuli_eq_iff_exists_mappingClass
       hgenus q p).1 hpq.symm)
 
-/-- The independent positive smooth marking premise supplies every actual
+/-- The proved positive smooth marking theorem supplies every actual
 compact target in the full fixed-genus quotient. -/
 theorem toCompactGenusModuli_surjective (R : ClosedRiemannSurface X)
-    (hgenus : R.HasGenus g)
-    (hmark : LowDimensionalTopology.Unproved.Teichmuller.PositiveSmoothMarkability R) :
+    (hgenus : R.HasGenus g) :
     Function.Surjective (toCompactGenusModuli R hgenus) := by
   intro m
-  obtain ⟨p, hp⟩ := TeichmullerSpace.toCompactGenusModuli_surjective R hgenus hmark m
+  obtain ⟨p, hp⟩ := TeichmullerSpace.toCompactGenusModuli_surjective R hgenus m
   exact ⟨mk p, hp⟩
 
 /-- All compact genus-g targets, up to genuine biholomorphism, are the actual
-native mapping class orbits under the explicit old marking premise. -/
-def equivCompactGenusModuli (R : ClosedRiemannSurface X) (hgenus : R.HasGenus g)
-    (hmark : LowDimensionalTopology.Unproved.Teichmuller.PositiveSmoothMarkability R) :
+native mapping class orbits, using the proved positive smooth marking theorem. -/
+def equivCompactGenusModuli (R : ClosedRiemannSurface X) (hgenus : R.HasGenus g) :
     MappingClassOrbitSpace.{0, 0} R ≃ CompactGenusModuliSpace g :=
   Equiv.ofBijective (toCompactGenusModuli R hgenus)
     ⟨toCompactGenusModuli_injective R hgenus,
-      toCompactGenusModuli_surjective R hgenus hmark⟩
+      toCompactGenusModuli_surjective R hgenus⟩
 
 @[simp]
 theorem equivCompactGenusModuli_apply_mk (R : ClosedRiemannSurface X)
     (hgenus : R.HasGenus g)
-    (hmark : LowDimensionalTopology.Unproved.Teichmuller.PositiveSmoothMarkability R)
     (p : TeichmullerSpace.{0, 0} R) :
-    equivCompactGenusModuli R hgenus hmark (mk p) =
+    equivCompactGenusModuli R hgenus (mk p) =
       TeichmullerSpace.toCompactGenusModuli R hgenus p := rfl
 
 end LowDimensionalTopology.Geometry.Teichmuller.MappingClassOrbitSpace

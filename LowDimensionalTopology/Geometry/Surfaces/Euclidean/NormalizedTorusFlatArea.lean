@@ -78,7 +78,7 @@ def normalizedTorusFlatCoverArea (τ : ℍ) : Measure ℂ :=
 
 theorem normalizedTorusFlatCoverArea_domain (τ : ℍ) :
     normalizedTorusFlatCoverArea τ (normalizedTorusFlatDomain τ) = 1 := by
-  rw [normalizedTorusFlatCoverArea, Measure.smul_apply, smul_eq_mul,
+  rw [normalizedTorusFlatCoverArea, smul_apply, smul_eq_mul,
     volume_normalizedTorusFlatDomain,
     ← ENNReal.ofReal_mul (inv_nonneg.mpr τ.im_pos.le),
     inv_mul_cancel₀ τ.im_ne_zero, ENNReal.ofReal_one]

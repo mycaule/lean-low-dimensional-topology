@@ -77,7 +77,7 @@ theorem halfPlaneKlein_vertical_tail (p q:ℍ) (hRe:q.re=p.re) :
     Complex.one_re,Complex.one_im,zero_mul,mul_zero,sub_zero,
     add_zero,zero_add]
   all_goals rw [hRe]; field_simp
-  all_goals ring
+  ring
 
 
 /-- Every genuine vertical height tail lies in the compactified geodesic from its base to infinity. -/

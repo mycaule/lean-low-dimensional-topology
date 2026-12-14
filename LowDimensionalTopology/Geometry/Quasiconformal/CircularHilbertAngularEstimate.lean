@@ -80,7 +80,7 @@ private theorem angularAverage_lintegral_rpow_bound {p : ℝ} (hp : 2 ≤ p)
       zero_lt_one (le_trans (by norm_num : (1 : ℝ) ≤ 2) hp)
       hf.aestronglyMeasurable
     simp only [eLpNorm', one_div_one, ENNReal.rpow_one, hmass] at he
-    exact (enorm_integral_le_lintegral_enorm _).trans he
+    exact (eNorm_integral_le_lintegral_eNorm _).trans he
   have hi' := ENNReal.rpow_le_rpow
     (mul_le_mul' (le_rfl : ENNReal.ofReal (1 / 2 : ℝ) ≤ ENNReal.ofReal (1 / 2 : ℝ))
       hi) hp0.le
@@ -91,11 +91,11 @@ private theorem angularAverage_lintegral_rpow_bound {p : ℝ} (hp : 2 ≤ p)
     rw [← ENNReal.rpow_mul, hexp]
   have hfpower : (eLpNorm' f p ((volume : Measure ℝ).restrict (Ioc 0 Real.pi))) ^ p =
       ∫⁻ θ in Ioc (0 : ℝ) Real.pi, ‖f θ‖ₑ ^ p :=
-    (lintegral_rpow_enorm_eq_rpow_eLpNorm' (f := f)
+    (lintegral_rpow_eNorm_eq_rpow_eLpNorm' (f := f)
       (μ := (volume : Measure ℝ).restrict (Ioc 0 Real.pi)) hp0).symm
   simp only [ENNReal.mul_rpow_of_nonneg _ _ hp0.le] at hi'
   rw [hmasspower, hfpower] at hi'
-  simpa only [intervalIntegral.integral_of_le Real.pi_pos.le, enorm_mul,
+  simpa only [intervalIntegral.integral_of_le Real.pi_pos.le, eNorm_mul,
     hscalar, ENNReal.mul_rpow_of_nonneg _ _ hp0.le, mul_assoc, mul_comm, mul_left_comm]
     using hi'
 
@@ -115,8 +115,8 @@ private theorem directionalHilbert_lintegral_rpow_bound {A : ℝ → ℝ}
     eLpNorm_eq_eLpNorm' hpp0 ENNReal.ofReal_ne_top hm.aestronglyMeasurable,
     eLpNorm_eq_eLpNorm' hpp0 ENNReal.ofReal_ne_top hφm.aestronglyMeasurable,
     ENNReal.toReal_ofReal hp0.le,
-    ← lintegral_rpow_enorm_eq_rpow_eLpNorm' hp0,
-    ← lintegral_rpow_enorm_eq_rpow_eLpNorm' hp0] at hpow
+    ← lintegral_rpow_eNorm_eq_rpow_eLpNorm' hp0,
+    ← lintegral_rpow_eNorm_eq_rpow_eLpNorm' hp0] at hpow
   exact hpow
 
 private theorem jointDirectional_lintegral_rpow_bound {A : ℝ → ℝ}
@@ -131,7 +131,7 @@ private theorem jointDirectional_lintegral_rpow_bound {A : ℝ → ℝ}
   have hswapComp : Measurable
       ((fun w : ℝ × ℂ => ‖directionalHilbertTransform φ w.1 w.2‖ₑ ^ p) ∘
         (Prod.swap : ℂ × ℝ → ℝ × ℂ)) :=
-    (hd.enorm.pow_const p).comp measurable_swap
+    (hd.eNorm.pow_const p).comp measurable_swap
   have hswap_eq :
       ((fun w : ℝ × ℂ => ‖directionalHilbertTransform φ w.1 w.2‖ₑ ^ p) ∘
         (Prod.swap : ℂ × ℝ → ℝ × ℂ)) =
@@ -156,7 +156,7 @@ private theorem jointDirectional_lintegral_rpow_bound {A : ℝ → ℝ}
 private theorem angularWeight_enorm (θ : ℝ) :
     ‖Complex.exp (-((θ : ℂ) * I))‖ₑ = 1 := by
   simpa only [Circle.coe_exp, Complex.ofReal_neg, neg_mul] using
-    Circle.enorm_coe (Circle.exp (-θ))
+    Circle.eNorm_coe (Circle.exp (-θ))
 
 /-- The actual directional angular integrand is integrable for almost every
 planar point. This follows from the slice bounds and finite angular measure. -/
@@ -176,7 +176,7 @@ theorem ae_integrable_circularHilbertIntegrand {A : ℝ → ℝ}
     hφ.continuous.memLp_of_hasCompactSupport hc
   have hφfin : (∫⁻ ζ : ℂ, ‖φ ζ‖ₑ ^ p) < (∞ : ℝ≥0∞) := by
     simpa only [ENNReal.toReal_ofReal hp0.le] using
-      lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top hpp0 ENNReal.ofReal_ne_top hφm
+      lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hpp0 ENNReal.ofReal_ne_top hφm
   have hd := stronglyMeasurable_directionalHilbertTransform hA hp hφ hc
   have hfin : (∫⁻ ζ : ℂ, ∫⁻ θ in Ioc (0 : ℝ) Real.pi,
       ‖directionalHilbertTransform φ θ ζ‖ₑ ^ p) < (∞ : ℝ≥0∞) :=
@@ -184,7 +184,7 @@ theorem ae_integrable_circularHilbertIntegrand {A : ℝ → ℝ}
       (ENNReal.mul_lt_top
         (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
           (ENNReal.rpow_lt_top_of_nonneg hp0.le ENNReal.ofReal_ne_top)) hφfin)
-  have hae := ae_lt_top ((hd.enorm.pow_const p).lintegral_prod_left'
+  have hae := ae_lt_top ((hd.eNorm.pow_const p).lintegral_prod_left'
     (μ := (volume : Measure ℝ).restrict (Ioc 0 Real.pi))) hfin.ne
   filter_upwards [hae] with ζ hζ
   have hpair : Measurable (fun θ : ℝ => (θ, ζ)) :=
@@ -204,7 +204,7 @@ theorem ae_integrable_circularHilbertIntegrand {A : ℝ → ℝ}
   have hmθ : MemLp (fun θ => directionalHilbertTransform φ θ ζ)
       (ENNReal.ofReal p) ((volume : Measure ℝ).restrict (Ioc 0 Real.pi)) := by
     rw [memLp_iff]
-    rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top hpp0 ENNReal.ofReal_ne_top
+    rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hpp0 ENNReal.ofReal_ne_top
       hθ.aestronglyMeasurable]
     simpa only [ENNReal.toReal_ofReal hp0.le] using hζ
   have hi := memLp_one_iff_integrable.mp (hmθ.mono_exponent hp1)
@@ -264,7 +264,7 @@ theorem circularHilbertTransform_test_bound {A : ℝ → ℝ}
     rw [eLpNorm_eq_eLpNorm' hpp0 ENNReal.ofReal_ne_top hSm.aestronglyMeasurable,
       eLpNorm_eq_eLpNorm' hpp0 ENNReal.ofReal_ne_top hφm.aestronglyMeasurable,
       ENNReal.toReal_ofReal hp0.le,
-      ← lintegral_rpow_enorm_eq_rpow_eLpNorm' hp0]
+      ← lintegral_rpow_eNorm_eq_rpow_eLpNorm' hp0]
     calc
       _ ≤ ∫⁻ ζ : ℂ, c * ∫⁻ θ in Ioc (0 : ℝ) Real.pi,
           ‖directionalHilbertTransform φ θ ζ‖ₑ ^ p := by
@@ -292,7 +292,7 @@ theorem circularHilbertTransform_test_bound {A : ℝ → ℝ}
             fun_prop
           simpa only [Pi.mul_def] using
             hdir.mul hweight
-        simpa only [circularHilbertTransform, enorm_mul, angularWeight_enorm, mul_one]
+        simpa only [circularHilbertTransform, eNorm_mul, angularWeight_enorm, mul_one]
           using angularAverage_lintegral_rpow_bound hp hf
       _ = c * ∫⁻ ζ : ℂ, ∫⁻ θ in Ioc (0 : ℝ) Real.pi,
           ‖directionalHilbertTransform φ θ ζ‖ₑ ^ p := lintegral_const_mul' c _ hcfin
@@ -301,7 +301,7 @@ theorem circularHilbertTransform_test_bound {A : ℝ → ℝ}
         mul_le_mul' (le_rfl : c ≤ c) (jointDirectional_lintegral_rpow_bound hA hp hφ hc)
       _ = (ENNReal.ofReal (1 / 2 : ℝ)) ^ p * (ENNReal.ofReal Real.pi) ^ p *
           (ENNReal.ofReal (A p)) ^ p * (eLpNorm' φ p (volume : Measure ℂ)) ^ p := by
-        rw [lintegral_rpow_enorm_eq_rpow_eLpNorm' hp0]
+        rw [lintegral_rpow_eNorm_eq_rpow_eLpNorm' hp0]
         dsimp only [c]
         calc
           _ = (ENNReal.ofReal (1 / 2 : ℝ)) ^ p *

@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/Topology/Homotopy/HomotopyGroup/BasepointChange.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -7,6 +11,9 @@ module
 
 public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.HomotopyGroup.Collar
 public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.HomotopyGroup.Map
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # Base-point change for higher homotopy groups
@@ -46,11 +53,17 @@ product as the class of a concatenation `GenLoop.transAt i` in any cube directio
   along the reversed path, with `TauCeti.homotopyGroupEquivOfPath_apply`,
   `TauCeti.homotopyGroupEquivOfPath_symm_apply` and the same four functoriality laws
   `TauCeti.homotopyGroupEquivOfPath_refl`, `TauCeti.homotopyGroupEquivOfPath_trans`,
-  `TauCeti.homotopyGroupEquivOfPath_congr` and `TauCeti.homotopyGroupEquivOfPath_symm`.
+  `TauCeti.homotopyGroupEquivOfPath_congr` and `TauCeti.homotopyGroupEquivOfPath_symm`, and
+  its naturality `TauCeti.map_homotopyGroupEquivOfPath` in the space. In particular whether a map
+  induces bijections on homotopy groups does not depend on the base point within a path component
+  (`ContinuousMap.bijective_map_iff_of_path`), and neither does whether it induces surjections
+  or injections (`ContinuousMap.surjective_map_iff_of_path`,
+  `ContinuousMap.injective_map_iff_of_path`).
 * `TauCeti.homotopyGroupMulEquivOfPath`: **a path from `x` to `y` induces a group isomorphism
   `HomotopyGroup N X x ≃* HomotopyGroup N X y`.**
 * `TauCeti.nonempty_homotopyGroupMulEquiv`: on a path-connected space, all the homotopy groups
-  in a fixed dimension are isomorphic.
+  in a fixed dimension are isomorphic; in particular one of them is trivial exactly when all are
+  (`TauCeti.subsingleton_homotopyGroup_of_pathConnectedSpace`).
 
 ## References
 
@@ -417,6 +430,57 @@ theorem homotopyGroupEquivOfPath_symm (γ : Path x y) :
   ext a
   rw [homotopyGroupEquivOfPath_symm_apply, homotopyGroupEquivOfPath_apply]
 
+/-- **Naturality of base-point change.** The map induced by a continuous map commutes with
+base-point change, along the image path. -/
+theorem map_homotopyGroupEquivOfPath {Y : Type*} [TopologicalSpace Y] (F : C(X, Y))
+    (γ : Path x y) (a : HomotopyGroup N X x) :
+    HomotopyGroup.map F rfl (homotopyGroupEquivOfPath γ a) =
+      homotopyGroupEquivOfPath (γ.map F.continuous) (HomotopyGroup.map F rfl a) := by
+  induction a using Quotient.inductionOn with
+  | h f =>
+  rw [homotopyGroupEquivOfPath_mk, HomotopyGroup.map_mk, HomotopyGroup.map_mk,
+    homotopyGroupEquivOfPath_mk, GenLoop.map_transport]
+
+omit [Fintype N] in
+/-- Whether a continuous map induces a bijection on homotopy groups does not depend on the base
+point within a path component. -/
+theorem _root_.ContinuousMap.bijective_map_iff_of_path [Finite N] {Y : Type*} [TopologicalSpace Y]
+    (F : C(X, Y)) (γ : Path x y) :
+    Function.Bijective (HomotopyGroup.map (N := N) F (rfl : F x = F x)) ↔
+      Function.Bijective (HomotopyGroup.map (N := N) F (rfl : F y = F y)) := by
+  have : Fintype N := Fintype.ofFinite N
+  have h : HomotopyGroup.map (N := N) F (rfl : F y = F y) ∘ homotopyGroupEquivOfPath γ =
+      homotopyGroupEquivOfPath (γ.map F.continuous) ∘ HomotopyGroup.map F rfl :=
+    funext (map_homotopyGroupEquivOfPath F γ)
+  rw [← Function.Bijective.of_comp_iff _ (homotopyGroupEquivOfPath γ).bijective, h,
+    Function.Bijective.of_comp_iff' (homotopyGroupEquivOfPath _).bijective]
+
+omit [Fintype N] in
+/-- Whether a continuous map induces a surjection on homotopy groups does not depend on the base
+point within a path component. -/
+theorem _root_.ContinuousMap.surjective_map_iff_of_path [Finite N] {Y : Type*} [TopologicalSpace Y]
+    (F : C(X, Y)) (γ : Path x y) :
+    Function.Surjective (HomotopyGroup.map (N := N) F (rfl : F x = F x)) ↔
+      Function.Surjective (HomotopyGroup.map (N := N) F (rfl : F y = F y)) := by
+  have : Fintype N := Fintype.ofFinite N
+  have h : HomotopyGroup.map (N := N) F (rfl : F y = F y) ∘ homotopyGroupEquivOfPath γ =
+      homotopyGroupEquivOfPath (γ.map F.continuous) ∘ HomotopyGroup.map F rfl :=
+    funext (map_homotopyGroupEquivOfPath F γ)
+  rw [← Equiv.surjective_comp (homotopyGroupEquivOfPath γ), h, Equiv.comp_surjective]
+
+omit [Fintype N] in
+/-- Whether a continuous map induces an injection on homotopy groups does not depend on the base
+point within a path component. -/
+theorem _root_.ContinuousMap.injective_map_iff_of_path [Finite N] {Y : Type*} [TopologicalSpace Y]
+    (F : C(X, Y)) (γ : Path x y) :
+    Function.Injective (HomotopyGroup.map (N := N) F (rfl : F x = F x)) ↔
+      Function.Injective (HomotopyGroup.map (N := N) F (rfl : F y = F y)) := by
+  have : Fintype N := Fintype.ofFinite N
+  have h : HomotopyGroup.map (N := N) F (rfl : F y = F y) ∘ homotopyGroupEquivOfPath γ =
+      homotopyGroupEquivOfPath (γ.map F.continuous) ∘ HomotopyGroup.map F rfl :=
+    funext (map_homotopyGroupEquivOfPath F γ)
+  rw [← Equiv.injective_comp (homotopyGroupEquivOfPath γ), h, Equiv.comp_injective]
+
 /-- **Base-point change for higher homotopy groups.** A path from `x` to `y` induces a group
 isomorphism between the homotopy groups based at `x` and at `y`. -/
 def homotopyGroupMulEquivOfPath [Nonempty N] [DecidableEq N] (γ : Path x y) :
@@ -495,5 +559,13 @@ theorem nonempty_homotopyGroupMulEquiv [Finite N] [Nonempty N] [DecidableEq N]
     Nonempty (HomotopyGroup N X x ≃* HomotopyGroup N X y) := by
   have : Fintype N := Fintype.ofFinite N
   exact ⟨homotopyGroupMulEquivOfPath (PathConnectedSpace.somePath x y)⟩
+
+omit [Fintype N] in
+/-- On a path-connected space, a homotopy group that is trivial at one base point is trivial at
+every base point. -/
+theorem subsingleton_homotopyGroup_of_pathConnectedSpace [Finite N] [PathConnectedSpace X]
+    (_ : Subsingleton (HomotopyGroup N X x)) : Subsingleton (HomotopyGroup N X y) :=
+  have : Fintype N := Fintype.ofFinite N
+  (homotopyGroupEquivOfPath (PathConnectedSpace.somePath y x)).subsingleton
 
 end TauCeti

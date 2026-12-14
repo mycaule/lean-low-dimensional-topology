@@ -2398,7 +2398,7 @@ theorem exists_tendsto_circleArc_end_of_arcLength_ne_top {f : ℂ → ℂ}
     (continuous_circleMap z₀ ρ).measurable measurableSet_ball
   set g : ℝ → ℝ≥0∞ := fun θ => ‖deriv f (circleMap z₀ ρ θ)‖ₑ * ENNReal.ofReal ρ with hg_def
   have hg_meas : Measurable g :=
-    ((measurable_deriv f).comp (continuous_circleMap z₀ ρ).measurable).enorm.mul_const _
+    ((measurable_deriv f).comp (continuous_circleMap z₀ ρ).measurable).eNorm.mul_const _
   set h : ℝ → ℝ≥0∞ := fun θ => {θ : ℝ | circleMap z₀ ρ θ ∈ unitDisc}.indicator g θ with hh_def
   have hh_meas : Measurable h := hg_meas.indicator hTmeas
   have hh_per : Function.Periodic h (2 * π) := by
@@ -2482,7 +2482,7 @@ theorem exists_tendsto_circleArc_end_of_arcLength_ne_top {f : ℂ → ℂ}
       funext s
       have hnorm_e : ‖circleMap 0 ρ (α + π + s) * I‖ₑ = ENNReal.ofReal ρ := by
         rw [← ofReal_norm, hc_deriv_norm]
-      rw [enorm_mul, hg_def, hnorm_e]
+      rw [eNorm_mul, hg_def, hnorm_e]
     refine ⟨(hfc'_cont.aestronglyMeasurable measurableSet_Ioo), ?_⟩
     show ∫⁻ s in Ioo (-β₀) β₀, ‖deriv f (c s) * (circleMap 0 ρ (α + π + s) * I)‖ₑ < ⊤
     rw [hpt2]
@@ -2658,7 +2658,7 @@ theorem exists_ends_of_circleArc_image {f : ℂ → ℂ} {Ω : Set ℂ} (_hΩbdd
     (continuous_circleMap z₀ ρ).measurable measurableSet_ball
   set g : ℝ → ℝ≥0∞ := fun θ => ‖deriv f (circleMap z₀ ρ θ)‖ₑ * ENNReal.ofReal ρ with hg_def
   have hg_meas : Measurable g :=
-    ((measurable_deriv f).comp (continuous_circleMap z₀ ρ).measurable).enorm.mul_const _
+    ((measurable_deriv f).comp (continuous_circleMap z₀ ρ).measurable).eNorm.mul_const _
   set h : ℝ → ℝ≥0∞ := fun θ => {θ : ℝ | circleMap z₀ ρ θ ∈ unitDisc}.indicator g θ with hh_def
   have hh_meas : Measurable h := hg_meas.indicator hTmeas
   have hh_per : Function.Periodic h (2 * π) := by
@@ -2739,7 +2739,7 @@ theorem exists_ends_of_circleArc_image {f : ℂ → ℂ} {Ω : Set ℂ} (_hΩbdd
     intro s
     have hnorm_e : ‖circleMap 0 ρ (α + π + s) * I‖ₑ = ENNReal.ofReal ρ := by
       rw [← ofReal_norm, hc_deriv_norm]
-    rw [enorm_mul, hg_def, hnorm_e]
+    rw [eNorm_mul, hg_def, hnorm_e]
   have hint_transfer_c : IntegrableOn (fun s => deriv f (c s) * (circleMap 0 ρ (α + π + s) * I))
       (Ioo (-β₀) β₀) := by
     refine ⟨(hfc'_cont.aestronglyMeasurable measurableSet_Ioo), ?_⟩
@@ -2851,7 +2851,7 @@ theorem exists_ends_of_circleArc_image {f : ℂ → ℂ} {Ω : Set ℂ} (_hΩbdd
       have hkey : ENNReal.ofReal
           (∫ x in Ioo (-β₀) β₀, ‖deriv f (c x) * (circleMap 0 ρ (α + π + x) * I)‖)
           = ∫⁻ x in Ioo (-β₀) β₀, ‖deriv f (c x) * (circleMap 0 ρ (α + π + x) * I)‖ₑ :=
-        ofReal_integral_norm_eq_lintegral_enorm hint_transfer_c.integrable
+        ofReal_integral_norm_eq_lintegral_eNorm hint_transfer_c.integrable
       rw [show (fun x => ‖deriv f (c x) * (circleMap 0 ρ (α + π + x) * I)‖ₑ)
           = fun s => g (α + π + s) from funext hpt2] at hkey
       rw [← harcLength_final] at hkey
@@ -3430,7 +3430,7 @@ theorem exists_clusterSet_eq_singleton_of_isJordanCurve_frontier {f : ℂ → �
   -- Conclude via `clusterSet ⊆ closure (image of a small ball)` for every n.
   have hsub : ∀ n, clusterSet f unitDisc z₀ ⊆ closure (f '' (unitDisc ∩ ball z₀ (ρ n))) := by
     intro n
-    exact Set.biInter_subset_of_mem (hρpos n)
+    exact Set.iInter₂_subset (ρ n) (hρpos n)
   have hdiamcl0 : Tendsto (fun n => Metric.diam (closure (f '' (unitDisc ∩ ball z₀ (ρ n)))))
       atTop (𝓝 0) := by
     simpa [Metric.diam_closure] using hdiam0

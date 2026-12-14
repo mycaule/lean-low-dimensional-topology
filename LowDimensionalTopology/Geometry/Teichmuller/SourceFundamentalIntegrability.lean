@@ -122,7 +122,7 @@ theorem sourceFundamentalDomainH_integrable_of_weighted_bound
           ENNReal.ofReal (‖(γ 1 0 : ℂ) * z + γ 1 1‖⁻¹ ^ 4)
       rw [indicator_of_mem hmem, ← ENNReal.ofReal_mul (hρ0 _), hρcov]
     exact (ENNReal.ofReal_le_ofReal hnorm).trans
-      (he.le.trans (ENNReal.le_tsum (f := fun η : Γ => T η z) δ))
+      (he.le.trans (le_tsum (fun η : Γ => T η z) δ))
   refine lt_of_le_of_lt hbound ?_
   change (∑' γ : Γ, ∫⁻ z in F, g (h36p_m γ.val z) *
     ENNReal.ofReal (‖(γ.val 1 0 : ℂ) * z + γ.val 1 1‖⁻¹ ^ 4)) < ⊤

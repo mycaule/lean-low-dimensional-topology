@@ -1,7 +1,29 @@
-# cache and other artifacts produced by Lean's Lake build tool
+# Lake dependencies, local overrides and compiled Lean files
 .lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
 
-# Local Archon runtime state, agent tools, prompts and private logs.
+# Local editors, tools and Python caches
+.vscode/
+.idea/
+.DS_Store
 .archon/
 .claude/
 __pycache__/
+*.py[cod]
+
+# Generated TeX files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv

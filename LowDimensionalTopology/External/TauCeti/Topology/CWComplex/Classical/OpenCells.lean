@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/Topology/CWComplex/Classical/OpenCells.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -10,6 +14,9 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import Mathlib.Topology.PartialHomeomorph.Basic
 public import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.Ball.Retraction
 public import LowDimensionalTopology.External.TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # The open cells lying between two consecutive skeleta
@@ -34,6 +41,8 @@ difference of the two skeleta.
   unit ball onto the open cell.
 * `TauCeti.isClosed_skeletonLT_union_iUnion_closedCell`: adjoining any family of closed `n`-cells
   to the `(n-1)`-skeleton gives a closed set.
+* `TauCeti.notMem_skeletonLT_union_of_mem_openCell`: a point of an open `n`-cell lies outside the
+  closed set obtained by adjoining all the other closed `n`-cells to the `(n-1)`-skeleton.
 * `TauCeti.skeletonLT_succ_diff_skeletonLT`: the difference of two consecutive skeleta is the
   union of the open cells of the top dimension.
 * `TauCeti.notMem_skeletonLT_of_mem_openCell`: a point of an open `n`-cell lies outside the
@@ -42,6 +51,8 @@ difference of the two skeleta.
   a given `n`-cell misses its open cell.
 * `TauCeti.isOpen_preimage_val_openCell`: each open `n`-cell is open in that union, and more
   generally in every subset of the `n`-skeleton.
+* `TauCeti.cellRetractMap`: the characteristic map of a cell precomposed with the radial
+  retraction onto the closed unit ball, a continuous map on all of `Fin n → ℝ`.
 * `TauCeti.openCellChart`: the inverse of the characteristic map of an `n`-cell, as a chart of the
   `n`-skeleton with source the open cell and target the open unit ball.
 * `TauCeti.iUnionOpenCellHomeomorph`: that union is homeomorphic to the disjoint union of one
@@ -103,6 +114,25 @@ map. -/
 lemma openCellHomeomorph_symm_apply (i : cell C n) (x : (openCell (C := C) n i)) :
     ((openCellHomeomorph n i).symm x : Fin n → ℝ) = (map n i).symm x := (rfl)
 
+/-- The characteristic map of an `n`-cell `i`, precomposed with the radial retraction of
+`Fin n → ℝ` onto the closed unit ball: a continuous map on all of `Fin n → ℝ` that agrees with the
+characteristic map on the closed unit ball (`TauCeti.cellRetractMap_of_mem`). -/
+noncomputable def cellRetractMap (i : cell C n) : C(Fin n → ℝ, X) :=
+  ⟨fun y ↦ map n i (radialRetraction 1 y), (continuousOn n i).comp_continuous
+    (lipschitzWith_radialRetraction zero_le_one).continuous
+    fun y ↦ radialRetraction_mem_closedBall zero_le_one y⟩
+
+/-- The retracted characteristic map is the characteristic map after the radial retraction. -/
+@[simp]
+lemma cellRetractMap_apply (i : cell C n) (y : Fin n → ℝ) :
+    cellRetractMap n i y = map n i (radialRetraction 1 y) :=
+  (rfl)
+
+/-- On the closed unit ball, the retracted characteristic map is the characteristic map. -/
+lemma cellRetractMap_of_mem (i : cell C n) {y : Fin n → ℝ} (hy : y ∈ closedBall 0 1) :
+    cellRetractMap n i y = map n i y := by
+  rw [cellRetractMap_apply, radialRetraction_of_norm_le (mem_closedBall_zero_iff.1 hy)]
+
 variable [T2Space X]
 
 /-- A point of an open `n`-cell does not lie in the `(n-1)`-skeleton. -/
@@ -110,14 +140,19 @@ lemma notMem_skeletonLT_of_mem_openCell {i : cell C n} {x : X} (hx : x ∈ openC
     x ∉ (skeletonLT C (n : ℕ∞) : Set X) :=
   (disjoint_skeletonLT_openCell (le_refl (n : ℕ∞))).notMem_of_mem_right hx
 
+omit [T2Space X] in
 /-- A closed `m`-cell other than the `n`-cell `j` misses the open cell of `j` when `m ≤ n`: its
-frontier lies in the `(m-1)`-skeleton and its open cell is a different open cell. -/
+frontier lies in the base and in open cells of lower dimension, and its open cell is a different
+open cell. -/
 lemma disjoint_closedCell_openCell_of_ne {m : ℕ} (hm : m ≤ n) {i : cell C m} {j : cell C n}
     (hij : (⟨m, i⟩ : Σ n, cell C n) ≠ ⟨n, j⟩) : Disjoint (closedCell m i) (openCell n j) := by
   rw [← cellFrontier_union_openCell_eq_closedCell, disjoint_union_left]
-  exact ⟨(disjoint_skeletonLT_openCell le_rfl).mono_left
-      ((cellFrontier_subset_skeletonLT m i).trans (skeletonLT_mono (by exact_mod_cast hm))),
-    disjoint_openCell_of_ne hij⟩
+  refine ⟨?_, disjoint_openCell_of_ne hij⟩
+  obtain ⟨I, hI⟩ := cellFrontier_subset_finite_openCell m i
+  refine Disjoint.mono_left hI (disjoint_union_left.2 ⟨(disjointBase n j).symm, ?_⟩)
+  simp_rw [disjoint_iUnion₂_left]
+  intro k hk l _
+  exact disjoint_openCell_of_ne fun h ↦ (hk.trans_le hm).ne (Sigma.mk.inj_iff.1 h).1
 
 /-- Adjoining any family of closed `n`-cells to the `(n-1)`-skeleton gives a closed set.  Taking
 the family of all `n`-cells gives the `n`-skeleton; the point of the general statement is that
@@ -154,6 +189,16 @@ lemma isClosed_skeletonLT_union_iUnion_closedCell (J : Set (cell C n)) :
       disjoint_openCell_of_ne fun hh ↦ hj (eq_of_heq (Sigma.mk.inj_iff.1 hh).2 ▸ hk)⟩
   -- An open cell of higher dimension misses the whole `n`-skeleton.
   · exact Or.inl ((disjoint_skeletonLT_openCell (mod_cast hm)).mono_left hsucc)
+
+/-- A point of an open `n`-cell lies outside the `(n-1)`-skeleton and every other closed
+`n`-cell. -/
+lemma notMem_skeletonLT_union_of_mem_openCell {i : cell C n} {x : X} (hx : x ∈ openCell n i) :
+    x ∉ (skeletonLT C (n : ℕ∞) : Set X) ∪ ⋃ j ∈ ({i}ᶜ : Set (cell C n)), closedCell n j := by
+  rintro (hx' | hx')
+  · exact notMem_skeletonLT_of_mem_openCell n hx hx'
+  · obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.1 hx'
+    exact (disjoint_closedCell_openCell_of_ne n le_rfl fun h ↦
+      hj (eq_of_heq (Sigma.mk.inj_iff.1 h).2)).notMem_of_mem_left hxj hx
 
 /-- **The difference of two consecutive skeleta is the union of the open cells of the top
 dimension.** -/
@@ -193,25 +238,16 @@ lemma isOpen_preimage_val_openCell {S : Set X}
       (Subtype.val ⁻¹' ((skeletonLT C (n : ℕ∞) : Set X) ∪
         ⋃ j ∈ ({i}ᶜ : Set (cell C n)), closedCell n j))ᶜ := by
     ext x
-    simp only [mem_preimage, mem_compl_iff, mem_union, not_or, not_exists, mem_iUnion]
-    constructor
-    · intro hx
-      refine ⟨(disjoint_skeletonLT_openCell (le_refl (n : ℕ∞))).notMem_of_mem_right hx, ?_⟩
-      rintro j hji hj
-      rw [← cellFrontier_union_openCell_eq_closedCell] at hj
-      obtain hj | hj := hj
-      · exact (disjoint_skeletonLT_openCell (le_refl (n : ℕ∞))).notMem_of_mem_right hx
-          (cellFrontier_subset_skeletonLT n j hj)
-      · exact (disjoint_openCell_of_ne fun hh ↦
-          hji (eq_of_heq (Sigma.mk.inj_iff.1 hh).2)).notMem_of_mem_left hj hx
-    · rintro ⟨hxn, h⟩
-      -- A point of the `n`-skeleton outside the `(n-1)`-skeleton lies in some open `n`-cell, and
-      -- the open cells other than `i` lie in the excluded closed cells.
-      by_contra hxi
-      refine hxn (mem_skeletonLT_of_forall_notMem_openCell n (hS x.2) fun k hk ↦ ?_)
-      by_cases hki : k = i
-      · exact hxi (hki ▸ hk)
-      · exact h k (by simpa using hki) (openCell_subset_closedCell n k hk)
+    refine ⟨notMem_skeletonLT_union_of_mem_openCell n, fun hx ↦ ?_⟩
+    simp only [mem_preimage, mem_compl_iff, mem_union, not_or, not_exists, mem_iUnion] at hx
+    obtain ⟨hxn, h⟩ := hx
+    -- A point of the `n`-skeleton outside the `(n-1)`-skeleton lies in some open `n`-cell, and
+    -- the open cells other than `i` lie in the excluded closed cells.
+    by_contra hxi
+    refine hxn (mem_skeletonLT_of_forall_notMem_openCell n (hS x.2) fun k hk ↦ ?_)
+    by_cases hki : k = i
+    · exact hxi (hki ▸ hk)
+    · exact h k (by simpa using hki) (openCell_subset_closedCell n k hk)
   rw [hcompl]
   exact ((isClosed_skeletonLT_union_iUnion_closedCell n _).preimage
     continuous_subtype_val).isOpen_compl
@@ -242,9 +278,7 @@ noncomputable def openCellChart (i : cell C n) :
   open_target := isOpen_ball
   continuousOn_toFun := (continuousOn_symm n i).comp continuous_subtype_val.continuousOn
     fun x hx ↦ by rwa [target_map_eq_openCell]
-  continuousOn_invFun := Continuous.continuousOn <| Continuous.subtype_mk
-    ((continuousOn n i).comp_continuous (lipschitzWith_radialRetraction zero_le_one).continuous
-      fun y ↦ radialRetraction_mem_closedBall zero_le_one y) _
+  continuousOn_invFun := ((cellRetractMap n i).continuous.subtype_mk _).continuousOn
 
 /-- The chart of an open cell is the inverse of its characteristic map. -/
 @[simp]

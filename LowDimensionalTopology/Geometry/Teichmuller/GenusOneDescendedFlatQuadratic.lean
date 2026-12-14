@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.NormalizedTorusDzDescent
+public import LowDimensionalTopology.Statements.Teichmuller.NormalizedTorusDzDescent
 public import LowDimensionalTopology.Geometry.Surfaces.Euclidean.NormalizedTorusFlatArea
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Tactic.Ring

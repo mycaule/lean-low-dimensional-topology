@@ -1,7 +1,7 @@
 module
 
-public import LowDimensionalTopology.Unproved.Surfaces.HandleGroupPresentation
-public import LowDimensionalTopology.Unproved.Surfaces.GenusComparison
+public import LowDimensionalTopology.Statements.Surfaces.HandleGroupPresentation
+public import LowDimensionalTopology.Statements.Surfaces.GenusComparison
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.Closed
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.TorusFundamentalGroup
 public import LowDimensionalTopology.Geometry.Surfaces.Riemann.Covering

@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNUnitNativeTwist
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalWeilPeterssonFormCartan
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalWeilPeterssonFormCartan
 public import Mathlib.Tactic.Abel
 
 /-!

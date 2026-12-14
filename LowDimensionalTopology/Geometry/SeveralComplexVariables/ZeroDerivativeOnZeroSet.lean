@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.SeveralComplexVariables.HolomorphicZeroSetDisk
+public import LowDimensionalTopology.Statements.SeveralComplexVariables.HolomorphicZeroSetDisk
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.MeanValue

@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/Geometry/Convex/ConvexSpace/PathConnectedSpaceStdSimplex.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -6,6 +10,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # The parametrization of the standard `1`-simplex by the unit interval
@@ -29,14 +36,12 @@ lemma homeomorphI_apply_eq_mk (w : StdSimplex ℝ (Fin 2)) :
 -- Not a simp lemma: `Fin.succAbove_zero` rewrites the face map first.
 lemma homeomorphI_map_succAbove_zero (w : StdSimplex ℝ (Fin 1)) :
     homeomorphI (map (Fin.succAbove (0 : Fin 2)) w) = 1 := by
-  rw [Subsingleton.elim w (single 0), map_single]
-  exact homeomorphI_single_one
+  simp [Subsingleton.elim w (single 0)]
 
 /-- The `1`-st face of the standard `1`-simplex is its first vertex, of parameter `0`. -/
 @[simp]
 lemma homeomorphI_map_succAbove_one (w : StdSimplex ℝ (Fin 1)) :
     homeomorphI (map (Fin.succAbove (1 : Fin 2)) w) = 0 := by
-  rw [Subsingleton.elim w (single 0), map_single]
-  exact homeomorphI_single_zero
+  simp [Subsingleton.elim w (single 0)]
 
 end Convexity.StdSimplex

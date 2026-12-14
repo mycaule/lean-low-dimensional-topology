@@ -121,7 +121,7 @@ private theorem actualPhi_value_bound (M : ℝ) (_hM : 0 ≤ M)
     _ ≤ 4 * M := by nlinarith [hweight, _hM]
 
 include hp in
-private theorem actualCoefficient_local_lipschitz (M : ℝ) (hM : 0 ≤ M)
+theorem actualCoefficient_local_lipschitz (M : ℝ) (hM : 0 ≤ M)
     (hb : ∀ a ∈ upperHalf, ‖uniformizedQuadratic R p q a‖ * a.im ^ 2 ≤ M)
     (ξ w : ℍ) (hw : ‖(w : ℂ) - ξ‖ ≤ ξ.im / 4) :
     ‖NativeHarmonicBeltrami.coefficient R p q w -
@@ -240,7 +240,7 @@ private theorem actual_anchor_deriv_bound (ξ z : ℍ) {w : ℂ}
       Complex.norm_deriv_le_of_forall_mem_sphere_norm_le (by positivity) hdc hcircle
     _ = _ := by field_simp [ξ.im_pos.ne']; ring
 
-private theorem actual_anchor_local_lipschitz (ξ z w : ℍ)
+theorem actual_anchor_local_lipschitz (ξ z w : ℍ)
     (hw : ‖(w : ℂ) - ξ‖ ≤ ξ.im / 4) :
     ‖cauchySquare w (conj (z : ℂ)) - cauchySquare ξ (conj (z : ℂ))‖ ≤
       ((16 / ξ.im) * ‖cauchySquare ξ (conj (z : ℂ))‖) * ‖(w : ℂ) - ξ‖ := by
@@ -401,7 +401,7 @@ private theorem actual_remainder_ball_bound (M : ℝ) (hM : 0 ≤ M)
         (ENNReal.ofReal (2 * Real.pi) * ENNReal.ofReal (r ^ (2 - (1 : ℝ)) / (2 - 1))) ≠ ⊤ := by
       finiteness
     have hreal := ENNReal.toReal_mono hfin hlin
-    rw [← integral_norm_eq_lintegral_enorm hG.restrict] at hreal
+    rw [← integral_norm_eq_lintegral_eNorm hG.restrict] at hreal
     calc
       _ ≤ L * ((2 * Real.pi) * r) := by
         simpa only [ENNReal.toReal_mul, ENNReal.toReal_ofReal hL,
@@ -420,7 +420,7 @@ private theorem actual_remainder_ball_bound (M : ℝ) (hM : 0 ≤ M)
       exact ae_restrict_of_forall_mem measurableSet_ball fun η hη => congrArg norm (he η hη).symm
     _ ≤ _ := hnormG
 
-private theorem actual_exterior_sdiff_ae (ξ : ℂ) (s r : ℝ) :
+theorem actual_exterior_sdiff_ae (ξ : ℂ) (s r : ℝ) :
     ({η : ℂ | s < ‖η - ξ‖} \ {η : ℂ | r < ‖η - ξ‖}) =ᵐ[volume] annulusAt ξ s r := by
   refine ae_eq_set.2 ⟨measure_mono_null (fun η hη => ?_)
     (Measure.addHaar_sphere volume ξ r), measure_mono_null (fun η hη => ?_) measure_empty⟩
@@ -538,7 +538,7 @@ private theorem actual_cross_distance_bounds (ξ : ℍ) (w : ℂ) :
     _ ≤ ‖w - (ξ : ℂ)‖ + ‖(ξ : ℂ) - conj (ξ : ℂ)‖ := norm_sub_le_norm_sub_add_norm_sub _ _ _
     _ ≤ _ := add_le_add le_rfl (actual_conjugate_distance_le ξ)
 
-private theorem actualInvariantExterior_between (ξ : ℍ) {e : ℝ}
+theorem actualInvariantExterior_between (ξ : ℍ) {e : ℝ}
     (he0 : 0 < e) (he1 : e < 1) :
     {w : ℂ | 2 * e * ξ.im / (1 - e) < ‖w - (ξ : ℂ)‖} ⊆
         actualInvariantExterior ξ e ∧
@@ -582,7 +582,7 @@ private theorem actual_literal_input_ball_bound (M : ℝ) (hM : 0 ≤ M)
       mul_le_mul hmu hk (norm_nonneg _) hM
     _ = _ := by ring
 
-private theorem actual_annulus_real_area (ξ : ℂ) {s r : ℝ} (hs : 0 ≤ s) (hsr : s ≤ r) :
+theorem actual_annulus_real_area (ξ : ℂ) {s r : ℝ} (hs : 0 ≤ s) (hsr : s ≤ r) :
     volume.real (closedBall ξ r \ closedBall ξ s) = Real.pi * (r ^ 2 - s ^ 2) := by
   have hv (t : ℝ) (ht : 0 ≤ t) :
       volume.real (closedBall ξ t) = Real.pi * t ^ 2 := by

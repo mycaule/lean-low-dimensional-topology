@@ -870,7 +870,7 @@ theorem exists_mharmonicOn_limit_of_locally_bounded [SecondCountableTopology M]
     · intro K hK hKΩ
       have hKe : K = ∅ := by
         rw [hne] at hKΩ
-        exact Set.subset_eq_empty hKΩ rfl
+        exact Set.eq_empty_of_subset hKΩ rfl
       rw [hKe]
       exact tendstoUniformlyOn_empty
   -- ### A dense sequence in `Ω`.

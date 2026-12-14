@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalFNBookLeftCopyTransport
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNBookLeftCopyTransport
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRescaledRealTwistCoordinate
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring.Basic

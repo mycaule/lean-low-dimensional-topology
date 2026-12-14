@@ -167,8 +167,8 @@ theorem native_regular_closed_line_germ {I : Set ℍ} (hI : IsOpen I)
       (∀ᶠy in 𝓝 x,y∈closure I ↔inner ℝ m (halfPlaneKleinCoordinate y)≤t) := by
   obtain ⟨m,t,hm,hLine,hOpen⟩:=native_regular_open_line_germ hI hreg hx N he
   refine ⟨m,t,hm,hLine,?_⟩
-  have hClosed:=Auxiliary.Topology.angular_closure_germ hOpen
-  change ∀ᶠy in 𝓝 x,y∈closure I ↔y∈closure {y : ℍ|inner ℝ m (halfPlaneKleinCoordinate y)<t} at hClosed
+  have hClosed := Auxiliary.Topology.angular_closure_germ (A := I)
+    (B := {y : ℍ | inner ℝ m (halfPlaneKleinCoordinate y) < t}) (x := x) hOpen
   rwa [native_support_cut_closure hm t] at hClosed
 
 end LowDimensionalTopology.Geometry.Hyperbolic

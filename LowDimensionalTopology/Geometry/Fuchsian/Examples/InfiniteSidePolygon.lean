@@ -306,8 +306,7 @@ theorem infiniteSideIntegralSL_map (c : ℤ) :
       infiniteSideSL (c : ℝ) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [infiniteSideIntegralSL, infiniteSideSL, Matrix.SpecialLinearGroup.map_apply_coe,
-      RingHom.mapMatrix_apply, Matrix.map_apply]
+    simp [infiniteSideIntegralSL, infiniteSideSL, Matrix.SpecialLinearGroup.map_apply_coe, Matrix.map_apply]
 
 theorem infiniteSideIntegralSL_native (c : ℤ) :
     modularNativeHom (infiniteSideIntegralSL c) = _root_.LowDimensionalTopology.Geometry.Hyperbolic.hSLIsometry (infiniteSideSL (c : ℝ)) := by
@@ -1524,7 +1523,8 @@ theorem infiniteSideWindowProbe_base (n : ℕ) :
 
 theorem infiniteSidePolygon_closure_re (z : ℍ) (hz : z ∈ closure infiniteSidePolygon) :
     z.re ≤ 0 :=
-  closure_minimal (fun _ h => h.1.le)
+  closure_minimal
+    (show infiniteSidePolygon ⊆ {w : ℍ | w.re ≤ 0} from fun ⦃_⦄ hw => hw.1.le)
     (isClosed_le UpperHalfPlane.continuous_re continuous_const) hz
 
 theorem infiniteSidePolygon_closure_window (z : ℍ)
@@ -1976,8 +1976,10 @@ theorem infiniteSidePolygon_source_formula :
         exact infiniteSide_inverse_window_of_exterior _ (infiniteSideCenter_two_le m) z hm.le
 
 theorem infiniteSideOriginalPolygon_infinitely_many_sides :
-    {S | IsFuchsianPolygonSide infiniteSideData.cayleyData infiniteSideOriginalPolygon S}.Infinite :=
-  infiniteSideOriginalEdge_infinitely_many_sides.mono (fun _ h=>h.1)
+    {S | IsFuchsianPolygonSide infiniteSideData.cayleyData infiniteSideOriginalPolygon S}.Infinite := by
+  refine Set.Infinite.mono ?_ infiniteSideOriginalEdge_infinitely_many_sides
+  intro S hS
+  exact hS.1
 
 theorem infiniteSideGroup_not_finitelyGenerated : ¬infiniteSideGroup.FG := by
   intro hFG

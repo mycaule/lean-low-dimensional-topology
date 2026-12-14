@@ -1680,7 +1680,7 @@ theorem s30l_normalize {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} (
       exact absurd (hmin t ⟨ht, h0, hlt.trans hm.2.2⟩) (not_le.2 hlt)
     · exact ⟨1, one_pos, Set.disjoint_left.2 fun t ht ⟨h0, hlt⟩ => hP ⟨t, ht, h0, hlt⟩⟩
   obtain ⟨t₀, ht₀gen⟩ :=
-    (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq_top T).1
+    (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq T).1
       (AddSubgroup.isAddCyclic_of_disjoint_Ioo_zero hε0 hεdisj)
   have ht₀ : T = AddSubgroup.closure {t₀} :=
     ht₀gen.symm.trans (AddSubgroup.zmultiples_eq_closure t₀)
@@ -2626,7 +2626,7 @@ theorem s30l_cusp_false {S : Type u} [TopologicalSpace S] [ChartedSpace ℂ S] [
       · exact hq hq0
     have hFlt : ∀ q : ℂ, q ≠ 0 → ‖q‖ < 1 → ‖F q‖ < 1 := by
       intro q hq0 hq1
-      rw [hF, Function.Periodic.cuspFunction_eq_of_nonzero h f hq0]
+      rw [hF, Function.Periodic.cuspFunction_eq_of_ne_zero h f hq0]
       apply hfnorm
       rw [Function.Periodic.im_invQParam]
       have hlog : Real.log ‖q‖ < 0 := Real.log_neg (norm_pos_iff.2 hq0) hq1
@@ -5580,7 +5580,7 @@ theorem s30b_hypLength_mob (A : Matrix.SpecialLinearGroup (Fin 2) ℝ) {c : ℝ 
         ((s30b_mob_hasDerivAt A⁻¹ hD').differentiableAt.restrictScalars ℝ).comp t hAc
       exact h2.congr_of_eventuallyEq hback
     simp only [deriv_zero_of_not_differentiableAt hd, deriv_zero_of_not_differentiableAt hd',
-      enorm_zero, ENNReal.zero_div]
+      eNorm_zero, ENNReal.zero_div]
 
 /-- `l_{p_Y}[c ∘ β] ≤ l_{p_X}[β]` for one loop, when `c` lifts to the Möbius map `A`. -/
 theorem s30b_pll_le {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {pX : UpperHalfPlane → X}

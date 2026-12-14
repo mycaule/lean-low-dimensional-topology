@@ -556,7 +556,7 @@ theorem b34_a_ae_le_dDN (μ ν : BeltramiH) :
   filter_upwards [hae] with z hz
   by_cases hi : 0 < z.im
   · have h1 := ENNReal.toReal_mono hne (hz hi)
-    rw [ENNReal.coe_toReal, coe_nnnorm] at h1
+    rw [ENNReal.coe_toReal, coe_nnNorm] at h1
     exact h1
   · rw [hμ0 z (not_lt.1 hi), hν0 z (not_lt.1 hi), sub_self, zero_div, norm_zero]
     exact ENNReal.toReal_nonneg

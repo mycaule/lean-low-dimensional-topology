@@ -35,8 +35,8 @@ theorem phiGeodesic_range_eq_of_homotopic_of_endpoints_ne
       (_hbigon : QuadraticGeodesicBigonExtraction R q hq (Γ := Γ) (p := p))
       (_hangle : QuadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p := p))
       {a b : X} (_hab : a ≠ b) (α β : Path a b),
-      IsPhiGeodesicRS (q : X → ℂ → ℂ) α →
-      IsPhiGeodesicRS (q : X → ℂ → ℂ) β →
+      IsNativeQuadraticLocalGeodesic (q : X → ℂ → ℂ) α →
+      IsNativeQuadraticLocalGeodesic (q : X → ℂ → ℂ) β →
       α.Homotopic β → Set.range α = Set.range β := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
@@ -66,12 +66,12 @@ theorem phiGeodesic_range_eq_of_homotopic_of_endpoints_ne
   let δA : Path (A 0) (A 1) := ⟨A, rfl, rfl⟩
   let δB₀ : Path (B 0) (B 1) := ⟨B, rfl, rfl⟩
   let δB : Path (A 0) (A 1) := δB₀.cast (hA0.trans hB0.symm) hB1A1.symm
-  have hδA : IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) δA :=
-    isPhiGeodesicRS_actualLift R.toRiemannSurface q hp α A hAlift hα
-  have hδB₀ : IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) δB₀ :=
-    isPhiGeodesicRS_actualLift R.toRiemannSurface q hp β B hBlift hβ
-  have hδB : IsPhiGeodesicRS (qH : UpperHalfPlane → ℂ → ℂ) δB := by
-    simpa only [δB, IsPhiGeodesicRS, phiLengthOn, Path.extend_cast] using hδB₀
+  have hδA : IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) δA :=
+    isNativeQuadraticLocalGeodesic_actualLift R.toRiemannSurface q hp α A hAlift hα
+  have hδB₀ : IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) δB₀ :=
+    isNativeQuadraticLocalGeodesic_actualLift R.toRiemannSurface q hp β B hBlift hβ
+  have hδB : IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) δB :=
+    hδB₀.cast (hA0.trans hB0.symm) hB1A1.symm
   have hends : A 0 ≠ A 1 := by
     intro h
     apply hab

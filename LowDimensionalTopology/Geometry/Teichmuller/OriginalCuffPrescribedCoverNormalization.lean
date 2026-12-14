@@ -4,8 +4,8 @@ public import LowDimensionalTopology.Geometry.Teichmuller.AngularOneSupportFromA
 public import LowDimensionalTopology.Geometry.Teichmuller.MarkedGeodesicLength
 public import LowDimensionalTopology.Geometry.Teichmuller.DeformedReferenceChangeDerivative
 public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.ParabolicReflectionPencils
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic
-public import LowDimensionalTopology.Unproved.Teichmuller.QuasiconformalSmoothing
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Statements.Teichmuller.QuasiconformalSmoothing
 
 /-!
 # The full original cuff in a prescribed covering of the same actual target

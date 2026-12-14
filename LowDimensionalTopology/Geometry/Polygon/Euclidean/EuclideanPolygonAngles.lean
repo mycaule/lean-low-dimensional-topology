@@ -673,12 +673,14 @@ theorem euclideanLocalAngle_of_jordan_line {I O B : Set ℂ} {x : ℂ}
       filter_upwards [hn] with y hy
       exact hy.trans (by rw [hf,inner_neg_right,neg_pos])
   obtain ⟨n,hn,hG⟩ := hSide
-  have hc := _root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ hG
+  have hc := _root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ
+    (A := I) (B := {y : ℂ | 0 < inner ℝ (y - x) n}) (x := x) hG
   have he : ∀ᶠ y in 𝓝 x,y ∈ closure I ↔ 0 ≤ inner ℝ (y-x) n := by
     filter_upwards [hc] with y hy
     exact hy.trans (Set.ext_iff.mp (closure_euclidean_open_halfPlane x n hn) y)
   unfold euclideanLocalAngle
-  rw [euclideanLocalDirections_congr_germ he]
+  rw [euclideanLocalDirections_congr_germ (S := closure I)
+    (T := {y : ℂ | 0 ≤ inner ℝ (y - x) n}) (x := x) he]
   exact euclideanLocalAngle_halfPlane_at x n hn
 
 theorem euclideanLocalAngle_of_jordan_affineLine {I O B : Set ℂ} {x a b : ℂ}

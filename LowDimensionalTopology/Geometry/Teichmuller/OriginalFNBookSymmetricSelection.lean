@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNBookWolpertReferenceChange
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalFNCompatibleDeformedSymmetricReference
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNCompatibleDeformedSymmetricReference
 
 /-!
 # The actual matching symmetric reference in the original book formula
@@ -92,8 +92,8 @@ theorem exists_originalFN_book_formula_from_symmetric_reference
         (canonicalBersCoordinates_isOpenEmbedding Yν hg hYν hP hΔν hfYν hpYν hsmooth)
       ∃ (F : SmoothSurfaceEquiv R.toRiemannSurface Yν.toRiemannSurface)
         (hF : PreservesComplexOrientation R.toRiemannAtlas Yν.toRiemannAtlas F.toHomeomorph)
-        (_hmark : ContinuousMap.Homotopic (_root_.toContinuousMap F.toHomeomorph)
-          (_root_.toContinuousMap eν)),
+        (_hmark : ContinuousMap.Homotopic (ContinuousMap.ofClass F.toHomeomorph)
+          (ContinuousMap.ofClass eν)),
         let mν : MarkedRiemannSurface.{0, 0} R :=
           { carrier := (deformedTargetSource R hgenus hΓ hp ν).carrier
             topology := inferInstance

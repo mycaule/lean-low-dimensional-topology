@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalClosedVectorFieldLocalVariation
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalClosedVectorFieldLocalVariation
 public import LowDimensionalTopology.Geometry.Teichmuller.SmoothMetricLieUniqueness
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHorizontalTensorOrthogonality
 

@@ -233,7 +233,7 @@ theorem hAxisSignedSine_neg (A : Matrix.SpecialLinearGroup (Fin 2) ℝ) (L : Hal
     hAxisSignedSine (-A) L= -hAxisSignedSine A L := by
   cases L
   all_goals simp [hAxisSignedSine,hAxisReflectionCoefficient,Matrix.SpecialLinearGroup.coe_neg]
-  all_goals ring
+  ring
 
 /-- The relative sign is unchanged by either representative sign. -/
 theorem hRelativeAxisSign_neg_left (A B : Matrix.SpecialLinearGroup (Fin 2) ℝ) (L M : HalfPlaneLine) :
@@ -271,7 +271,7 @@ theorem hAxisSignedSine_inv (A : Matrix.SpecialLinearGroup (Fin 2) ℝ) (L : Hal
   cases L
   all_goals simp [hAxisSignedSine,hAxisReflectionCoefficient,
     Matrix.SpecialLinearGroup.coe_inv,Matrix.adjugate_fin_two]
-  all_goals ring
+  ring
 
 /-- The identity transformation has squared lift trace four, including the negative lift. -/
 theorem hSL_trace_sq_of_projection_one (A : Matrix.SpecialLinearGroup (Fin 2) ℝ)

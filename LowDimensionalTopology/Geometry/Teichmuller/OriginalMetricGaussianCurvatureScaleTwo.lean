@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalMetricGaussianCurvatureCovariance
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalMetricGaussianCurvatureCovariance
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricGaussianCurvature
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricScaleTwoPointwise
 

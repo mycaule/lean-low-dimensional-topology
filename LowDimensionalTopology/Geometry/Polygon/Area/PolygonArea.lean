@@ -98,7 +98,7 @@ theorem _root_.LowDimensionalTopology.Geometry.Hyperbolic.ClosedDiscTriangle.ide
     exact mem_closedBall_zero_iff.mpr (_root_.LowDimensionalTopology.Geometry.Hyperbolic.closedPoincareToKlein
       _).norm_le_one
   have hExtreme : _root_.LowDimensionalTopology.Geometry.Hyperbolic.closedKleinCoordinate p ∈ (Metric.closedBall (0 : ℂ) 1).extremePoints ℝ := by
-    apply StrictConvexSpace.sphere_subset_extremePoints_closedBall (0 : ℂ) one_ne_zero
+    apply StrictConvexSpace.sphere_subset_extremePoints_closedBall (0 : ℂ) 1
     exact (mem_sphere_zero_iff_norm).mpr ((norm_closedKleinCoordinate_eq_one_iff p).mpr hnorm)
   have hHullEx := inter_extremePoints_subset_extremePoints_of_subset hSub ⟨hHull,hExtreme⟩
   obtain ⟨w,hw,he⟩ := extremePoints_convexHull_subset hHullEx

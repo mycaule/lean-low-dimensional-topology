@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/Singular.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -8,6 +12,9 @@ module
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Basic
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.Comparison
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Empty
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # Singular Euler--Poincaré for finite CW pairs
@@ -21,10 +28,12 @@ large degrees, so the sum has finite support.
 
 Finite generation over a noetherian ring needs only finitely many cells in the degree in
 question, and no dimension bound: sequential colimits of modules are exact, so the comparison
-holds for every CW pair. Vanishing in a degree with no cells works, for a finite-dimensional CW
-pair, for any coefficient object in an abelian category with coproducts exact for the cell
-sets. The ordinary singular homology statements are obtained from the quotient map for the empty
-subspace, not from a separate comparison.
+holds for every CW pair. Vanishing in a degree `n` with no cells works whenever the inclusion of
+the `(n + 1)`-skeleton induces an isomorphism on `Hₙ` (in particular for every finite-dimensional
+CW pair, and for every CW pair when sequential colimits are exact in the coefficient category, such
+as modules over any ring), for any coefficient object in an abelian category with coproducts exact
+for the cell sets. The ordinary singular homology statements are obtained from the quotient map for
+the empty subspace, not from a separate comparison.
 
 The source is A. Hatcher, *Algebraic Topology*, Section 2.2, Theorems 2.35 and 2.44.
 -/
@@ -46,12 +55,16 @@ variable {X : Type w} [TopologicalSpace X] [T2Space X] {D : Set X}
 
 section Vanishing
 
-variable [FiniteDimensional C] {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A]
+variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A]
   [∀ m, HasExactColimitsOfShape (Discrete (cell C m)) A] (R : A)
 
-/-- Relative singular homology of a finite-dimensional CW pair vanishes in any degree
-in which the relative CW structure has no cells. -/
+/-- Relative singular homology of a CW pair vanishes in any degree `n` in which the relative CW
+structure has no cells, provided the `(n + 1)`-skeleton comparison map is an isomorphism on `Hₙ`
+(as holds for every finite-dimensional CW pair and whenever sequential colimits are exact in `A`,
+for instance for modules over any ring). -/
 theorem isZero_singularHomology_complexBasePair_of_isEmpty_cell (n : ℕ)
+    [IsIso ((skeletonBasePair C (n + 1)).singularHomologyMap
+      (skeletonBasePairToComplex C (n + 1)) R n)]
     [IsEmpty (cell C n)] : IsZero ((complexBasePair C).singularHomology R n) := by
   have hX : IsZero ((cellularChainComplex C R).X n) := by
     rw [cellularChainComplex_X]
@@ -61,7 +74,7 @@ theorem isZero_singularHomology_complexBasePair_of_isEmpty_cell (n : ℕ)
 
 /-- Relative singular homology of a finite-dimensional CW pair vanishes in all sufficiently
 large degrees, without any finiteness assumption on the number of cells in each degree. -/
-theorem eventually_isZero_singularHomology_complexBasePair :
+theorem eventually_isZero_singularHomology_complexBasePair [FiniteDimensional C] :
     ∀ᶠ n in Filter.atTop, IsZero ((complexBasePair C).singularHomology R n) :=
   FiniteDimensional.eventually_isEmpty_cell.mono fun n hn ↦
     have : IsEmpty (cell C n) := hn
@@ -71,7 +84,7 @@ end Vanishing
 
 section Ring
 
-variable {k : Type w} [Ring k] (M : ModuleCat.{w} k)
+variable {k : Type u} [Ring k] (M : ModuleCat.{w} k)
 
 /-- Over a noetherian ring, relative singular homology of a CW pair is finitely generated in each
 degree with finitely many cells, for finitely generated coefficients. -/
@@ -116,9 +129,23 @@ section Absolute
 
 variable {X : Type w} [TopologicalSpace X] [T2Space X] (C : Set X) [CWComplex C]
 
+/-- Ordinary singular homology of a CW complex vanishes in any degree `n` in which it has no cells,
+provided the `(n + 1)`-skeleton comparison map is an isomorphism on `Hₙ` (as holds for every
+finite-dimensional CW complex and whenever sequential colimits are exact in `A`, for instance for
+modules over any ring). -/
+theorem isZero_singularHomology_of_isEmpty_cell {A : Type u}
+    [Category.{v} A] [HasCoproducts.{w} A] [Abelian A]
+    [∀ m, HasExactColimitsOfShape (Discrete (cell C m)) A] (R : A) (n : ℕ)
+    [IsIso ((skeletonBasePair C (n + 1)).singularHomologyMap
+      (skeletonBasePairToComplex C (n + 1)) R n)]
+    [IsEmpty (cell C n)] :
+    IsZero (((AlgebraicTopology.singularHomologyFunctor.{w} A n).obj R).obj (TopCat.of C)) :=
+  (asIso ((complexBasePair C).singularHomologyπ R n)).isZero_iff.mpr
+    (isZero_singularHomology_complexBasePair_of_isEmpty_cell C R n)
+
 section Ring
 
-variable {k : Type w} [Ring k] (M : ModuleCat.{w} k)
+variable {k : Type u} [Ring k] (M : ModuleCat.{w} k)
 
 /-- Over a noetherian ring, ordinary singular homology of a CW complex is finitely generated in
 each degree with finitely many cells, for finitely generated coefficients. -/
@@ -130,6 +157,15 @@ theorem finite_singularHomology_of_cwComplex [IsNoetherianRing k] [Module.Finite
   have := finite_singularHomology_complexBasePair C M n
   Module.Finite.equiv
     (asIso ((complexBasePair C).singularHomologyπ (C := ModuleCat.{w} k) M n)).symm.toLinearEquiv
+
+/-- The ordinary singular homology of a CW complex has the dimension of its singular homology
+relative to the empty subspace. -/
+theorem finrank_singularHomology_eq_complexBasePair (i : ℕ) :
+    finrank k (((AlgebraicTopology.singularHomologyFunctor.{w} (ModuleCat.{w} k) i).obj M).obj
+        (TopCat.of C)) =
+      finrank k ((complexBasePair C).singularHomology M i : ModuleCat k) :=
+  (asIso
+    ((complexBasePair C).singularHomologyπ (C := ModuleCat.{w} k) M i)).toLinearEquiv.finrank_eq
 
 end Ring
 
@@ -147,8 +183,7 @@ theorem finsum_finrank_singularHomology_of_finite_cwComplex [RelCWComplex.Finite
     _ = ∑ᶠ i : ℕ, (-1 : ℤ) ^ i *
         finrank k ((complexBasePair C).singularHomology M i : ModuleCat k) :=
       finsum_congr fun i ↦ congrArg (fun d : ℕ ↦ (-1 : ℤ) ^ i * d)
-        (asIso ((complexBasePair C).singularHomologyπ
-          (C := ModuleCat.{w} k) M i)).toLinearEquiv.finrank_eq
+        (finrank_singularHomology_eq_complexBasePair C M i)
     _ = _ := finsum_finrank_singularHomology_complexBasePair C M
 
 end Absolute

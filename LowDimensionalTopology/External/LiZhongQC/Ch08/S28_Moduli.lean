@@ -186,7 +186,7 @@ theorem tor_el_int_valued_const {f : ℂ → ℝ} (hf : Continuous f) {k : ℂ �
   have hkc : Continuous k := by
     rw [Int.isClosedEmbedding_coe_real.isEmbedding.continuous_iff]
     exact hf.congr hk
-  exact PreconnectedSpace.constant inferInstance hkc
+  exact hkc.isConst_of_preconnectedSpace z w
 
 /-- **E** (discreteness of the lattice): a continuous map `ℂ → ℂ` with values in `ℤ + ℤτ'` (`Im τ' > 0`) is
 constant. -/

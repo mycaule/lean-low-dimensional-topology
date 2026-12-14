@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.FrickeMarkedLengthSpectrumContinuity
-public import LowDimensionalTopology.Unproved.Teichmuller.NativeFiniteLengthEmbedding
+public import LowDimensionalTopology.Statements.Teichmuller.NativeFiniteLengthEmbedding
 
 /-! Properness and embedding of the complete positive marked length spectrum
 from finitely many of its actual source-class evaluations. -/

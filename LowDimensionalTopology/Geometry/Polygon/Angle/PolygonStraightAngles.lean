@@ -135,7 +135,7 @@ theorem hInteriorAngleMeasure_eq_pi_of_same_support {z : ℍ} (R S :
     (hL : R.supportLine = S.supportLine) (hRS : R ≠ S) : _root_.LowDimensionalTopology.Geometry.Hyperbolic.hInteriorAngleMeasure R S = Real.pi := by
   rw [_root_.LowDimensionalTopology.Geometry.Hyperbolic.hInteriorAngleMeasure,R.tangentVector_neg_of_same_support S hL
     hRS]
-  exact InnerProductGeometry.angle_self_neg_of_nonzero R.tangentVector_ne_zero
+  exact InnerProductGeometry.angle_self_neg_of_ne_zero R.tangentVector_ne_zero
 
 /-- Every actual native ray has the genuine compactified finite-to-ideal segment as its closure. -/
 theorem _root_.LowDimensionalTopology.Geometry.Hyperbolic.DiscRayAt.exists_closedClosure_segment {z : 𝔻} (R :

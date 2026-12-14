@@ -108,7 +108,7 @@ def OriginalClosedGeodesic.AdmitsEmbeddedDeltaCollar
               ∀ α : C(I, U),
                 let αX := (ContinuousMap.subtypeVal U).comp α
                 let αC := (ContinuousMap.subtypeVal V).comp
-                  ((_root_.toContinuousMap E).comp α)
+                  ((ContinuousMap.ofClass E).comp α)
                 (R.toRiemannAtlas.IsRectifiableCurve αX ↔
                   S.toRiemannAtlas.IsRectifiableCurve αC) ∧
                 ∀ (hX : R.toRiemannAtlas.IsRectifiableCurve αX)

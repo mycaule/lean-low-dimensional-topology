@@ -40,7 +40,7 @@ with both the competing map and its free homotopy taking values in the component
 def IsReducibleInCutComponent (C : AdmissibleMulticurve X) (U : Set X)
     (e : U ≃ₜ U) : Prop :=
   ∃ g : U ≃ₜ U,
-    ContinuousMap.Homotopic (_root_.toContinuousMap e) (_root_.toContinuousMap g) ∧
+    ContinuousMap.Homotopic (ContinuousMap.ofClass e) (ContinuousMap.ofClass g) ∧
       ∃ D : AdmissibleMulticurve U,
         (∀ c ∈ D.curves, ¬ IsPeripheralInCutComponent C U c.val) ∧ IsReducedBy g D
 

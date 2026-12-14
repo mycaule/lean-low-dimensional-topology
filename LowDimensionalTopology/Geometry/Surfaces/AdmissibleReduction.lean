@@ -88,7 +88,7 @@ theorem IsReducedBy.symm {f : X ≃ₜ X} {C : AdmissibleMulticurve X}
 /-- A map is reducible when an actual freely homotopic homeomorphism is reduced. -/
 def IsReducible (f : X ≃ₜ X) : Prop :=
   ∃ g : X ≃ₜ X,
-    ContinuousMap.Homotopic (_root_.toContinuousMap f) (_root_.toContinuousMap g) ∧
+    ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass g) ∧
       ∃ C : AdmissibleMulticurve X, IsReducedBy g C
 
 /-- Irreducibility is precisely the negation of the original reducibility predicate. -/
@@ -100,7 +100,7 @@ theorem IsReducedBy.isReducible {f : X ≃ₜ X} {C : AdmissibleMulticurve X}
 
 /-- Reducibility depends only on ordinary free homotopy of the original maps. -/
 theorem isReducible_congr {f g : X ≃ₜ X}
-    (hfg : ContinuousMap.Homotopic (_root_.toContinuousMap f) (_root_.toContinuousMap g)) :
+    (hfg : ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass g)) :
     IsReducible f ↔ IsReducible g := by
   constructor
   · rintro ⟨k, hfk, C, hk⟩
@@ -110,7 +110,7 @@ theorem isReducible_congr {f g : X ≃ₜ X}
 
 /-- Irreducibility has the same genuine homotopy invariance. -/
 theorem isIrreducible_congr {f g : X ≃ₜ X}
-    (hfg : ContinuousMap.Homotopic (_root_.toContinuousMap f) (_root_.toContinuousMap g)) :
+    (hfg : ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass g)) :
     IsIrreducible f ↔ IsIrreducible g :=
   not_congr (isReducible_congr hfg)
 

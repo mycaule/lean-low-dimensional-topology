@@ -208,7 +208,8 @@ theorem complexProjectivePoint_scalar (c : ℂ) (hc : c ≠ 0) (v : Fin 2 → �
 abbrev ComplexCompactPair := {v : Fin 2 → ℂ // complexVectorQuadratic v = 1}
 
 instance complexCompactPair_compactSpace : CompactSpace ComplexCompactPair := by
-  apply isCompact_iff_compactSpace.mp
+  apply (isCompact_iff_compactSpace
+    (s := {v : Fin 2 → ℂ | complexVectorQuadratic v = 1})).mp
   apply (isCompact_univ_pi (fun _ : Fin 2 => isCompact_closedBall (0 : ℂ) 1)).of_isClosed_subset
   · apply isClosed_eq _ continuous_const
     unfold complexVectorQuadratic

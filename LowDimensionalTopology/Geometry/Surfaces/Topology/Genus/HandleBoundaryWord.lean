@@ -266,6 +266,8 @@ theorem boundaryFundamentalGroupMulEquiv_sideLoop (g : ℕ) (hg : 0 < g) (d : Ed
     exact ContinuousMap.ext (bouquetHomeomorphBoundary_incl g hg d)
   have hEq : E q = pathClass (sideLoop (HandleCW.edgeSide d)) := by
     rw [sideLoop_positive_class]
+    dsimp only [E]
+    rw [TauCeti.FundamentalGroup.homeomorphMulEquivOfEq_apply]
     change FundamentalGroup.mapOfEq ⟨e, e.continuous⟩
       (bouquetHomeomorphBoundary_base g hg)
       (FundamentalGroup.mapOfEq (TauCeti.WedgeSum.incl (fun _ : Edge g => (1 : Circle)) d)

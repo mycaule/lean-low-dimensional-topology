@@ -207,14 +207,14 @@ theorem fuchsian_original_area_ne_zero {H : Subgroup _root_.LowDimensionalTopolo
   have hv : (volume : Measure ℍ)≠0:=by
     intro he
     have hh:=_root_.LowDimensionalTopology.Geometry.Hyperbolic.halfPlane_volume_closedBall UpperHalfPlane.I 1 zero_le_one
-    rw [he,Measure.coe_zero,Pi.zero_apply] at hh
+    rw [he,FunLike.coe_zero,Pi.zero_apply] at hh
     have hp : 0<4*Real.pi*Real.sinh ((1:ℝ)/2)^2:=by
       have hs : 0<Real.sinh ((1:ℝ)/2):=Real.sinh_pos_iff.mpr (by norm_num)
       exact mul_pos (mul_pos (by norm_num) Real.pi_pos) (sq_pos_of_pos hs)
     exact (ENNReal.ofReal_pos.mpr hp).ne' hh.symm
   intro hzero
   have hh:=P.area_eq_halfPlane_volume univ MeasurableSet.univ
-  rw [hzero,Measure.coe_zero,Pi.zero_apply,image_univ,P.halfPlaneCoordinate.surjective.range_eq] at hh
+  rw [hzero,FunLike.coe_zero,Pi.zero_apply,image_univ,P.halfPlaneCoordinate.surjective.range_eq] at hh
   exact ((Measure.measure_univ_ne_zero).mpr hv) hh.symm
 
 /-- Genuine good Dirichlet centres exist for the entire original group and original density; no generic-centre hypothesis is supplied. -/

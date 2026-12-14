@@ -73,8 +73,8 @@ private theorem integral_triangle (q r : HolomorphicQuadraticDifferential R.toRi
       ((hhol.continuousOn.mono hsub).aemeasurable (hP.1 i).2).norm
   rw [coefficientIntegral_eq_partition R (q + r) hP,
     coefficientIntegral_eq_partition R q hP, coefficientIntegral_eq_partition R r hP,
-    ← ENNReal.tsum_add]
-  refine ENNReal.tsum_le_tsum fun i => ?_
+    ← tsum_add]
+  refine tsum_le_tsum fun i => ?_
   rw [← lintegral_add_left' (hmeas i)]
   refine lintegral_mono fun z => ?_
   change ENNReal.ofReal ‖(q : X → ℂ → ℂ) (x i) z + (r : X → ℂ → ℂ) (x i) z‖ ≤ _
@@ -166,7 +166,7 @@ theorem completeSpace :
   let : NormedSpace ℂ (HolomorphicQuadraticDifferential R.toRiemannAtlas) := normedSpace R
   let : FiniteDimensional ℂ (HolomorphicQuadraticDifferential R.toRiemannAtlas) :=
     R.finiteDimensional_holomorphicQuadraticDifferential
-  exact FiniteDimensional.complete ℂ (HolomorphicQuadraticDifferential R.toRiemannAtlas)
+  exact FiniteDimensional.completeSpace ℂ (HolomorphicQuadraticDifferential R.toRiemannAtlas)
 
 /-- The book's parameter ball A2(R)₁, with its precise L1 metric. -/
 def openUnitBall : Set (HolomorphicQuadraticDifferential R.toRiemannAtlas) :=

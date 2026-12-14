@@ -113,7 +113,7 @@ theorem native_open_volume_pos {U : Set ℍ} (hU : IsOpen U) (hne : U.Nonempty) 
     apply inter_eq_right.mpr
     rintro z ⟨p,hp,rfl⟩
     change f p≠0
-    have hn : 0<‖p.im‖₊:=nnnorm_pos.mpr p.im_ne_zero
+    have hn : 0<‖p.im‖₊:=nnNorm_pos.mpr p.im_ne_zero
     have hf : 0<f p:=by dsimp [f];positivity
     exact ne_of_gt hf
   rw [UpperHalfPlane.volume_eq_lintegral,setLIntegral_pos_iff hm,hs]
@@ -166,7 +166,7 @@ theorem NativeGeodesicPolygonGeometry.angularMultiplicity_positive_integer_away_
     S.Generated P.carrier hP a hfrontier
   have hinside : a∈interior P.carrier:=by rw [G.carrier_closure,G.regular_open];exact ha
   have hone : (1 : ℝ≥0∞)≤nativePolygonAngularMultiplicity S.Generated P.carrier a := by
-    have hh:=ENNReal.le_tsum (f:=fun g : S.Generated=>nativeLocalAngularFraction P.carrier (g⁻¹ • a))
+    have hh := le_tsum (fun g : S.Generated => nativeLocalAngularFraction P.carrier (g⁻¹ • a))
       (1 : S.Generated)
     simpa only [inv_one,one_smul,nativeLocalAngularFraction_of_interior hinside,
       nativePolygonAngularMultiplicity] using hh

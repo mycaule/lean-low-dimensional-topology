@@ -5,7 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalGeneratorMarkingComparison
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalGeneratorMarkingComparison
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.OriginalCanonicalCutHomExt
 public import LowDimensionalTopology.Geometry.Teichmuller.HalfPlaneCommonPathHomotopy
 public import LowDimensionalTopology.Geometry.Teichmuller.Space
@@ -120,7 +120,7 @@ theorem originalGeneratorComparison_bijective
       intro d
       rw [congrFun hD d]
       change FundamentalGroup.fundamentalGroupMulEquivOfPath c
-        (FundamentalGroup.map ((_root_.toContinuousMap h).comp n.markingMap) B.point
+        (FundamentalGroup.map ((ContinuousMap.ofClass h).comp n.markingMap) B.point
           (B.classes d)) = FundamentalGroup.map m.markingMap B.point (B.classes d)
       rw [FundamentalGroup.map_comp, MonoidHom.comp_apply]
       exact hc d
@@ -135,7 +135,7 @@ theorem originalGeneratorComparison_bijective
       (m.surface.isHyperbolicType_of_genus_ge_two (by omega) hmgenus)
     obtain ⟨Γ₁, _, hp₁⟩ := M₁.exists_halfPlaneCover_uniformization
     have H := homotopic_of_halfPlane_commonPath hp₀ hp₁ f k B.point c hall
-    change ContinuousMap.Homotopic ((_root_.toContinuousMap h).comp n.markingMap)
+    change ContinuousMap.Homotopic ((ContinuousMap.ofClass h).comp n.markingMap)
       m.markingMap at H
     exact MarkedRiemannSurface.equivalent_symm ⟨h, hh, H⟩
   · intro q

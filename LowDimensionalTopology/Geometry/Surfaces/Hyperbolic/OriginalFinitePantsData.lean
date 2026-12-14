@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalBorderedHyperbolicInput
-public import LowDimensionalTopology.Unproved.Teichmuller.HubbardDecomposition
+public import LowDimensionalTopology.Geometry.Teichmuller.HubbardDecomposition
 public import Mathlib.Topology.MetricSpace.Completion
 
 /-!
@@ -23,30 +23,6 @@ open Set Fuchsian MeasureTheory
 open LowDimensionalTopology.Unproved.Teichmuller
 open scoped Topology UpperHalfPlane Manifold ContDiff ENNReal unitInterval
 
-/-- The actual complete length metric and compatible geodesic-boundary charts. -/
-structure OriginalCompleteGeodesicBoundaryMetric
-    {S : Type} [tS : TopologicalSpace S]
-    (U : TopologicalSpace.Opens S) (A : RiemannAtlas U) where
-  metric : MetricSpace S
-  topology_eq : tS = metric.toUniformSpace.toTopologicalSpace
-  complete : @CompleteSpace S metric.toUniformSpace
-  connected : ConnectedSpace S
-  length_distance :
-    letI := metric.replaceTopology topology_eq
-    ∀ x y : S, edist x y = ⨅ γ : Path x y, eVariationOn γ univ
-  charts : Set (OpenPartialHomeomorph S originalBorderedHalfPlane)
-  cover : ∀ x : S, ∃ e ∈ charts, x ∈ e.source
-  local_isometry :
-    letI := metric.replaceTopology topology_eq
-    ∀ e ∈ charts, Isometry (fun x : e.source => e x.val)
-  interior_iff : ∀ e ∈ charts, ∀ x ∈ e.source,
-    x ∈ U ↔ 0 < (e x).val.re
-  analytic :
-    letI := A.toChartedSpace
-    letI := A.isManifold
-    ∀ e ∈ charts,
-      ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) ω
-        (fun x : U => ((e x.val).val : ℂ)) {x : U | x.val ∈ e.source}
 
 variable {S : Type} [tS : TopologicalSpace S]
 variable {U : TopologicalSpace.Opens S} {A : RiemannAtlas U}

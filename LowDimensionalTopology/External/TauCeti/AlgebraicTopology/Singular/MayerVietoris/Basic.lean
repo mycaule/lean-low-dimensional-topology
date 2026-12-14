@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/AlgebraicTopology/Singular/MayerVietoris/Basic.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -8,9 +12,14 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexColimits
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.Homology.MayerVietoris
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Subspace
+
 public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Equiv
+public import LowDimensionalTopology.External.TauCeti.Data.Set.Lattice
 public import LowDimensionalTopology.External.TauCeti.Topology.Category.TopCat.Subspace
 public import LowDimensionalTopology.External.TauCeti.Topology.Sets.FinTwo
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # The Mayer–Vietoris sequence in singular homology
@@ -32,6 +41,9 @@ of `X`.
 
 ## Main definitions and results
 
+* `TopCat.bicartSq_range_toSSet_subtypeVal`, `TopCat.bicartSq_range_toSSet_map_inclusion`: the
+  singular simplices lying in `U ∩ V`, in `U`, in `V`, and in `U` or in `V` form a bicartesian
+  square of subcomplexes, for subsets and for open sets.
 * `TopCat.isPushout_toSSet_inter_smallSingularSubcomplex`: the pushout square of singular
   simplicial sets of an intersection.
 * `TopCat.mayerVietorisδ`: the Mayer–Vietoris connecting morphism `Hₙ(X) ⟶ Hₘ(U ∩ V)`,
@@ -41,6 +53,8 @@ of `X`.
 * `TopCat.mayerVietoris_exact₁`, `TopCat.mayerVietoris_exact₂`, `TopCat.mayerVietoris_exact₃`:
   exactness at `Hₘ(U ∩ V)`, at `Hₙ(U) ⊞ Hₙ(V)` and at `Hₙ(X)`.
 * `TopCat.epi_mayerVietorisFromBiprod_zero`: surjectivity at the degree-zero endpoint.
+* `TopCat.isIso_mayerVietorisToBiprod_of_isZero`: when `Hₙ₊₁(X)` and `Hₙ(X)` vanish,
+  `Hₙ(U ∩ V) ≅ Hₙ(U) ⊞ Hₙ(V)`.
 * `TopCat.mayerVietorisδ_naturality`: naturality of the connecting morphism.
 
 ## References
@@ -62,6 +76,46 @@ variable {X : TopCat.{w}}
 
 variable (U V : Set X)
 
+/-- For subsets `U` and `V` of `X`, the singular simplices of `X` lying in `U ∩ V`, in `U`, in `V`,
+and in `U` or in `V` form a bicartesian square of subcomplexes. -/
+theorem bicartSq_range_toSSet_subtypeVal :
+    SSet.Subcomplex.BicartSq
+      (SSet.Subcomplex.range (toSSet.map (ofHom (ContinuousMap.subtypeVal (U ∩ V)))))
+      (SSet.Subcomplex.range (toSSet.map (ofHom (ContinuousMap.subtypeVal U))))
+      (SSet.Subcomplex.range (toSSet.map (ofHom (ContinuousMap.subtypeVal V))))
+      (X.smallSingularSubcomplex ![U, V]) where
+  sup_eq := by
+    ext n σ
+    simp only [Subfunctor.max_obj, Set.mem_union, mem_range_toSSet_subtypeVal_iff,
+      mem_smallSingularSubcomplex_iff, Fin.exists_fin_two, Matrix.cons_val_zero,
+      Matrix.cons_val_one]
+  inf_eq := by
+    ext n σ
+    simp only [Subfunctor.min_obj, Set.mem_inter_iff, mem_range_toSSet_subtypeVal_iff]
+    exact Set.subset_inter_iff.symm
+
+/-- For open sets `U` and `V` of a space `M`, the singular simplices of `U ∪ V` lying in `U ∩ V`, in
+`U`, in `V`, and in `U` or in `V` form a bicartesian square of subcomplexes. -/
+theorem bicartSq_range_toSSet_map_inclusion {M : Type*} [TopologicalSpace M]
+    (U V : TopologicalSpace.Opens M) :
+    SSet.Subcomplex.BicartSq
+      (SSet.Subcomplex.range (toSSet.map (ofHom
+        ⟨TopologicalSpace.Opens.inclusion (inf_le_left.trans le_sup_left : U ⊓ V ≤ U ⊔ V),
+          continuous_inclusion (inf_le_left.trans le_sup_left : U ⊓ V ≤ U ⊔ V)⟩)))
+      (SSet.Subcomplex.range (toSSet.map (ofHom
+        ⟨TopologicalSpace.Opens.inclusion (le_sup_left : U ≤ U ⊔ V),
+          continuous_inclusion (le_sup_left : U ≤ U ⊔ V)⟩)))
+      (SSet.Subcomplex.range (toSSet.map (ofHom
+        ⟨TopologicalSpace.Opens.inclusion (le_sup_right : V ≤ U ⊔ V),
+          continuous_inclusion (le_sup_right : V ≤ U ⊔ V)⟩)))
+      ((of ↥(U ⊔ V)).smallSingularSubcomplex ![{x | (x : M) ∈ U}, {x | (x : M) ∈ V}]) := by
+  convert bicartSq_range_toSSet_subtypeVal (X := of ↥(U ⊔ V)) {x | (x : M) ∈ U}
+    {x | (x : M) ∈ V} using 1 <;>
+    ext n σ <;>
+    rw [mem_range_toSSet_map_inclusion_iff, mem_range_toSSet_subtypeVal_iff]
+  -- The points of `U ⊔ V` lying in `U ⊓ V` are those lying in `U` and in `V`.
+  rfl
+
 /-- **The singular simplicial sets of an intersection form a pushout square.** For subsets `U` and
 `V` of `X`, the singular simplicial sets of `U ∩ V`, `U` and `V` form a pushout square with the
 subcomplex of singular simplices of `X` whose image lies in `U` or in `V`. -/
@@ -78,22 +132,7 @@ theorem isPushout_toSSet_inter_smallSingularSubcomplex :
   let B := SSet.Subcomplex.range fU
   let C := SSet.Subcomplex.range fV
   let D := X.smallSingularSubcomplex ![U, V]
-  have h_inf : B ⊓ C = A := by
-    ext n σ
-    -- The lattice structure on subcomplexes is computed pointwise on their `obj` sets.
-    change (σ ∈ B.obj n ∧ σ ∈ C.obj n) ↔ σ ∈ A.obj n
-    rw [mem_range_toSSet_subtypeVal_iff U,
-      mem_range_toSSet_subtypeVal_iff V,
-      mem_range_toSSet_subtypeVal_iff (U ∩ V)]
-    exact Set.subset_inter_iff.symm
-  have h_sup : B ⊔ C = D := by
-    ext n σ
-    -- Supremum of subcomplexes is also computed pointwise.
-    change (σ ∈ B.obj n ∨ σ ∈ C.obj n) ↔ σ ∈ D.obj n
-    rw [mem_range_toSSet_subtypeVal_iff U,
-      mem_range_toSSet_subtypeVal_iff V, mem_smallSingularSubcomplex_iff]
-    simp only [Fin.exists_fin_two, Matrix.cons_val_zero, Matrix.cons_val_one]
-  have sq : SSet.Subcomplex.BicartSq A B C D := ⟨h_sup, h_inf⟩
+  have sq : SSet.Subcomplex.BicartSq A B C D := bicartSq_range_toSSet_subtypeVal U V
   have hi : Mono fI := Functor.map_mono _ _
   have hu : Mono fU := Functor.map_mono _ _
   have hv : Mono fV := Functor.map_mono _ _
@@ -148,8 +187,8 @@ singular simplicial sets of `U ∩ V`, `U` and `V`, precomposed with the inverse
 isomorphism. -/
 def mayerVietorisδ (n m : ℕ) (h : m + 1 = n := by lia) :
     (toSSet.obj X).homology R n ⟶ (toSSet.obj (of ↥(U ∩ V))).homology R m :=
-  (TauCeti.smallSingularHomologyIso R ![U, V] (TauCeti.isOpen_vecCons hU hV)
-    ((TauCeti.iUnion_vecCons U V).trans hUV) n).inv ≫
+  (TauCeti.smallSingularHomologyIso R ![U, V] (hU.vecCons hV)
+    ((U.iUnion_vecCons_pair V).trans hUV) n).inv ≫
     SSet.mayerVietorisδ R (isPushout_toSSet_inter_smallSingularSubcomplex U V) n m h
 
 /-- The Mayer–Vietoris connecting morphism of the open cover restricts, on the homology of the
@@ -160,7 +199,7 @@ lemma homologyMap_ι_comp_mayerVietorisδ (n m : ℕ) (h : m + 1 = n := by lia) 
     SSet.homologyMap (X.smallSingularSubcomplex ![U, V]).ι R n ≫ mayerVietorisδ R hU hV hUV n m h =
       SSet.mayerVietorisδ R (isPushout_toSSet_inter_smallSingularSubcomplex U V) n m h := by
   rw [mayerVietorisδ, SSet.homologyMap, ← TauCeti.smallSingularHomologyIso_hom R ![U, V]
-    (TauCeti.isOpen_vecCons hU hV) ((TauCeti.iUnion_vecCons U V).trans hUV),
+    (hU.vecCons hV) ((U.iUnion_vecCons_pair V).trans hUV),
     Iso.hom_inv_id_assoc]
 
 private lemma mayerVietorisFromBiprod_comp_homologyMap_ι (n : ℕ) :
@@ -195,8 +234,8 @@ lemma mayerVietoris_exact₁ (n m : ℕ) (h : m + 1 = n := by lia) :
   refine (ShortComplex.exact_iff_of_iso ?_).1
     (SSet.mayerVietoris_exact₁ R (isPushout_toSSet_inter_smallSingularSubcomplex U V) n m h)
   refine ShortComplex.isoMk
-    (TauCeti.smallSingularHomologyIso R _ (TauCeti.isOpen_vecCons hU hV)
-      ((TauCeti.iUnion_vecCons U V).trans hUV) n)
+    (TauCeti.smallSingularHomologyIso R _ (hU.vecCons hV)
+      ((U.iUnion_vecCons_pair V).trans hUV) n)
     (Iso.refl _) (Iso.refl _) ?_ (by simp only [Iso.refl_hom, Category.id_comp, Category.comp_id])
   dsimp only
   rw [Iso.refl_hom, Category.comp_id, TauCeti.smallSingularHomologyIso_hom,
@@ -210,8 +249,8 @@ lemma mayerVietoris_exact₂ (n : ℕ) :
   refine (ShortComplex.exact_iff_of_iso ?_).1
     (SSet.mayerVietoris_exact₂ R (isPushout_toSSet_inter_smallSingularSubcomplex U V) n)
   refine ShortComplex.isoMk (Iso.refl _) (Iso.refl _)
-    (TauCeti.smallSingularHomologyIso R _ (TauCeti.isOpen_vecCons hU hV)
-      ((TauCeti.iUnion_vecCons U V).trans hUV) n)
+    (TauCeti.smallSingularHomologyIso R _ (hU.vecCons hV)
+      ((U.iUnion_vecCons_pair V).trans hUV) n)
     (by simp only [Iso.refl_hom, Category.id_comp, Category.comp_id]) ?_
   dsimp only
   rw [TauCeti.smallSingularHomologyIso_hom, Iso.refl_hom, Category.id_comp,
@@ -223,8 +262,8 @@ lemma mayerVietoris_exact₃ (n m : ℕ) (h : m + 1 = n := by lia) :
   refine (ShortComplex.exact_iff_of_iso ?_).1
     (SSet.mayerVietoris_exact₃ R (isPushout_toSSet_inter_smallSingularSubcomplex U V) n m h)
   refine ShortComplex.isoMk (Iso.refl _)
-    (TauCeti.smallSingularHomologyIso R _ (TauCeti.isOpen_vecCons hU hV)
-      ((TauCeti.iUnion_vecCons U V).trans hUV) n)
+    (TauCeti.smallSingularHomologyIso R _ (hU.vecCons hV)
+      ((U.iUnion_vecCons_pair V).trans hUV) n)
     (Iso.refl _) ?_ ?_
   · dsimp only
     rw [TauCeti.smallSingularHomologyIso_hom, Iso.refl_hom, Category.id_comp,
@@ -234,8 +273,21 @@ lemma mayerVietoris_exact₃ (n m : ℕ) (h : m + 1 = n := by lia) :
     homologyMap_ι_comp_mayerVietorisδ R hU hV hUV n m h]
 
 include hU hV hUV in
+/-- If `Hₙ₊₁(X)` and `Hₙ(X)` vanish, the first map `Hₙ(U ∩ V) ⟶ Hₙ(U) ⊞ Hₙ(V)` of the
+Mayer–Vietoris sequence of an open cover is an isomorphism. -/
+lemma isIso_mayerVietorisToBiprod_of_isZero (n : ℕ)
+    (h₁ : IsZero ((toSSet.obj X).homology R (n + 1))) (h₀ : IsZero ((toSSet.obj X).homology R n)) :
+    IsIso (SSet.mayerVietorisToBiprod R
+      (toSSet.map (ofHom (ContinuousMap.inclusion (Set.inter_subset_left (t := V)))))
+      (toSSet.map (ofHom (ContinuousMap.inclusion (Set.inter_subset_right (s := U))))) n) := by
+  have := (mayerVietoris_exact₁ R hU hV hUV (n + 1) n).mono_g (h₁.eq_of_src _ _)
+  have := (mayerVietoris_exact₂ R hU hV hUV n).epi_f (h₀.eq_of_tgt _ _)
+  exact isIso_of_mono_of_epi _
+
+include hUV in
 /-- The map `H₀(U) ⊞ H₀(V) ⟶ H₀(X)` at the end of the Mayer–Vietoris sequence is an
-epimorphism. -/
+epimorphism, for any cover of `X` by two subspaces: every singular point of `X` lies in `U` or
+in `V`. -/
 lemma epi_mayerVietorisFromBiprod_zero :
     Epi (SSet.mayerVietorisFromBiprod R (toSSet.map (ofHom (ContinuousMap.subtypeVal U)))
       (toSSet.map (ofHom (ContinuousMap.subtypeVal V))) 0) := by
@@ -245,12 +297,29 @@ lemma epi_mayerVietorisFromBiprod_zero :
         ((Matrix.cons_val_one U ![V]).trans (Matrix.cons_val_zero V ![])).superset) 0 ≫
       SSet.homologyMap (X.smallSingularSubcomplex ![U, V]).ι R 0) := by
     have : Epi (SSet.homologyMap (X.smallSingularSubcomplex ![U, V]).ι R 0) := by
-      -- `smallSingularHomologyIso` identifies this inclusion map with an isomorphism.
+      -- the inclusion is bijective on singular points, so it is onto in degree `0` of the chains
       change Epi (HomologicalComplex.homologyMap
         (SSet.chainComplexMap (X.smallSingularSubcomplex ![U, V]).ι R) 0)
-      rw [← TauCeti.smallSingularHomologyIso_hom R ![U, V]
-        (TauCeti.isOpen_vecCons hU hV) ((TauCeti.iUnion_vecCons U V).trans hUV)]
-      infer_instance
+      have : Epi ((SSet.chainComplexMap (X.smallSingularSubcomplex ![U, V]).ι R).f 0) :=
+        ⟨fun g h hgh ↦ SSet.chainComplex_hom_ext fun x ↦ by
+          have hx : x ∈ (X.smallSingularSubcomplex ![U, V]).obj
+              (Opposite.op (SimplexCategory.mk 0)) := by
+            rw [mem_smallSingularSubcomplex_iff]
+            open Convexity in
+            obtain ⟨t⟩ : Nonempty (StdSimplex ℝ (Fin 1)) := inferInstance
+            have : X.toSSetObjEquiv (Opposite.op (SimplexCategory.mk 0)) x t ∈ U ∪ V :=
+              hUV ▸ Set.mem_univ _
+            rcases this with h | h
+            · exact ⟨0, by rintro _ ⟨s, rfl⟩; simpa [Subsingleton.elim s t] using h⟩
+            · exact ⟨1, by rintro _ ⟨s, rfl⟩; simpa [Subsingleton.elim s t] using h⟩
+          have key : (X.smallSingularSubcomplex ![U, V] : SSet).ιChainComplex (R := R)
+                ⟨x, hx⟩ ≫
+              (SSet.chainComplexMap (X.smallSingularSubcomplex ![U, V]).ι R).f 0 =
+              (toSSet.obj X).ιChainComplex x :=
+            SSet.ι_chainComplexMap_f (f := (X.smallSingularSubcomplex ![U, V]).ι) (R := R)
+              (x := ⟨x, hx⟩)
+          rw [← key, Category.assoc, Category.assoc, hgh]⟩
+      exact HomologicalComplex.epi_homologyMap_of_epi_of_not_rel _ _ (by simp)
     have := SSet.epi_mayerVietorisFromBiprod_zero R
       (isPushout_toSSet_inter_smallSingularSubcomplex U V)
     exact epi_comp _ _
@@ -272,8 +341,8 @@ lemma mayerVietorisδ_naturality (n m : ℕ) (h : m + 1 = n := by lia) :
   have hf : ∀ i, Set.MapsTo f (![U, V] i) (![U', V'] (id i)) := by
     simp [Fin.forall_fin_two, hfU, hfV]
   have hsmall := TauCeti.smallSingularHomologyIso_naturality R ![U, V]
-    (TauCeti.isOpen_vecCons hU hV) ((TauCeti.iUnion_vecCons U V).trans hUV) ![U', V'] f id hf
-    (TauCeti.isOpen_vecCons hU' hV') ((TauCeti.iUnion_vecCons U' V').trans hUV') n
+    (hU.vecCons hV) ((U.iUnion_vecCons_pair V).trans hUV) ![U', V'] f id hf
+    (hU'.vecCons hV') ((U'.iUnion_vecCons_pair V').trans hUV') n
   have hnat := SSet.mayerVietorisδ_naturality R
     (toSSet.map (ofHom ⟨(hfU.inter_inter hfV).restrict,
       f.hom.continuous.restrict (hfU.inter_inter hfV)⟩))

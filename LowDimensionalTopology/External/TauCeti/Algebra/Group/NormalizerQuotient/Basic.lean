@@ -1,3 +1,7 @@
+/- Adapted from https://github.com/TauCetiProject/TauCeti
+Commit: d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+Original file: TauCeti/Algebra/Group/NormalizerQuotient/Basic.lean
+Local adaptation: project-local import paths; see External/PaperLib/NOTICE.md. -/
 /-
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -6,6 +10,10 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+-- Match the pinned upstream TauCeti package elaboration setting.
+set_option autoImplicit true
+
 
 /-!
 # The normalizer quotient of a subgroup
@@ -26,10 +34,16 @@ in the normal case.
 * `Subgroup.normalizerQuotientMk`: the canonical map `N(H) →* N(H) / H`.
 * `Subgroup.normalizerQuotientLift`: the universal property for maps out of
   `N(H) / H` into any monoid.
+* `Subgroup.normalizerQuotientLift_injective_iff_centralizer_le`: the centralizer-kernel
+  criterion for a faithful lift.
 * `Subgroup.normalizerQuotientToQuotientOfNormal`: when `H` is normal in `G`,
   the natural map `N(H) / H →* G / H`.
 * `Subgroup.normalizerQuotientEquivQuotientOfNormal`: when `H` is normal in `G`,
   the normalizer quotient is canonically isomorphic to `G / H`.
+* `Subgroup.normalizerQuotientMulAut`: for a commutative `H`, conjugation by the normalizer
+  descends to an action of `N(H) / H` on `H` by automorphisms.
+* `Subgroup.normalizerQuotientMulAut_injective_iff`: the action is faithful exactly when
+  the centralizer of `H` is contained in `H`.
 
 -/
 
@@ -110,17 +124,15 @@ lemma normalizerQuotientLift_comp_mk (H : Subgroup G)
     (H.normalizerQuotientLift φ hφ).comp H.normalizerQuotientMk = φ :=
   rfl
 
-/-- A lift from `N(H) / H` is surjective when the original homomorphism from the normalizer is
-surjective. -/
-lemma normalizerQuotientLift_surjective_of_surjective (H : Subgroup G)
+/-- A lift from `N(H) / H` is surjective exactly when the original homomorphism from the
+normalizer is surjective. -/
+@[simp]
+lemma normalizerQuotientLift_surjective_iff (H : Subgroup G)
     (φ : normalizer (H : Set G) →* M)
-    (hφ : ∀ g : normalizer (H : Set G), (g : G) ∈ H → φ g = 1)
-    (hφsurj : Function.Surjective φ) :
-    Function.Surjective (H.normalizerQuotientLift φ hφ) :=
-  QuotientGroup.lift_surjective_of_surjective
-    (H.subgroupOf (normalizer (H : Set G))) φ hφsurj (by
-      intro g hg
-      exact hφ g hg)
+    (hφ : ∀ g : normalizer (H : Set G), (g : G) ∈ H → φ g = 1) :
+    Function.Surjective (H.normalizerQuotientLift φ hφ) ↔ Function.Surjective φ := by
+  rw [← H.normalizerQuotientMk_surjective.of_comp_iff, ← MonoidHom.coe_comp,
+    normalizerQuotientLift_comp_mk]
 
 /-- A lift from `N(H) / H` is injective exactly when the only normalizer elements killed by
 the original homomorphism are the elements of `H`. -/
@@ -131,6 +143,21 @@ lemma normalizerQuotientLift_injective_iff (H : Subgroup G)
       ∀ g : normalizer (H : Set G), φ g = 1 ↔ (g : G) ∈ H := by
   rw [QuotientGroup.injective_lift_iff, SetLike.ext_iff]
   simp only [mem_subgroupOf, MonoidHom.mem_ker, iff_comm]
+
+/-- When a homomorphism from the normalizer has the centralizer as its kernel, its
+normalizer-quotient lift is faithful exactly when the centralizer is contained in the subgroup. -/
+lemma normalizerQuotientLift_injective_iff_centralizer_le (H : Subgroup G)
+    (φ : normalizer (H : Set G) →* M)
+    (hφ : ∀ g : normalizer (H : Set G), (g : G) ∈ H → φ g = 1)
+    (hker : ∀ g : normalizer (H : Set G), φ g = 1 ↔ (g : G) ∈ centralizer (H : Set G)) :
+    Function.Injective (H.normalizerQuotientLift φ hφ) ↔ centralizer (H : Set G) ≤ H := by
+  rw [normalizerQuotientLift_injective_iff]
+  simp_rw [hker]
+  constructor
+  · intro h g hg
+    exact (h ⟨g, centralizer_le_normalizer _ hg⟩).mp hg
+  · intro h g
+    exact ⟨fun hg ↦ h hg, fun hg ↦ (hker g).mp (hφ g hg)⟩
 
 /-- The quotient equality criterion for representatives in the normalizer, stated in the
 ambient group `G`. -/
@@ -249,5 +276,35 @@ lemma normalizerQuotientEquivQuotientOfNormal_symm_mk (g : G) :
   rfl
 
 end Normal
+
+section MulAut
+
+variable (H : Subgroup G) [IsMulCommutative H]
+
+/-- **Conjugation of a commutative subgroup by its normalizer quotient.** `H` acts trivially on
+itself by conjugation, so `Subgroup.normalizerMonoidHom` descends to `N(H) / H`. -/
+def normalizerQuotientMulAut : H.normalizerQuotient →* MulAut H :=
+  H.normalizerQuotientLift (normalizerMonoidHom H) fun g hg => by
+    ext k
+    have hcomm : (g : G) * k = k * g := congrArg Subtype.val (mul_comm' (⟨(g : G), hg⟩ : H) k)
+    rw [normalizerMonoidHom_apply_apply_coe, MulAut.one_apply, hcomm, mul_inv_cancel_right]
+
+/-- The class of `g ∈ N(H)` acts on `H` by conjugation by `g`. -/
+@[simp]
+lemma coe_normalizerQuotientMulAut_mk_apply (g : normalizer (H : Set G)) (k : H) :
+    ((H.normalizerQuotientMulAut (g : H.normalizerQuotient) k : H) : G) = g * k * (g : G)⁻¹ := by
+  simp only [normalizerQuotientMulAut, normalizerQuotientLift, QuotientGroup.lift_mk,
+    normalizerMonoidHom_apply_apply_coe]
+
+/-- Conjugation by the normalizer quotient of a commutative subgroup is faithful exactly
+when its centralizer is contained in the subgroup. -/
+lemma normalizerQuotientMulAut_injective_iff :
+    Function.Injective H.normalizerQuotientMulAut ↔ centralizer (H : Set G) ≤ H := by
+  rw [normalizerQuotientMulAut]
+  apply normalizerQuotientLift_injective_iff_centralizer_le
+  intro g
+  rw [← MonoidHom.mem_ker, normalizerMonoidHom_ker, mem_subgroupOf]
+
+end MulAut
 
 end Subgroup

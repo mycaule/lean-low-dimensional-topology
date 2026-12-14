@@ -2,8 +2,8 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.IrreducibleNativeMinimizer
 public import LowDimensionalTopology.Geometry.Teichmuller.ConditionalEllipticFiniteOrder
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalReducibleModularDichotomy
-public import LowDimensionalTopology.Unproved.Teichmuller.OriginalPseudoAnosovModularCharacterization
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalReducibleModularDichotomy
+public import LowDimensionalTopology.Statements.Teichmuller.OriginalPseudoAnosovModularCharacterization
 
 /-!
 # The exclusive nonperiodic classification on the original surface
@@ -41,7 +41,7 @@ theorem exists_positive_periodic_of_isElliptic_of_nielsen
     let := R.toRiemannAtlas.isManifold
     ∃ h : X ≃ₜ X, IsOrientationPreservingRS h ∧ IsOfFinOrder h ∧
       ContinuousMap.Homotopic (SourceQCModular.continuousMap q)
-        (_root_.toContinuousMap h) := by
+        (ContinuousMap.ofClass h) := by
   classical
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
@@ -78,14 +78,14 @@ theorem exists_positive_periodic_of_isElliptic_of_nielsen
   have hperiodic : IsOfFinOrder (back (ρ c)) := by
     let : Finite C := hfinite
     exact back.isOfFinOrder (ρ.isOfFinOrder (isOfFinOrder_of_finite c))
-  have H := (ContinuousMap.Homotopic.refl (_root_.toContinuousMap F.symm)).comp
+  have H := (ContinuousMap.Homotopic.refl (ContinuousMap.ofClass F.symm)).comp
     (hmark c q rfl)
-  have hleft : (_root_.toContinuousMap F.symm).comp
-      ((_root_.toContinuousMap (ρ c).val).comp M.markingMap) =
-        _root_.toContinuousMap (back (ρ c)) := by
+  have hleft : (ContinuousMap.ofClass F.symm).comp
+      ((ContinuousMap.ofClass (ρ c).val).comp M.markingMap) =
+        ContinuousMap.ofClass (back (ρ c)) := by
     ext x
     rfl
-  have hright : (_root_.toContinuousMap F.symm).comp
+  have hright : (ContinuousMap.ofClass F.symm).comp
       (M.markingMap.comp (SourceQCModular.continuousMap q)) =
         SourceQCModular.continuousMap q := by
     ext x
@@ -118,12 +118,12 @@ theorem original_nonperiodic_pseudoAnosov_or_reducible_exclusive
     (hperiodic : ¬ ∃ h : X ≃ₜ X,
       (let := R.toRiemannAtlas.toChartedSpace; IsOrientationPreservingRS h) ∧
         IsOfFinOrder h ∧
-          ContinuousMap.Homotopic (_root_.toContinuousMap f) (_root_.toContinuousMap h)) :
+          ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass h)) :
     ((∃ h : X ≃ₜ X, IsPseudoAnosov R h ∧
-        ContinuousMap.Homotopic (_root_.toContinuousMap f) (_root_.toContinuousMap h)) ∨
+        ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass h)) ∨
       IsReducible f) ∧
       ¬ ((∃ h : X ≃ₜ X, IsPseudoAnosov R h ∧
-        ContinuousMap.Homotopic (_root_.toContinuousMap f) (_root_.toContinuousMap h)) ∧
+        ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass h)) ∧
           IsReducible f) := by
   classical
   let := R.toRiemannAtlas.toChartedSpace
@@ -131,7 +131,7 @@ theorem original_nonperiodic_pseudoAnosov_or_reducible_exclusive
   obtain ⟨q, hfq⟩ := exists_qc_representative R hg hgenus f hf
   have hPAiff := hPA hg hgenus f hf q hfq
   have hdisjoint : ¬ ((∃ h : X ≃ₜ X, IsPseudoAnosov R h ∧
-      ContinuousMap.Homotopic (_root_.toContinuousMap f) (_root_.toContinuousMap h)) ∧
+      ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass h)) ∧
         IsReducible f) := by
     rintro ⟨hpa, hred⟩
     have hattained := (hPAiff.mp hpa).2

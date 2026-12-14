@@ -75,7 +75,8 @@ theorem convexPolygon_angle_eq_subtended {n : ℕ} (Q : _root_.LowDimensionalTop
     have hFz : F z=0:=_root_.LowDimensionalTopology.Geometry.Hyperbolic.discOriginNormalizer_apply_self z
     obtain ⟨m,hm,hG⟩:=Q.normalized_interior_halfPlane_germ z hzB L
       (R.subset_support R.start_mem) hB
-    have hClosed:=_root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ hG
+    have hClosed := _root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ
+      (A := F '' Q.interior) (B := {w : 𝔻 | 0 < inner ℝ (w : ℂ) m}) (x := (0 : 𝔻)) hG
     have hEq : F '' Q.finiteCarrier=closure (F '' Q.interior) := by
       rw [Q.finiteCarrier_eq_closure,F.image_closure]
     rw [←hEq] at hClosed

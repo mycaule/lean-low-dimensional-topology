@@ -2,7 +2,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.MarkedGeodesicLength
 public import LowDimensionalTopology.Geometry.Surfaces.EssentialSimpleClassHomeomorph
-public import LowDimensionalTopology.Unproved.Surfaces.SimpleClosedGeodesicRepresentatives
+public import LowDimensionalTopology.Statements.Surfaces.SimpleClosedGeodesicRepresentatives
 
 /-!
 # Simple geodesics on the actual marked target

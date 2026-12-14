@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Unproved.Surfaces.SimpleClosedGeodesicRepresentatives
+public import LowDimensionalTopology.Statements.Surfaces.SimpleClosedGeodesicRepresentatives
 public import LowDimensionalTopology.Geometry.Surfaces.EssentialSimpleClassHomeomorph
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalWolpert
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalClosedLengthSpectrum

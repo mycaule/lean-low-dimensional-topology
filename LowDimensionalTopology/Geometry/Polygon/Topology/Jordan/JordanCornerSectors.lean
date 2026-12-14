@@ -323,7 +323,8 @@ theorem local_sector_closure_disc_germ {I : Set ℂ} (a b ε : ℝ)
     filter_upwards [Metric.ball_mem_nhds (0:ℂ) hε] with z hz
     have hh:=congrArg (fun S : Set ℂ=>z∈S) heq
     simpa only [mem_inter_iff,hz,and_true] using (iff_of_eq hh)
-  have hcl:=_root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ hIgerm
+  have hcl := _root_.LowDimensionalTopology.Geometry.Auxiliary.Topology.angular_closure_germ
+    (A := I) (B := cornerOpenRadialSector a b ε) (x := (0 : ℂ)) hIgerm
   have hcoe : Tendsto ((↑) : 𝔻→ℂ) (𝓝 (0:𝔻)) (𝓝 (0:ℂ)) := by
     simpa only [Complex.UnitDisc.coe_zero] using
       (Complex.UnitDisc.continuous_coe.continuousAt (x:=(0:𝔻))).tendsto

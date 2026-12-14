@@ -1,7 +1,7 @@
 /- Released under Apache 2.0 license as described in the file LICENSE. -/
 module
 
-public import LowDimensionalTopology.Unproved.Teichmuller.QuadraticFlatProofGaps
+public import LowDimensionalTopology.Statements.Teichmuller.QuadraticFlatProofGaps
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandleGenusBridge
 public import LowDimensionalTopology.External.LiZhongQC.Lemmas.UniformizedUniqueness
 

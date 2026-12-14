@@ -127,7 +127,9 @@ theorem modularBiholomorph_projection (M : SL(2, ℤ)) (τ : ℍ) (z : ℂ) :
       (normalizedTorusModel τ).projection (modularDenominator M τ * z) :=
   (exists_modularBiholomorph M τ).choose_spec.2 z
 
-private theorem periodChange_basis (τ σ : ℍ) (i : Fin 2) :
+/-- The actual real-linear period change carries each specified source basis
+period to the corresponding target basis period. -/
+theorem periodChange_basis (τ σ : ℍ) (i : Fin 2) :
     periodChange τ σ (normalizedTorusBasis τ i) = normalizedTorusBasis σ i := by
   apply (normalizedTorusBasis σ).equivFun.injective
   rw [periodChange_coordinates]
@@ -236,15 +238,15 @@ theorem modularReferenceAut_smul_normalizedFamilyPoint
   apply MarkedRiemannSurface.equivalent_symm
   refine ⟨modularBiholomorph M τ, modularBiholomorph_analytic M τ, ?_⟩
   change ContinuousMap.Homotopic
-    ((_root_.toContinuousMap (modularBiholomorph M τ)).comp
-      (_root_.toContinuousMap (periodMarking τ₀ (M • τ)).toHomeomorph))
-    ((_root_.toContinuousMap (periodMarking τ₀ τ).toHomeomorph).comp
-      (_root_.toContinuousMap (modularReferenceChange τ₀ M).toHomeomorph))
+    ((ContinuousMap.ofClass (modularBiholomorph M τ)).comp
+      (ContinuousMap.ofClass (periodMarking τ₀ (M • τ)).toHomeomorph))
+    ((ContinuousMap.ofClass (periodMarking τ₀ τ).toHomeomorph).comp
+      (ContinuousMap.ofClass (modularReferenceChange τ₀ M).toHomeomorph))
   have hmark :
-      (_root_.toContinuousMap (modularBiholomorph M τ)).comp
-          (_root_.toContinuousMap (periodMarking τ₀ (M • τ)).toHomeomorph) =
-        (_root_.toContinuousMap (periodMarking τ₀ τ).toHomeomorph).comp
-          (_root_.toContinuousMap (modularReferenceChange τ₀ M).toHomeomorph) := by
+      (ContinuousMap.ofClass (modularBiholomorph M τ)).comp
+          (ContinuousMap.ofClass (periodMarking τ₀ (M • τ)).toHomeomorph) =
+        (ContinuousMap.ofClass (periodMarking τ₀ τ).toHomeomorph).comp
+          (ContinuousMap.ofClass (modularReferenceChange τ₀ M).toHomeomorph) := by
     apply ContinuousMap.ext
     intro x
     exact modularBiholomorph_periodMarking τ₀ τ M x
