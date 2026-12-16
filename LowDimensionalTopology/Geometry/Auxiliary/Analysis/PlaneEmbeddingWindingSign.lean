@@ -6,7 +6,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 
 public import LowDimensionalTopology.Geometry.Auxiliary.Analysis.LocalWindingSign
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
+public import TauCeti.Analysis.Complex.PlaneSeparation.Inside
 
 /-!
 # Winding one or minus one for an actual plane embedding

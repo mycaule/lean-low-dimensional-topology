@@ -9,11 +9,11 @@ public import LowDimensionalTopology.External.PaperLib.Topology.JordanCurve.Encl
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.CurveSystem.Basic
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.CurveSystem.Examples
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.CurveSystem.PantsGraph
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Conformal.Jordan.Schoenflies
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.AmbientIsotopyConj
+public import TauCeti.Analysis.Complex.Conformal.Jordan.Schoenflies
+public import TauCeti.Topology.Homotopy.AmbientIsotopyConj
 
 import Mathlib.Topology.Compactness.Compact
-import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.Ball.Radial.Cone
+import TauCeti.Analysis.Normed.Module.Ball.Radial.Cone
 
 /-!
 # Bigon-Push Isotopies, Jordan Winding Number, and Local-Homeomorphism Injectivity

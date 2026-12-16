@@ -10,8 +10,8 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.AnnulusSeamApprox
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PlanarAnnulus
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.FilledHull
-import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.AmbientIsotopyConj
+import TauCeti.Analysis.Normed.Module.FilledHull
+import TauCeti.Topology.Homotopy.AmbientIsotopyConj
 
 /-!
 # Full Annulus Mapping Class Group and Core-Curve Isotopy Theorems

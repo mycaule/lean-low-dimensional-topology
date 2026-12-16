@@ -1,14 +1,15 @@
 module
 
-public import LowDimensionalTopology.Statements.Topology.CircleHomeomorphHomotopyDichotomy
+public import LowDimensionalTopology.Geometry.Auxiliary.Topology.CircleHomeomorphHomotopy
+public import LowDimensionalTopology.Geometry.Surfaces.EssentialSimpleFreeClasses
 public import Mathlib.Topology.Homeomorph.Lemmas
 
 /-!
 # The unoriented free class of an actual embedded circle image
 
 Equal geometric images give a genuine homeomorphism of the circle by the
-existing embedding-to-range homeomorphisms. The explicit independent circle
-input then removes that parameterization, allowing either orientation.
+existing embedding-to-range homeomorphisms. The proved circle-homeomorphism
+homotopy dichotomy then removes that parameterization, allowing either orientation.
 -/
 
 @[expose] public section
@@ -17,10 +18,9 @@ set_option autoImplicit false
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 
-/-- Equal actual circle images have the same unoriented free class, conditional
-only on the explicit classical circle-homeomorphism homotopy dichotomy. -/
+/-- Equal actual circle images have the same unoriented free class, using
+the proved classical circle-homeomorphism homotopy dichotomy. -/
 theorem EssentialSimpleCircle.freeClass_eq_of_range_eq_of_circleHomeomorphHomotopyDichotomy
-    (hCircle : LowDimensionalTopology.Unproved.Topology.CircleHomeomorphHomotopyDichotomy)
     {X : Type} [TopologicalSpace X] [T2Space X] (c d : EssentialSimpleCircle X)
     (h : Set.range c.val = Set.range d.val) :
     c.freeClass = d.freeClass := by
@@ -32,7 +32,7 @@ theorem EssentialSimpleCircle.freeClass_eq_of_range_eq_of_circleHomeomorphHomoto
     ext z
     exact congrArg Subtype.val (ed.apply_symm_apply ((Homeomorph.setCongr h) (ec z)))
   apply (c.freeClass_eq_iff d).2
-  rcases hCircle e with he | he
+  rcases Geometry.Auxiliary.Topology.circleHomeomorphHomotopyDichotomy e with he | he
   · left
     simpa only [hcomp, ContinuousMap.comp_id] using
       (ContinuousMap.Homotopic.refl d.val).comp he

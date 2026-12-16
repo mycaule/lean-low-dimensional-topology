@@ -48,7 +48,6 @@ actual lifted complementary chambers. No boundedness is asserted here. -/
 theorem exists_finite_geodesic_circle_filling_graph
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (M : HyperbolicSurfaceModel R.toRiemannSurface) :
     ∃ L : Finset (Set X),
       (∀ C ∈ L, ∃ q : OriginalClosedGeodesic M,
@@ -61,7 +60,7 @@ theorem exists_finite_geodesic_circle_filling_graph
         HConvex (connectedComponentIn
           (M.halfPlaneCover ⁻¹' (⋃₀ (L : Set (Set X)))ᶜ) z.val) := by
   obtain ⟨L, hgeo, hclosed, hvertices, _hunique, hfill⟩ :=
-    exists_finite_geodesic_filling_graph R hg hR hGeom M
+    exists_finite_geodesic_filling_graph R hg hR M
   refine ⟨L, hgeo, hclosed, hvertices,
     not_essential_circle_subset_filling_complement R hg hR M L hgeo hfill, ?_⟩
   intro z

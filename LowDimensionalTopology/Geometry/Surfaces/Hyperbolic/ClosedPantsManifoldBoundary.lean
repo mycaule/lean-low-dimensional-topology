@@ -28,7 +28,7 @@ open scoped Manifold
 namespace LowDimensionalTopology.Geometry.Surfaces
 
 open RetainedHalfSpace Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- The intrinsic disc-neighborhood definition detects precisely the
 positive normal coordinate in the standard two-dimensional half-space. -/

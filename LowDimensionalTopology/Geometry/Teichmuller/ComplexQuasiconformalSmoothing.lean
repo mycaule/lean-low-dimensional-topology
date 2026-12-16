@@ -1,17 +1,18 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalQuasiconformalSmoothing
 public import LowDimensionalTopology.Geometry.Teichmuller.BeltramiComposition
 public import LowDimensionalTopology.Geometry.Teichmuller.RealizedBeltrami
-public import LowDimensionalTopology.Statements.Teichmuller.QuasiconformalSmoothing
+public import LowDimensionalTopology.Geometry.Teichmuller.SourceMarking
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 
 /-!
 # Quantitative smooth representatives from global quasiconformal smoothing
 
-The composition estimate is unconditional and uses the actual original-chart
-Beltrami law. The approximation theorem displays its one outstanding analytic
-input: quantitative global smoothing of actual quasiconformal homeomorphisms.
+The composition estimate uses the Beltrami law in the original charts.
+The approximation theorem applies `quasiconformalSmoothing_proved` to obtain
+a smooth representative in the desired homotopy class.
 -/
 
 @[expose] public section
@@ -111,10 +112,9 @@ namespace MarkedRiemannSurface
 universe u
 variable {X : Type u} [TopologicalSpace X] {R : ClosedRiemannSurface X}
 
-/-- The quantitative smoothing hypothesis gives an actual native marking in
+/-- Quantitative smoothing gives a native marking in
 the desired class with a proved Banach-distance bound from the fixed marking. -/
 theorem exists_close_marking_of_quasiconformal_smoothing
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{u})
     (M N : MarkedRiemannSurface.{u, u} R) (f : M.carrier ≃ₜ N.carrier)
     {K ε : ℝ} (hK : 1 ≤ K)
     (hf : let := M.surface.toRiemannAtlas.toChartedSpace
@@ -129,7 +129,7 @@ theorem exists_close_marking_of_quasiconformal_smoothing
         2 * ((K - 1) / (K + 1) + ε) / (1 - ((K - 1) / (K + 1) + ε)) := by
   let := R.compactSpace
   let := M.surface.compactSpace
-  obtain ⟨F, hF, hFhom, hFnorm⟩ := hsmooth M.surface N.surface f K hK hf ε hε
+  obtain ⟨F, hF, hFhom, hFnorm⟩ := quasiconformalSmoothing_proved M.surface N.surface f K hK hf ε hε
   let P : MarkedRiemannSurface.{u, u} R :=
     { carrier := N.carrier
       topology := N.topology

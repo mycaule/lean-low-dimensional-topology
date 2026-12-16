@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.QuadraticSmoothCarrierInputs
+public import LowDimensionalTopology.Geometry.Teichmuller.NativePathIntervalFibers
 public import Mathlib.Analysis.ConstantSpeed
 public import Mathlib.Topology.Order.IntermediateValue
 
@@ -20,7 +20,6 @@ open Set Filter Metric
 open scoped Topology ENNReal NNReal
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open LowDimensionalTopology.Unproved.Teichmuller
 
 /-- A native Lipschitz path with interval fibers and distinct endpoints has
 an injective Lipschitz representative with an actual monotone clock. -/

@@ -1,8 +1,11 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.ClosedDecomposingSystemCardinalities
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.ShortOriginalClosedGeodesics
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.GeodesicDecomposingSystemExistence
-public import LowDimensionalTopology.Statements.Surfaces.ClosedDecomposingSystemCardinalities
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.GeodesicPantsDecomposition
+public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.Closed
+public import Mathlib.Data.Set.Card
 public import Mathlib.Data.Fintype.Pigeonhole
 
 /-!
@@ -26,8 +29,6 @@ theorem exists_equal_geodesic_trace_of_short_simple_list
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
     (M : HyperbolicSurfaceModel R.toRiemannSurface)
-    (hCard : LowDimensionalTopology.Unproved.Surfaces.ClosedDecomposingSystemCardinalities
-      R hg hgenus M)
     (qs : Fin (3 * g - 3 + 1) → OriginalClosedGeodesic M)
     (hsimple : ∀ i, Function.Injective ((qs i).periodic.lift : AddCircle (1 : ℝ) → X))
     (hshort : ∀ i, (qs i).length.toReal < shortClosedGeodesicCutoff) :
@@ -42,7 +43,8 @@ theorem exists_equal_geodesic_trace_of_short_simple_list
       exact ((qs i).trace_eq_or_disjoint_of_length_lt_shortCutoff (qs j)
         (hshort i) (hshort j)).resolve_left hneq
   obtain ⟨E, hLE, hE⟩ := hL.exists_decomposingSystem_superset
-  obtain ⟨hEfinite, _hComplementFinite, hEcard, _hComplementCard⟩ := hCard E hE
+  obtain ⟨hEfinite, _hComplementFinite, hEcard, _hComplementCard⟩ :=
+    (Geometry.Teichmuller.closedDecomposingSystemCardinalities_proved R hg hgenus M) E hE
   let : Fintype E := hEfinite.fintype
   let toE : Fin (3 * g - 3 + 1) → E :=
     fun i => ⟨range (qs i).curve, hLE ⟨i, rfl⟩⟩

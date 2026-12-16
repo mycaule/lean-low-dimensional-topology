@@ -48,9 +48,7 @@ theorem OriginalFNRealization.cuff_lengths_eq_of_real_coordinates
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (m n : MarkedRiemannSurface.{0, 0} R)
@@ -59,21 +57,21 @@ theorem OriginalFNRealization.cuff_lengths_eq_of_real_coordinates
     (D : OriginalFNRealization N inc) (E : OriginalFNRealization P inc)
     (tD : OriginalFNMarkedTransport D₀ m D) (tE : OriginalFNMarkedTransport D₀ n E)
     (hcoord :
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
           ⟨TeichmullerSpace.mk m, rfl⟩⟩ =
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk n),
           ⟨TeichmullerSpace.mk n, rfl⟩⟩)
     (j : Fin (3 * g - 3)) : (D.cuff j).length = (E.cuff j).length := by
   let := R.compactSpace
   have hlength := congrArg (fun v :
       (Fin (3 * g - 3) → Set.Ioi (0 : ℝ)) × (Fin (3 * g - 3) → ℝ) => (v.1 j : ℝ)) hcoord
-  change frickeGeodesicLength R hg hgenus hA hAlt (D₀.cuff j).toLoop _ =
-    frickeGeodesicLength R hg hgenus hA hAlt (D₀.cuff j).toLoop _ at hlength
-  have hm := frickeGeodesicLength_coordinates_eq R hg hgenus hA hAlt (D₀.cuff j).toLoop
+  change frickeGeodesicLength R hg hgenus hA (D₀.cuff j).toLoop _ =
+    frickeGeodesicLength R hg hgenus hA (D₀.cuff j).toLoop _ at hlength
+  have hm := frickeGeodesicLength_coordinates_eq R hg hgenus hA (D₀.cuff j).toLoop
     m N (D.cuff j) (tD.cuff_orientation j)
-  have hn := frickeGeodesicLength_coordinates_eq R hg hgenus hA hAlt (D₀.cuff j).toLoop
+  have hn := frickeGeodesicLength_coordinates_eq R hg hgenus hA (D₀.cuff j).toLoop
     n P (E.cuff j) (tE.cuff_orientation j)
   have hreal : (D.cuff j).length.toReal = (E.cuff j).length.toReal :=
     hm.symm.trans (hlength.trans hn)

@@ -22,9 +22,7 @@ include hgenus
 /-- The actual Fricke image is an open connected, simply connected subset of
 the literal finite coordinate space and is homeomorphic to that whole space. -/
 theorem nativeFrickeImage_domain
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m)) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
     IsOpen (nativeFrickeImage hA) ∧ IsConnected (nativeFrickeImage hA) ∧
       IsSimplyConnected (nativeFrickeImage hA) ∧
       Nonempty (nativeFrickeImage hA ≃ₜ (Fin (6 * g - 6) → ℝ)) := by
@@ -33,7 +31,7 @@ theorem nativeFrickeImage_domain
     TeichmullerSpace.qcMetricSpace R hg hgenus
   let : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=
     mT.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
-  have hf := finiteFrickeCoordinates_qc_isOpenEmbedding R hg hgenus hA hAlt
+  have hf := finiteFrickeCoordinates_qc_isOpenEmbedding R hg hgenus hA
   obtain ⟨E⟩ := (TeichmullerSpace.l1ParameterMap_homeomorphism R hg hgenus).2
   let H : nativeFrickeImage hA ≃ₜ (Fin (6 * g - 6) → ℝ) :=
     hf.isEmbedding.toHomeomorph.symm.trans

@@ -38,9 +38,8 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
 
 local notation "hfree" => LiZhongQC.s27g_actsFreely hp
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "Z" => Fin (3 * g - 3) → ℂ
-local notation "BC" => bersCoordinates R hg hgenus hP hΓ hfree hp
+local notation "BC" => bersCoordinates R hg hgenus hΓ hfree hp
 local notation "Δ" => extendedUnitDisc
 
 /-- The literal extended Kobayashi distance on the original Gamma Bers
@@ -161,7 +160,7 @@ theorem gamma_kobayashiEDist_finite_and_toReal_eq_zero_iff :
   let := gammaBersChartedSpace R hg hgenus hΓ hfree hp
   let := gammaBers_isManifold R hg hgenus hΓ hfree hp
   let : ConnectedSpace (Set.range BC) := isConnected_iff_connectedSpace.mp
-    (isConnected_range_bersCoordinates R hg hgenus hP hΓ hfree hp)
+    (isConnected_range_bersCoordinates R hg hgenus hΓ hfree hp)
   let : ConnectedSpace (LiZhongQC.TeichGamma Γ) :=
     (gammaQCBersHomeomorph R hg hgenus hΓ hfree hp).connectedSpace_iff.mpr inferInstance
   refine ⟨fun a b => kobayashiEDist_ne_top (d := 3 * g - 3) a b, ?_⟩

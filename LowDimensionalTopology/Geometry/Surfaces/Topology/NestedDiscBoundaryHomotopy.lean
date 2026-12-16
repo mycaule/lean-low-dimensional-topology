@@ -5,7 +5,8 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
-public import LowDimensionalTopology.External.LeanPool.GraphMinor.Surface.Collar
+public import LeanPool.GraphMinor.Surface.Collar
+public import LeanPool.GraphMinor.Surface.Disc
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.MetricSpace.Thickening
 

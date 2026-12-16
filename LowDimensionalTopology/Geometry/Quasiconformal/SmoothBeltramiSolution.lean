@@ -6,18 +6,19 @@ retained in the external source and THIRD_PARTY_NOTICES.md.
 -/
 module
 
-public import LowDimensionalTopology.Statements.Quasiconformal.SmoothBeltramiRegularity
+public import LowDimensionalTopology.Geometry.Quasiconformal.SmoothCompactBeltramiRegularity
+public import LowDimensionalTopology.External.LiZhongQC.Basic
 public import LowDimensionalTopology.External.LiZhongQC.Ch02.S12_Existence
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Normed.Operator.Banach
 
 /-!
-# A smooth plane Beltrami homeomorphism from explicit elliptic regularity
+# A smooth plane Beltrami homeomorphism
 
 The actual smooth compact coefficient first produces an actual C1 solution,
 its everywhere pointwise equation, positive Jacobian and global homeomorphism
-by the existing integral construction. The named regularity hypothesis upgrades
-this very same function to real C∞. The actual invertible real derivatives and
+by the existing integral construction. The proved elliptic regularity theorem
+upgrades this very same function to real C∞. The actual invertible real derivatives and
 Mathlib's smooth inverse theorem then prove real C∞ of its original inverse.
 -/
 
@@ -31,10 +32,9 @@ namespace LowDimensionalTopology.Geometry.Quasiconformal
 
 /-- A smooth compact coefficient with a strict pointwise uniform bound has an
 actual plane homeomorphism satisfying its original equation everywhere, with
-positive Jacobian and real C∞ maps in both directions. Elliptic regularity is
-an explicit hypothesis; existence and inverse smoothness are proved here. -/
-theorem exists_smooth_beltrami_homeomorph_of_regularity
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
+positive Jacobian and real C∞ maps in both directions. Elliptic regularity
+upgrades the actual solution, and its inverse is smooth by the inverse theorem. -/
+theorem exists_smooth_beltrami_homeomorph
     {μ : ℂ → ℂ} {k : ℝ} (hk : k < 1)
     (hμs : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) μ)
     (hμc : HasCompactSupport μ) (hbound : ∀ z, ‖μ z‖ ≤ k) :
@@ -58,7 +58,7 @@ theorem exists_smooth_beltrami_homeomorph_of_regularity
     simpa using hwC1.sub hconst
   have hwSmooth : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞)
       (fun z => z + cauchyT ω z) :=
-    hreg μ (fun z => z + cauchyT ω z) k hk hμs hμc hbound hw hPDE
+    smoothCompactBeltramiRegularity μ (fun z => z + cauchyT ω z) k hk hμs hμc hbound hw hPDE
   have heC1 : ContDiff ℝ 1 (e : ℂ → ℂ) := by
     simpa only [he] using hw
   have heSmooth : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (e : ℂ → ℂ) := by

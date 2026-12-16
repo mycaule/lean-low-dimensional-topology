@@ -11,7 +11,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.FixedSourceLoopWordCovers
 public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalWordDeck
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRealization
 
 /-!
 # One fixed original word covers the entire original cuff

@@ -90,7 +90,7 @@ theorem originalPants_equivalence_of_intrinsic_cuff_lengths_proved
   choose b' hb' using hchooseP
   choose c' hc' using hchooseU
   apply originalPants_equivalence_of_intrinsic_cuff_lengths M N P U hP hU z w
-    hNP hNU L K hLinj hKinj hLall hKall
+    L K hLinj hKinj hLall hKall
   exact ⟨b', c', fun i => ⟨(hb' i).1, (hb' i).2.1.trans (hb i).2⟩,
     fun i => ⟨(hc' i).1, (hc' i).2.1.trans (hc i).2⟩,
     fun i => (hb' i).2.2.trans ((hlen i).trans (hc' i).2.2.symm)⟩

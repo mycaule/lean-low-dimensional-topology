@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalTeichmullerStraightLineGeometryProof
 public import LowDimensionalTopology.Geometry.Teichmuller.ConditionalInvariantStraightLine
 public import LowDimensionalTopology.Geometry.Teichmuller.BookTeichmullerClassification
 public import Mathlib.Tactic.Convert
@@ -22,7 +23,7 @@ open scoped ENNReal Manifold ContDiff
 namespace LowDimensionalTopology.Geometry.Teichmuller.NativeMinimizers
 
 open Surfaces LiZhongQC
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 universe u
 variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
@@ -42,7 +43,6 @@ local notation "QCPointR" => @TeichSpace X _ R.toRiemannAtlas.toChartedSpace
 
 private theorem minimizingPoint_iff_displacement_sq_eq_two_mul
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hgeometry : OriginalTeichmullerStraightLineGeometry R hg hgenus)
     (γ : ModularR) (p : QCPointR) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
@@ -67,7 +67,7 @@ private theorem minimizingPoint_iff_displacement_sq_eq_two_mul
       simp only [pow_two, mul_smul, hfix, dist_self, mul_zero]
     · have hpos : 0 < dist p (γ • p) := lt_of_le_of_ne dist_nonneg (Ne.symm hzero)
       obtain ⟨ℓ, hℓ, hpℓ, hinvariant⟩ :=
-        exists_invariantLine_of_minimizingPoint_of_pos R hg hgenus hgeometry γ p hp hpos
+        exists_invariantLine_of_minimizingPoint_of_pos R hg hgenus γ p hp hpos
       rcases invariantLine_reflection_or_orbit_minimum
           R hg hgenus γ p ℓ hℓ hpℓ hinvariant with ⟨c, hc⟩ | ⟨horbit, _⟩
       · have hfix : γ • ℓ (c / 2) = ℓ (c / 2) := by
@@ -91,7 +91,7 @@ private theorem minimizingPoint_iff_displacement_sq_eq_two_mul
         apply dist_pos.mp
         rw [hdouble]
         linarith
-      obtain ⟨hline, hunique, hbetween⟩ := hgeometry
+      obtain ⟨hline, hunique, hbetween⟩ := (originalTeichmullerStraightLineGeometry_proved R hg hgenus)
       obtain ⟨ℓ, hℓ, hstart, hend⟩ := hline p (γ ^ 2 • p) hpne
       have hstep : dist (γ • p) (γ ^ 2 • p) = dist p (γ • p) := by
         rw [pow_two, mul_smul, (hiso γ).dist_eq]
@@ -199,7 +199,6 @@ private theorem displacement_eq_log_of_extremal_refl
 exactly in the conformal or literal Teichmüller-square cases. -/
 theorem absolutelyExtremal_iff_conformal_or_teichmuller_square
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hgeometry : OriginalTeichmullerStraightLineGeometry R hg hgenus)
     (f : X ≃ₜ X)
     (hf : letI := R.toRiemannAtlas.toChartedSpace
       letI := R.toRiemannAtlas.isManifold
@@ -237,7 +236,7 @@ theorem absolutelyExtremal_iff_conformal_or_teichmuller_square
       (hcomparison σ₀).mp ⟨f, habsolute⟩
     have hdouble :=
       (minimizingPoint_iff_displacement_sq_eq_two_mul
-        R hg hgenus hgeometry (SourceQCModular.mk a) σ₀.point).mp hp
+        R hg hgenus (SourceQCModular.mk a) σ₀.point).mp hp
     have hdist := displacement_eq_log_of_extremal_refl R hg hgenus f hext a hfa
     have hsqQC : IsQCRS (f.trans f) := s28q_isQCRS_trans hext.1 hext.1
     obtain ⟨h, hhom, hkind, hhext, _huniq⟩ :=
@@ -324,7 +323,7 @@ theorem absolutelyExtremal_iff_conformal_or_teichmuller_square
         rw [← hclass, hdistSq, hdist]
         exact hlogs
       have hp := (minimizingPoint_iff_displacement_sq_eq_two_mul
-        R hg hgenus hgeometry (SourceQCModular.mk a) σ₀.point).mpr hdouble
+        R hg hgenus (SourceQCModular.mk a) σ₀.point).mpr hdouble
       exact absolutelyExtremal_of_extremal_and_minimal_refl R hg hgenus f hext
         ((hcomparison σ₀).mpr hp)
 

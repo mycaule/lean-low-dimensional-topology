@@ -61,7 +61,7 @@ and the actual Euclidean image topology. -/
 theorem teichmuller_and_nativeFricke_pathConnected {g : ℕ}
     (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ Surfaces.HandlePresentation.PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
     let mT : MetricSpace (TeichmullerSpace.{0, 0} R) :=
       TeichmullerSpace.qcMetricSpace R hg hgenus
     let : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=

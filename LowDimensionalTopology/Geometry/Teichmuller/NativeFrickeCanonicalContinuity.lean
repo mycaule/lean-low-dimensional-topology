@@ -25,12 +25,12 @@ coefficient quotient whenever their prescribed canonical models are available. -
 theorem nativeFrickeCoordinates_canonical_continuous
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X) {g : ℕ}
     (hg : 1 < g) (hgenus : R.HasGenus g) (e : X ≃ₜ PolygonQuotient g)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
     Continuous (finiteFrickeCoordinates hA) := by
   change @Continuous (TeichmullerSpace.{0, 0} R) _
     (TeichmullerSpace.beltramiTopology R) _ (finiteFrickeCoordinates hA)
   rw [TeichmullerSpace.beltramiTopology_eq_fromQC R hg hgenus
-    (canonicalHandleGroupPresentation g)]
+   ]
   exact nativeFrickeCoordinateContinuity R hg hgenus e hA
 
 end LowDimensionalTopology.Geometry.Teichmuller

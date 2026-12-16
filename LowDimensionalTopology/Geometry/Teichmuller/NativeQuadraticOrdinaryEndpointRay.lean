@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.ComplexLocallyStraightArc
-public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticSegmentLocalGeodesic
+public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticSegmentModelIntegrals
 
 /-!
 # The ordinary endpoint ray of the supplied native quadratic segment
@@ -214,7 +214,29 @@ theorem native_quadratic_ordinary_endpoint_ray_of_segment :
 
 /-- The ordinary endpoint conclusion also applies to the smooth subdivision interface. -/
 theorem nativeQuadraticOrdinaryEndpointRay :
-    LowDimensionalTopology.Unproved.Teichmuller.NativeQuadraticOrdinaryEndpointRay := by
+    ∀ {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
+      (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (_hq : q ≠ 0)
+      {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X},
+      letI := R.toRiemannAtlas.toChartedSpace
+      letI := R.toRiemannAtlas.isManifold
+      ∀ _hp : IsUniformization Γ p,
+        let ψ : ℂ → ℂ := utm_liftQD (q : X → ℂ → ℂ) p
+        let qH := upperHalfNativeQuadratic ψ
+          (utm_liftQD_differentiableOn q.property _hp)
+        letI := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
+        ∀ {a b : UpperHalfPlane} (L : Path a b),
+          HasPiecewiseSmoothChartSubdivision upperHalfNativeSurface L →
+          IsQuadraticSegment upperHalfNativeSurface qH L.toContinuousMap →
+          ∀ first : Bool,
+            let z₀ : UpperHalfPlane := if first then a else b
+            ψ (z₀ : ℂ) ≠ 0 →
+            ∀ ξ : ℂ → ℂ,
+              AnalyticAt ℂ ξ (z₀ : ℂ) → ξ (z₀ : ℂ) = 0 →
+              deriv ξ (z₀ : ℂ) ≠ 0 →
+              (∀ᶠ z in 𝓝 (z₀ : ℂ), deriv ξ z ^ 2 = ψ z) →
+              ∃ ε : ℝ, 0 < ε ∧ ε ≤ 1 ∧ ∃ v : ℂ, ‖v‖ = 1 ∧
+                ∀ u ∈ Icc (0 : ℝ) ε, ∃ ρ : ℝ, 0 ≤ ρ ∧
+                  ξ (L.extend (if first then u else 1 - u) : ℂ) = (ρ : ℂ) * v := by
   intro X _ R q hq Γ p
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold

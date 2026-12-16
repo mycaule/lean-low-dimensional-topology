@@ -94,26 +94,26 @@ theorem measuredFoliationRegularIntersection_scale
 
 variable (R)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
-variable (hCurve : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
-variable (H : Unproved.Surfaces.OriginalMeasuredFoliationIntersectionGeometry R hg hgenus hCurve)
+
+variable (H : Unproved.Surfaces.OriginalMeasuredFoliationIntersectionGeometry R hg hgenus)
 
 /-- One common real factor scales every actual quotient-spectrum coordinate. -/
 theorem measuredFoliationIntersectionSpectrum_scale
     (a : Set.Ioi (0 : ℝ)) (q : NondegenerateMeasuredFoliationQuotient R)
     (β : EssentialSimpleFreeClass X) :
-    ((measuredFoliationIntersectionSpectrum R hg hgenus hCurve H
+    ((measuredFoliationIntersectionSpectrum R hg hgenus H
       (scaleNondegenerateMeasuredFoliationQuotient a q)).val β : ℝ) =
-        a.val * ((measuredFoliationIntersectionSpectrum R hg hgenus hCurve H q).val β : ℝ) := by
+        a.val * ((measuredFoliationIntersectionSpectrum R hg hgenus H q).val β : ℝ) := by
   refine Quotient.inductionOn q ?_
   intro F
-  change ((measuredFoliationIntersectionSpectrum R hg hgenus hCurve H
+  change ((measuredFoliationIntersectionSpectrum R hg hgenus H
     (nondegenerateMeasuredFoliationQuotientMk (scaleNondegenerateMeasuredFoliation a F))).val β :
-      ℝ) = a.val * ((measuredFoliationIntersectionSpectrum R hg hgenus hCurve H
+      ℝ) = a.val * ((measuredFoliationIntersectionSpectrum R hg hgenus H
         (nondegenerateMeasuredFoliationQuotientMk F)).val β : ℝ)
-  have hcoord : ((measuredFoliationIntersectionSpectrum R hg hgenus hCurve H
+  have hcoord : ((measuredFoliationIntersectionSpectrum R hg hgenus H
       (nondegenerateMeasuredFoliationQuotientMk (scaleNondegenerateMeasuredFoliation a F))).val β :
         ℝ≥0∞) = ENNReal.ofReal a.val *
-          ((measuredFoliationIntersectionSpectrum R hg hgenus hCurve H
+          ((measuredFoliationIntersectionSpectrum R hg hgenus H
             (nondegenerateMeasuredFoliationQuotientMk F)).val β : ℝ≥0∞) := by
     rw [measuredFoliationIntersectionSpectrum_apply,
       measuredFoliationIntersectionSpectrum_apply, measuredFoliationRegularIntersection_scale]
@@ -123,25 +123,24 @@ theorem measuredFoliationIntersectionSpectrum_scale
 /-- Actual common scaling gives the same projective intersection profile. -/
 theorem projectivize_measuredFoliationIntersectionSpectrum_scale
     (a : Set.Ioi (0 : ℝ)) (q : NondegenerateMeasuredFoliationQuotient R) :
-    projectivizeNonnegativeSpectrum (measuredFoliationIntersectionSpectrum R hg hgenus hCurve H
+    projectivizeNonnegativeSpectrum (measuredFoliationIntersectionSpectrum R hg hgenus H
       (scaleNondegenerateMeasuredFoliationQuotient a q)) =
         projectivizeNonnegativeSpectrum
-          (measuredFoliationIntersectionSpectrum R hg hgenus hCurve H q) := by
+          (measuredFoliationIntersectionSpectrum R hg hgenus H q) := by
   apply (projectivizeNonnegativeSpectrum_eq_iff _ _).mpr
   exact ⟨a.val, a.property, fun β =>
-    measuredFoliationIntersectionSpectrum_scale R hg hgenus hCurve H a q β⟩
+    measuredFoliationIntersectionSpectrum_scale R hg hgenus H a q β⟩
 
 /-- Every finite chain of actual projective scaling steps preserves the actual ray. -/
 theorem projectiveMeasuredFoliationIntersectionSpectrum_eq_of_eqvGen
     {q r : NondegenerateMeasuredFoliationQuotient R}
     (h : Relation.EqvGen (measuredFoliationProjectiveStep (R := R)) q r) :
-    projectivizeNonnegativeSpectrum (measuredFoliationIntersectionSpectrum R hg hgenus hCurve H q) =
-      projectivizeNonnegativeSpectrum (measuredFoliationIntersectionSpectrum R hg hgenus hCurve H r)
-      := by
+    projectivizeNonnegativeSpectrum (measuredFoliationIntersectionSpectrum R hg hgenus H q) =
+      projectivizeNonnegativeSpectrum (measuredFoliationIntersectionSpectrum R hg hgenus H r) := by
   induction h with
   | rel q _ h =>
     obtain ⟨a, rfl⟩ := h
-    exact (projectivize_measuredFoliationIntersectionSpectrum_scale R hg hgenus hCurve H a q).symm
+    exact (projectivize_measuredFoliationIntersectionSpectrum_scale R hg hgenus H a q).symm
   | refl _ => rfl
   | symm _ _ _ ih => exact ih.symm
   | trans _ _ _ _ _ ih₁ ih₂ => exact ih₁.trans ih₂
@@ -151,16 +150,16 @@ def projectiveMeasuredFoliationIntersectionSpectrum :
     ProjectiveNondegenerateMeasuredFoliationQuotient R → ProjectiveNonnegativeSpectrum X :=
   Quotient.lift
     (fun q => projectivizeNonnegativeSpectrum
-      (measuredFoliationIntersectionSpectrum R hg hgenus hCurve H q))
+      (measuredFoliationIntersectionSpectrum R hg hgenus H q))
     (fun _ _ h => projectiveMeasuredFoliationIntersectionSpectrum_eq_of_eqvGen
-      R hg hgenus hCurve H h)
+      R hg hgenus H h)
 
 /-- The map uses the same literal quotient representative and every one of its coordinates. -/
 theorem projectiveMeasuredFoliationIntersectionSpectrum_mk
     (q : NondegenerateMeasuredFoliationQuotient R) :
-    projectiveMeasuredFoliationIntersectionSpectrum R hg hgenus hCurve H
+    projectiveMeasuredFoliationIntersectionSpectrum R hg hgenus H
       (projectivizeNondegenerateMeasuredFoliation q) =
         projectivizeNonnegativeSpectrum
-          (measuredFoliationIntersectionSpectrum R hg hgenus hCurve H q) := rfl
+          (measuredFoliationIntersectionSpectrum R hg hgenus H q) := rfl
 
 end LowDimensionalTopology.Geometry.Surfaces

@@ -10,13 +10,13 @@ public import LowDimensionalTopology.External.PaperLib.Topology.JordanCurve.Thet
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.CurveSystem.Basic
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.CurveSystem.Examples
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.CurveSystem.PantsGraph
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Conformal.Jordan.Schoenflies
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Isotopy.Alexander
+public import TauCeti.Analysis.Complex.Conformal.Jordan.Schoenflies
+public import TauCeti.Topology.Homotopy.Isotopy.Alexander
 
 import LowDimensionalTopology.External.PaperLib.Topology.Path.Arc
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
-import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.Ball.Radial.Cone
-import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.AmbientIsotopyConj
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Analysis.Normed.Module.Ball.Radial.Cone
+import TauCeti.Topology.Homotopy.AmbientIsotopyConj
 
 /-!
 # Planar Schoenflies Extensions and Disk Crosscut Isotopy

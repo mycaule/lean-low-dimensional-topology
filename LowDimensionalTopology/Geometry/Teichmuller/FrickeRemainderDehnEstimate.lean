@@ -19,20 +19,17 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R (Nat.lt_of_succ_le hg) e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
-local notation "ι" => geometricIntersectionNumber R hg hR hGeom
-local notation "L" => frickeMarkedLengthSpectrum R hg hR hA hAlt
+local notation "ι" => geometricIntersectionNumber R hg hR
+local notation "L" => frickeMarkedLengthSpectrum R hg hR hA
 
 set_option backward.isDefEq.respectTransparency false in
 theorem fricke_remainder_dehn_pow_error_of_intersection_pos
     (a₀ : EssentialSimpleFreeClass X) (f : NonzeroNonnegativeSpectrum X)
     (hf : projectivizeNonnegativeSpectrum f ∈
-      frickeMarkedLengthSpectrumProjectiveClosure R hg hR hA hAlt a₀ \
-        range (frickeProjectiveMarkedLengthSpectrum R hg hR hA hAlt a₀))
+      frickeMarkedLengthSpectrumProjectiveClosure R hg hR hA a₀ \
+        range (frickeProjectiveMarkedLengthSpectrum R hg hR hA a₀))
     (c d : EssentialSimpleCircle X) (hi : 0 < ι c.freeClass d.freeClass)
     (A : Circle × I → X) (he : Topology.IsClosedEmbedding A)
     (ho : IsOpen (A '' {p : Circle × I | 0 < (p.2 : ℝ) ∧ (p.2 : ℝ) < 1}))
@@ -49,9 +46,9 @@ theorem fricke_remainder_dehn_pow_error_of_intersection_pos
   let T := (dehnAmbientHomeomorph A he ho) ^ k
   let n : ℝ := ι c.freeClass d.freeClass
   have hbound (t : nativeFrickeImage hA) :=
-    markedLengthSpectrum_dehn_pow_length_error_of_intersection_pos R hg hR hGeom c d hi
-      A he ho a ha hcore hk ((nativeFrickeHomeomorph hA hAlt).symm t)
-  have hforward := fricke_remainder_abs_coordinate_error R hg hR hA hAlt a₀ f hf
+    markedLengthSpectrum_dehn_pow_length_error_of_intersection_pos R hg hR c d hi
+      A he ho a ha hcore hk ((nativeFrickeHomeomorph hA).symm t)
+  have hforward := fricke_remainder_abs_coordinate_error R hg hR hA a₀ f hf
     (essentialSimpleFreeClassEquiv T d.freeClass) c.freeClass d.freeClass ((k : ℝ) * n) (2 * n) (4 * n) (by
       intro t
       have h := (hbound t).1
@@ -59,7 +56,7 @@ theorem fricke_remainder_dehn_pow_error_of_intersection_pos
           (k : ℝ) * n * (L t c.freeClass : ℝ)| ≤
         (L t d.freeClass : ℝ) + n * (2 * (L t c.freeClass : ℝ) + 4) at h
       convert h using 1; ring)
-  have hbackward := fricke_remainder_abs_coordinate_error R hg hR hA hAlt a₀ f hf
+  have hbackward := fricke_remainder_abs_coordinate_error R hg hR hA a₀ f hf
     (essentialSimpleFreeClassEquiv T.symm d.freeClass) c.freeClass d.freeClass ((k : ℝ) * n) (2 * n) (4 * n) (by
       intro t
       have h := (hbound t).2
@@ -74,8 +71,8 @@ set_option backward.isDefEq.respectTransparency false in
 theorem fricke_remainder_dehn_pow_error
     (a₀ : EssentialSimpleFreeClass X) (f : NonzeroNonnegativeSpectrum X)
     (hf : projectivizeNonnegativeSpectrum f ∈
-      frickeMarkedLengthSpectrumProjectiveClosure R hg hR hA hAlt a₀ \
-        range (frickeProjectiveMarkedLengthSpectrum R hg hR hA hAlt a₀))
+      frickeMarkedLengthSpectrumProjectiveClosure R hg hR hA a₀ \
+        range (frickeProjectiveMarkedLengthSpectrum R hg hR hA a₀))
     (c : EssentialSimpleCircle X)
     (A : Circle × I → X) (he : Topology.IsClosedEmbedding A)
     (ho : IsOpen (A '' {p : Circle × I | 0 < (p.2 : ℝ) ∧ (p.2 : ℝ) < 1}))
@@ -90,7 +87,7 @@ theorem fricke_remainder_dehn_pow_error
         (k : ℝ) * (ι c.freeClass b : ℝ) * (f.val c.freeClass : ℝ)| ≤
       (f.val b : ℝ) + 2 * (ι c.freeClass b : ℝ) * (f.val c.freeClass : ℝ)) := by
   by_cases hi : ι c.freeClass b = 0
-  · have hfixed := zeroIntersectionDehnClassesFixed R hg hR hGeom c A he ho a ha hcore b hi k
+  · have hfixed := zeroIntersectionDehnClassesFixed R hg hR c A he ho a ha hcore b hi k
     have hinverse : essentialSimpleFreeClassEquiv ((dehnAmbientHomeomorph A he ho) ^ k).symm b = b := by
       change (essentialSimpleFreeClassEquiv ((dehnAmbientHomeomorph A he ho) ^ k)).symm b = b
       exact (essentialSimpleFreeClassEquiv _).symm_apply_eq.mpr hfixed.symm
@@ -111,7 +108,7 @@ theorem fricke_remainder_dehn_pow_error
         show (Homeomorph.refl X).symm = Homeomorph.refl X from rfl,
         Nat.cast_zero, zero_mul, sub_zero, essentialSimpleFreeClassEquiv_refl_apply,
         abs_of_nonneg (NNReal.coe_nonneg _), EssentialSimpleCircle.freeClass] using And.intro hb hb
-    · exact fricke_remainder_dehn_pow_error_of_intersection_pos R hg hR hA hAlt hGeom
+    · exact fricke_remainder_dehn_pow_error_of_intersection_pos R hg hR hA
         a₀ f hf c d hip A he ho a ha hcore (Nat.pos_of_ne_zero hk)
 
 end LowDimensionalTopology.Geometry.Teichmuller

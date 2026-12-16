@@ -8,11 +8,8 @@ module
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalCanonicalCutLocalOrientation
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHomologicalPositiveRepresentative
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalCanonicalCutQCTransportUnconditional
-public import LowDimensionalTopology.Geometry.Teichmuller.OriginalGeneratorComparisonDirect
 
-/-! Positive smooth realization of the full prescribed geometric marking.
-The polygon comparison is smoothed in its own homotopy class, then
-the single basepoint track transports all the given ordered classes. -/
+/-! # Realization of the prescribed generators -/
 
 @[expose] public section
 noncomputable section
@@ -21,7 +18,6 @@ open Set Topology MeasureTheory
 open scoped UpperHalfPlane Manifold ContDiff
 namespace LowDimensionalTopology.Geometry.Teichmuller
 open Surfaces Surfaces.HandlePresentation
-
 
 private theorem simultaneous_loop_transport
     {X Y ι : Type} [TopologicalSpace X] [TopologicalSpace Y] (f h : C(X, Y))
@@ -49,10 +45,20 @@ theorem OriginalGeneratorMarkedSurface.exists_canonical_cut :
   | zero => omega
   | succ n => exact B.canonical
 
+include hg in
 /-- A single smooth positive diffeomorphism and a single connecting path
 carry every prescribed generator of the reference to its actual target. -/
 theorem originalGeneratorPrescribedPositiveSmoothRealization_proved :
-    Unproved.Teichmuller.OriginalGeneratorPrescribedPositiveSmoothRealization hg B := by
+    ∀ N : OriginalGeneratorMarkedSurface g,
+      ∃ F : SmoothSurfaceEquiv B.surface.toRiemannSurface N.surface.toRiemannSurface,
+        PreservesComplexOrientation B.surface.toRiemannAtlas N.surface.toRiemannAtlas
+          F.toHomeomorph ∧
+        ∃ c : Path (F.toHomeomorph B.point) N.point,
+          ∀ d : Fin g × Fin 2,
+            FundamentalGroup.fundamentalGroupMulEquivOfPath c
+              (FundamentalGroup.map
+                (⟨F.toHomeomorph, F.toHomeomorph.continuous⟩ : C(B.carrier, N.carrier))
+                B.point (B.classes d)) = N.classes d := by
   intro N
   obtain ⟨D, hD⟩ := B.exists_canonical_cut hg
   obtain ⟨E, hE⟩ := N.exists_canonical_cut hg
@@ -71,20 +77,14 @@ theorem originalGeneratorPrescribedPositiveSmoothRealization_proved :
   · change E.polygon.symm (D.polygon B.point) = N.point
     rw [D.vertex, E.basepoint_eq]
 
+include hg in
 /-- Every reference family admits canonical marking transport. -/
 theorem originalCanonicalFamilyMarkingTransport_proved :
-    Unproved.Teichmuller.OriginalCanonicalFamilyMarkingTransport hg B := by
+    ∀ m : MarkedRiemannSurface.{0, 0} B.surface,
+      IsOriginalCanonicalFamily m.surface g (m.markingMap B.point)
+        (fun d : Fin g × Fin 2 =>
+          FundamentalGroup.map m.markingMap B.point (B.classes d)) := by
   obtain ⟨D, hD⟩ := B.exists_canonical_cut hg
   exact originalCanonicalFamilyMarkingTransport hg B D hD
-
-/-- The literal comparison with the geometric-generator quotient is a
-bijection, with both original geometric inputs discharged. -/
-theorem originalGeneratorComparison_bijective_proved :
-    Function.Bijective
-      (originalGeneratorComparison hg B (originalCanonicalFamilyMarkingTransport_proved hg B)) :=
-  originalGeneratorComparison_bijective hg B
-    (originalCanonicalFamilyMarkingTransport_proved hg B)
-    (originalGeneratorPrescribedPositiveSmoothRealization_proved hg B)
-
 
 end LowDimensionalTopology.Geometry.Teichmuller

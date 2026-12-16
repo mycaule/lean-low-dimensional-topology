@@ -34,9 +34,7 @@ theorem angular_marked_family_eq_inverse_of_intrinsic_comparisons
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ n : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA n))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -47,7 +45,7 @@ theorem angular_marked_family_eq_inverse_of_intrinsic_comparisons
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk n),
         ⟨TeichmullerSpace.mk n, rfl⟩⟩ k = D.phase k)
     (hΘ : ∀ k, Circle.exp ∘ (fun x => Θ x k) = fun x => φ x k)
-    (hF : IsHomeomorph (originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ))
+    (hF : IsHomeomorph (originalFNRealCoordinateMap R hg hgenus hA D₀ Θ))
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     (θ : Width) (s : ℝ)
@@ -58,8 +56,8 @@ theorem angular_marked_family_eq_inverse_of_intrinsic_comparisons
     (j : Fin (3 * g - 3)) (a : ℝ) :
     let := R.toRiemannAtlas.toChartedSpace
     let := nativeFrickeTopology hA
-    let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-    let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+    let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+    let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
     ∀ (γ : C(ℝ, TeichmullerSpace.{0, 0} R))
       (μ : ℝ → LiZhongQC.MarkedRS X)
       (n : ℝ → MarkedRiemannSurface.{0, 0} R)
@@ -77,14 +75,14 @@ theorem angular_marked_family_eq_inverse_of_intrinsic_comparisons
           range (((D t).pants k).cuff i).curve) →
         (∀ t k, (D t).phase k =
           if k = j then D₀.phase k * Circle.exp (a * t) else D₀.phase k) →
-        (∀ ξ, F (nativeFrickeHomeomorph hA hAlt (γ ξ)) =
+        (∀ ξ, F (nativeFrickeHomeomorph hA (γ ξ)) =
           ((F x₀).1, Function.update (F x₀).2 j ξ)) →
         ∀ t, Quot.mk (LiZhongQC.MarkedRS.Equiv (S₀ := X)) (μ t) =
           TeichmullerSpace.toSource R (γ ((F x₀).2 j + a * t)) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := nativeFrickeTopology hA
-  let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-  let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+  let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+  let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
   dsimp only
   intro γ μ n N D transport hμ hn P hP hlabel hphase hγ
   obtain ⟨δ, hδ₀, hδclass⟩ := exists_angular_fricke_class_path R hg hgenus hA hp θ s hsep
@@ -95,7 +93,7 @@ theorem angular_marked_family_eq_inverse_of_intrinsic_comparisons
       ((D t).cuff k).length = (D₀.cuff k).length :=
     D₀.cuff_lengths_eq_of_intrinsic_analytic_comparisons (D t) (P t) (hP t) (hlabel t) k
   have hclass := originalFN_class_path_eq_inverse_of_target_pants
-    R hg hgenus hA hAlt D₀ φ Θ hφ hΘ hF j a δ γ hδ₀ n N D transport
+    R hg hgenus hA D₀ φ Θ hφ hΘ hF j a δ γ hδ₀ n N D transport
     hnδ hlength hphase hγ
   intro t
   exact (hδclass t (μ t) (hμ t)).trans (congrArg (TeichmullerSpace.toSource R) (hclass t))

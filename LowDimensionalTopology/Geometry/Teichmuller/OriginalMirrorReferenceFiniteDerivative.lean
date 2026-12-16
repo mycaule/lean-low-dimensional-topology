@@ -36,12 +36,11 @@ variable {A B : Type} [TopologicalSpace A] [TopologicalSpace B]
     (hM : ∀ τ : ℍ, normalizedUpperEquiv (zeroCoefficient Γ) τ = M • w τ)
 
 local notation "Z" => Fin (3 * g - 3) → ℂ
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "GC" => gammaBersCoordinates R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
 local notation "GC1" => gammaBersCoordinates R1 hg hgenus1 hΓ1
   (LiZhongQC.s27g_actsFreely hp1) hp1
-local notation "W" => weightedLinearBersCoordinates R hg hgenus hP hΓ hp
-local notation "W1" => weightedLinearBersCoordinates R1 hg hgenus1 hP hΓ1 hp1
+local notation "W" => weightedLinearBersCoordinates R hg hgenus hΓ hp
+local notation "W1" => weightedLinearBersCoordinates R1 hg hgenus1 hΓ1 hp1
 local notation "Ref" => referenceGammaEquiv R R1 hg hgenus hgenus1 e he hΓ hΓ1 hp hp1
 
 /-- The original group reference square retains the independently chosen weighted frames. -/
@@ -54,9 +53,9 @@ theorem referenceGammaEquiv_zero_bersCoordinates (a : LiZhongQC.TeichGamma Γ) :
   let := R1.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   let := R1.toRiemannAtlas.isManifold
-  let E := gammaEquiv R hg hgenus hP hΓ (LiZhongQC.s27g_actsFreely hp) hp
-  let E1 := gammaEquiv R1 hg hgenus1 hP hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
-  let BC1 := bersCoordinates R1 hg hgenus1 hP hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
+  let E := gammaEquiv R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
+  let E1 := gammaEquiv R1 hg hgenus1 hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
+  let BC1 := bersCoordinates R1 hg hgenus1 hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
   have h := referenceChangeEquiv_bersCoordinates R R1 hg hgenus hgenus1 e he
     hΓ hΓ1 hp hp1 w hw (zeroCoefficient Γ) M hM (E.symm a)
   change BC1 (E1.symm (E1
@@ -90,8 +89,8 @@ theorem referenceGammaEquiv_zero_finiteChart_hasFDerivAt (a : LiZhongQC.TeichGam
     obtain ⟨μ, rfl⟩ := gammaCoefficientProjectionBall_surjective R hg hgenus hΓ
       (LiZhongQC.s27g_actsFreely hp) hp a
     change (W).symm
-      (bersCoordinates R hg hgenus hP hΓ (LiZhongQC.s27g_actsFreely hp) hp
-        (coefficientProjectionBall R hg hgenus hP hΓ
+      (bersCoordinates R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
+        (coefficientProjectionBall R hg hgenus hΓ
           (LiZhongQC.s27g_actsFreely hp) hp μ)) ∈ _
     rw [coefficientProjectionBall_coordinates, ContinuousLinearEquiv.symm_apply_apply]
     exact (mem_coefficientBersImage_iff_coefficient hΓ _).mpr ⟨μ, rfl⟩

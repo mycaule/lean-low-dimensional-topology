@@ -29,16 +29,14 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "TI" => 𝓘(ℂ, E)
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "BC" => bersCoordinates R hg hgenus hP hΓ hfree hp
-local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
-local notation "μR" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "BC" => bersCoordinates R hg hgenus hΓ hfree hp
+local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
+local notation "μR" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
 variable (ν μ : Ball Γ)
 
@@ -48,11 +46,11 @@ local notation "hpY" => deformedNativeSurface_uniformization R hgenus hΓ hp ν
 local notation "Δ" => deformedGroup hΓ ν
 local notation "hΔ" => And.left (deformedGroup_spec hΓ ν)
 local notation "hfY" => deformedNativeSurface_actsFreely R hgenus hΓ hp ν
-local notation "CY" => canonicalComplexChartedSpace Y hg hY hP hΔ hfY hpY hsmooth
-local notation "βY" => coefficientProjection Y hg hY hP hΔ hfY hpY
-local notation "WY" => weightedLinearBersCoordinates Y hg hY hP hΔ hpY
-local notation "KY" => nativeWeilPeterssonCoordinateEquiv Y hpY hg hY hΔ hfY hsmooth
-local notation "μY" => nativeWeilPeterssonSourceDirection Y hpY hg hY hΔ hfY hsmooth
+local notation "CY" => canonicalComplexChartedSpace Y hg hY hΔ hfY hpY
+local notation "βY" => coefficientProjection Y hg hY hΔ hfY hpY
+local notation "WY" => weightedLinearBersCoordinates Y hg hY hΔ hpY
+local notation "KY" => nativeWeilPeterssonCoordinateEquiv Y hpY hg hY hΔ hfY
+local notation "μY" => nativeWeilPeterssonSourceDirection Y hpY hg hY hΔ hfY
 local notation "κ" => translatedBall hΓ ν μ
 local notation "A" => deformedReferenceChangeEquiv R hp hg hgenus hΓ ν
 local notation "f" => deformedReferenceWeilPeterssonCoordinateMap R hp hg hgenus hΓ ν
@@ -81,10 +79,10 @@ theorem nativeWeilPeterssonSourceDirection_deformedReference_ae
   have hJ : KY (A (β μ.val)) w = fderiv ℝ f (BC (β μ.val)) u := by
     simpa only [w, v, ContinuousLinearEquiv.apply_symm_apply] using
       deformedReferenceWeilPeterssonCoordinateMap_tangent
-        R hp hg hgenus hΓ hfree hsmooth ν (β μ.val) v
+        R hp hg hgenus hΓ hfree ν (β μ.val) v
   have hKY : KY (βY (κ).val)
       (tangentSpaceCast TI (A (β μ.val)) (βY (κ).val) w) = KY (A (β μ.val)) w := by
-    have h := canonicalBersTangentEquiv_pointEq Y hpY hg hY hΔ hfY hsmooth hpoint w
+    have h := canonicalBersTangentEquiv_pointEq Y hpY hg hY hΔ hfY hpoint w
     rw [canonicalTangentEquivOfPointEq_eq_tangentSpaceCast] at h
     exact congrArg WY h
   have ht : (KY (βY (κ).val)).symm (fderiv ℝ f (BC (β μ.val)) u) =
@@ -93,16 +91,16 @@ theorem nativeWeilPeterssonSourceDirection_deformedReference_ae
     rw [ContinuousLinearEquiv.apply_symm_apply]
     exact hJ.symm.trans hKY.symm
   have hamb :
-      (nonzeroTangentHarmonicEquiv Y hpY hg hY hΔ hfY κ P' F' hF' hsmooth
+      (nonzeroTangentHarmonicEquiv Y hpY hg hY hΔ hfY κ P' F' hF'
         (tangentSpaceCast TI (A (β μ.val)) (βY (κ).val) w)).val.val =
-      (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree μ P F hF hsmooth v).val.val := by
+      (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree μ P F hF v).val.val := by
     exact deformedReferenceChangeEquiv_harmonic_ambient
-      R hp hg hgenus hΓ hfree hsmooth ν μ P F hF P' F' hF' v
+      R hp hg hgenus hΓ hfree ν μ P F hF P' F' hF' v
   apply ae_hyperbolic_iff.mp
   change (fun z : ℍ => (nonzeroTangentHarmonicEquiv Y hpY hg hY hΔ hfY
-    κ P' F' hF' hsmooth ((KY (βY (κ).val)).symm (fderiv ℝ f (BC (β μ.val)) u))).val.val z)
+    κ P' F' hF' ((KY (βY (κ).val)).symm (fderiv ℝ f (BC (β μ.val)) u))).val.val z)
       =ᵐ[volume] fun z : ℍ =>
-        (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree μ P F hF hsmooth v).val.val z
+        (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree μ P F hF v).val.val z
   rw [ht]
   exact Filter.Eventually.of_forall fun z => congrArg (fun b : Ambient => b z) hamb
 

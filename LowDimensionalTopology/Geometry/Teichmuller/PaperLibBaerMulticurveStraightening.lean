@@ -13,8 +13,8 @@ public import LowDimensionalTopology.Geometry.Teichmuller.PaperLibBaerSurfaceMod
 public import LowDimensionalTopology.Geometry.Teichmuller.PaperLibBaerCurveClasses
 public import
   LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.TwistGenerationProof.MultiCurveStraightening
-public import LowDimensionalTopology.Statements.Surfaces.SimultaneousAdmissibleCurveStraightening
-public import LowDimensionalTopology.Geometry.Surfaces.AdmissibleCurveClassCriterion
+public import LowDimensionalTopology.Geometry.Surfaces.AdmissibleReduction
+public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.Closed
 
 /-!
 # Simultaneous straightening of the actual original multicurves
@@ -112,7 +112,12 @@ proved for the existing genuine closed genus model. The conclusion keeps
 the exact supplied correspondence of all original circle images. -/
 theorem original_simultaneousAdmissibleCurveStraightening
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X) (g : ℕ) :
-    Unproved.Surfaces.SimultaneousAdmissibleCurveStraightening R g := by
+    1 < g → R.HasGenus g →
+      ∀ C D : AdmissibleMulticurve X, ∀ e : C.curves ≃ D.curves,
+        (∀ c : C.curves, c.val.freeClass = (e c).val.freeClass) →
+        ∃ h : X ≃ₜ X,
+          ContinuousMap.Homotopic (ContinuousMap.ofClass h) (ContinuousMap.id X) ∧
+            ∀ c : C.curves, h '' Set.range c.val.val = Set.range (e c).val.val := by
   intro hg hgenus C D matchCurves hclasses
   let : T2Space X := R.t2Space
   let e := originalHomeomorphPaperLibGeodesicSurface R (by omega : 2 ≤ g) hgenus
@@ -141,17 +146,5 @@ theorem original_simultaneousAdmissibleCurveStraightening
       (Homeomorph.mem_isotopyIdentitySubgroup_iff.mpr ⟨Φ, rfl⟩)).symm
   · intro c₀
     simpa only [c, d, index.apply_symm_apply] using hΦ (index.symm c₀)
-
-/-- The original closed-surface reducibility criterion now uses the
-proved simultaneous straightening and the proved circle-parameter
-homotopy dichotomy, with neither classical prerequisite left as input. -/
-theorem original_isReducible_iff_preserves_admissibleFreeClasses
-    {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
-    {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (f : X ≃ₜ X) :
-    IsReducible f ↔ ∃ C : AdmissibleMulticurve X,
-      essentialSimpleFreeClassEquiv f '' C.freeClasses = C.freeClasses :=
-  isReducible_iff_preserves_admissibleFreeClasses_of_straightening R hg hgenus
-    Auxiliary.Topology.circleHomeomorphHomotopyDichotomy
-    (original_simultaneousAdmissibleCurveStraightening R g) f
 
 end LowDimensionalTopology.Geometry.Teichmuller

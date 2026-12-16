@@ -28,7 +28,7 @@ range for the same original surface and all its original curve classes. -/
 def OriginalMeasuredFoliationIntersectionGeometry
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X) {g : ℕ}
     (hg : 2 ≤ g) (hgenus : R.HasGenus g)
-    (hCurve : ClosedCurveIntersectionGeometry R hg hgenus) : Prop :=
+    : Prop :=
   (∀ F : nondegenerateMeasuredFoliation R, ∀ β : EssentialSimpleFreeClass X,
     ∃ L : EssentialSimpleCircle X, ∃ m : ℝ≥0∞,
       L.freeClass = β ∧ m ∈ measuredFoliationRegularCosts F L ∧ m < ∞) ∧
@@ -47,7 +47,7 @@ def OriginalMeasuredFoliationIntersectionGeometry
         Relation.EqvGen measuredFoliationElementaryStep F G) ∧
   (∀ f : NonnegativeSpectrum X,
     (f ≠ 0 ∧ f ∈ closure (Set.range (fun w : Set.Ioi (0 : ℝ) × EssentialSimpleFreeClass X =>
-      (weightedIntersectionSpectrum R hg hgenus hCurve w).val))) ↔
+      (weightedIntersectionSpectrum R hg hgenus w).val))) ↔
         ∃ F : nondegenerateMeasuredFoliation R, ∀ β : EssentialSimpleFreeClass X,
           (f β : ℝ≥0∞) = measuredFoliationRegularIntersection F β)
 

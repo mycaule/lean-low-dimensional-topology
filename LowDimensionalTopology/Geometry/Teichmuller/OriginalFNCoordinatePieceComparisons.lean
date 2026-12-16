@@ -32,17 +32,15 @@ theorem OriginalFNRealization.exists_piecewise_analytic_comparisons_of_real_coor
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (m n : MarkedRiemannSurface.{0, 0} R)
     (hcoord :
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
           ⟨TeichmullerSpace.mk m, rfl⟩⟩ =
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk n),
           ⟨TeichmullerSpace.mk n, rfl⟩⟩) :
     let N := (chosenCanonicalModel hA m).model
@@ -65,7 +63,7 @@ theorem OriginalFNRealization.exists_piecewise_analytic_comparisons_of_real_coor
   let P := (chosenCanonicalModel hA n).model
   obtain ⟨⟨D, tD⟩⟩ := D₀.exists_marked_realization hg hgenus m N
   obtain ⟨⟨E, tE⟩⟩ := D₀.exists_marked_realization hg hgenus n P
-  have hlen := D₀.cuff_lengths_eq_of_real_coordinates R hg hgenus hA hAlt Θ
+  have hlen := D₀.cuff_lengths_eq_of_real_coordinates R hg hgenus hA Θ
     m n N P D E tD tE hcoord
   have hpiece (a : Fin (2 * g - 2)) :=
     (D.pants a).exists_analytic_comparison_of_cuff_lengths (E.pants a)

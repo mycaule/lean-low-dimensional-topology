@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalQuasiconformalSmoothing
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonCayleyPairing
 
 /-! # The original native WP coordinate coefficients in the disc model -/
@@ -21,18 +22,16 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3*g-3) → ℂ
 local notation "TI" => 𝓘(ℂ, E)
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "core" => nativeWeilPeterssonCore R hp hg hgenus hΓ hfree hsmooth
-local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
-local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree hsmooth
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "core" => nativeWeilPeterssonCore R hp hg hgenus hΓ hfree
+local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
+local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 local notation "TH" => nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree
 
 /-- The original tangent-fibre form is the disc integral of its actual
@@ -44,11 +43,11 @@ theorem nativeWeilPeterssonCore_cayley_integral (ν : Ball Γ)
     ∀ v w : TangentSpace TI (β ν.val),
       (core (β ν.val)).inner w v =
         ∫ z in cayleyRegion F, (discAreaDensity z : ℂ) *
-          cayleyBeltrami (TH ν P F hF hsmooth v).val.val z *
-            conj (cayleyBeltrami (TH ν P F hF hsmooth w).val.val z) := by
+          cayleyBeltrami (TH ν P F hF v).val.val z *
+            conj (cayleyBeltrami (TH ν P F hF w).val.val z) := by
   let := C
   intro v w
-  exact (nativeWeilPeterssonCore_integral R hp hg hgenus hΓ hfree hsmooth
+  exact (nativeWeilPeterssonCore_integral R hp hg hgenus hΓ hfree
     ν P F hF v w).trans
       (beltramiPairing_eq_cayley_integral F hF.1.measurableSet _ _)
 
@@ -65,11 +64,11 @@ theorem nativeWeilPeterssonLocalCoefficient_cayley_integral
           conj (cayleyBeltrami (μ ν P F hF (Pi.single k 1)) z) := by
   let := C
   have hpoint : (chart a).symm ((chart a) (β ν.val)) = β ν.val :=
-    (coefficientProjection_eq_chartSymm_at R hg hgenus hΓ hfree hp hsmooth a ν.val).symm
+    (coefficientProjection_eq_chartSymm_at R hg hgenus hΓ hfree hp a ν.val).symm
   unfold nativeWeilPeterssonLocalCoefficient
   dsimp only
   rw [hpoint]
-  exact nativeWeilPeterssonCore_cayley_integral R hp hg hgenus hΓ hfree hsmooth
+  exact nativeWeilPeterssonCore_cayley_integral R hp hg hgenus hΓ hfree
     ν P F hF ((K (β ν.val)).symm (Pi.single j 1))
       ((K (β ν.val)).symm (Pi.single k 1))
 
@@ -78,19 +77,19 @@ theorem nativeWeilPeterssonRealCoordinatePairing_cayley_integral
     (a : TeichmullerSpace.{0,0} R) (ν : Ball Γ)
     (P : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν).map realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F) (v w : E) :
-    nativeWeilPeterssonRealCoordinatePairing R hp hg hgenus hΓ hfree hsmooth
+    nativeWeilPeterssonRealCoordinatePairing R hp hg hgenus hΓ hfree
         a v w ((chart a) (β ν.val)) =
       2 * (∫ z in cayleyRegion F, (discAreaDensity z : ℂ) *
         cayleyBeltrami (μ ν P F hF v) z *
           conj (cayleyBeltrami (μ ν P F hF w) z)).re := by
   let := C
   have hpoint : (chart a).symm ((chart a) (β ν.val)) = β ν.val :=
-    (coefficientProjection_eq_chartSymm_at R hg hgenus hΓ hfree hp hsmooth a ν.val).symm
+    (coefficientProjection_eq_chartSymm_at R hg hgenus hΓ hfree hp a ν.val).symm
   unfold nativeWeilPeterssonRealCoordinatePairing
   dsimp only
   rw [hpoint]
   exact congrArg (fun z : ℂ => 2 * z.re)
-    (nativeWeilPeterssonCore_cayley_integral R hp hg hgenus hΓ hfree hsmooth
+    (nativeWeilPeterssonCore_cayley_integral R hp hg hgenus hΓ hfree
       ν P F hF ((K (β ν.val)).symm v) ((K (β ν.val)).symm w))
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

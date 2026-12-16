@@ -22,27 +22,22 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 local notation "P₀" => ProjectiveNonnegativeSpectrum X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hgenus hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA
+local notation "B₀" => originalThurstonBoundary R hg hgenus
 local notation "V₀" => NonzeroNonnegativeSpectrum X
 local notation "W₀" => Ioi (0 : ℝ)
 local notation "π₀" => projectivizeNonnegativeSpectrum (X := X)
-local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA
 local notation "J₀" => Fin (3 * g - 3)
 local notation "N₀" => NonnegativeSpectrum X
-local notation "Chart" => Unproved.Teichmuller.NativePantsIntersectionChart R hg hgenus hA hAlt hGeom
+local notation "Chart" => Unproved.Teichmuller.NativePantsIntersectionChart R hg hgenus hA
 
 /-- Bounded additive errors disappear after a common vanishing rescaling. -/
 theorem tendsto_of_scale_additive_bounds {J : Type*} {l : Filter J} {r u v : J → ℝ}
@@ -72,14 +67,14 @@ theorem fricke_remainder_mem_of_positive_pants (a₀ : A₀) (H : Chart)
     (hp : ∀ j, 0 < (v.val (L j).freeClass : ℝ)) :
     π₀ v ∈ B₀ := by
   obtain ⟨l, hn, hzero, ht⟩ :=
-    exists_fricke_remainder_scaled_limit R hg hgenus hA hAlt a₀ v hv
+    exists_fricke_remainder_scaled_limit R hg hgenus hA a₀ v hv
   obtain ⟨q, _, hbound⟩ := H L hinj hsys
   let d : Set (N₀) := range fun t => positiveSpectrumToNonnegative (L₀ t)
   let x : nativeFrickeImage hA → d := fun t => ⟨_, mem_range_self t⟩
   let f : nativeFrickeImage hA → (V₀) := fun t => ⟨(q (x t)).val, (q (x t)).property.1.2⟩
   have hf (t) : π₀ (f t) ∈ B₀ :=
     (projectivizeNonnegativeSpectrum_mem_originalThurstonBoundary_iff
-      R hg hgenus hGeom (f t)).mpr (q (x t)).property.1.1
+      R hg hgenus (f t)).mpr (q (x t)).property.1.1
   have hlarge : ∀ᶠ z in l, ∀ j, 1 < (L₀ z.2 (L j).freeClass : ℝ) := by
     apply eventually_all.mpr
     intro j
@@ -95,7 +90,7 @@ theorem fricke_remainder_mem_of_positive_pants (a₀ : A₀) (H : Chart)
     change Tendsto (fun z => z.1.val * ((f z.2).val a : ℝ)) l (𝓝 (v.val a : ℝ))
     exact tendsto_of_scale_additive_bounds (C := C)
       hzero (fun z => z.1.property) (ht a) (hlarge.mono fun z hz => hc (x z.2) hz)
-  apply (isClosed_closure (s := range (projectiveIntersectionSpectrum R hg hgenus hGeom))).mem_of_tendsto
+  apply (isClosed_closure (s := range (projectiveIntersectionSpectrum R hg hgenus))).mem_of_tendsto
     (isQuotientMap_projectivizeNonnegativeSpectrum.continuous.continuousAt.tendsto.comp hlim)
   refine Eventually.of_forall fun z => ?_
   change π₀ (scaleNonzeroNonnegativeSpectrumPositive z.1 (f z.2)) ∈ B₀

@@ -2,7 +2,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.RectangleEndpointIntegral
 public import LowDimensionalTopology.Geometry.Teichmuller.RectangleEqualityIngredients
-public import LowDimensionalTopology.Statements.Quasiconformal.RectangleExtremalBeltrami
+public import LowDimensionalTopology.External.LiZhongQC.Ch07.S26_TeichmullerUniqueness
 
 /-!
 # The equality case of the general rectangle length-area estimate
@@ -29,7 +29,15 @@ namespace LowDimensionalTopology.Geometry.Teichmuller
 /-- Equality in the general quasiconformal rectangle length-area bound
 forces the actual affine Beltrami coefficient almost everywhere. -/
 theorem rectangleExtremalBeltrami :
-    LowDimensionalTopology.Unproved.Quasiconformal.RectangleExtremalBeltrami := by
+    ∀ (r s : ℝ), 0 < r → r ≤ s →
+      ∀ (h : ℂ → ℂ) (H : LiZhongQC.ExtPlane → LiZhongQC.ExtPlane),
+        LiZhongQC.IsKQC h (LiZhongQC.rectangle r 1) (s / r) →
+        h '' LiZhongQC.rectangle r 1 = LiZhongQC.rectangle s 1 →
+        LiZhongQC.IsHomeoExtension h (LiZhongQC.rectangle r 1)
+          (LiZhongQC.rectangle s 1) H →
+        (∀ i, H (LiZhongQC.rectVert r 1 i) = LiZhongQC.rectVert s 1 i) →
+          ∀ᵐ z ∂(volume.restrict (LiZhongQC.rectangle r 1)),
+            LiZhongQC.complexDilatation h z = (((s / r - 1) / (s / r + 1) : ℝ) : ℂ) := by
   intro r s hr hrs h H hqc himage hH hv
   have hs : 0 < s := hr.trans_le hrs
   have hK0 : 0 ≤ s / r := zero_le_one.trans hqc.2.1

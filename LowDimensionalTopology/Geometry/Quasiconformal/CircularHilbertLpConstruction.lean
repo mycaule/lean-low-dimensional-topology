@@ -20,8 +20,6 @@ open scoped ENNReal ContDiff
 
 namespace LowDimensionalTopology.Geometry.Quasiconformal
 
-open LowDimensionalTopology.Unproved.Quasiconformal
-
 /-- The same continuous constant family gives actual circular Hilbert
 operators, their test estimates, and genuine radial principal values. -/
 theorem radialCircularHilbertLp_exists :
@@ -50,7 +48,6 @@ theorem radialCircularHilbertLp_exists :
               Tendsto (circularHilbertTruncation φ ζ) (𝓝[>] (0 : ℝ))
                 (𝓝 ((S ((hφ.continuous.memLp_of_hasCompactSupport hcφ).toLp φ) :
                   ℂ → ℂ) ζ)) := by
-  exact exists_radialCircularHilbertLp rieszRealHilbertEstimate
-
+  exact exists_radialCircularHilbertLp
 
 end LowDimensionalTopology.Geometry.Quasiconformal

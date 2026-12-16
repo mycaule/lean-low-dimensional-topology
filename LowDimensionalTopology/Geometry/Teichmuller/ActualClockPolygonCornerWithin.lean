@@ -14,7 +14,7 @@ open Set Filter
 open scoped Topology
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open LiZhongQC
 
 /-- Any interior cut on each actual side provides the exact original
 corner trace, with the actual corresponding tail lengths. -/

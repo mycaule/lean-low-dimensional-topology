@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Quasiconformal.BeltramiScalarRegularity
-public import LowDimensionalTopology.Statements.Quasiconformal.SmoothBeltramiRegularity
+public import LowDimensionalTopology.External.LiZhongQC.Basic
 
 /-!
 # Smoothness of the same C1 Beltrami solution
@@ -120,7 +120,14 @@ theorem contDiff_of_smooth_beltrami_C1 {μ f : ℂ → ℂ} {k : ℝ}
 /-- The original compact smooth Beltrami regularity predicate is proved
 for its original arbitrary C1 solution, without replacing any data. -/
 theorem smoothCompactBeltramiRegularity :
-    LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity := by
+    ∀ (μ f : ℂ → ℂ) (k : ℝ),
+      k < 1 →
+      ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) μ →
+      HasCompactSupport μ →
+      (∀ z, ‖μ z‖ ≤ k) →
+      ContDiff ℝ 1 f →
+      (∀ z, LiZhongQC.dzbar f z = μ z * LiZhongQC.dz f z) →
+      ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f := by
   intro μ f k hk hμ _ hb hf hPDE
   exact contDiff_of_smooth_beltrami_C1 hk hμ hb hf hPDE
 

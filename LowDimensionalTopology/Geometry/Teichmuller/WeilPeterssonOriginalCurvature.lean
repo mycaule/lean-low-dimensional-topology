@@ -21,30 +21,29 @@ open scoped UpperHalfPlane Manifold ContDiff ComplexConjugate
 
 namespace LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace
 open Surfaces GammaMeasurableBeltrami
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3*g-3) → ℂ
 local notation "RI" => 𝓘(ℝ, E)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "K" => nativeWeilPeterssonRealTangentCoordinateEquiv
-  R hp hg hgenus hΓ hfree hsmooth
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
 local notation "M" => nativeWeilPeterssonCoefficientMatrix
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
-local notation "B" => nativeWeilPeterssonRealTangentForm R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree (basePoint R)
+local notation "B" => nativeWeilPeterssonRealTangentForm R hp hg hgenus hΓ hfree
 
 /-- The independent coordinate metric equals the accepted whole WP operator. -/
 theorem nativeWeilPeterssonClassicalMetric_eq_operator (x u v : E) :
     FiniteKahlerCoordinateContract.metric M x u v = nativeWeilPeterssonRealCoordinateOperator
-      R hp hg hgenus hΓ hfree hsmooth (basePoint R) x u v := by
+      R hp hg hgenus hΓ hfree (basePoint R) x u v := by
   rw [nativeWeilPeterssonRealCoordinateOperator_apply,
     nativeWeilPeterssonRealCoordinatePairing_eq_sum]
   unfold FiniteKahlerCoordinateContract.metric FiniteKahlerCoordinateContract.hermitian
@@ -73,25 +72,24 @@ theorem nativeWeilPeterssonClassicalMetric_eq_original
 
 /-- The comparison also evaluates the already accepted smooth metric object. -/
 theorem nativeWeilPeterssonClassicalMetric_eq_smoothMetric
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth) (q : TeichmullerSpace.{0,0} R) :
+    (q : TeichmullerSpace.{0,0} R) :
     letI := C
     letI : IsManifold RI ω (TeichmullerSpace.{0,0} R) :=
       Topology.IsOpenEmbedding.isManifold_singleton (I := RI) (n := ω)
         (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-          (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+          hΓ hfree hp)
     ∀ v w : TangentSpace RI q,
       FiniteKahlerCoordinateContract.metric M ((chart (basePoint R)) q) (K q v) (K q w) =
-        (nativeWeilPeterssonSmoothRealMetric R hp hg hgenus hΓ hfree hsmooth hWP).inner q v w := by
+        (nativeWeilPeterssonSmoothRealMetric R hp hg hgenus hΓ hfree).inner q v w := by
   let := C
   let : IsManifold RI ω (TeichmullerSpace.{0,0} R) :=
     Topology.IsOpenEmbedding.isManifold_singleton (I := RI) (n := ω)
       (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+        hΓ hfree hp)
   intro v w
   change FiniteKahlerCoordinateContract.metric M ((chart (basePoint R)) q) (K q v) (K q w) =
     B q v w
-  exact nativeWeilPeterssonClassicalMetric_eq_original R hp hg hgenus hΓ hfree hsmooth q v w
+  exact nativeWeilPeterssonClassicalMetric_eq_original R hp hg hgenus hΓ hfree q v w
 
 /-- The original complex structure, using the same actual real coordinates. -/
 def nativeWeilPeterssonOriginalJ (q : TeichmullerSpace.{0,0} R) :
@@ -105,12 +103,12 @@ realification; the complex Bers differential is complex linear. -/
 theorem nativeWeilPeterssonOriginalJ_realification (q : TeichmullerSpace.{0,0} R) :
     letI := C
     ∀ v : TangentSpace RI q,
-      nativeRealComplexTangentEquiv R hp hg hgenus hΓ hfree hsmooth q
-          (nativeWeilPeterssonOriginalJ R hp hg hgenus hΓ hfree hsmooth q v) =
-        Complex.I • nativeRealComplexTangentEquiv R hp hg hgenus hΓ hfree hsmooth q v := by
+      nativeRealComplexTangentEquiv R hp hg hgenus hΓ hfree q
+          (nativeWeilPeterssonOriginalJ R hp hg hgenus hΓ hfree q v) =
+        Complex.I • nativeRealComplexTangentEquiv R hp hg hgenus hΓ hfree q v := by
   let := C
   intro v
-  apply (nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth q).injective
+  apply (nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree q).injective
   rw [map_smul]
   change K q ((K q).symm (Complex.I • K q v)) = Complex.I • K q v
   exact (K q).apply_symm_apply _
@@ -138,11 +136,11 @@ theorem nativeWeilPeterssonOriginalRealRicci_eq_trace
     (q : TeichmullerSpace.{0,0} R) :
     letI := C
     ∀ u v : TangentSpace RI q,
-      nativeWeilPeterssonOriginalRealRicci R hp hg hgenus hΓ hfree hsmooth q u v =
+      nativeWeilPeterssonOriginalRealRicci R hp hg hgenus hΓ hfree q u v =
         ∑ j, (((K q (nativeWeilPeterssonOriginalRealCurvature
-            R hp hg hgenus hΓ hfree hsmooth q ((K q).symm (Pi.single j 1)) u v)) j).re +
+            R hp hg hgenus hΓ hfree q ((K q).symm (Pi.single j 1)) u v)) j).re +
           ((K q (nativeWeilPeterssonOriginalRealCurvature
-            R hp hg hgenus hΓ hfree hsmooth q
+            R hp hg hgenus hΓ hfree q
               ((K q).symm (Complex.I • (Pi.single j 1 : E))) u v)) j).im) := by
   let := C
   intro u v
@@ -156,7 +154,7 @@ def nativeWeilPeterssonBookDirectionalRicci (q : TeichmullerSpace.{0,0} R) :
     TangentSpace RI q → ℝ := by
   let := C
   exact fun v => nativeWeilPeterssonOriginalRealRicci
-    R hp hg hgenus hΓ hfree hsmooth q v v / B q v v
+    R hp hg hgenus hΓ hfree q v v / B q v v
 
 /-- The full real scalar is the inverse metric trace of the independent real
 Ricci tensor; its coordinate definition uses real metric duality. -/
@@ -165,7 +163,7 @@ def nativeWeilPeterssonOriginalRealScalar (q : TeichmullerSpace.{0,0} R) : ℝ :
 
 /-- The normalized scalar is half the full real scalar for `g = 2 Re h`. -/
 def nativeWeilPeterssonBookScalar (q : TeichmullerSpace.{0,0} R) : ℝ :=
-  nativeWeilPeterssonOriginalRealScalar R hp hg hgenus hΓ hfree hsmooth q / 2
+  nativeWeilPeterssonOriginalRealScalar R hp hg hgenus hΓ hfree q / 2
 
 /-- Actual real J-plane quotient, with the original real tangent metric and
 the independently defined pulled-back Koszul curvature in its numerator. -/
@@ -173,8 +171,8 @@ def nativeWeilPeterssonBookHolomorphicSectional (q : TeichmullerSpace.{0,0} R) :
     letI := C
     TangentSpace RI q → ℝ := by
   let := C
-  let J := nativeWeilPeterssonOriginalJ R hp hg hgenus hΓ hfree hsmooth q
-  let Rm := nativeWeilPeterssonOriginalRealCurvature R hp hg hgenus hΓ hfree hsmooth q
+  let J := nativeWeilPeterssonOriginalJ R hp hg hgenus hΓ hfree q
+  let Rm := nativeWeilPeterssonOriginalRealCurvature R hp hg hgenus hΓ hfree q
   exact fun v => B q (Rm v (J v) (J v)) v /
     (B q v v * B q (J v) (J v) - (B q v (J v)) ^ 2)
 
@@ -184,7 +182,7 @@ theorem nativeWeilPeterssonBookHolomorphicSectional_eq_coordinate
     (q : TeichmullerSpace.{0,0} R) :
     letI := C
     ∀ v : TangentSpace RI q,
-      nativeWeilPeterssonBookHolomorphicSectional R hp hg hgenus hΓ hfree hsmooth q v =
+      nativeWeilPeterssonBookHolomorphicSectional R hp hg hgenus hΓ hfree q v =
         FiniteKahlerCoordinateContract.metric M ((chart (basePoint R)) q)
           (FiniteKahlerCoordinateContract.realCurvature M ((chart (basePoint R)) q)
             (K q v) (Complex.I • K q v) (Complex.I • K q v)) (K q v) /

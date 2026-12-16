@@ -1,7 +1,8 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeReferenceFrickeAnalytic
-public import LowDimensionalTopology.Statements.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
+public import LowDimensionalTopology.Geometry.Teichmuller.ComplexCanonicalAtlas
+public import LowDimensionalTopology.Geometry.Teichmuller.NormalizedCanonicalGlobalFricke
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 /-!
@@ -35,13 +36,14 @@ theorem nativeFrickeBersRealAnalyticCompatibility
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hΓ : IsFuchsian Γ) (hfree : ActsFreely Γ)
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e) :
-    Unproved.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
-      R hg hgenus hΓ hfree hp hsmooth hA := by
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
+    letI := TeichmullerSpace.canonicalComplexChartedSpace R hg hgenus
+      hΓ hfree hp
+    ContMDiff 𝓘(ℝ, Fin (3 * g - 3) → ℂ) 𝓘(ℝ, Fin (6 * g - 6) → ℝ) ω
+      (finiteFrickeCoordinates hA) := by
   let := canonicalComplexChartedSpace R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+    hΓ hfree hp
   change ContMDiff 𝓘(ℝ, Fin (3 * g - 3) → ℂ) 𝓘(ℝ, Fin (6 * g - 6) → ℝ) ω
     (finiteFrickeCoordinates hA)
   intro a
@@ -71,13 +73,13 @@ theorem nativeFrickeBersRealAnalyticCompatibility
   obtain ⟨ν, M, _hν, hM, _hpM⟩ :=
     exists_native_normalization_of_given_lift hp hp₀ m₀.marking.toHomeomorph he₀ w hw
   let E := referenceChangeEquiv R m₀.surface hg hgenus hgenus₀ m₀.marking.toHomeomorph he₀
-  let BC := bersCoordinates R hg hgenus (canonicalHandleGroupPresentation g) hΓ hfree hp
+  let BC := bersCoordinates R hg hgenus hΓ hfree hp
   let BC₀ := bersCoordinates m₀.surface hg hgenus₀
-    (canonicalHandleGroupPresentation g) hΓ₀ hfree₀ hp₀
+    hΓ₀ hfree₀ hp₀
   let W := weightedLinearBersCoordinates R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hp
+    hΓ hp
   let W₀ := weightedLinearBersCoordinates m₀.surface hg hgenus₀
-    (canonicalHandleGroupPresentation g) hΓ₀ hp₀
+    hΓ₀ hp₀
   let G := givenReferenceBersMap hp hp₀ hΓ m₀.marking.toHomeomorph w hw ν M hM
   let F : (Fin (3 * g - 3) → ℂ) → (Fin (3 * g - 3) → ℂ) :=
     fun t => W₀ (G (W.symm t))
@@ -90,13 +92,13 @@ theorem nativeFrickeBersRealAnalyticCompatibility
   have hFzero : F (BC a) = 0 := by
     rw [← hdiagram a, hcenter]
     exact bersCoordinates_basePoint m₀.surface hg hgenus₀
-      (canonicalHandleGroupPresentation g) hΓ₀ hfree₀ hp₀
+      hΓ₀ hfree₀ hp₀
   have hmem : W.symm (BC a) ∈ coefficientBersImage hΓ := by
     obtain ⟨μ, hμ⟩ := coefficientProjectionBall_surjective R hg hgenus hΓ hfree hp a
     rw [← hμ]
-    change W.symm (bersCoordinates R hg hgenus (canonicalHandleGroupPresentation g)
+    change W.symm (bersCoordinates R hg hgenus
       hΓ hfree hp (coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp μ)) ∈ _
+        hΓ hfree hp μ)) ∈ _
     rw [coefficientProjectionBall_coordinates, ContinuousLinearEquiv.symm_apply_apply]
     exact (mem_coefficientBersImage_iff_coefficient hΓ _).mpr ⟨μ, rfl⟩
   have hG := (givenReferenceBersMap_analytic_bothDirections R m₀.surface hg hgenus
@@ -108,13 +110,13 @@ theorem nativeFrickeBersRealAnalyticCompatibility
   have hBC : ContMDiff 𝓘(ℝ, Fin (3 * g - 3) → ℂ)
       𝓘(ℝ, Fin (3 * g - 3) → ℂ) ω BC :=
     contMDiff_isOpenEmbedding (canonicalBersCoordinates_isOpenEmbedding
-      R hg hgenus (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+      R hg hgenus hΓ hfree hp)
   have hinner : ContMDiffAt 𝓘(ℝ, Fin (3 * g - 3) → ℂ)
       𝓘(ℝ, Fin (3 * g - 3) → ℂ) ω (fun q => F (BC q)) a :=
     hFreal.contMDiffAt.comp a (hBC a)
   let H : (Fin (3 * g - 3) → ℂ) → (Fin (6 * g - 6) → ℝ) := fun t =>
     finiteFrickeCoordinates hA (E.symm
-      (coefficientProjection m₀.surface hg hgenus₀ (canonicalHandleGroupPresentation g)
+      (coefficientProjection m₀.surface hg hgenus₀
         hΓ₀ hfree₀ hp₀ (BersWeighted.ahlforsWeill (W₀.symm t))))
   have hH : ContDiffAt ℝ ω H 0 :=
     finiteFrickeCoordinates_reference_harmonic_contDiffAt_zero
@@ -133,17 +135,17 @@ theorem nativeFrickeBersRealAnalyticCompatibility
     norm_num
   filter_upwards [hinner.continuousAt.preimage_mem_nhds (hopen.mem_nhds hzero)] with q hq
   have hcoords : BC₀
-      (coefficientProjection m₀.surface hg hgenus₀ (canonicalHandleGroupPresentation g)
+      (coefficientProjection m₀.surface hg hgenus₀
         hΓ₀ hfree₀ hp₀ (BersWeighted.ahlforsWeill (W₀.symm (F (BC q))))) = F (BC q) := by
     dsimp only [BC₀]
     rw [coefficientProjection_coordinates, BersWeighted.automorphicProjection_ahlforsWeill
       hΓ₀ _ hq]
     exact W₀.apply_symm_apply _
   have hpoint :
-      coefficientProjection m₀.surface hg hgenus₀ (canonicalHandleGroupPresentation g)
+      coefficientProjection m₀.surface hg hgenus₀
         hΓ₀ hfree₀ hp₀ (BersWeighted.ahlforsWeill (W₀.symm (F (BC q)))) = E q :=
     bersCoordinates_injective m₀.surface hg hgenus₀
-      (canonicalHandleGroupPresentation g) hΓ₀ hfree₀ hp₀
+      hΓ₀ hfree₀ hp₀
       (hcoords.trans (hdiagram q).symm)
   change finiteFrickeCoordinates hA q = finiteFrickeCoordinates hA (E.symm _)
   rw [hpoint, E.symm_apply_apply]

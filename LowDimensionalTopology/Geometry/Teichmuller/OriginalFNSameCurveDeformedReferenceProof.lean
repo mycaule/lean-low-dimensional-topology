@@ -31,13 +31,8 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
-
-variable
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3*g-3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3*g-3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0,0} R)
@@ -47,10 +42,6 @@ variable
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m,rfl⟩⟩ j = D₁.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- At every coefficient, each geometric left label realizes the exact raw
@@ -60,7 +51,7 @@ theorem originalFNSameCurveDeformedReferenceMarking_proved
     (left : Fin (3 * g - 3) → Fin 2)
     (hleft : ∀ j, OriginalFNCopyLeftGerm D₀ j (left j)) :
     Unproved.Teichmuller.OriginalFNSameCurveDeformedReferenceMarking R hp hg hgenus
-      hΓ hfree hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left := by
+      hΓ hfree hA D₀ φ Θ hφ hΘ left := by
   let := R.toRiemannAtlas.toChartedSpace
   intro ν
   let Y := deformedNativeSurface R hgenus hΓ hp ν
@@ -70,7 +61,7 @@ theorem originalFNSameCurveDeformedReferenceMarking_proved
   let hqc := deformedTargetMarking_nativeQC R hp hgenus hΓ ν
   let hpY := deformedNativeSurface_uniformization R hgenus hΓ hp ν
   let a := coefficientProjectionBall R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp ν
+    hΓ hfree hp ν
   obtain ⟨K, hK⟩ := hqc
   obtain ⟨F, hF, hhom, _⟩ := quasiconformalSmoothing_proved R Y eY K hK.1 hK 1 zero_lt_one
   let m : MarkedRiemannSurface.{0, 0} R :=
@@ -95,11 +86,11 @@ theorem originalFNSameCurveDeformedReferenceMarking_proved
   have hpN : LiZhongQC.IsUniformization (deformedGroup hΓ ν) N.halfPlaneCover := hN.symm ▸ hpY
   have hcN : LiZhongQC.Covers N.halfPlaneCover A (D.cuff j).toLoop := hN.symm ▸ hcov'
   obtain ⟨μ, hclass, hcoeff⟩ := sameOriginalFN_unitCurve_prescribed_markings R hg hgenus
-    hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize m hY eY ⟨K, hK⟩ hhom D hD hpN j (left j)
+    hA D₀ φ Θ hφ hΘ m hY eY ⟨K, hK⟩ hhom D hD hpN j (left j)
     hbj A Q s hs hAΔ hcN hQA
   refine ⟨μ, ?_, ?_⟩
   · rw [show coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν = mk m from hm]
+        hΓ hfree hp ν = mk m from hm]
     exact hclass
   · rw [hN] at hcoeff
     exact hcoeff

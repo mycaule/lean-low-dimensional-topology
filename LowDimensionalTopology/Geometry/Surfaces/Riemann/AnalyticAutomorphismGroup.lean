@@ -9,7 +9,7 @@ public import LowDimensionalTopology.External.LiZhongQC.Lemmas.HurwitzTheorem
 
 Automorphisms are homeomorphisms analytic in the original complex atlas. Their
 inverse analyticity follows from the existing native theorem, rather than being
-an additional structure field. The genus comparison is a concrete explicit input.
+an additional structure field. The proved genus comparison supplies the source genus.
 
 The analytic Hurwitz proof reused below is due to Wu Xiaobin, fixed source commit
 1c0d5473c020b66ed5106331a38a61536760b9b2, Apache-2.0.
@@ -41,8 +41,7 @@ def RiemannAtlas.analyticAutomorphismSubgroup (A : RiemannAtlas X) : Subgroup (X
 /-- A higher-genus closed Riemann surface has a finite actual automorphism group,
 with the sharp Hurwitz bound. Finiteness is stated separately from the card bound. -/
 theorem ClosedRiemannSurface.analyticAutomorphism_finite_card_le
-    (R : ClosedRiemannSurface X) {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hPresentation : Unproved.HandleGroupPresentation g) :
+    (R : ClosedRiemannSurface X) {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) :
     Finite R.toRiemannAtlas.analyticAutomorphismSubgroup ∧
       Nat.card R.toRiemannAtlas.analyticAutomorphismSubgroup ≤ 84 * (g - 1) := by
   let := R.toRiemannAtlas.toChartedSpace
@@ -55,7 +54,7 @@ theorem ClosedRiemannSurface.analyticAutomorphism_finite_card_le
     ext f
     exact Teichmuller.analyticHomeomorph_iff_sourceBiholomorphic
       R.toRiemannAtlas R.toRiemannAtlas f
-  have h := LiZhongQC.hurwitz hg (R.sourceHasGenus hgenus hPresentation)
+  have h := LiZhongQC.hurwitz hg (R.sourceHasGenus hgenus)
   rw [← heq] at h
   exact ⟨h.1, h.2⟩
 

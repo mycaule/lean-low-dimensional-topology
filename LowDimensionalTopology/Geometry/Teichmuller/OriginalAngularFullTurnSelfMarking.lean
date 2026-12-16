@@ -30,9 +30,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3*g-3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3*g-3) → ℝ))
@@ -44,7 +42,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
 
-local notation "H" => nativeFrickeHomeomorph hA hAlt
+local notation "H" => nativeFrickeHomeomorph hA
 
 include hgenus hφ hΘ in
 set_option backward.isDefEq.respectTransparency false in
@@ -75,7 +73,7 @@ theorem originalFN_smooth_marking_turn_coordinates
   let := nativeFrickeTopology hA
   obtain ⟨b, _, δ, μ, _, _, _, _, _, hclass, hcoeff, hcoord⟩ :=
     OriginalFNRealization.exists_constructed_angular_coordinate_path
-      R hg hgenus hA hAlt D₀ φ Θ hφ hΘ hp j A Q s hs hAΓ hcov hQA
+      R hg hgenus hA D₀ φ Θ hφ hΘ hp j A Q s hs hAΓ hcov hQA
   obtain ⟨f, hf, hhom, hmark⟩ := originalCuff_full_turn_smooth_marking R hg hgenus
     (D₀.cuff j) (D₀.simple j) hp A Q s hs hAΓ hcov hQA C hcollar hoff
     (δ (2 * s)) (μ (2 * s)) (hclass _) (hcoeff _)

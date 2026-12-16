@@ -40,7 +40,7 @@ theorem exists_canonicalFrickeCoefficientBoundary
     (μ : Ball Γ) (m : MarkedRiemannSurface.{0, 0} R)
     (Q : NormalizedCanonicalFuchsianModel hg e m)
     (hpoint : coefficientProjectionBall R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓ hfree hp μ = TeichmullerSpace.mk m) :
+      hΓ hfree hp μ = TeichmullerSpace.mk m) :
     let := R.toRiemannAtlas.toChartedSpace
     let := m.surface.toRiemannAtlas.toChartedSpace
     ∃ (F : ℍ ≃ₜ ℍ) (G : ExtPlane → ExtPlane),
@@ -63,11 +63,11 @@ theorem exists_canonicalFrickeCoefficientBoundary
       change ContinuousMap.Homotopic m.markingMap m.markingMap
       exact ContinuousMap.Homotopic.refl _)
   have he := Classical.choose_spec (teichGamma_equiv_teichSpace hg
-    (R.sourceHasGenus hgenus (canonicalHandleGroupPresentation g)) hΓ hfree hp)
-  have hclass : sourceGammaEquiv R hg hgenus (canonicalHandleGroupPresentation g)
+    (R.sourceHasGenus hgenus) hΓ hfree hp)
+  have hclass : sourceGammaEquiv R hg hgenus
       hΓ hfree hp (Quotient.mk _ (toSourceGamma μ)) = Quot.mk _ m.toSource := by
     rw [← toSource_coefficientProjectionBall R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓ hfree hp μ, hpoint, toSource_mk]
+      hΓ hfree hp μ, hpoint, toSource_mk]
   obtain ⟨Γ', p', F', G', hp', hN', hboundary⟩ :=
     (he (toSourceGamma μ) m.toSource).mp hclass
   obtain ⟨ΓQ, _hΓQ, hpQ⟩ := Q.model.exists_halfPlaneCover_uniformization

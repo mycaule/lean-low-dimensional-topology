@@ -25,10 +25,10 @@ hyperbolic quotient distance, using the same original-atlas curve lengths. -/
 theorem HyperbolicSurfaceModel.hubbardPieceLengthInf_univ_eq_distance
     {X : Type} [TopologicalSpace X] {R : RiemannSurface X}
     (P : HyperbolicSurfaceModel R) (x y : X) :
-    Unproved.Teichmuller.hubbardPieceLengthInf P univ ⟨x, mem_univ x⟩ ⟨y, mem_univ y⟩ =
+    Geometry.Teichmuller.hubbardPieceLengthInf P univ ⟨x, mem_univ x⟩ ⟨y, mem_univ y⟩ =
       ENNReal.ofReal (P.distance x y) := by
   rw [P.ofReal_distance_eq_iInf_rectifiableCurveLength]
-  simp only [Unproved.Teichmuller.hubbardPieceLengthInf, mem_univ, forall_const,
+  simp only [Geometry.Teichmuller.hubbardPieceLengthInf, mem_univ, forall_const,
     iInf_true, iInf_and]
 
 end LowDimensionalTopology.Geometry.Surfaces

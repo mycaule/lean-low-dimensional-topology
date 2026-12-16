@@ -1,5 +1,7 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalCanonicalCutQCPositiveTransport
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalGeneratorPrescribedRealization
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalCanonicalModelPathTransport
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalCanonicalCutQCTransport
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalGeneratorComparison
@@ -48,20 +50,15 @@ theorem originalCanonicalFrickeImage_eq_nativeFrickeImage
     (D : OriginalOrientedCanonicalCut B.surface g
       (lt_trans Nat.zero_lt_one hg) B.point)
     (hD : D.family = B.classes)
-    (hGeom : Unproved.Teichmuller.OriginalCanonicalCutQCPositiveTransport
-      B.surface hg B.point D)
-    (hRealize : Unproved.Teichmuller.OriginalGeneratorPrescribedPositiveSmoothRealization
-      hg B)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable
-      B.surface hg D.polygon) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := B.surface) hg D.polygon m)) :
     originalCanonicalFrickeImage hg = nativeFrickeImage hA := by
   classical
   let hTransport := originalCanonicalFamilyMarkingTransport_of_qcCutPositiveTransport
-    hg B D hD hGeom
+    hg B D hD
   ext v
   constructor
   · rintro ⟨N, E, hE, P, hPv⟩
-    obtain ⟨F, hF, c, hc⟩ := hRealize N
+    obtain ⟨F, hF, c, hc⟩ := (originalGeneratorPrescribedPositiveSmoothRealization_proved hg B) N
     let mF : MarkedRiemannSurface.{0, 0} B.surface :=
       { carrier := N.carrier
         topology := N.topology
@@ -93,14 +90,14 @@ theorem originalCanonicalFrickeImage_eq_nativeFrickeImage
     obtain ⟨t, rfl⟩ := (mem_nativeFrickeImage_iff hA v).mp hv
     induction t using Quotient.inductionOn with
     | _ m =>
-      let N := originalGeneratorMarkedTarget hg B hTransport m
+      let N := originalGeneratorMarkedTarget hg B m
       let := B.surface.compactSpace
       have hqc :
           letI := B.surface.toRiemannAtlas.toChartedSpace
           letI := m.surface.toRiemannAtlas.toChartedSpace
           LiZhongQC.IsQCRS m.marking.toHomeomorph :=
         m.marking.isQCRS_of_compact m.orientation_preserving
-      let E := D.mapQC (hg := hg) hGeom m.surface m.marking.toHomeomorph hqc
+      let E := D.mapQC (hg := hg) m.surface m.marking.toHomeomorph hqc
       have hE : E.family = N.classes := by
         funext i
         change E.family i =
@@ -108,7 +105,7 @@ theorem originalCanonicalFrickeImage_eq_nativeFrickeImage
             (⟨m.marking.toHomeomorph, m.marking.toHomeomorph.continuous⟩ :
               C(B.carrier, m.carrier)) B.point (B.classes i)
         simpa only [hD] using
-          (D.mapQC_family (hg := hg) hGeom m.surface m.marking.toHomeomorph hqc i)
+          (D.mapQC_family (hg := hg) m.surface m.marking.toHomeomorph hqc i)
       let P := chosenCanonicalModel hA m
       let Q : NormalizedCanonicalFuchsianModel hg E.polygon
           (MarkedRiemannSurface.refl N.surface) :=

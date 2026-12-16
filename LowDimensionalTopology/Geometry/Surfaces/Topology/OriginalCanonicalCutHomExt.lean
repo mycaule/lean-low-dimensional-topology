@@ -36,16 +36,16 @@ theorem hom_ext {H : Type} [Group H] (D : OriginalOrientedCanonicalCut R g hg p)
     (hslots : ∀ d : Fin g × Fin 2, A (D.family d) = B (D.family d)) : A = B := by
   classical
   have hcast {a b : X} (h : a = b) (l : Path a a) :
-      TauCeti.FundamentalGroup.homeomorphMulEquivOfEq (Homeomorph.refl X) h
+      _root_.FundamentalGroup.homeomorphMulEquivOfEq (Homeomorph.refl X) h
           (pathClass l) = pathClass (l.cast h.symm h.symm) := by
     subst b
-    erw [TauCeti.FundamentalGroup.homeomorphMulEquivOfEq_apply]
+    erw [_root_.FundamentalGroup.homeomorphMulEquivOfEq_apply]
     change FundamentalGroup.mapOfEq (ContinuousMap.id X)
       (show (ContinuousMap.id X) a = a from rfl) (pathClass l) = pathClass l
-    exact TauCeti.FundamentalGroup.mapOfEq_id rfl (pathClass l)
+    exact _root_.FundamentalGroup.mapOfEq_id rfl (pathClass l)
   let T : FundamentalGroup X (D.polygon.symm (boundaryBase g).val) ≃*
       FundamentalGroup X p :=
-    TauCeti.FundamentalGroup.homeomorphMulEquivOfEq (Homeomorph.refl X) D.basepoint_eq
+    _root_.FundamentalGroup.homeomorphMulEquivOfEq (Homeomorph.refl X) D.basepoint_eq
   let E₀ := markedPolygonFundamentalEquiv hg D.polygon
   let E : FundamentalGroup X p ≃* LiZhongQC.surfaceGroup g := T.symm.trans E₀
   have hT (d : Fin g × Fin 2) :

@@ -8,11 +8,11 @@ module
 public import LowDimensionalTopology.External.PaperLib.Topology.Circle.MapDegree
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.Defs
 
-import LowDimensionalTopology.External.TauCeti.Topology.Covering.Convex
-import LowDimensionalTopology.External.TauCeti.Topology.Covering.Homeomorph
-import LowDimensionalTopology.External.TauCeti.Topology.Covering.Prod
-import LowDimensionalTopology.External.TauCeti.Topology.Covering.Quotient
-import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Isotopy.Alexander
+import TauCeti.Topology.Covering.Convex
+import TauCeti.Topology.Covering.Homeomorph
+import TauCeti.Topology.Covering.Prod
+import TauCeti.Topology.Covering.Quotient
+import TauCeti.Topology.Homotopy.Isotopy.Alexander
 
 /-!
 # Closed-Ball, Circle, and Annular Seam Alexander Reductions

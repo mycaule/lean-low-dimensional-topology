@@ -1,5 +1,7 @@
 module
 
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.SimpleClosedGeodesicRepresentatives
+public import LowDimensionalTopology.Geometry.Teichmuller.PaperLibBaerMulticurveStraightening
 public import LowDimensionalTopology.Geometry.Surfaces.IrreducibleGeodesicLengthBound
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeMumfordMinimizer
 public import Mathlib.Topology.Order.IsLUB
@@ -11,7 +13,7 @@ An actual decreasing displacement sequence has identity-marked positive
 complex structures and actual extremal self-homeomorphisms. Their bounded
 full logarithmic dilatations and the simple-geodesic length bound give a
 single strict lower length bound on every original simple free class.
-The explicit native Mumford input then supplies a true minimizing point.
+The proved native Mumford compactness theorem then supplies a true minimizing point.
 -/
 
 @[expose] public section
@@ -76,22 +78,9 @@ theorem exists_identity_marked_minimizing_sequence
   · simpa only [hfunctions] using huanti
   · simpa only [hfunctions, infimalDisplacement, S] using hulim
 
-/-- Irreducibility forces a native minimum, with the two geometric classical
-inputs explicitly supplied on every actual positive complex structure. -/
+/-- Irreducibility forces a native minimum on an actual positive complex structure. -/
 theorem exists_native_minimizingPoint_of_irreducible_of_mumford
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hSimple : ∀ σ : PositiveComplexStructure R,
-      LowDimensionalTopology.Unproved.Surfaces.SimpleClosedGeodesicRepresentatives
-        σ.surface g (σ.marked.geodesicLengthModel R (Nat.succ_le_of_lt hg) hgenus))
-    (hCard : ∀ σ : PositiveComplexStructure R,
-      LowDimensionalTopology.Unproved.Surfaces.ClosedDecomposingSystemCardinalities
-        σ.surface (Nat.succ_le_of_lt hg) hgenus
-        (σ.marked.geodesicLengthModel R (Nat.succ_le_of_lt hg) hgenus))
-    (hCircle : LowDimensionalTopology.Unproved.Topology.CircleHomeomorphHomotopyDichotomy)
-    (hStraight : LowDimensionalTopology.Unproved.Surfaces.SimultaneousAdmissibleCurveStraightening
-      R g)
-    (hMumford : LowDimensionalTopology.Unproved.Teichmuller.NativeMumfordSequentialCompactness
-      R hg hgenus)
     (a : AutR) (hirred : IsIrreducible a.val) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
@@ -122,11 +111,6 @@ theorem exists_native_minimizingPoint_of_irreducible_of_mumford
   have hApow : 0 < A ^ (3 * g - 3) := pow_pos hApos _
   have hδpos : 0 < δ :=
     div_pos shortClosedGeodesicCutoff_pos (mul_pos (by norm_num) hApow)
-  have hStraightσ (σ : PositiveComplexStructure R) :
-      LowDimensionalTopology.Unproved.Surfaces.SimultaneousAdmissibleCurveStraightening
-        σ.surface g := by
-    intro _hg _hgenus
-    exact hStraight hg hgenus
   let points (n : ℕ) : TeichmullerSpace.{0, 0} R := TeichmullerSpace.mk (σs n).marked
   have hthickness (n : ℕ) (c : EssentialSimpleFreeClass X) :
       δ < (markedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus (points n) c : ℝ) := by
@@ -134,13 +118,13 @@ theorem exists_native_minimizingPoint_of_irreducible_of_mumford
     intro c
     let := (σs n).surface.toRiemannAtlas.toChartedSpace
     let M := (σs n).marked.geodesicLengthModel R (Nat.succ_le_of_lt hg) hgenus
-    obtain ⟨q, hq, hqi⟩ := hSimple (σs n) (Nat.succ_le_of_lt hg) hgenus c
+    obtain ⟨q, hq, hqi⟩ := Geometry.Surfaces.simpleClosedGeodesicRepresentatives
+      (σs n).surface g M (Nat.succ_le_of_lt hg) hgenus c
     have hfK : IsKQCRS (hs n) (K n) := s29_m_isKQCRS_maxDil (hmaps n).1
     have hirredn : IsIrreducible (hs n) :=
       (isIrreducible_congr (hmaps n).2.1).mpr hirred
     have hpower := shortCutoff_le_pow_mul_length_of_irreducible
       (σs n).surface (Nat.succ_le_of_lt hg) hgenus M
-      (hSimple (σs n)) (hCard (σs n)) hCircle (hStraightσ (σs n))
       (hs n) hfK hirredn q hqi
     have hbound : shortClosedGeodesicCutoff ≤ A ^ (3 * g - 3) * q.length.toReal :=
       hpower.trans (mul_le_mul_of_nonneg_right
@@ -173,24 +157,12 @@ theorem exists_native_minimizingPoint_of_irreducible_of_mumford
         atTop (𝓝 (infimalDisplacement R γ)) := by
     simpa only [hpoint] using hlim
   exact exists_native_minimizingPoint_of_mumford_and_thick_minimizing_sequence
-    R hg hgenus hMumford γ points ⟨δ, hδpos, hthickness⟩ hlimNative
+    R hg hgenus γ points ⟨δ, hδpos, hthickness⟩ hlimNative
 
 /-- Every QC representative of an original positive irreducible homeomorphism
-has an elliptic or hyperbolic original modular class under the explicit inputs. -/
+has an elliptic or hyperbolic original modular class. -/
 theorem elliptic_or_hyperbolic_of_irreducible_originalHomeomorph_of_mumford
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hSimple : ∀ σ : PositiveComplexStructure R,
-      LowDimensionalTopology.Unproved.Surfaces.SimpleClosedGeodesicRepresentatives
-        σ.surface g (σ.marked.geodesicLengthModel R (Nat.succ_le_of_lt hg) hgenus))
-    (hCard : ∀ σ : PositiveComplexStructure R,
-      LowDimensionalTopology.Unproved.Surfaces.ClosedDecomposingSystemCardinalities
-        σ.surface (Nat.succ_le_of_lt hg) hgenus
-        (σ.marked.geodesicLengthModel R (Nat.succ_le_of_lt hg) hgenus))
-    (hCircle : LowDimensionalTopology.Unproved.Topology.CircleHomeomorphHomotopyDichotomy)
-    (hStraight : LowDimensionalTopology.Unproved.Surfaces.SimultaneousAdmissibleCurveStraightening
-      R g)
-    (hMumford : LowDimensionalTopology.Unproved.Teichmuller.NativeMumfordSequentialCompactness
-      R hg hgenus)
     (f : X ≃ₜ X)
     (hf : letI := R.toRiemannAtlas.toChartedSpace
       letI := R.toRiemannAtlas.isManifold
@@ -208,7 +180,7 @@ theorem elliptic_or_hyperbolic_of_irreducible_originalHomeomorph_of_mumford
     simpa only [SourceQCModular.continuousMap] using ha
   have hirreda : IsIrreducible a.val := (isIrreducible_congr ha').mp hirred
   obtain ⟨p, hp⟩ := exists_native_minimizingPoint_of_irreducible_of_mumford
-    R hg hgenus hSimple hCard hCircle hStraight hMumford a hirreda
+    R hg hgenus a hirreda
   have hminimum : ∃ z, IsMinimizingPoint R (SourceQCModular.mk a) z :=
     ⟨TeichmullerSpace.toSource R p, hp⟩
   have htype : IsElliptic R (SourceQCModular.mk a) ∨ IsHyperbolic R (SourceQCModular.mk a) := by

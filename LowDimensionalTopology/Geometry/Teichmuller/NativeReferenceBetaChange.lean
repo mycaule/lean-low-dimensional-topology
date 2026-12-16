@@ -42,7 +42,7 @@ def betaWeightedBersEmbedding (a : TeichBeta Γ) : BersWeighted.Automorphic Γ :
   let := R.toRiemannAtlas.isManifold
   exact TeichmullerSpace.weightedBersEmbedding R hg hgenus hΓ
     (LiZhongQC.s27g_actsFreely hp) hp
-    ((TeichmullerSpace.gammaEquiv R hg hgenus (canonicalHandleGroupPresentation g)
+    ((TeichmullerSpace.gammaEquiv R hg hgenus
       hΓ (LiZhongQC.s27g_actsFreely hp) hp).symm (betaGammaEquiv Γ a))
 
 /-- This faithful weighted vector is exactly the original Schwarzian of the
@@ -51,7 +51,7 @@ theorem betaWeightedBersEmbedding_toSource (a : TeichBeta Γ) :
     ((betaWeightedBersEmbedding R hg hgenus hΓ hp a).toSource : ℂ → ℂ) = bersMap Γ a := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
-  let E := TeichmullerSpace.gammaEquiv R hg hgenus (canonicalHandleGroupPresentation g)
+  let E := TeichmullerSpace.gammaEquiv R hg hgenus
     hΓ (LiZhongQC.s27g_actsFreely hp) hp
   have h := TeichmullerSpace.weightedBersEmbedding_toSource R hg hgenus hΓ
     (LiZhongQC.s27g_actsFreely hp) hp ((E).symm (betaGammaEquiv Γ a))
@@ -103,13 +103,13 @@ theorem referenceBetaEquiv_bersDiagram
   let := R1.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   let := R1.toRiemannAtlas.isManifold
-  let E := TeichmullerSpace.gammaEquiv R hg hgenus (canonicalHandleGroupPresentation g)
+  let E := TeichmullerSpace.gammaEquiv R hg hgenus
     hΓ (LiZhongQC.s27g_actsFreely hp) hp
-  let E1 := TeichmullerSpace.gammaEquiv R1 hg hgenus1 (canonicalHandleGroupPresentation g)
+  let E1 := TeichmullerSpace.gammaEquiv R1 hg hgenus1
     hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
   let a0 := (E).symm (betaGammaEquiv Γ a)
   let W1 := weightedLinearBersCoordinates R1 hg hgenus1
-    (canonicalHandleGroupPresentation g) hΓ1 hp1
+    hΓ1 hp1
   have hgamma : betaGammaEquiv Γ1
         (referenceBetaEquiv R R1 hg hgenus hgenus1 e he hΓ hΓ1 hp hp1 a) =
       referenceGammaEquiv R R1 hg hgenus hgenus1 e he hΓ hΓ1 hp hp1
@@ -122,7 +122,7 @@ theorem referenceBetaEquiv_bersDiagram
     refine (congrArg (E1).symm hgamma).trans ?_
     change (E1).symm ((E1) (referenceChangeEquiv R R1 hg hgenus hgenus1 e he a0)) = _
     exact (E1).symm_apply_apply _
-  change (W1).symm (bersCoordinates R1 hg hgenus1 (canonicalHandleGroupPresentation g)
+  change (W1).symm (bersCoordinates R1 hg hgenus1
       hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
       ((E1).symm (betaGammaEquiv Γ1
         (referenceBetaEquiv R R1 hg hgenus hgenus1 e he hΓ hΓ1 hp hp1 a)))) = _

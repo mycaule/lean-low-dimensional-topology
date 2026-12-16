@@ -23,7 +23,7 @@ open scoped Topology UpperHalfPlane
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Fuchsian Mobius Teichmuller
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- Every actual essential embedded circle in the intrinsic kernel of an
 arbitrary maximal original cut is freely homotopic in the SAME extension to

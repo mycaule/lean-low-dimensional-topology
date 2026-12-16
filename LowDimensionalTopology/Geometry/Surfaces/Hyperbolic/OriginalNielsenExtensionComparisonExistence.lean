@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalNielsenExtensionGlobalLift
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalNielsenExtensionGeometry
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalNielsenExtension
 
 /-!
 # Existence of comparison maps of two given original Nielsen extensions
@@ -98,9 +98,6 @@ theorem OriginalNielsenExtension.isometry_of_realGL_cover
   intro y₁ y₂
   rw [D.edist_eq_model_distance, E.edist_eq_model_distance, hdist]
 
-
-
-
 /-- The original two bases admit an actual analytic isometric comparison fixing
 all points of the original bordered surface, including its boundary. -/
 theorem OriginalNielsenExtension.exists_comparison :
@@ -124,7 +121,19 @@ theorem OriginalNielsenExtension.existsUnique_comparison :
 /-- The original quantified uniqueness contract, including comparison existence
 between arbitrary two given extensions of the same original bordered input. -/
 theorem originalBorderedNielsenExtensionUniqueness :
-    Unproved.Teichmuller.OriginalBorderedNielsenExtensionUniqueness := by
+    ∀ (S : Type) (tS : TopologicalSpace S),
+      letI := tS
+      ∀ (U : TopologicalSpace.Opens S) (A : RiemannAtlas U)
+        (input : OriginalBorderedHyperbolicInput U A),
+        ∀ (Y : Type) (tY : TopologicalSpace Y),
+          letI := tY
+          ∀ (RY : RiemannSurface Y) (M : HyperbolicSurfaceModel RY)
+            (D : OriginalNielsenExtension input M),
+            ∀ (Z : Type) (tZ : TopologicalSpace Z),
+              letI := tZ
+              ∀ (RZ : RiemannSurface Z) (N : HyperbolicSurfaceModel RZ)
+                (E : OriginalNielsenExtension input N),
+                ∃! J : Y ≃ₜ Z, OriginalNielsenExtensionComparison D E J := by
   intro S tS U A input Y tY RY M D Z tZ RZ N E
   exact D.existsUnique_comparison E
 

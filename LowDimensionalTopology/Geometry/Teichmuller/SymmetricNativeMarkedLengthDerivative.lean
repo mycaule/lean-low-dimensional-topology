@@ -24,7 +24,7 @@ open Surfaces
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-variable (hPresentation : Unproved.HandleGroupPresentation g)
+
 variable {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)}
 variable (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
 variable {p : ℍ → X}
@@ -46,13 +46,13 @@ theorem exists_marked_length_derivative_same_symmetric_direction
       ‖η‖ ≤ ‖μ‖ ∧
       HasDerivAt
         (fun t : ℝ => markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus α
-          (TeichmullerSpace.coefficientProjection R hg hgenus hPresentation hΓ hfree hp
+          (TeichmullerSpace.coefficientProjection R hg hgenus hΓ hfree hp
             ((t : ℂ) • μ)))
         ((Quasiconformal.firstVariation η (Real.exp (2 * s) : ℂ)).re /
           Real.exp (2 * s)) 0 := by
   obtain ⟨η, hη, hbound, _, _, hlog⟩ := exists_symmetric_native_real_log_derivative μ s hs
   have hvalue := marked_length_coefficient_curve_eventually_eq_symmetric_log
-    (R := R) (hg := hg) (hgenus := hgenus) (hPresentation := hPresentation)
+    (R := R) (hg := hg) (hgenus := hgenus)
     (hΓ := hΓ) (hfree := hfree) (hp := hp) (α := α)
     (A0 := A0) (hA0 := hA0) (hcov := hcov) (s := s) (hs := hs) (hproj := hproj) μ
   exact ⟨η, hη, hbound, hlog.congr_of_eventuallyEq hvalue⟩

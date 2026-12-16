@@ -7,7 +7,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.StandardClosedPantsReflection
 public import LowDimensionalTopology.Geometry.Surfaces.Riemann.Atlas
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
+public import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
 
 /-! A labelled closed-pants comparison already supplied by an ambient
 sphere embedding is a genuine chart on a neighbourhood of the whole

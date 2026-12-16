@@ -91,7 +91,7 @@ the *positivity* of the Jacobian, not its nonvanishing, that needs orientation.
 -/
 module
 
-public import Mathlib
+public import LowDimensionalTopology.External.AnalysisImports
 public import LowDimensionalTopology.External.LiZhongQC.DouadyEarle.Basic
 
 set_option autoImplicit true

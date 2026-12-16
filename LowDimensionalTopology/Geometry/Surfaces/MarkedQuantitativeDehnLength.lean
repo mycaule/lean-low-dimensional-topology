@@ -24,9 +24,8 @@ the same quantitative error in both fixed twist directions. -/
 theorem markedLengthSpectrum_dehn_pow_length_error_of_intersection_pos
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (c d : EssentialSimpleCircle X)
-    (hi : 0 < geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass)
+    (hi : 0 < geometricIntersectionNumber R hg hR c.freeClass d.freeClass)
     (A : Circle × I → X) (hA : Topology.IsClosedEmbedding A)
     (hAo : IsOpen (A '' {p : Circle × I | 0 < (p.2 : ℝ) ∧ (p.2 : ℝ) < 1}))
     (a : I) (ha : 0 < (a : ℝ) ∧ (a : ℝ) < 1)
@@ -34,13 +33,13 @@ theorem markedLengthSpectrum_dehn_pow_length_error_of_intersection_pos
     {k : ℕ} (hk : 0 < k) (t : TeichmullerSpace.{0,0} R) :
     let T := (dehnAmbientHomeomorph A hA hAo) ^ k
     |(markedLengthSpectrum R hg hR t (essentialSimpleFreeClassEquiv T d.freeClass) : ℝ) - (k : ℝ) *
-      (geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass : ℝ) * (markedLengthSpectrum R hg hR t
+      (geometricIntersectionNumber R hg hR c.freeClass d.freeClass : ℝ) * (markedLengthSpectrum R hg hR t
       c.freeClass : ℝ)| ≤ (markedLengthSpectrum R hg hR t d.freeClass : ℝ) + (geometricIntersectionNumber R hg
-      hR hGeom c.freeClass d.freeClass : ℝ) * (2 * (markedLengthSpectrum R hg hR t c.freeClass : ℝ) + 4) ∧
+      hR c.freeClass d.freeClass : ℝ) * (2 * (markedLengthSpectrum R hg hR t c.freeClass : ℝ) + 4) ∧
     |(markedLengthSpectrum R hg hR t (essentialSimpleFreeClassEquiv T.symm d.freeClass) : ℝ) - (k : ℝ) *
-      (geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass : ℝ) * (markedLengthSpectrum R hg hR t
+      (geometricIntersectionNumber R hg hR c.freeClass d.freeClass : ℝ) * (markedLengthSpectrum R hg hR t
       c.freeClass : ℝ)| ≤ (markedLengthSpectrum R hg hR t d.freeClass : ℝ) + (geometricIntersectionNumber R hg
-      hR hGeom c.freeClass d.freeClass : ℝ) * (2 * (markedLengthSpectrum R hg hR t c.freeClass : ℝ) + 4) := by
+      hR c.freeClass d.freeClass : ℝ) * (2 * (markedLengthSpectrum R hg hR t c.freeClass : ℝ) + 4) := by
   obtain ⟨m, rfl⟩ := Quotient.exists_rep t
   let e := m.marking.toHomeomorph
   have hS : m.surface.HasGenus g := by
@@ -96,17 +95,16 @@ theorem markedLengthSpectrum_dehn_pow_length_error_of_intersection_pos
         (dehnAmbientHomeomorph A hA hAo) (dehnAmbientHomeomorph Ae hAe hAeo) e
         (dehnAmbientHomeomorph_comp_homeomorph A hA hAo e hAe hAeo) k)
     rwa [hright] at h
-  let hGeomS := closedCurveIntersectionGeometry m.surface hg hS
-  have hcountS : geometricIntersectionNumber m.surface hg hS hGeomS cq.freeClass dr.freeClass =
-      geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass := by
+  have hcountS : geometricIntersectionNumber m.surface hg hS cq.freeClass dr.freeClass =
+      geometricIntersectionNumber R hg hR c.freeClass d.freeClass := by
     rw [hclassq, hclassr]
-    change geometricIntersectionNumber m.surface hg hS hGeomS
+    change geometricIntersectionNumber m.surface hg hS
       (essentialSimpleFreeClassEquiv e c.freeClass) (essentialSimpleFreeClassEquiv e d.freeClass) = _
-    exact geometricIntersectionNumber_homeomorph R m.surface hg hR hS hGeom hGeomS e c.freeClass d.freeClass
-  have hiS : 0 < geometricIntersectionNumber m.surface hg hS hGeomS cq.freeClass dr.freeClass := by
+    exact geometricIntersectionNumber_homeomorph R m.surface hg hR hS e c.freeClass d.freeClass
+  have hiS : 0 < geometricIntersectionNumber m.surface hg hS cq.freeClass dr.freeClass := by
     rw [hcountS]
     exact hi
-  have hbound := q.dehn_pow_length_error_of_intersection_pos m.surface hg hS hGeomS r hq hr
+  have hbound := q.dehn_pow_length_error_of_intersection_pos m.surface hg hS r hq hr
     cq dr hcq hdr hiS B hB hBo a ha (hcoreB.trans hcq) hk
   rw [hcountS] at hbound
   have hqval : (markedLengthSpectrum R hg hR (TeichmullerSpace.mk m) c.freeClass : ℝ) =
@@ -132,14 +130,14 @@ theorem markedLengthSpectrum_dehn_pow_length_error_of_intersection_pos
     exact LiZhongQC.s30b_fh_trans (LiZhongQC.s30b_fh_of_homotopic hmapinv.symm
       (circleRepresentativeLoop d.val)) (LiZhongQC.s30b_fh_map TB.symm.continuous hrfree)
   change (|(markedLengthSpectrum R hg hR (TeichmullerSpace.mk m) (essentialSimpleFreeClassEquiv T d.freeClass) :
-      ℝ) - (k : ℝ) * (geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass : ℝ) *
+      ℝ) - (k : ℝ) * (geometricIntersectionNumber R hg hR c.freeClass d.freeClass : ℝ) *
       (markedLengthSpectrum R hg hR (TeichmullerSpace.mk m) c.freeClass : ℝ)| ≤ (markedLengthSpectrum R hg hR
-      (TeichmullerSpace.mk m) d.freeClass : ℝ) + (geometricIntersectionNumber R hg hR hGeom c.freeClass
+      (TeichmullerSpace.mk m) d.freeClass : ℝ) + (geometricIntersectionNumber R hg hR c.freeClass
       d.freeClass : ℝ) * (2 * (markedLengthSpectrum R hg hR (TeichmullerSpace.mk m) c.freeClass : ℝ) + 4)) ∧
     (|(markedLengthSpectrum R hg hR (TeichmullerSpace.mk m) (essentialSimpleFreeClassEquiv T.symm d.freeClass) :
-      ℝ) - (k : ℝ) * (geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass : ℝ) *
+      ℝ) - (k : ℝ) * (geometricIntersectionNumber R hg hR c.freeClass d.freeClass : ℝ) *
       (markedLengthSpectrum R hg hR (TeichmullerSpace.mk m) c.freeClass : ℝ)| ≤ (markedLengthSpectrum R hg hR
-      (TeichmullerSpace.mk m) d.freeClass : ℝ) + (geometricIntersectionNumber R hg hR hGeom c.freeClass
+      (TeichmullerSpace.mk m) d.freeClass : ℝ) + (geometricIntersectionNumber R hg hR c.freeClass
       d.freeClass : ℝ) * (2 * (markedLengthSpectrum R hg hR (TeichmullerSpace.mk m) c.freeClass : ℝ) + 4))
   rw [hqval, hrval, hTval, hTinvval]
   exact hbound

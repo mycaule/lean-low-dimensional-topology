@@ -49,9 +49,7 @@ linear form ±twist plus a fixed half-integral multiple of cuff length. -/
 theorem OriginalFNRealization.exists_left_right_fixed_foot_linear_distance
     {X : Type} [TopologicalSpace X] {R : ClosedRiemannSurface X}
     {g : ℕ} (hg : 1 < g) (hR : R.HasGenus g) {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (Geometry.Teichmuller.NormalizedCanonicalFuchsianModel (R := R) hg e m))
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
     (D₀ : OriginalFNRealization M inc)
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -71,11 +69,11 @@ theorem OriginalFNRealization.exists_left_right_fixed_foot_linear_distance
         (E : OriginalFNPositiveWordFrame (originalFNWordValue P w)),
         OriginalFNCopyLeftGerm T.target j left ∧
         originalFNLeftRightFootLogSeparation E.frame T.foot left =
-          ε * originalFNRescaledRealTwistCoordinate R hg hR hA hAlt D₀ Θ
+          ε * originalFNRescaledRealTwistCoordinate R hg hR hA D₀ Θ
             (originalFNModelFrickePoint hA P) j + (n : ℝ) / 2 * (T.target.cuff j).length.toReal := by
   classical
   obtain ⟨w, v, k, hgeometry, hlinear⟩ :=
-    D₀.exists_fixed_selected_foot_linear_distance hg hR hA hAlt Θ hphase j
+    D₀.exists_fixed_selected_foot_linear_distance hg hR hA Θ hphase j
   obtain ⟨left, hleft, hleftTarget⟩ := originalFNBookLeftCopyTransport_proved D₀
   let c := left j
   let ε := originalFNBookSideSign c

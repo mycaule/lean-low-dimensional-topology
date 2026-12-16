@@ -86,12 +86,12 @@ theorem originalPants_loop_monodromy_isConj_patch_value
     change e (ψ t) = χ t
     simp only [ψ, χ, Path.trans_apply, Path.symm_apply]
     split_ifs <;> simp only [Path.map_coe, Function.comp_apply, hα, η]; rfl
-  let E := TauCeti.FundamentalGroup.homeomorphMulEquivOfEq e hbase
+  let E := _root_.FundamentalGroup.homeomorphMulEquivOfEq e hbase
   have hE : E (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk ψ)) =
       (FundamentalGroup.fundamentalGroupMulEquivOfPath spoke).symm
         (FundamentalGroup.map (ContinuousMap.subtypeVal s) o
           (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk loopPatch))) := by
-    erw [TauCeti.FundamentalGroup.homeomorphMulEquivOfEq_apply, mapOfEq_fromPath, hψ,
+    erw [_root_.FundamentalGroup.homeomorphMulEquivOfEq_apply, mapOfEq_fromPath, hψ,
       TauCeti.FundamentalGroup.map_fromPath, FundamentalGroup.fundamentalGroupMulEquivOfPath_symm_apply]
     apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.mk χ =

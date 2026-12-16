@@ -8,7 +8,7 @@ module
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.Developing.AnalyticFrames
 public import LowDimensionalTopology.Geometry.Surfaces.Riemann.AnalyticIdentity
 public import Mathlib.Topology.LocallyConstant.Basic
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
+public import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
 
 /-! Genuine positive real Mobius germs on a connected region have one
 single global action. The matrix at a specified anchor is retained; only

@@ -14,7 +14,7 @@ open Set Topology
 open scoped UpperHalfPlane ENNReal
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Mobius
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] {R : RiemannSurface X}
   (M : HyperbolicSurfaceModel R) (P : Set X) (s : M.discCover ⁻¹' P)

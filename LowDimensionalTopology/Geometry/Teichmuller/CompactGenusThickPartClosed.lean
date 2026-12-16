@@ -39,7 +39,6 @@ theorem compactGenusThickPart_isClosed
     IsClosed (compactGenusThickPart (Nat.succ_le_of_lt hg) ε) := by
   unfold CompactGenusModuliSpace.qcTopology
   let mT := TeichmullerSpace.fromQCMetricSpace R hg hgenus
-    (canonicalHandleGroupPresentation g)
   let : MetricSpace (TeichmullerSpace.{0, 0} R) := mT
   let : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=
     mT.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace

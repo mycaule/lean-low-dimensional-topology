@@ -28,7 +28,7 @@ open scoped UpperHalfPlane ENNReal
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Mobius Fuchsian Teichmuller
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- The closures of all actual finite-cut components cover the same
 original surface, including both sides of every cut circle. -/

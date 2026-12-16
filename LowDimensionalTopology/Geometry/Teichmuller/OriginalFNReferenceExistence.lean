@@ -88,7 +88,7 @@ theorem exists_original_fn_reference_and_geometric_family
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (M : HyperbolicSurfaceModel R.toRiemannSurface) {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
     ∃ (inc : OriginalFNCuffIncidence g) (D : OriginalFNRealization M inc),
       Nonempty (OriginalFNGeometricFamily hA D) := by
   obtain ⟨inc, ⟨D⟩⟩ := exists_original_fn_realization R hg hgenus M

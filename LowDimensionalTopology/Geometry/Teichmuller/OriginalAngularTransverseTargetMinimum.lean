@@ -27,9 +27,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ n : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA n))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -41,7 +39,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
         ⟨TeichmullerSpace.mk n, rfl⟩⟩ k = E.phase k)
     (hΘ : ∀ k, Circle.exp ∘ (fun x => Θ x k) = fun x => φ x k)
 
-include hgenus hAlt hφ hΘ
+include hgenus hφ hΘ
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A true transverse geodesic stays transverse in its marked class.
@@ -57,14 +55,14 @@ theorem OriginalFNRealization.exists_angular_coordinate_path_transverse_minimum
     {N₁ : HyperbolicSurfaceModel m.surface.toRiemannSurface}
     (D₁ : OriginalFNRealization N₁ inc) (t₀₁ : OriginalFNMarkedTransport D₀ m D₁) :
     let := nativeFrickeTopology hA
-    let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-    let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.mk m)
+    let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+    let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.mk m)
     ∃ (a : ℝ), a ≠ 0 ∧ ∃ δ : C(ℝ, TeichmullerSpace.{0, 0} R),
       δ 0 = TeichmullerSpace.mk m ∧
-      (∀ t, F (nativeFrickeHomeomorph hA hAlt (δ t)) =
+      (∀ t, F (nativeFrickeHomeomorph hA (δ t)) =
         ((F x₀).1, Function.update (F x₀).2 k ((F x₀).2 k + a * t))) ∧
-      let f := fun t => frickeGeodesicLength R hg hgenus hA hAlt τ.toLoop
-        (nativeFrickeHomeomorph hA hAlt (δ t))
+      let f := fun t => frickeGeodesicLength R hg hgenus hA τ.toLoop
+        (nativeFrickeHomeomorph hA (δ t))
       StrictConvexOn ℝ univ f ∧ IsProperMap f ∧ ∃! s : ℝ, ∀ r : ℝ, f s ≤ f r := by
   let := R.compactSpace
   let := R.toRiemannAtlas.toChartedSpace
@@ -78,7 +76,7 @@ theorem OriginalFNRealization.exists_angular_coordinate_path_transverse_minimum
   obtain ⟨Q, s, hs, hQA⟩ := realSLMobius_hyperbolic_positive_log_normal_form A
     ((realSLMobius_hyperbolic_iff A hAne).mpr htA)
   obtain ⟨b, _hb, δ, μ, hzero, hcoords, hclasses, hcoeff⟩ :=
-    OriginalFNRealization.exists_prescribed_angular_path_at_target R hg hgenus hA hAlt
+    OriginalFNRealization.exists_prescribed_angular_path_at_target R hg hgenus hA
       D₀ φ Θ hφ hΘ m D₁ t₀₁ hp k A Q s hs hAΓ hcov hQA
   obtain ⟨r, _, hfree, hrne, hrinter⟩ :=
     exists_marked_simple_geodesic_intersecting_of_original_intersecting R hg hgenus M
@@ -89,8 +87,8 @@ theorem OriginalFNRealization.exists_angular_coordinate_path_transverse_minimum
     · split_ifs <;> norm_num
     · exact (div_pos (mul_pos (by norm_num) Real.pi_pos) (D₁.cuff k).length_toReal_pos).ne'
   · dsimp only
-    have hc := (frickeGeodesicLength_continuous R hg hgenus hA hAlt τ.toLoop
-      τ.not_isNullHomotopicLoop).comp ((nativeFrickeHomeomorph hA hAlt).continuous.comp δ.continuous)
+    have hc := (frickeGeodesicLength_continuous R hg hgenus hA τ.toLoop
+      τ.not_isNullHomotopicLoop).comp ((nativeFrickeHomeomorph hA).continuous.comp δ.continuous)
     refine originalCuff_transverse_length_of_raw_coefficient m.surface hg hmgenus
       (D₁.cuff k) r (D₁.simple k) hrne hrinter hp A Q s hs hAΓ hcov hQA _ hc ?_
     dsimp only
@@ -98,7 +96,7 @@ theorem OriginalFNRealization.exists_angular_coordinate_path_transverse_minimum
     obtain ⟨n, hn, hclass⟩ := hclasses t
     refine ⟨μ t, n, hclass.symm, hcoeff t, ?_⟩
     change markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus τ.toLoop
-      ((nativeFrickeHomeomorph hA hAlt).symm (nativeFrickeHomeomorph hA hAlt (δ t))) = _
+      ((nativeFrickeHomeomorph hA).symm (nativeFrickeHomeomorph hA (δ t))) = _
     rw [Homeomorph.symm_apply_apply, ← hn,
       markedGeodesicLength_composed_of_freelyHomotopic R (Nat.succ_le_of_lt hg) hgenus
         m hmgenus τ.toLoop r.toLoop hfree n]

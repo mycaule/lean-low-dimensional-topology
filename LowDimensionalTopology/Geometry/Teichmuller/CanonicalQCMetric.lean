@@ -32,25 +32,25 @@ def qcEquiv {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) :
     TeichmullerSpace.{u, u} R ≃
       letI := R.toRiemannAtlas.toChartedSpace
       LiZhongQC.TeichSpace X :=
-  sourceEquiv R hg hgenus (canonicalHandleGroupPresentation g)
+  sourceEquiv R hg hgenus
 
 /-- Explicit metric data from genuine marking-compatible QC homeomorphisms. -/
 @[instance_reducible] def qcMetricSpace {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) :
     MetricSpace (TeichmullerSpace.{u, u} R) :=
-  fromQCMetricSpace R hg hgenus (canonicalHandleGroupPresentation g)
+  fromQCMetricSpace R hg hgenus
 
 /-- The metric distance is the actual full-log QC infimum on source representatives. -/
 theorem qcMetricSpace_dist {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (p q : TeichmullerSpace.{u, u} R) :
     let : MetricSpace (TeichmullerSpace.{u, u} R) := qcMetricSpace R hg hgenus
     dist p q = fromQCDistance R p q := by
-  exact fromQCMetricSpace_dist R hg hgenus (canonicalHandleGroupPresentation g) p q
+  exact fromQCMetricSpace_dist R hg hgenus p q
 
 /-- The explicit QC metric on the native smooth-marked quotient is complete. -/
 theorem qcMetricSpace_complete {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) :
     let : MetricSpace (TeichmullerSpace.{u, u} R) := qcMetricSpace R hg hgenus
     CompleteSpace (TeichmullerSpace.{u, u} R) := by
-  exact fromQCMetricSpace_complete R hg hgenus (canonicalHandleGroupPresentation g)
+  exact fromQCMetricSpace_complete R hg hgenus
 
 end TeichmullerSpace
 

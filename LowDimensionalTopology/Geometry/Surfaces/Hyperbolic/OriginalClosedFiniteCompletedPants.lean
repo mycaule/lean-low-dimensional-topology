@@ -25,7 +25,7 @@ open scoped ENNReal
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Teichmuller
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Assemble the complete original structure from the actual maximal

@@ -8,7 +8,7 @@ module
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.ClosedPantsBoundaryLabels
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.ClosedPantsFiniteSums
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.NegativeEulerNonElementary
-public import LowDimensionalTopology.External.TauCeti.Topology.CWComplex.Classical.Circle
+public import TauCeti.Topology.CWComplex.Classical.Circle
 
 /-!
 # The actual cut and its entire two-sided boundary have Euler characteristic zero
@@ -27,7 +27,7 @@ open scoped ContinuousMap
 namespace LowDimensionalTopology.Geometry.Surfaces
 
 open Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] {R : RiemannSurface X}
   (M : HyperbolicSurfaceModel R)

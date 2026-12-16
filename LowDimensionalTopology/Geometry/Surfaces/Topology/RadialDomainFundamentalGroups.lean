@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.TorusFundamentalGroup
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
+public import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
 public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Analysis.Complex.CoveringMap

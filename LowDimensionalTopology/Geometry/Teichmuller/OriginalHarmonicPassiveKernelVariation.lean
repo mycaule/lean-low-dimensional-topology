@@ -1,10 +1,11 @@
 module
 
+public import LowDimensionalTopology.Geometry.Quasiconformal.ConformalCauchyCommutatorDifferentiation
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHarmonicPassiveCauchyData
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHarmonicPassiveL2Input
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHarmonicPassiveRegularL2Input
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonInnerL2Identification
-public import LowDimensionalTopology.Statements.Quasiconformal.ConformalCauchyCommutator
+public import LowDimensionalTopology.External.LiZhongQC.Ch03.S15_Distortion
 public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 
 /-!
@@ -395,7 +396,6 @@ theorem line_parameter_derivative_exchange
 the original radial Hilbert term and an absolutely integrable regular correction,
 conditional on the independent conformal Cauchy commutator differentiation. -/
 theorem actual_passive_pulled_potential_dz_of_commutator
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     {Γ : Subgroup Deck}
     (hp : let := S.toRiemannAtlas.toChartedSpace; IsUniformization Γ pS)
     (q : HolomorphicQuadraticDifferential S.toRiemannAtlas) (z x : ℍ) :
@@ -491,7 +491,8 @@ theorem actual_passive_pulled_potential_dz_of_commutator
   have hNi (ξ : ℍ) : Integrable
       (fun y : ℂ => f y * (1 / (y - ξ) - 1 / (y - a))) volume :=
     (hnormalized t htN ξ).1
-  have hB := hcomm F f a hqc hhol ha hL hS hzero hNi hVi x (by
+  have hB :=
+    Geometry.Quasiconformal.conformalCauchyCommutatorDifferentiation F f a hqc hhol ha hL hS hzero hNi hVi x (by
     change MemLp R₀ 2 (volume : Measure ℂ)
     rw [hR₀]
     exact hR)
@@ -763,7 +764,6 @@ given by the original radial principal value and an ordinary regular correction.
 The sole analytic input is the independent fixed-map Cauchy commutator statement.
 The coefficient at the lower point is its actual real Wirtinger derivative. -/
 theorem canonicalBiparameterKernel_active_first_variation_of_commutator
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     {Γ : Subgroup Deck}
     (hp : let := S.toRiemannAtlas.toChartedSpace; IsUniformization Γ pS)
     (q : HolomorphicQuadraticDifferential S.toRiemannAtlas) (z x : ℍ) :
@@ -783,7 +783,7 @@ theorem canonicalBiparameterKernel_active_first_variation_of_commutator
               canonicalBiparameterFamily S pS q s t a) ^ 2)
           (dz F a * (hilbertHSmooth f x -
             (1 / Real.pi : ℂ) * ∫ y : ℂ, f y * R y)) 0 := by
-  obtain ⟨εU, hεU, hUdata⟩ := actual_passive_pulled_potential_dz_of_commutator S pS hcomm hp q z x
+  obtain ⟨εU, hεU, hUdata⟩ := actual_passive_pulled_potential_dz_of_commutator S pS hp q z x
   obtain ⟨εN, hεN, hnormalized⟩ := actual_passive_normalized_resolvent S pS hp q z
   obtain ⟨εJ, hεJ, hjet⟩ := actual_active_first_jet_variation_at_passive S pS hp q
   obtain ⟨εV, hεV, hpoint⟩ := actual_point_parameter_variation_at_passive S pS hp q

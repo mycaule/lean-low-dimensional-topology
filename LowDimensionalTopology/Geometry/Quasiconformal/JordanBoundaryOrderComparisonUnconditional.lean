@@ -8,7 +8,7 @@ module
 public import LowDimensionalTopology.Geometry.Quasiconformal.ConformalDiscBoundaryOrientation
 public import LowDimensionalTopology.Geometry.Quasiconformal.ConformalDiscBoundaryParametrization
 public import LowDimensionalTopology.Geometry.Quasiconformal.JordanUniformizerDiscCoordinates
-public import LowDimensionalTopology.Statements.Quasiconformal.JordanBoundaryOrderComparison
+public import LowDimensionalTopology.Geometry.Quasiconformal.IntrinsicQuadrilateralData
 
 /-!
 # Positive Jordan winding order under the specified uniformizer
@@ -56,7 +56,14 @@ private theorem jordanBoundary_reparametrization
 boundary agrees with finite real cyclic order under its supplied conformal
 uniformizer and the same genuine homeomorphic boundary extension. -/
 theorem jordanBoundaryOrderComparison :
-    LowDimensionalTopology.Unproved.Quasiconformal.JordanBoundaryOrderComparison := by
+    ∀ (D : Set ℂ) (v : Fin 4 → LiZhongQC.ExtPlane),
+      LiZhongQC.IsJordanDomain D → Bornology.IsBounded D →
+      (∀ i, v i ∈ frontier (LiZhongQC.toExt D)) →
+      ∀ (φ : ℂ → ℂ) (Φ : LiZhongQC.ExtPlane → LiZhongQC.ExtPlane) (x : Fin 4 → ℝ),
+        LiZhongQC.IsConformalOnto φ D LiZhongQC.upperHalf →
+        LiZhongQC.IsHomeoExtension φ D LiZhongQC.upperHalf Φ →
+        (∀ i, Φ (v i) = (((x i : ℝ) : ℂ) : LiZhongQC.ExtPlane)) →
+        (HasPositiveJordanVertexOrder D v ↔ ∃ k : Fin 4, StrictMono (fun i => x (i + k))) := by
   intro D v hJ hDb hvfr φ Φ x hφ hΦ hΦv
   constructor
   · rintro ⟨γ, hγc, hγi, hγr, t, ht, htmem, hvt, p, hp, L, hLc, hLe, hLturn⟩

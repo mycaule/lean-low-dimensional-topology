@@ -92,7 +92,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 
 local notation "I" => Fin (3 * g - 3)
 local notation "L" => weightedLinearBersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hp
+  hΓ hp
 local notation "q" => nativeWeilPeterssonHarmonicFrame (Γ := Γ) R hp hg hgenus hΓ
 local notation "μ" => fun j : I => NativeHarmonicBeltrami.ofQuadratic (Γ := Γ) R p hp (q j)
 local notation "N" => nativeWeilPeterssonHarmonicParameter

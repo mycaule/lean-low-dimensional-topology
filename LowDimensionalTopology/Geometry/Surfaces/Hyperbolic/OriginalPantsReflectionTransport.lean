@@ -42,7 +42,32 @@ original reflection statement, retaining the actual kernel identification. -/
 theorem originalPantsReflection_of_annular_whole_equivalence
     (f : V ≃ₜ Q) (hf : RiemannAnalyticMap (RV).toRiemannAtlas (RQ).toRiemannAtlas f)
     (hfK : f '' K = C) :
-    LowDimensionalTopology.Unproved.Surfaces.OriginalPantsReflection M P hP z := by
+    let : ChartedSpace ℂ ↥P :=
+      (pantsOriginalRiemannSurface M P hP).toRiemannAtlas.toChartedSpace
+    ∃ (B : HyperbolicSurfaceModel RV) (J : ↥P ≃ₜ ↥P)
+      (Jbar : ↥(closure K) ≃ₜ ↥(closure K))
+      (q : Fin 3 → OriginalClosedGeodesic B) (s t : Fin 3 → V)
+      (D : ∀ i : Fin 3, Path (s i) (t i)),
+      IsCompact (closure K) ∧
+      LiZhongQC.IsAnticonformalInvolution J ∧ orderOf J = 2 ∧ orderOf Jbar = 2 ∧
+      (∀ i : Fin 3,
+        Function.Injective ((q i).periodic.lift : AddCircle (1 : ℝ) → V)) ∧
+      Function.Injective (fun i => range (q i).curve) ∧
+      range (fun i => range (q i).curve) =
+        {T : Set V | ∃ x ∈ frontier K, connectedComponentIn (frontier K) x = T} ∧
+      (∀ p : ↥P,
+        (Jbar ⟨(Φ p).val, subset_closure (Φ p).property⟩).val = (Φ (J p)).val) ∧
+      Pairwise (fun i j : Fin 3 => Disjoint (range (D i)) (range (D j))) ∧
+      (∀ i : Fin 3,
+        IsOriginalGeodesicArc B (D i) ∧ range (D i) ⊆ closure K ∧
+        (∀ u ∈ Ioo (0 : I) 1, D i u ∈ K) ∧
+        s i ∈ range (q i).curve ∧ t i ∈ range (q (i + 1)).curve ∧
+        HasRegularOrthogonalInwardGerms RV (range (D i) ∩ K) (range (q i).curve) (s i) ∧
+        HasRegularOrthogonalInwardGerms RV
+          (range (D i) ∩ K) (range (q (i + 1)).curve) (t i)) ∧
+      ((Subtype.val : ↥(closure K) → V) '' {u | Jbar u = u} =
+        ⋃ i : Fin 3, range (D i)) ∧
+      (fun p : ↥P => (Φ p).val) '' {p | J p = p} = K ∩ ⋃ i : Fin 3, range (D i) := by
   classical
   let F := f.symm
   have hF : RiemannAnalyticMap (RQ).toRiemannAtlas (RV).toRiemannAtlas F :=

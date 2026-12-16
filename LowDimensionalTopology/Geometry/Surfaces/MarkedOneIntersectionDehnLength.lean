@@ -24,10 +24,9 @@ whenever the core and the second simple class intersect once or twice. -/
 theorem markedLengthSpectrum_mul_le_each_dehn_pow_of_small_intersection
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (c d : EssentialSimpleCircle X)
-    (hi : geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass = 1 ∨
-      geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass = 2)
+    (hi : geometricIntersectionNumber R hg hR c.freeClass d.freeClass = 1 ∨
+      geometricIntersectionNumber R hg hR c.freeClass d.freeClass = 2)
     (A : Circle × I → X) (hA : Topology.IsClosedEmbedding A)
     (hAo : IsOpen (A '' {p : Circle × I | 0 < (p.2 : ℝ) ∧ (p.2 : ℝ) < 1}))
     (a : I) (ha : 0 < (a : ℝ) ∧ (a : ℝ) < 1)
@@ -95,17 +94,16 @@ theorem markedLengthSpectrum_mul_le_each_dehn_pow_of_small_intersection
         (dehnAmbientHomeomorph A hA hAo) (dehnAmbientHomeomorph Ae hAe hAeo) e
         (dehnAmbientHomeomorph_comp_homeomorph A hA hAo e hAe hAeo) k)
     rwa [hright] at h
-  let hGeomS := closedCurveIntersectionGeometry m.surface hg hS
-  have hiS : geometricIntersectionNumber m.surface hg hS hGeomS cq.freeClass dr.freeClass = 1 ∨
-      geometricIntersectionNumber m.surface hg hS hGeomS cq.freeClass dr.freeClass = 2 := by
+  have hiS : geometricIntersectionNumber m.surface hg hS cq.freeClass dr.freeClass = 1 ∨
+      geometricIntersectionNumber m.surface hg hS cq.freeClass dr.freeClass = 2 := by
     rw [hclassq, hclassr]
-    change geometricIntersectionNumber m.surface hg hS hGeomS
+    change geometricIntersectionNumber m.surface hg hS
         (essentialSimpleFreeClassEquiv e c.freeClass) (essentialSimpleFreeClassEquiv e d.freeClass) = 1 ∨
-      geometricIntersectionNumber m.surface hg hS hGeomS
+      geometricIntersectionNumber m.surface hg hS
         (essentialSimpleFreeClassEquiv e c.freeClass) (essentialSimpleFreeClassEquiv e d.freeClass) = 2
-    rw [geometricIntersectionNumber_homeomorph R m.surface hg hR hS hGeom hGeomS e]
+    rw [geometricIntersectionNumber_homeomorph R m.surface hg hR hS e]
     exact hi
-  have hbound := q.mul_length_le_each_dehn_pow_of_small_intersection m.surface hg hS hGeomS r hq hr
+  have hbound := q.mul_length_le_each_dehn_pow_of_small_intersection m.surface hg hS r hq hr
     cq dr hcq hdr hiS B hB hBo a ha (hcoreB.trans hcq) hk
   have hqval : (markedLengthSpectrum R hg hR (TeichmullerSpace.mk m) c.freeClass : ℝ) =
       q.length.toReal := markedLengthSpectrum_mk_eq R hg hR c m M q hqfree
@@ -147,10 +145,9 @@ whenever the core and the second simple class intersect once or twice. -/
 theorem markedLengthSpectrum_mul_le_add_max_dehn_pow_of_small_intersection
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (c d : EssentialSimpleCircle X)
-    (hi : geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass = 1 ∨
-      geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass = 2)
+    (hi : geometricIntersectionNumber R hg hR c.freeClass d.freeClass = 1 ∨
+      geometricIntersectionNumber R hg hR c.freeClass d.freeClass = 2)
     (A : Circle × I → X) (hA : Topology.IsClosedEmbedding A)
     (hAo : IsOpen (A '' {p : Circle × I | 0 < (p.2 : ℝ) ∧ (p.2 : ℝ) < 1}))
     (a : I) (ha : 0 < (a : ℝ) ∧ (a : ℝ) < 1)
@@ -162,7 +159,7 @@ theorem markedLengthSpectrum_mul_le_add_max_dehn_pow_of_small_intersection
         (markedLengthSpectrum R hg hR t (essentialSimpleFreeClassEquiv T d.freeClass) : ℝ)
         (markedLengthSpectrum R hg hR t (essentialSimpleFreeClassEquiv T.symm d.freeClass) : ℝ) := by
   have h := markedLengthSpectrum_mul_le_each_dehn_pow_of_small_intersection
-    R hg hR hGeom c d hi A hA hAo a ha hcore hk t
+    R hg hR c d hi A hA hAo a ha hcore hk t
   exact h.1.trans (add_le_add le_rfl (le_max_left _ _))
 
 set_option backward.isDefEq.respectTransparency false in
@@ -172,10 +169,9 @@ whenever the core and the second simple class intersect once or twice. -/
 theorem markedLengthSpectrum_le_add_max_dehn_of_small_intersection
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (c d : EssentialSimpleCircle X)
-    (hi : geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass = 1 ∨
-      geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass = 2)
+    (hi : geometricIntersectionNumber R hg hR c.freeClass d.freeClass = 1 ∨
+      geometricIntersectionNumber R hg hR c.freeClass d.freeClass = 2)
     (A : Circle × I → X) (hA : Topology.IsClosedEmbedding A)
     (hAo : IsOpen (A '' {p : Circle × I | 0 < (p.2 : ℝ) ∧ (p.2 : ℝ) < 1}))
     (a : I) (ha : 0 < (a : ℝ) ∧ (a : ℝ) < 1)
@@ -188,15 +184,14 @@ theorem markedLengthSpectrum_le_add_max_dehn_of_small_intersection
         (markedLengthSpectrum R hg hR t (essentialSimpleFreeClassEquiv T.symm d.freeClass) : ℝ) := by
   simpa only [pow_one, Nat.cast_one, one_mul] using
     markedLengthSpectrum_mul_le_add_max_dehn_pow_of_small_intersection
-      R hg hR hGeom c d hi A hA hAo a ha hcore (k := 1) (by norm_num) t
+      R hg hR c d hi A hA hAo a ha hcore (k := 1) (by norm_num) t
 
 /-- The original one-intersection API is retained with its exact signature. -/
 theorem markedLengthSpectrum_le_add_max_dehn_of_intersection_one
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (c d : EssentialSimpleCircle X)
-    (hi : geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass = 1)
+    (hi : geometricIntersectionNumber R hg hR c.freeClass d.freeClass = 1)
     (A : Circle × I → X) (hA : Topology.IsClosedEmbedding A)
     (hAo : IsOpen (A '' {p : Circle × I | 0 < (p.2 : ℝ) ∧ (p.2 : ℝ) < 1}))
     (a : I) (ha : 0 < (a : ℝ) ∧ (a : ℝ) < 1)
@@ -207,7 +202,7 @@ theorem markedLengthSpectrum_le_add_max_dehn_of_intersection_one
       (markedLengthSpectrum R hg hR t d.freeClass : ℝ) + max
         (markedLengthSpectrum R hg hR t (essentialSimpleFreeClassEquiv T d.freeClass) : ℝ)
         (markedLengthSpectrum R hg hR t (essentialSimpleFreeClassEquiv T.symm d.freeClass) : ℝ) :=
-  markedLengthSpectrum_le_add_max_dehn_of_small_intersection R hg hR hGeom c d (Or.inl hi)
+  markedLengthSpectrum_le_add_max_dehn_of_small_intersection R hg hR c d (Or.inl hi)
     A hA hAo a ha hcore t
 
 end LowDimensionalTopology.Geometry.Teichmuller

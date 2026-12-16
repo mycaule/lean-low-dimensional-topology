@@ -1,6 +1,7 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.QuadraticSmoothCarrierInputs
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeCommonMonotoneArc
+public import LowDimensionalTopology.Geometry.Teichmuller.NativePathIntervalFibers
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeLiftedQuadraticIntervalLength
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticProjectionDistance
 
@@ -18,7 +19,7 @@ open Set Filter Metric MeasureTheory
 open scoped Topology ENNReal NNReal ContDiff Manifold
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open Surfaces LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open Surfaces LiZhongQC
 
 /-- A continuous monotone change of parameter preserves the actual weighted
 length when both original path expressions are Lipschitz. -/
@@ -106,7 +107,6 @@ theorem native_length_eq_reparam_of_lipschitz
 /-- Finite actual same-trace paths have equal weighted lengths through their
 common monotone arc and their own Lipschitz parametrizations. -/
 theorem native_finite_sameTrace_length_eq_of_common_arc
-    (hArc : NativeCommonMonotoneArc)
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
@@ -136,7 +136,7 @@ theorem native_finite_sameTrace_length_eq_of_common_arc
   have hβLip := nativeH_lipschitz_of_length_lt_top (qH : UpperHalfPlane → ℂ → ℂ) β
     hβFinite
   obtain ⟨κ, K, σ, τ, hσ, hσ0, hσ1, hτ, hτ0, hτ1, _, hK, hσm, hτm, hαEq, hβEq⟩ :=
-    hArc α β hab hαLip hβLip hαFib hβFib htrace
+    nativeCommonMonotoneArc α β hab hαLip hβLip hαFib hβFib htrace
   have hακ := native_length_eq_reparam_of_lipschitz R q hp α κ σ hσ hσ0 hσ1
     hσm hαEq hαLip ⟨K, hK⟩
   have hβκ := native_length_eq_reparam_of_lipschitz R q hp β κ τ hτ hτ0 hτ1

@@ -1,7 +1,9 @@
 module
 
+public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandleGenusBridge
 public import LowDimensionalTopology.Geometry.Surfaces.Riemann.Closed
-public import LowDimensionalTopology.Statements.Surfaces.GenusComparison
+public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.Closed
+public import LowDimensionalTopology.External.Jacobians.Forms.Genus
 public import LowDimensionalTopology.External.LiZhongQC.Ch06.S22_RiemannSurfaces
 
 /-!
@@ -11,8 +13,8 @@ The coefficient family satisfies the quadratic transition law and is holomorphic
 on the target of each selected chart of the given atlas. It is zero outside that
 chart target. The space is finite dimensional without any genus comparison.
 
-The dimension stated with the native handle genus uses the explicit outstanding
-comparison with analytic genus. No Teichmüller quotient or metric is involved.
+The handle-genus dimension formula uses `ClosedRiemannSurface.genusComparison`
+to identify the analytic genus. No Teichmüller quotient or metric is involved.
 -/
 
 @[expose] public section
@@ -52,10 +54,10 @@ theorem finiteDimensional_holomorphicQuadraticDifferential (R : ClosedRiemannSur
   exact LiZhongQC.k22q_finite_quadratic (S := X)
 
 /-- The dimension of the actual quadratic differential space, stated using the
-native handle genus. The only outstanding mathematical input is the explicit
-comparison between analytic genus and handle genus. -/
+native handle genus. The argument `hcomparison` identifies the analytic genus
+with the handle genus. -/
 theorem finrank_holomorphicQuadraticDifferential (R : ClosedRiemannSurface X) {g : ℕ}
-    (hcomparison : Unproved.Surfaces.GenusComparison R g) (hgenus : R.HasGenus g)
+    (hgenus : R.HasGenus g)
     (hg : 1 < g) :
     Module.finrank ℂ (HolomorphicQuadraticDifferential R.toRiemannAtlas) = 3 * g - 3 ∧
       Module.finrank ℝ (HolomorphicQuadraticDifferential R.toRiemannAtlas) = 6 * g - 6 := by
@@ -66,7 +68,7 @@ theorem finrank_holomorphicQuadraticDifferential (R : ClosedRiemannSurface X) {g
   let := R.toRiemannAtlas.isManifold
   let : FiniteDimensional ℂ (LiZhongQC.holQuadDiffSubmodule X) :=
     LiZhongQC.k22q_finite_quadratic (S := X)
-  have hanalytic : _root_.genus X = g := hcomparison hgenus
+  have hanalytic : _root_.genus X = g := (Geometry.Surfaces.ClosedRiemannSurface.genusComparison R g) hgenus
   obtain ⟨K, hK⟩ := LiZhongQC.k22q_canonical_exists (S := X)
   obtain ⟨e⟩ := LiZhongQC.k22q_canonical_equiv hK
   have hdeg : LiZhongQC.Divisor.deg K = 2 * (g : ℤ) - 2 := by

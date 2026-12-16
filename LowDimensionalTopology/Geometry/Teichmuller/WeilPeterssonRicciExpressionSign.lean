@@ -1,6 +1,10 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.WeilPeterssonMixedKernelControl
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalWPPrincipalValueSecondVariation
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonDiagonalControlFromSecondVariation
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonMixedKernelDerivation
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonSourceKernels
+public import Mathlib.LinearAlgebra.Basis.Basic
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonCoordinateFrame
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Basic.Complex.BigOperators
@@ -79,19 +83,17 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3*g-3)
 local notation "E" => I → ℂ
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
-local notation "raised" => nativeWeilPeterssonRaisedInverseCoefficient R hp hg hgenus hΓ hfree hsmooth
-local notation "L" => nativeWeilPeterssonLoweredCurvatureExpression R hp hg hgenus hΓ hfree hsmooth
-local notation "Ric" => nativeWeilPeterssonRicciExpression R hp hg hgenus hΓ hfree hsmooth
-local notation "Q" => nativeWeilPeterssonDirectionalRicciExpression R hp hg hgenus hΓ hfree hsmooth
-local notation "C4" => nativeWeilPeterssonLoweredContraction R hp hg hgenus hΓ hfree hsmooth
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
+local notation "raised" => nativeWeilPeterssonRaisedInverseCoefficient R hp hg hgenus hΓ hfree
+local notation "L" => nativeWeilPeterssonLoweredCurvatureExpression R hp hg hgenus hΓ hfree
+local notation "Ric" => nativeWeilPeterssonRicciExpression R hp hg hgenus hΓ hfree
+local notation "Q" => nativeWeilPeterssonDirectionalRicciExpression R hp hg hgenus hΓ hfree
+local notation "C4" => nativeWeilPeterssonLoweredContraction R hp hg hgenus hΓ hfree
 
 /-- The inverse-Hermitian trace of the existing Ricci coefficient expression.
 This equals the source's displayed diagonal trace in an h-orthonormal frame. -/
@@ -101,7 +103,7 @@ def nativeWeilPeterssonScalarExpression (a : TeichmullerSpace.{0,0} R) (t : E) :
 /-- The full real-trace normalization for g = 2 Re h, still only an expression.
 No identification with geometric scalar curvature is asserted here. -/
 def nativeWeilPeterssonRealScalarExpression (a : TeichmullerSpace.{0,0} R) (t : E) : ℝ :=
-  2 * (nativeWeilPeterssonScalarExpression R hp hg hgenus hΓ hfree hsmooth a t).re
+  2 * (nativeWeilPeterssonScalarExpression R hp hg hgenus hΓ hfree a t).re
 
 /-- Correct lowering slots and conjugation, using the actual raised inverse.
 The purely finite identity has no fundamental-region or analytic premise. -/
@@ -170,8 +172,7 @@ theorem nativeWeilPeterssonDirectionalRicciExpression_eq_mixedEnergy
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
     (b : Module.Basis I ℂ E)
     (hframe : ∀ l r : I, raised a l r ((chart a) (β ν.val)) = ∑ α, b α l * conj (b α r))
-    (hvary : Unproved.Teichmuller.WeilPeterssonPrincipalValueSecondVariation
-      R hp hg hgenus hΓ hfree hsmooth) (v : E) :
+    (v : E) :
     Q a v ((chart a) (β ν.val)) = -(((12 / Real.pi ^ 5) * ∑ α,
       ∫ ζ in F, ∫ z : ℍ, SourceKernel.mixedEnergy
         (μ ν P F hF (b α)) (μ ν P F hF v) ζ z ∂flatArea ∂flatArea : ℝ) : ℂ) := by
@@ -180,9 +181,10 @@ theorem nativeWeilPeterssonDirectionalRicciExpression_eq_mixedEnergy
   have hα (α : I) :
       C4 a (b α) v v (b α) ((chart a) (β ν.val)) = (((12 / Real.pi ^ 5) * J α : ℝ) : ℂ) := by
     simpa only [J, SourceKernel.four_mixed, integral_complex_ofReal, Complex.ofReal_mul] using
-      (hvary a ν P F hF).2.2 (b α) v v (b α)
+      ((TeichmullerSpace.nativeWeilPeterssonPrincipalValueSecondVariation
+        R hp hg hgenus hΓ hfree) a ν P F hF).2.2 (b α) v v (b α)
   rw [nativeWeilPeterssonDirectionalRicciExpression_eq_frame
-    R hp hg hgenus hΓ hfree hsmooth a ν b hframe]
+    R hp hg hgenus hΓ hfree a ν b hframe]
   calc
     -(∑ α, conj (C4 a (b α) v v (b α) ((chart a) (β ν.val)))) =
         -(∑ α, (((12 / Real.pi ^ 5) * J α : ℝ) : ℂ)) := by
@@ -199,11 +201,10 @@ theorem nativeWeilPeterssonDirectionalRicciExpression_im_zero_of_frame
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
     (b : Module.Basis I ℂ E)
     (hframe : ∀ l r : I, raised a l r ((chart a) (β ν.val)) = ∑ α, b α l * conj (b α r))
-    (hvary : Unproved.Teichmuller.WeilPeterssonPrincipalValueSecondVariation
-      R hp hg hgenus hΓ hfree hsmooth) (v : E) :
+    (v : E) :
     (Q a v ((chart a) (β ν.val))).im = 0 := by
   rw [nativeWeilPeterssonDirectionalRicciExpression_eq_mixedEnergy
-    R hp hg hgenus hΓ hfree hsmooth a ν P F hF b hframe hvary v]
+    R hp hg hgenus hΓ hfree a ν P F hF b hframe v]
   simp only [Complex.neg_im, Complex.ofReal_im, neg_zero]
 
 theorem nativeWeilPeterssonDirectionalRicciExpression_re_neg_of_frame
@@ -212,12 +213,7 @@ theorem nativeWeilPeterssonDirectionalRicciExpression_re_neg_of_frame
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
     (b : Module.Basis I ℂ E)
     (hframe : ∀ l r : I, raised a l r ((chart a) (β ν.val)) = ∑ α, b α l * conj (b α r))
-    (hvary : Unproved.Teichmuller.WeilPeterssonPrincipalValueSecondVariation
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hmixed : Unproved.Teichmuller.WeilPeterssonMixedKernelControl
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hdiag : Unproved.Teichmuller.WeilPeterssonDiagonalKernelControl
-      R hp hg hgenus hΓ hfree hsmooth) (v : E) (hv : v ≠ 0) :
+    (v : E) (hv : v ≠ 0) :
     (Q a v ((chart a) (β ν.val))).re < 0 := by
   classical
   let J (α : I) : ℝ := ∫ ζ in F, ∫ z : ℍ, SourceKernel.mixedEnergy
@@ -232,10 +228,13 @@ theorem nativeWeilPeterssonDirectionalRicciExpression_re_neg_of_frame
       (Finset.sum_eq_zero_iff_of_nonneg (fun α _ => hJ α)).mp hzsum α (Finset.mem_univ α)
     have hB (α : I) : ∀ᵐ ζ ∂flatArea.restrict F, ∀ z,
         SourceKernel.sesquilinear (μ ν P F hF (b α)) (μ ν P F hF v) ζ z = 0 := by
-      rcases (hmixed ν P F hF v).2 (b α) with ⟨hi, ho, hc⟩
+      rcases ((TeichmullerSpace.nativeWeilPeterssonMixedKernelControl_of_secondVariation_diagonal
+        R hp hg hgenus hΓ hfree) ν P F hF v).2 (b α) with ⟨hi, ho, hc⟩
       exact SourceKernel.ae_kernel_zero_of_mixedEnergy_integral_zero
         _ _ F hi ho hc (hzJ α)
-    let B : E →ₗ[ℂ] (ℍ → ℍ → ℂ) := IsLinearMap.mk' _ (hmixed ν P F hF v).1
+    let B : E →ₗ[ℂ] (ℍ → ℍ → ℂ) :=
+      IsLinearMap.mk' _ ((TeichmullerSpace.nativeWeilPeterssonMixedKernelControl_of_secondVariation_diagonal
+        R hp hg hgenus hΓ hfree) ν P F hF v).1
     have hBsum : B v = ∑ α, b.repr v α • B (b α) := by
       calc
         B v = B (∑ α, b.repr v α • b α) := congrArg B (b.sum_repr v).symm
@@ -251,7 +250,9 @@ theorem nativeWeilPeterssonDirectionalRicciExpression_re_neg_of_frame
       apply Finset.sum_eq_zero
       intro α _
       exact mul_eq_zero_of_right _ (hζ α ζ)
-    have ht := (hdiag a ν P F hF v).2.2.2
+    have ht :=
+      ((TeichmullerSpace.nativeWeilPeterssonDiagonalKernelControl_of_secondVariation
+        R hp hg hgenus hΓ hfree) a ν P F hF v).2.2.2
     have ht0 : (∫ ζ in F, SourceKernel.sesquilinear
         (μ ν P F hF v) (μ ν P F hF v) ζ ζ ∂flatArea) = 0 := by
       rw [integral_congr_ae hd]
@@ -260,11 +261,11 @@ theorem nativeWeilPeterssonDirectionalRicciExpression_re_neg_of_frame
     simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
       zero_mul, sub_zero, Complex.zero_re] at he
     have hQ := nativeWeilPeterssonCoefficientQuadratic_pos
-      R hp hg hgenus hΓ hfree hsmooth a v ((chart a) (β ν.val)) hv
+      R hp hg hgenus hΓ hfree a v ((chart a) (β ν.val)) hv
     have hc : 0 < Real.pi ^ 2 / 12 := div_pos (pow_pos Real.pi_pos _) (by norm_num)
     nlinarith [mul_pos hc hQ]
   rw [nativeWeilPeterssonDirectionalRicciExpression_eq_mixedEnergy
-    R hp hg hgenus hΓ hfree hsmooth a ν P F hF b hframe hvary v,
+    R hp hg hgenus hΓ hfree a ν P F hF b hframe v,
     Complex.neg_re, Complex.ofReal_re]
   exact neg_neg_of_pos (mul_pos (div_pos (by norm_num) (pow_pos Real.pi_pos _)) hpos)
 
@@ -272,11 +273,11 @@ theorem nativeWeilPeterssonDirectionalRicciExpression_re_neg_of_frame
 theorem nativeWeilPeterssonScalarExpression_eq_frame
     (a : TeichmullerSpace.{0,0} R) (ν : Ball Γ) (b : Module.Basis I ℂ E)
     (hframe : ∀ l r : I, raised a l r ((chart a) (β ν.val)) = ∑ α, b α l * conj (b α r)) :
-    nativeWeilPeterssonScalarExpression R hp hg hgenus hΓ hfree hsmooth a ((chart a) (β ν.val)) =
+    nativeWeilPeterssonScalarExpression R hp hg hgenus hΓ hfree a ((chart a) (β ν.val)) =
       ∑ α, Q a (b α) ((chart a) (β ν.val)) := by
   classical
   calc
-    nativeWeilPeterssonScalarExpression R hp hg hgenus hΓ hfree hsmooth a ((chart a) (β ν.val)) =
+    nativeWeilPeterssonScalarExpression R hp hg hgenus hΓ hfree a ((chart a) (β ν.val)) =
         ∑ j, ∑ k, ∑ α, Ric a j k ((chart a) (β ν.val)) * b α j * conj (b α k) := by
       unfold nativeWeilPeterssonScalarExpression
       apply Finset.sum_congr rfl
@@ -300,36 +301,28 @@ theorem nativeWeilPeterssonScalarExpression_im_zero_of_frame
     (P : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν).map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
     (b : Module.Basis I ℂ E)
-    (hframe : ∀ l r : I, raised a l r ((chart a) (β ν.val)) = ∑ α, b α l * conj (b α r))
-    (hvary : Unproved.Teichmuller.WeilPeterssonPrincipalValueSecondVariation
-      R hp hg hgenus hΓ hfree hsmooth) :
-    (nativeWeilPeterssonScalarExpression R hp hg hgenus hΓ hfree hsmooth a ((chart a) (β ν.val))).im = 0 := by
+    (hframe : ∀ l r : I, raised a l r ((chart a) (β ν.val)) = ∑ α, b α l * conj (b α r)) :
+    (nativeWeilPeterssonScalarExpression R hp hg hgenus hΓ hfree a ((chart a) (β ν.val))).im = 0 := by
   rw [nativeWeilPeterssonScalarExpression_eq_frame
-    R hp hg hgenus hΓ hfree hsmooth a ν b hframe, Complex.im_sum]
+    R hp hg hgenus hΓ hfree a ν b hframe, Complex.im_sum]
   apply Finset.sum_eq_zero
   intro α _
   exact nativeWeilPeterssonDirectionalRicciExpression_im_zero_of_frame
-    R hp hg hgenus hΓ hfree hsmooth a ν P F hF b hframe hvary (b α)
+    R hp hg hgenus hΓ hfree a ν P F hF b hframe (b α)
 
 theorem nativeWeilPeterssonScalarExpression_re_neg_of_frame
     (a : TeichmullerSpace.{0,0} R) (ν : Ball Γ)
     (P : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν).map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
     (b : Module.Basis I ℂ E)
-    (hframe : ∀ l r : I, raised a l r ((chart a) (β ν.val)) = ∑ α, b α l * conj (b α r))
-    (hvary : Unproved.Teichmuller.WeilPeterssonPrincipalValueSecondVariation
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hmixed : Unproved.Teichmuller.WeilPeterssonMixedKernelControl
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hdiag : Unproved.Teichmuller.WeilPeterssonDiagonalKernelControl
-      R hp hg hgenus hΓ hfree hsmooth) :
-    (nativeWeilPeterssonScalarExpression R hp hg hgenus hΓ hfree hsmooth a ((chart a) (β ν.val))).re < 0 := by
+    (hframe : ∀ l r : I, raised a l r ((chart a) (β ν.val)) = ∑ α, b α l * conj (b α r)) :
+    (nativeWeilPeterssonScalarExpression R hp hg hgenus hΓ hfree a ((chart a) (β ν.val))).re < 0 := by
   rw [nativeWeilPeterssonScalarExpression_eq_frame
-    R hp hg hgenus hΓ hfree hsmooth a ν b hframe, Complex.re_sum]
+    R hp hg hgenus hΓ hfree a ν b hframe, Complex.re_sum]
   apply Finset.sum_neg
   · intro α _
     exact nativeWeilPeterssonDirectionalRicciExpression_re_neg_of_frame
-      R hp hg hgenus hΓ hfree hsmooth a ν P F hF b hframe hvary hmixed hdiag
+      R hp hg hgenus hΓ hfree a ν P F hF b hframe
       (b α) (b.ne_zero α)
   · have hn : 0 < 3*g-3 := by omega
     exact ⟨⟨0, hn⟩, Finset.mem_univ _⟩
@@ -339,13 +332,12 @@ theorem nativeWeilPeterssonDirectionalRicciExpression_im_zero
     (a : TeichmullerSpace.{0,0} R) (ν : Ball Γ)
     (P : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν).map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
-    (hvary : Unproved.Teichmuller.WeilPeterssonPrincipalValueSecondVariation
-      R hp hg hgenus hΓ hfree hsmooth) (v : E) :
+    (v : E) :
     (Q a v ((chart a) (β ν.val))).im = 0 := by
   obtain ⟨b₀, hb₀⟩ := nativeWeilPeterssonCoordinateFrame_exists
-    R hp hg hgenus hΓ hfree hsmooth a ((chart a) (β ν.val))
+    R hp hg hgenus hΓ hfree a ((chart a) (β ν.val))
   exact nativeWeilPeterssonDirectionalRicciExpression_im_zero_of_frame
-    R hp hg hgenus hΓ hfree hsmooth a ν P F hF b₀ hb₀ hvary v
+    R hp hg hgenus hΓ hfree a ν P F hF b₀ hb₀ v
 
 /-- Strict negativity for every nonzero original coordinate vector. No frame
 or sign hypothesis is an input to this public conclusion. -/
@@ -353,60 +345,41 @@ theorem nativeWeilPeterssonDirectionalRicciExpression_re_neg
     (a : TeichmullerSpace.{0,0} R) (ν : Ball Γ)
     (P : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν).map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
-    (hvary : Unproved.Teichmuller.WeilPeterssonPrincipalValueSecondVariation
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hmixed : Unproved.Teichmuller.WeilPeterssonMixedKernelControl
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hdiag : Unproved.Teichmuller.WeilPeterssonDiagonalKernelControl
-      R hp hg hgenus hΓ hfree hsmooth) (v : E) (hv : v ≠ 0) :
+    (v : E) (hv : v ≠ 0) :
     (Q a v ((chart a) (β ν.val))).re < 0 := by
   obtain ⟨b₀, hb₀⟩ := nativeWeilPeterssonCoordinateFrame_exists
-    R hp hg hgenus hΓ hfree hsmooth a ((chart a) (β ν.val))
+    R hp hg hgenus hΓ hfree a ((chart a) (β ν.val))
   exact nativeWeilPeterssonDirectionalRicciExpression_re_neg_of_frame
-    R hp hg hgenus hΓ hfree hsmooth a ν P F hF b₀ hb₀ hvary hmixed hdiag v hv
+    R hp hg hgenus hΓ hfree a ν P F hF b₀ hb₀ v hv
 
 theorem nativeWeilPeterssonScalarExpression_im_zero
     (a : TeichmullerSpace.{0,0} R) (ν : Ball Γ)
     (P : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν).map Hyperbolic.realSLMobius))
-    (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
-    (hvary : Unproved.Teichmuller.WeilPeterssonPrincipalValueSecondVariation
-      R hp hg hgenus hΓ hfree hsmooth) :
-    (nativeWeilPeterssonScalarExpression R hp hg hgenus hΓ hfree hsmooth a ((chart a) (β ν.val))).im = 0 := by
+    (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F) :
+    (nativeWeilPeterssonScalarExpression R hp hg hgenus hΓ hfree a ((chart a) (β ν.val))).im = 0 := by
   obtain ⟨b₀, hb₀⟩ := nativeWeilPeterssonCoordinateFrame_exists
-    R hp hg hgenus hΓ hfree hsmooth a ((chart a) (β ν.val))
+    R hp hg hgenus hΓ hfree a ((chart a) (β ν.val))
   exact nativeWeilPeterssonScalarExpression_im_zero_of_frame
-    R hp hg hgenus hΓ hfree hsmooth a ν P F hF b₀ hb₀ hvary
+    R hp hg hgenus hΓ hfree a ν P F hF b₀ hb₀
 
 theorem nativeWeilPeterssonScalarExpression_re_neg
     (a : TeichmullerSpace.{0,0} R) (ν : Ball Γ)
     (P : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν).map Hyperbolic.realSLMobius))
-    (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
-    (hvary : Unproved.Teichmuller.WeilPeterssonPrincipalValueSecondVariation
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hmixed : Unproved.Teichmuller.WeilPeterssonMixedKernelControl
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hdiag : Unproved.Teichmuller.WeilPeterssonDiagonalKernelControl
-      R hp hg hgenus hΓ hfree hsmooth) :
-    (nativeWeilPeterssonScalarExpression R hp hg hgenus hΓ hfree hsmooth a ((chart a) (β ν.val))).re < 0 := by
+    (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F) :
+    (nativeWeilPeterssonScalarExpression R hp hg hgenus hΓ hfree a ((chart a) (β ν.val))).re < 0 := by
   obtain ⟨b₀, hb₀⟩ := nativeWeilPeterssonCoordinateFrame_exists
-    R hp hg hgenus hΓ hfree hsmooth a ((chart a) (β ν.val))
+    R hp hg hgenus hΓ hfree a ((chart a) (β ν.val))
   exact nativeWeilPeterssonScalarExpression_re_neg_of_frame
-    R hp hg hgenus hΓ hfree hsmooth a ν P F hF b₀ hb₀ hvary hmixed hdiag
+    R hp hg hgenus hΓ hfree a ν P F hF b₀ hb₀
 
 /-- The source normalization g = 2 Re h contributes a positive factor 2. -/
 theorem nativeWeilPeterssonRealScalarExpression_neg
     (a : TeichmullerSpace.{0,0} R) (ν : Ball Γ)
     (P : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν).map Hyperbolic.realSLMobius))
-    (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
-    (hvary : Unproved.Teichmuller.WeilPeterssonPrincipalValueSecondVariation
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hmixed : Unproved.Teichmuller.WeilPeterssonMixedKernelControl
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hdiag : Unproved.Teichmuller.WeilPeterssonDiagonalKernelControl
-      R hp hg hgenus hΓ hfree hsmooth) :
-    nativeWeilPeterssonRealScalarExpression R hp hg hgenus hΓ hfree hsmooth a ((chart a) (β ν.val)) < 0 := by
+    (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F) :
+    nativeWeilPeterssonRealScalarExpression R hp hg hgenus hΓ hfree a ((chart a) (β ν.val)) < 0 := by
   exact mul_neg_of_pos_of_neg (by norm_num)
     (nativeWeilPeterssonScalarExpression_re_neg
-      R hp hg hgenus hΓ hfree hsmooth a ν P F hF hvary hmixed hdiag)
+      R hp hg hgenus hΓ hfree a ν P F hF)
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

@@ -15,6 +15,9 @@
 | `Polygon` | 多边形、边配对、局部几何与拓扑 |
 | `Surfaces` | 曲面拓扑、黎曼曲面、覆盖与一致化 |
 | `Fuchsian` | Fuchsian 群、商空间、曲面端与面积 |
+| [Teichmuller](Teichmuller/) | 标记曲面、Fenchel–Nielsen 坐标、Bers 嵌入与 Weil–Petersson 几何 |
+| [GeodesicRigidity](GeodesicRigidity/December2026/Main.lean) | 双曲闭曲面之间的完整测地线载体保持映射 |
+| [GeodesicRigidityWP](GeodesicRigidityWP/MainTheorem.lean) | 负曲率 Kähler 流形与有限型曲面的 Weil–Petersson 测地映射 |
 
 双曲模型各自保留相应的载体、度量及作用；模型间的坐标运输放在
 `Hyperbolic/ModelMaps`。使用接口时应核对声明中的具体载体、正性条件、

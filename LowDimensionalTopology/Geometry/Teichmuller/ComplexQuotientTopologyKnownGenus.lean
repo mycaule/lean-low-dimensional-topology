@@ -83,12 +83,12 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 /-- The actual reference genus makes the identity from the QC metric to the
 realized-coefficient quotient continuous. -/
 theorem continuous_fromQC_to_beltrami {g : ℕ} (hg : 1 < g)
-    (hgenus : R.HasGenus g) (hPresentation : Unproved.HandleGroupPresentation g) :
+    (hgenus : R.HasGenus g) :
     @Continuous (TeichmullerSpace.{u, u} R) (TeichmullerSpace.{u, u} R)
-      (fromQCMetricSpace R hg hgenus hPresentation).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
+      (fromQCMetricSpace R hg hgenus).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
       (beltramiTopology R) id := by
   let : MetricSpace (TeichmullerSpace.{u, u} R) :=
-    fromQCMetricSpace R hg hgenus hPresentation
+    fromQCMetricSpace R hg hgenus
   apply continuous_def.2
   intro U hU
   apply Metric.isOpen_iff.2
@@ -125,14 +125,14 @@ theorem continuous_fromQC_to_beltrami {g : ℕ} (hg : 1 < g)
 /-- The realized-coefficient quotient topology is the actual QC metric
 topology for a closed reference surface of genus greater than one. -/
 theorem beltramiTopology_eq_fromQC {g : ℕ} (hg : 1 < g)
-    (hgenus : R.HasGenus g) (hPresentation : Unproved.HandleGroupPresentation g) :
+    (hgenus : R.HasGenus g) :
     beltramiTopology R =
-      (fromQCMetricSpace R hg hgenus hPresentation).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace := by
+      (fromQCMetricSpace R hg hgenus).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace := by
   apply le_antisymm
   · exact continuous_id_iff_le.mp
-      (continuous_beltrami_to_fromQC R hg hgenus hPresentation)
+      (continuous_beltrami_to_fromQC R hg hgenus)
   · exact continuous_id_iff_le.mp
-      (continuous_fromQC_to_beltrami R hg hgenus hPresentation)
+      (continuous_fromQC_to_beltrami R hg hgenus)
 
 end TeichmullerSpace
 end LowDimensionalTopology.Geometry.Teichmuller

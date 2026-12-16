@@ -131,9 +131,7 @@ theorem OriginalFNRealization.exists_fixed_alternative_seam_word_indices
     {g : ℕ} {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
     (D₀ : OriginalFNRealization M inc) (hg : 1 < g) (hR : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (Geometry.Teichmuller.NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (j : Fin (3 * g - 3)) :
     ∃ (κ : Fin 2 → Fin 3) (w : FreeGroup (StandardLabels g))
       (v : Fin 2 → Fin 2 → FreeGroup (StandardLabels g)) (k : Fin 2 → ℤ),
@@ -170,7 +168,7 @@ theorem OriginalFNRealization.exists_fixed_alternative_seam_word_indices
     intro m P
     obtain ⟨T⟩ := hdata m P
     exact ⟨T.pair s⟩
-  have hindex (s : Fin 2) := exists_fixed_word_half_period_index hR hA hAlt (hgeom s)
+  have hindex (s : Fin 2) := exists_fixed_word_half_period_index hR hA (hgeom s)
   choose k hk using hindex
   refine ⟨κ, w, v, k, hκ, hdata, ?_⟩
   intro m P T E s

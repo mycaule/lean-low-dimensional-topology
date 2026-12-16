@@ -14,7 +14,8 @@ public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalFrickeBoundar
 public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalFrickeMatrixConvergence
 public import LowDimensionalTopology.Geometry.Teichmuller.ComplexQuotientTopology
 public import LowDimensionalTopology.Geometry.Teichmuller.SymmetricSolutionContinuity
-public import LowDimensionalTopology.Statements.Teichmuller.NativeFrickeCoordinateContinuity
+public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalQCMetric
+public import LowDimensionalTopology.Geometry.Teichmuller.NormalizedCanonicalGlobalFricke
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Sequences
 public import Mathlib.Tactic.Choose
@@ -149,9 +150,12 @@ original quasiconformal metric, using only prescribed-model availability. -/
 theorem nativeFrickeCoordinateContinuity
     (R : ClosedRiemannSurface X) (hg : 1 < g) (hgenus : R.HasGenus g)
     (e : X ≃ₜ PolygonQuotient g)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e) :
-    LowDimensionalTopology.Unproved.Teichmuller.NativeFrickeCoordinateContinuity R hg hgenus e hA := by
-  unfold Unproved.Teichmuller.NativeFrickeCoordinateContinuity
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
+    let mT : MetricSpace (TeichmullerSpace.{0, 0} R) :=
+      TeichmullerSpace.qcMetricSpace R hg hgenus
+    letI : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=
+      mT.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    Continuous (finiteFrickeCoordinates hA) := by
   let mT : MetricSpace (TeichmullerSpace.{0, 0} R) :=
     TeichmullerSpace.qcMetricSpace R hg hgenus
   let : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=

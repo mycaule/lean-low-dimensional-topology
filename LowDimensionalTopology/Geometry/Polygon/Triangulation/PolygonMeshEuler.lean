@@ -1,5 +1,5 @@
 module
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.PolygonalDiskDeletion
+public import LowDimensionalTopology.Geometry.Auxiliary.LeanPool.PolygonalDiskDeletion
 
 @[expose] public section
 

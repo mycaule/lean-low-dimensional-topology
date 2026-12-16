@@ -11,8 +11,8 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.KleinBigon
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PlanarPolygonal
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Segment
-import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.AmbientIsotopyConj
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Segment
+import TauCeti.Topology.Homotopy.AmbientIsotopyConj
 
 /-!
 # Collar-Conjugation Reduction, Seam Parametrization, and Vertex-Transverse Polygons

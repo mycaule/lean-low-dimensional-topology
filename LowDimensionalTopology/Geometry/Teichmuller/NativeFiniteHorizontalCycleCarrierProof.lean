@@ -19,8 +19,7 @@ namespace LowDimensionalTopology.Geometry.Teichmuller
 open Surfaces LiZhongQC Filter
 open scoped ENNReal NNReal
 
-
-open QuadraticArc Auxiliary.RegularArc LowDimensionalTopology.Unproved.Teichmuller
+open QuadraticArc Auxiliary.RegularArc
 
 theorem horizontal_leaf_loop_reparam {a : ℍ} (C : Path a a) {ψ : ℂ → ℂ}
     (hC : IsActualHorizontalLeafLoop ψ C)
@@ -40,7 +39,21 @@ theorem nativeFiniteHorizontalCycleCarrier_proved
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : ℍ → X} :
-    Unproved.Teichmuller.NativeFiniteHorizontalCycleCarrier R q hq (Γ := Γ) (p := p) := by
+    letI := R.toRiemannAtlas.toChartedSpace
+    letI := R.toRiemannAtlas.isManifold
+    ∀ _hp : IsUniformization Γ p,
+      let ψ : ℂ → ℂ := utm_liftQD (q : X → ℂ → ℂ) p
+      ∀ {a : UpperHalfPlane} (C : Path a a), IsActualHorizontalLeafLoop ψ C →
+        ∃ δ : Path a a,
+          Set.range δ = Set.range C ∧
+          InjOn δ (Ico (0 : unitInterval) 1) ∧
+          HasPiecewiseSmoothChartSubdivision upperHalfNativeSurface δ ∧
+          ∃ n : ℕ, 0 < n ∧ ∃ cuts : Fin (n + 1) → unitInterval,
+            StrictMono cuts ∧ cuts 0 = 0 ∧ cuts (Fin.last n) = 1 ∧
+            (∀ i : Fin (n + 1), 0 < i.val → i.val < n → ψ (δ (cuts i) : ℂ) = 0) ∧
+            ∀ i : Fin n,
+              IsHorizontalArc ψ (fun u : ℝ => (δ.extend u : ℂ))
+                (cuts i.castSucc : ℝ) (cuts i.succ : ℝ) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   intro hp ψ a C hC
@@ -83,6 +96,5 @@ theorem nativeFiniteHorizontalCycleCarrier_proved
     exact zero_ne_one h₁
   · exact fun i => loop_arc_horizontal D R q hl hBD hlen hq hp hD _ _
       (hm Fin.castSucc_lt_succ) (hf i)
-
 
 end LowDimensionalTopology.Geometry.Teichmuller

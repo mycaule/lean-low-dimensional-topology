@@ -30,9 +30,7 @@ theorem OriginalFNRealization.exists_fixed_word_coherent_pants_comparisons_of_co
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -48,10 +46,10 @@ theorem OriginalFNRealization.exists_fixed_word_coherent_pants_comparisons_of_co
       OriginalFNFixedFootWordGeometry D₀ hg e j w v ∧
       ∀ (m n : MarkedRiemannSurface.{0, 0} R)
         (P : NormalizedCanonicalFuchsianModel hg e m) (Q : NormalizedCanonicalFuchsianModel hg e n),
-        originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+        originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
           ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
             ⟨TeichmullerSpace.mk m, rfl⟩⟩ =
-        originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+        originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
           ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk n),
             ⟨TeichmullerSpace.mk n, rfl⟩⟩ →
         ∃ (D : OriginalFNRealization P.model inc) (E : OriginalFNRealization Q.model inc)
@@ -74,7 +72,7 @@ theorem OriginalFNRealization.exists_fixed_word_coherent_pants_comparisons_of_co
               (((evalQ (joinWords c))⁻¹ * C c * evalP (joinWords c)) • u) =
             F c ((D.pants (inc.copy (j, c)).1).model.halfPlaneCover u) := by
   obtain ⟨w, v, joinWords, hgeometry, hcompare⟩ :=
-    D₀.exists_fixed_word_actual_pants_comparisons_of_coordinates R hg hgenus hA hAlt Θ j
+    D₀.exists_fixed_word_actual_pants_comparisons_of_coordinates R hg hgenus hA Θ j
   refine ⟨w, v, joinWords, hgeometry, ?_⟩
   intro m n P Q hcoord
   obtain ⟨D, E, tD, tE, C, F, hmain, hneighbor, hF, hK, hcl, hlabel, hcover⟩ :=
@@ -82,7 +80,7 @@ theorem OriginalFNRealization.exists_fixed_word_coherent_pants_comparisons_of_co
   have hangle := congrArg (fun z :
       (Fin (3 * g - 3) → Set.Ioi (0 : ℝ)) × (Fin (3 * g - 3) → ℝ) => z.2 j) hcoord
   change Θ _ j = Θ _ j at hangle
-  have heq := D₀.given_fixed_word_comparisons_eq_of_full_angle hgenus hA hAlt φ Θ hφ hΘ
+  have heq := D₀.given_fixed_word_comparisons_eq_of_full_angle hgenus hA φ Θ hφ hΘ
     j w v hgeometry m n P Q C hmain hneighbor hangle
   exact ⟨D, E, tD, tE, C, F, hmain, hneighbor, heq, hF, hK, hcl, hlabel, hcover⟩
 

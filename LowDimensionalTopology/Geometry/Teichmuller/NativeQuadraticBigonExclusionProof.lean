@@ -19,7 +19,7 @@ open Set
 open scoped Topology Real ENNReal Manifold
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open Surfaces LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open Surfaces LiZhongQC
 open LowDimensionalTopology.Geometry.Auxiliary.Topology
 
 /-- Actual embedded local quadratic geodesics with exactly their two

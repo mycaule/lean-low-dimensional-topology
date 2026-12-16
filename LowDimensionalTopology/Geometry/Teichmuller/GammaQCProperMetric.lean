@@ -21,16 +21,13 @@ namespace LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace
 open Surfaces LiZhongQC Filter Metric GammaMeasurableBeltrami KobayashiCore Hyperbolic
 open scoped ENNReal NNReal
 
-
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hR : R.HasGenus g)
     {Γ : Subgroup Deck} (hΓ : IsFuchsian Γ) {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
 
 local notation "hfree" => s27g_actsFreely hp
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "E" => gammaEquiv R hg hR hP hΓ hfree hp
-
+local notation "E" => gammaEquiv R hg hR hΓ hfree hp
 
 theorem gammaQCMetricSpace_proper :
     let := R.toRiemannAtlas.toChartedSpace
@@ -61,8 +58,8 @@ theorem gammaQCMetricSpace_connected :
     ConnectedSpace (TeichGamma Γ) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := gammaQCMetricSpace R hg hR hΓ hfree hp
-  let : ConnectedSpace (Set.range (bersCoordinates R hg hR hP hΓ hfree hp)) :=
-    isConnected_iff_connectedSpace.mp (isConnected_range_bersCoordinates R hg hR hP hΓ hfree hp)
+  let : ConnectedSpace (Set.range (bersCoordinates R hg hR hΓ hfree hp)) :=
+    isConnected_iff_connectedSpace.mp (isConnected_range_bersCoordinates R hg hR hΓ hfree hp)
   exact (gammaQCBersHomeomorph R hg hR hΓ hfree hp).connectedSpace_iff.mpr inferInstance
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticLipschitzNormalization
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticLipschitzMinimum
 
 /-!
 # The original native quadratic geodesic in its planar coordinate

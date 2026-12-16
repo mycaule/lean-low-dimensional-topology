@@ -73,7 +73,10 @@ theorem exists_positive_smooth_equiv_of_same_genus
 proposition holds for every fixed original closed reference surface. -/
 theorem positiveSmoothMarkability_proved
     {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X) :
-    Unproved.Teichmuller.PositiveSmoothMarkability R := by
+    ∀ {Y : Type u} [TopologicalSpace Y] (S : ClosedRiemannSurface Y) (g : ℕ),
+      R.HasGenus g → S.HasGenus g →
+        ∃ F : SmoothSurfaceEquiv R.toRiemannSurface S.toRiemannSurface,
+          PreservesComplexOrientation R.toRiemannAtlas S.toRiemannAtlas F.toHomeomorph := by
   intro Y _ S g hR hS
   exact exists_positive_smooth_equiv_of_same_genus R S hR hS
 

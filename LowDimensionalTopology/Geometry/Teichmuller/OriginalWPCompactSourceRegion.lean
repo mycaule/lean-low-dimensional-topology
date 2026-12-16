@@ -28,10 +28,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3 * g - 3) → ℂ
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
 include R hp hgenus in
 /-- The actual normalized target group admits a genuine source region with
@@ -65,6 +64,6 @@ theorem nativeWeilPeterssonSourceFour_integral_eq_compactRegion
   obtain ⟨F₀, hF₀, hcompact⟩ := exists_nativeWeilPeterssonCompactSourceRegion R hp hgenus hΓ ν P
   exact ⟨F₀, hF₀, hcompact, fun u v w s =>
     nativeWeilPeterssonSourceFour_integral_eq_of_regions
-      R hp hg hgenus hΓ hfree hsmooth ν P F F₀ hF hF₀ u v w s⟩
+      R hp hg hgenus hΓ hfree ν P F F₀ hF hF₀ u v w s⟩
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

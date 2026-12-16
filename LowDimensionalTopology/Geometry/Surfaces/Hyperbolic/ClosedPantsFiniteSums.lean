@@ -5,8 +5,8 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
-public import LowDimensionalTopology.External.TauCeti.Topology.CWComplex.Classical.Sigma
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
+public import TauCeti.Topology.CWComplex.Classical.Sigma
+public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 public import Mathlib.Topology.Homeomorph.Lemmas
 
 /-!

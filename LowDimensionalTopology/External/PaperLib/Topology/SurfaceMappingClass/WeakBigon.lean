@@ -7,8 +7,8 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.KleinBigon
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
-import LowDimensionalTopology.External.TauCeti.Topology.FilledHull
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Topology.FilledHull
 
 /-!
 # Weak Bigons and Crossing Helpers in the Beltrami–Klein Disk

@@ -3,7 +3,7 @@ module
 public import LowDimensionalTopology.Geometry.Surfaces.Riemann.Closed
 public import LowDimensionalTopology.Geometry.Surfaces.Riemann.Covering
 public import LowDimensionalTopology.External.LiZhongQC.Ch08.S30_ModularGroupDiscontinuity
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.HomotopyGroup.Collar
+public import TauCeti.Topology.Homotopy.HomotopyGroup.Collar
 
 /-! Move the basepoint of an original loop using the existing one-dimensional
 collar homotopy. The source path and resulting based loop precede every target. -/

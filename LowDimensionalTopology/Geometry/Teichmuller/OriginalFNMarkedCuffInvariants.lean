@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRealization
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.UniformizationCoveringIsometry
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalPantsIsometricTransport
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalClosedGeodesicNoncompactUniqueness

@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.SmoothMetricPullbackTimeTensor
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalClosedMetricTensorGreen
+public import LowDimensionalTopology.Geometry.Teichmuller.MetricLieCoordinates
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas

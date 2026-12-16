@@ -7,7 +7,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Push
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.JordanClosed
+public import LeanPool.Schoenflies.JordanClosed
 public import Mathlib.Topology.Algebra.Module.Cardinality
 
 /-!

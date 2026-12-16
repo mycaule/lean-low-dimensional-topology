@@ -48,14 +48,14 @@ variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 /-- Equality of the original native projection values is genuine source point equality. -/
 theorem sourcePoint_eq_of_sameNativePoint (ν ν' : Ball Γ)
     (hpoint : TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν =
+        hΓ hfree hp ν =
       TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν') :
+        hΓ hfree hp ν') :
     (Quotient.mk (LiZhongQC.teichSetoidGamma Γ) (toSourceGamma ν) :
         LiZhongQC.TeichGamma Γ) =
       Quotient.mk (LiZhongQC.teichSetoidGamma Γ) (toSourceGamma ν') := by
   let e := TeichmullerSpace.gammaEquiv R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp
+    hΓ hfree hp
   have he := congrArg e hpoint
   change e (e.symm (Quotient.mk _ (toSourceGamma ν))) =
     e (e.symm (Quotient.mk _ (toSourceGamma ν'))) at he
@@ -64,9 +64,9 @@ theorem sourcePoint_eq_of_sameNativePoint (ν ν' : Ball Γ)
 /-- Same original marked-surface point gives equality of actual deformed compatible submodules. -/
 theorem compatibleSubmodule_eq_of_sameNativePoint (ν ν' : Ball Γ)
     (hpoint : TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν =
+        hΓ hfree hp ν =
       TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν') :
+        hΓ hfree hp ν') :
     compatibleSubmodule (deformedGroup hΓ ν) =
       compatibleSubmodule (deformedGroup hΓ ν') :=
   compatibleSubmodule_eq_of_samePoint hΓ (native_fixedPoints_dense R hp) ν ν'
@@ -75,18 +75,18 @@ theorem compatibleSubmodule_eq_of_sameNativePoint (ν ν' : Ball Γ)
 /-- The true original-point deformed coefficient identification, using proved native density. -/
 def nativePointDeformedCoefficientEquiv (ν ν' : Ball Γ)
     (hpoint : TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν =
+        hΓ hfree hp ν =
       TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν') :
+        hΓ hfree hp ν') :
     Space (deformedGroup hΓ ν) ≃L[ℂ] Space (deformedGroup hΓ ν') :=
   deformedCoefficientEquiv hΓ (native_fixedPoints_dense R hp) ν ν'
     (sourcePoint_eq_of_sameNativePoint R hp hg hgenus hΓ hfree ν ν' hpoint)
 
 @[simp] theorem nativePointDeformedCoefficientEquiv_val (ν ν' : Ball Γ)
     (hpoint : TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν =
+        hΓ hfree hp ν =
       TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν')
+        hΓ hfree hp ν')
     (μ : Space (deformedGroup hΓ ν)) :
     (nativePointDeformedCoefficientEquiv R hp hg hgenus hΓ hfree ν ν' hpoint μ).val = μ.val :=
   deformedCoefficientEquiv_val hΓ (native_fixedPoints_dense R hp) ν ν' _ μ
@@ -94,9 +94,9 @@ def nativePointDeformedCoefficientEquiv (ν ν' : Ball Γ)
 /-- The actual original-point identification is isometric for the original infinity norm. -/
 theorem norm_nativePointDeformedCoefficientEquiv (ν ν' : Ball Γ)
     (hpoint : TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν =
+        hΓ hfree hp ν =
       TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν')
+        hΓ hfree hp ν')
     (μ : Space (deformedGroup hΓ ν)) :
     ‖nativePointDeformedCoefficientEquiv R hp hg hgenus hΓ hfree ν ν' hpoint μ‖ = ‖μ‖ :=
   norm_deformedCoefficientEquiv hΓ (native_fixedPoints_dense R hp) ν ν' _ μ

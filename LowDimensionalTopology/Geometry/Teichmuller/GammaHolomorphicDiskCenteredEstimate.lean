@@ -21,9 +21,8 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
 
 local notation "hfree" => s27g_actsFreely hp
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "Z" => Fin (3 * g - 3) → ℂ
-local notation "E" => gammaEquiv R hg hR hP hΓ hfree hp
+local notation "E" => gammaEquiv R hg hR hΓ hfree hp
 
 /-- The explicit unconditional local estimate at an arbitrary original
 center, with the full-log distance and original holomorphic disk. -/
@@ -72,24 +71,24 @@ theorem gamma_holomorphicDisk_local_three_bound :
   let := gammaBers_isManifold S hg hS hΓ₁ hfree₁ hp₁
   let T := referenceGammaEquiv R S hg hR hS e he hΓ hΓ₁ hp hp₁
   have hT0 : T (f 0) = TeichGamma.origin Γ₁ := by
-    change (gammaEquiv S hg hS hP hΓ₁ (s27g_actsFreely hp₁) hp₁)
+    change (gammaEquiv S hg hS hΓ₁ (s27g_actsFreely hp₁) hp₁)
       (referenceChangeEquiv R S hg hR hS e he ((E).symm (f 0))) = _
     rw [← hM]
-    change (gammaEquiv S hg hS hP hΓ₁ (s27g_actsFreely hp₁) hp₁)
+    change (gammaEquiv S hg hS hΓ₁ (s27g_actsFreely hp₁) hp₁)
       (referenceChangeEquiv R S hg hR hS e he (mk M)) = _
-    exact (congrArg (gammaEquiv S hg hS hP hΓ₁ (s27g_actsFreely hp₁) hp₁)
+    exact (congrArg (gammaEquiv S hg hS hΓ₁ (s27g_actsFreely hp₁) hp₁)
       (referenceChangeEquiv_marked_center R hg hR M hS he)).trans
-        (gammaEquiv_basePoint S hg hS hP hΓ₁ (s27g_actsFreely hp₁) hp₁)
+        (gammaEquiv_basePoint S hg hS hΓ₁ (s27g_actsFreely hp₁) hp₁)
   have hsource (c : TeichGamma Γ) :
-      sourceGammaEquiv S hg hS hP hΓ₁ (s27g_actsFreely hp₁) hp₁ (T c) =
-        SourceReferenceChange.quotientMap e he (sourceGammaEquiv R hg hR hP hΓ hfree hp c) := by
+      sourceGammaEquiv S hg hS hΓ₁ (s27g_actsFreely hp₁) hp₁ (T c) =
+        SourceReferenceChange.quotientMap e he (sourceGammaEquiv R hg hR hΓ hfree hp c) := by
     simp only [T, referenceGammaEquiv, gammaEquiv, referenceChangeEquiv,
       Equiv.trans_apply, Equiv.symm_trans_apply, Equiv.apply_symm_apply]
     rfl
   have hdist : teichDistanceGamma (T (f 0)) (T (f t)) = teichDistanceGamma (f 0) (f t) := by
-    rw [sourceGammaEquiv_distance S hg hS hP hΓ₁ (s27g_actsFreely hp₁) hp₁,
+    rw [sourceGammaEquiv_distance S hg hS hΓ₁ (s27g_actsFreely hp₁) hp₁,
       hsource, hsource, SourceReferenceChange.teichDistance_quotientMap e he,
-      ← sourceGammaEquiv_distance R hg hR hP hΓ hfree hp]
+      ← sourceGammaEquiv_distance R hg hR hΓ hfree hp]
   have hT := (referenceGammaEquiv_contMDiff_bothDirections R S hg hR hS
     e he hΓ hΓ₁ hp hp₁ w hw).1
   have hlocal := gamma_holomorphicDisk_origin_local_three_bound S hg hS hΓ₁ hp₁

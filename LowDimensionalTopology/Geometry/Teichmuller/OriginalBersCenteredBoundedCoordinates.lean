@@ -25,10 +25,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
 
 local notation "hfree" => LiZhongQC.s27g_actsFreely hp
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "Z" => Fin (3 * g - 3) → ℂ
 local notation "BC" => gammaBersCoordinates R hg hR hΓ hfree hp
-local notation "W" => weightedLinearBersCoordinates R hg hR hP hΓ hp
+local notation "W" => weightedLinearBersCoordinates R hg hR hΓ hp
 local notation "U" => Set.range BC
 
 /-- The finite Bers image has exactly its original weighted coefficient
@@ -42,13 +41,13 @@ theorem gammaBersImage_weighted_iff (z : Z) :
     apply (mem_coefficientBersImage_iff_sourcePoint hΓ _).mpr
     refine ⟨a, ?_⟩
     have he := weightedBersEmbedding_toSource R hg hR hΓ hfree hp
-      ((gammaEquiv R hg hR hP hΓ hfree hp).symm a)
+      ((gammaEquiv R hg hR hΓ hfree hp).symm a)
     rw [Equiv.apply_symm_apply] at he
     exact he.symm
   · intro hz
     obtain ⟨μ, hμ⟩ := (mem_coefficientBersImage_iff_coefficient hΓ _).mp hz
     refine ⟨gammaCoefficientProjectionBall μ, ?_⟩
-    have he := coefficientProjectionBall_coordinates R hg hR hP hΓ hfree hp μ
+    have he := coefficientProjectionBall_coordinates R hg hR hΓ hfree hp μ
     change BC (gammaCoefficientProjectionBall μ) = W (BersWeighted.automorphicProjection hΓ μ.val)
       at he
     exact he.trans ((congrArg W hμ).trans ((W).apply_symm_apply z))

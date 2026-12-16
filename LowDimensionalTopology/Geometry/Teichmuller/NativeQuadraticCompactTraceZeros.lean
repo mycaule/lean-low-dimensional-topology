@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.QuadraticHorizontalCycleCarrier
+public import LowDimensionalTopology.Geometry.Teichmuller.ActualHorizontalLeafLoop
 public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Topology.DiscreteSubset
 
@@ -21,7 +21,7 @@ open Set Filter
 open scoped Topology
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open Surfaces LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open Surfaces LiZhongQC
 
 /-- The actual lifted coefficient has finitely many zeros in any compact
 subset of the upper half-plane. -/

@@ -5,7 +5,9 @@ public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.AnnularOrigi
 public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.AnnularPairQuotientReflection
 public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.HyperbolicReflectionPencils
 public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.ThreePeripheralMatrices
-public import LowDimensionalTopology.Statements.Fuchsian.AnnularPairBoundaryRecognition
+public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.AnnularBoundaryClassInjection
+public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.AnnularPairNonElementary
+public import LowDimensionalTopology.Geometry.Fuchsian.Nielsen.NielsenCoreArea
 
 /-!
 # The original annular perpendicular axes lie on the original core frontier
@@ -115,18 +117,5 @@ theorem annularSixFeet_mem_originalNielsenLift_frontier
       K12 K23 K31 p12 p21 p23 p32 p31 p13 h12 h21 h23 h32 h31 h13
   exact ⟨hF12 h12.2.1, hF12 h21.2.1, hF23 h23.2.1,
     hF23 h32.2.1, hF31 h31.2.1, hF31 h13.2.1⟩
-
-/-- The old explicit boundary-recognition input supplies the needed frontier feet. -/
-theorem annularSixFeet_frontier_of_boundaryRecognition
-    (hBoundary : LowDimensionalTopology.Unproved.Fuchsian.AnnularPairBoundaryRecognition)
-    (K12 K23 K31 : HalfPlaneLine) (p12 p21 p23 p32 p31 p13 : ℍ)
-    (h12 : (S 0).OrthogonalAt K12 p12) (h21 : (S 1).OrthogonalAt K12 p21)
-    (h23 : (S 1).OrthogonalAt K23 p23) (h32 : (S 2).OrthogonalAt K23 p32)
-    (h31 : (S 2).OrthogonalAt K31 p31) (h13 : (S 0).OrthogonalAt K31 p13) :
-    p12 ∈ frontier K ∧ p21 ∈ frontier K ∧ p23 ∈ frontier K ∧
-      p32 ∈ frontier K ∧ p31 ∈ frontier K ∧ p13 ∈ frontier K := by
-  exact annularSixFeet_mem_originalNielsenLift_frontier E r x hE hr hin hout
-    (hBoundary E r x hE hr hin hout).1 K12 K23 K31 p12 p21 p23 p32 p31 p13
-    h12 h21 h23 h32 h31 h13
 
 end LowDimensionalTopology.Geometry.Hyperbolic

@@ -23,8 +23,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
 
 local notation "hfree" => s27g_actsFreely hp
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "E" => sourceGammaEquiv R hg hR hP hΓ hfree hp
+local notation "E" => sourceGammaEquiv R hg hR hΓ hfree hp
 local notation "o" => TeichGamma.origin Γ
 
 include R hg hR hΓ hp in
@@ -38,17 +37,17 @@ theorem gamma_origin_projection_distance_le (μ : Ball Γ) :
   let := R.t2Space
   let := R.connectedSpace
   let := R.compactSpace
-  obtain ⟨m, hK, _, hm⟩ := exists_coefficientProjectionBall_realization R hg hR hP hΓ hfree hp μ
+  obtain ⟨m, hK, _, hm⟩ := exists_coefficientProjectionBall_realization R hg hR hΓ hfree hp μ
   rw [toSource_coefficientProjectionBall] at hm
   have hm' : E (gammaCoefficientProjectionBall μ) = (Quot.mk _ m : TeichSpace X) := hm
   have hK' : IsKQCRS m.marking ((1 + ‖μ.val‖) / (1 - ‖μ.val‖)) := hK
   let m₀ := (MarkedRiemannSurface.refl R).toSource
-  have ho : E o = (Quot.mk _ m₀ : TeichSpace X) := sourceGammaEquiv_origin R hg hR hP hΓ hfree hp
+  have ho : E o = (Quot.mk _ m₀ : TeichSpace X) := sourceGammaEquiv_origin R hg hR hΓ hfree hp
   have hdist : 2 * teichDistanceGamma o (gammaCoefficientProjectionBall μ) =
       QCBookMetric.bookDistance (Quot.mk _ m₀ : TeichSpace X) (Quot.mk _ m) := by
     calc
       _ = 2 * teichDistance (E o) (E (gammaCoefficientProjectionBall μ)) :=
-        congrArg (fun r : ℝ => 2 * r) (sourceGammaEquiv_distance R hg hR hP hΓ hfree hp _ _)
+        congrArg (fun r : ℝ => 2 * r) (sourceGammaEquiv_distance R hg hR hΓ hfree hp _ _)
       _ = QCBookMetric.bookDistance (E o) (E (gammaCoefficientProjectionBall μ)) :=
         (QCBookMetric.bookDistance_eq_two_mul _ _).symm
       _ = _ := congrArg₂ QCBookMetric.bookDistance ho hm'

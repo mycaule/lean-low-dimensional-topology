@@ -13,8 +13,7 @@ open Set
 open scoped Topology
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
-
+open LiZhongQC
  theorem trans_left_actual_extend_trace
     {a b c : UpperHalfPlane} (A : Path a b) (B : Path b c) (s t : ℝ) (ht : t ≤ 1 / 2) :
     (fun u : ℝ => ((A.trans B).extend u : ℂ)) '' Icc s t =
@@ -30,7 +29,6 @@ open LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
     rw [Path.extend_trans_of_le_half A B (by linarith [hu.2]),
       show 2 * (u / 2) = u by ring]
     exact he
-
  theorem trans_right_actual_extend_trace
     {a b c : UpperHalfPlane} (A : Path a b) (B : Path b c) (s t : ℝ) (hs : 1 / 2 ≤ s) :
     (fun u : ℝ => ((A.trans B).extend u : ℂ)) '' Icc s t =

@@ -6,7 +6,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNThreeBlockEmbedding
-public import LowDimensionalTopology.Geometry.Teichmuller.FrickeMarkedLengthSpectrumEmbedding
+public import LowDimensionalTopology.Geometry.Teichmuller.FrickeMarkedLengthSpectrumContinuity
 
 /-!
 # Original three-block classes and the complete length spectrum
@@ -56,15 +56,13 @@ private theorem exists_essential_circle_of_geodesic
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
 
 private theorem fricke_length_eq_of_freelyHomotopic
     {α β : LiZhongQC.Loop X} (h : LiZhongQC.FreelyHomotopic α β)
     (t : nativeFrickeImage hA) :
-    frickeGeodesicLength R hg hgenus hA hAlt α t =
-      frickeGeodesicLength R hg hgenus hA hAlt β t := by
+    frickeGeodesicLength R hg hgenus hA α t =
+      frickeGeodesicLength R hg hgenus hA β t := by
   let := nativeFrickeTopology hA
   have hcongr (u : TeichmullerSpace.{0, 0} R) :
       markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus α u =
@@ -73,15 +71,15 @@ private theorem fricke_length_eq_of_freelyHomotopic
     intro m
     exact congrArg ENNReal.toReal (LiZhongQC.s30b_fhl_congr _
       (LiZhongQC.s30b_fh_map m.markingMap.continuous h))
-  exact hcongr ((nativeFrickeHomeomorph hA hAlt).symm t)
+  exact hcongr ((nativeFrickeHomeomorph hA).symm t)
 
 variable {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
 variable (D₀ : OriginalFNRealization M inc) (T : OriginalFNThreeBlockData D₀)
+include T
 
 /-- The actual three blocks supply finite evaluations of the same complete
 positive spectrum, with the original full-period free classes preserved. -/
 theorem nativeFiniteLengthEmbedding_of_originalFNThreeBlock
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -90,19 +88,11 @@ theorem nativeFiniteLengthEmbedding_of_originalFNThreeBlock
       (j : Fin (3 * g - 3)),
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j)
-    (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hConvex : Unproved.Teichmuller.OriginalFNTransverseTwistLengthConvexity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hLocal : Unproved.Teichmuller.OriginalFNTransverseOtherTwistsInvariant
-      R hg hgenus hA hAlt D₀ T φ Θ)
-    (hShift : Unproved.Teichmuller.OriginalFNSignedDehnLengthShift
-      R hg hgenus hA hAlt D₀ T φ Θ) :
-    Unproved.Teichmuller.NativeFiniteLengthEmbedding
-      R (Nat.succ_le_of_lt hg) hgenus hA hAlt := by
+    (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j) :
+    ∃ classes : Fin (9 * g - 9) → EssentialSimpleFreeClass X,
+      let f : nativeFrickeImage hA → (Fin (9 * g - 9) → Set.Ioi (0 : ℝ)) :=
+        fun t i => frickeMarkedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus hA t (classes i)
+      Topology.IsEmbedding f ∧ IsProperMap f := by
   classical
   let := R.compactSpace
   let J := originalFNThreeBlockIndex g hg
@@ -118,25 +108,24 @@ theorem nativeFiniteLengthEmbedding_of_originalFNThreeBlock
     exists_essential_circle_of_geodesic R M (T.blockGeodesic (J k)) (hsimple (J k))
   let classes : Fin (9 * g - 9) → EssentialSimpleFreeClass X := fun k => (cs k).freeClass
   let f : nativeFrickeImage hA → (Fin (9 * g - 9) → Set.Ioi (0 : ℝ)) :=
-    fun t k => frickeMarkedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus hA hAlt t (classes k)
-  have hmap : f = originalFNThreeBlockLengthMap R hg hgenus hA hAlt D₀ T := by
+    fun t k => frickeMarkedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus hA t (classes k)
+  have hmap : f = originalFNThreeBlockLengthMap R hg hgenus hA D₀ T := by
     funext t k
     apply Subtype.ext
-    change (frickeMarkedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus hA hAlt t
+    change (frickeMarkedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus hA t
       (cs k).freeClass : ℝ) =
-        frickeGeodesicLength R hg hgenus hA hAlt (T.blockGeodesic (J k)).toLoop t
+        frickeGeodesicLength R hg hgenus hA (T.blockGeodesic (J k)).toLoop t
     rw [frickeMarkedLengthSpectrum_apply]
-    exact fricke_length_eq_of_freelyHomotopic R hg hgenus hA hAlt (hcs k) t
+    exact fricke_length_eq_of_freelyHomotopic R hg hgenus hA (hcs k) t
   refine ⟨classes, ?_⟩
   change Topology.IsEmbedding f ∧ IsProperMap f
   rw [hmap]
-  exact originalFNThreeBlockLengthMap_properEmbedding R hg hgenus hA hAlt D₀ T
-    hU φ Θ hφ hΘ hRigid hRealize hConvex hLocal hShift
+  exact originalFNThreeBlockLengthMap_properEmbedding R hg hgenus hA D₀ T
+    φ Θ hφ hΘ
 
 /-- The complete original positive marked spectrum is a proper embedding
 under the same given three-block data and the same geometric premises. -/
 theorem frickeMarkedLengthSpectrum_properEmbedding_of_originalFNThreeBlock
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -145,23 +134,14 @@ theorem frickeMarkedLengthSpectrum_properEmbedding_of_originalFNThreeBlock
       (j : Fin (3 * g - 3)),
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j)
-    (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hConvex : Unproved.Teichmuller.OriginalFNTransverseTwistLengthConvexity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hLocal : Unproved.Teichmuller.OriginalFNTransverseOtherTwistsInvariant
-      R hg hgenus hA hAlt D₀ T φ Θ)
-    (hShift : Unproved.Teichmuller.OriginalFNSignedDehnLengthShift
-      R hg hgenus hA hAlt D₀ T φ Θ) :
+    (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j) :
     Topology.IsEmbedding
-      (frickeMarkedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus hA hAlt) ∧
-      IsProperMap (frickeMarkedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus hA hAlt) := by
-  exact frickeMarkedLengthSpectrum_properEmbedding_of_nativeFiniteLengthEmbedding
-    R (Nat.succ_le_of_lt hg) hgenus hA hAlt
-    (nativeFiniteLengthEmbedding_of_originalFNThreeBlock R hg hgenus hA hAlt D₀ T
-      hU φ Θ hφ hΘ hRigid hRealize hConvex hLocal hShift)
+      (frickeMarkedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus hA) ∧
+      IsProperMap (frickeMarkedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus hA) := by
+  obtain ⟨C, hEmbedding, hProper⟩ :=
+    nativeFiniteLengthEmbedding_of_originalFNThreeBlock R hg hgenus hA D₀ T
+      φ Θ hφ hΘ
+  exact frickeMarkedLengthSpectrum_properEmbedding_of_finiteEvaluation
+    R hg hgenus hA C hEmbedding hProper
 
 end LowDimensionalTopology.Geometry.Teichmuller

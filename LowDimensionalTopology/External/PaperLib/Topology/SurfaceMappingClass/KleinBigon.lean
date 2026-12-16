@@ -10,10 +10,10 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.KleinDisk
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PlanarBigon
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.LocalSeparation
-import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.FilledHull
-import LowDimensionalTopology.External.TauCeti.Topology.FilledHull
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Analysis.Complex.PlaneSeparation.LocalSeparation
+import TauCeti.Analysis.Normed.Module.FilledHull
+import TauCeti.Topology.FilledHull
 
 /-!
 # Klein-Disk Bigon Geometry and Innermost Bigon Extraction

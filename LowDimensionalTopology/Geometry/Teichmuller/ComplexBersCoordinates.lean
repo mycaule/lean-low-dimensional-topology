@@ -31,7 +31,6 @@ universe u
 variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hPresentation : Unproved.HandleGroupPresentation g)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)}
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
     {p : UpperHalfPlane → X}
@@ -47,14 +46,14 @@ def sourceGammaEquiv : LiZhongQC.TeichGamma Γ ≃
   let := R.connectedSpace
   let := R.compactSpace
   exact Classical.choose (LiZhongQC.teichGamma_equiv_teichSpace hg
-    (R.sourceHasGenus hgenus hPresentation) hΓ hfree hp)
+    (R.sourceHasGenus hgenus) hΓ hfree hp)
 
 /-- The normalized-lift equivalence also preserves the source half-log distance. -/
 theorem sourceGammaEquiv_distance (a b : LiZhongQC.TeichGamma Γ) :
     let := R.toRiemannAtlas.toChartedSpace
     LiZhongQC.teichDistanceGamma a b = LiZhongQC.teichDistance
-      (sourceGammaEquiv R hg hgenus hPresentation hΓ hfree hp a)
-      (sourceGammaEquiv R hg hgenus hPresentation hΓ hfree hp b) := by
+      (sourceGammaEquiv R hg hgenus hΓ hfree hp a)
+      (sourceGammaEquiv R hg hgenus hΓ hfree hp b) := by
   dsimp only
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
@@ -62,36 +61,36 @@ theorem sourceGammaEquiv_distance (a b : LiZhongQC.TeichGamma Γ) :
   let := R.connectedSpace
   let := R.compactSpace
   have he := Classical.choose_spec (LiZhongQC.teichGamma_equiv_teichSpace hg
-    (R.sourceHasGenus hgenus hPresentation) hΓ hfree hp)
+    (R.sourceHasGenus hgenus) hΓ hfree hp)
   exact le_antisymm
-    (LiZhongQC.s33d_ge hg (R.sourceHasGenus hgenus hPresentation) hΓ hfree hp
-      (sourceGammaEquiv R hg hgenus hPresentation hΓ hfree hp) he a b)
-    (LiZhongQC.s33d_le hg (R.sourceHasGenus hgenus hPresentation) hΓ hfree hp
-      (sourceGammaEquiv R hg hgenus hPresentation hΓ hfree hp) he a b)
+    (LiZhongQC.s33d_ge hg (R.sourceHasGenus hgenus) hΓ hfree hp
+      (sourceGammaEquiv R hg hgenus hΓ hfree hp) he a b)
+    (LiZhongQC.s33d_le hg (R.sourceHasGenus hgenus) hΓ hfree hp
+      (sourceGammaEquiv R hg hgenus hΓ hfree hp) he a b)
 
 /-- Native smooth markings give exactly the actual group-coefficient classes. -/
 def gammaEquiv : TeichmullerSpace.{u, u} R ≃ LiZhongQC.TeichGamma Γ :=
-  (sourceEquiv R hg hgenus hPresentation).trans
-    (sourceGammaEquiv R hg hgenus hPresentation hΓ hfree hp).symm
+  (sourceEquiv R hg hgenus).trans
+    (sourceGammaEquiv R hg hgenus hΓ hfree hp).symm
 
 /-- The native full-log distance is twice the actual group half-log distance. -/
 theorem fromQCDistance_eq_two_mul_gamma (a b : TeichmullerSpace.{u, u} R) :
     fromQCDistance R a b = 2 * LiZhongQC.teichDistanceGamma
-      (gammaEquiv R hg hgenus hPresentation hΓ hfree hp a)
-      (gammaEquiv R hg hgenus hPresentation hΓ hfree hp b) := by
+      (gammaEquiv R hg hgenus hΓ hfree hp a)
+      (gammaEquiv R hg hgenus hΓ hfree hp b) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   let := R.t2Space
   let := R.connectedSpace
   let := R.compactSpace
-  let e := sourceGammaEquiv R hg hgenus hPresentation hΓ hfree hp
-  have ha : e (gammaEquiv R hg hgenus hPresentation hΓ hfree hp a) = toSource R a :=
+  let e := sourceGammaEquiv R hg hgenus hΓ hfree hp
+  have ha : e (gammaEquiv R hg hgenus hΓ hfree hp a) = toSource R a :=
     e.apply_symm_apply _
-  have hb : e (gammaEquiv R hg hgenus hPresentation hΓ hfree hp b) = toSource R b :=
+  have hb : e (gammaEquiv R hg hgenus hΓ hfree hp b) = toSource R b :=
     e.apply_symm_apply _
   change QCBookMetric.bookDistance (toSource R a) (toSource R b) = _
   rw [QCBookMetric.bookDistance_eq_two_mul, ← ha, ← hb,
-    ← sourceGammaEquiv_distance R hg hgenus hPresentation hΓ hfree hp]
+    ← sourceGammaEquiv_distance R hg hgenus hΓ hfree hp]
 
 /-- Linear coordinates are obtained from actual compact-surface QD theory. -/
 def linearBersCoordinates :
@@ -102,17 +101,17 @@ def linearBersCoordinates :
   let := R.connectedSpace
   let := R.compactSpace
   exact Classical.choose (LiZhongQC.s34m_coords hg
-    (R.sourceHasGenus hgenus hPresentation) hΓ hp)
+    (R.sourceHasGenus hgenus) hΓ hp)
 
 /-- The chosen linear coordinate map has the source's proved norm and image properties. -/
 theorem linearBersCoordinates_spec :
     (∀ φ : LiZhongQC.automorphicQD Γ,
       LiZhongQC.bersNormL (φ : ℂ → ℂ) < ⊤) ∧
     Function.Injective (fun t : LiZhongQC.TeichGamma Γ =>
-      linearBersCoordinates R hg hgenus hPresentation hΓ hp
+      linearBersCoordinates R hg hgenus hΓ hp
         ⟨LiZhongQC.bersMapGamma Γ t, (LiZhongQC.bersMapGamma_mem hΓ t).1⟩) ∧
     IsOpen (range fun t : LiZhongQC.TeichGamma Γ =>
-      linearBersCoordinates R hg hgenus hPresentation hΓ hp
+      linearBersCoordinates R hg hgenus hΓ hp
         ⟨LiZhongQC.bersMapGamma Γ t, (LiZhongQC.bersMapGamma_mem hΓ t).1⟩) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
@@ -120,84 +119,84 @@ theorem linearBersCoordinates_spec :
   let := R.connectedSpace
   let := R.compactSpace
   exact Classical.choose_spec (LiZhongQC.s34m_coords hg
-    (R.sourceHasGenus hgenus hPresentation) hΓ hp)
+    (R.sourceHasGenus hgenus) hΓ hp)
 
 /-- Bers coordinates evaluated on the actual native marked-surface quotient. -/
 def bersCoordinates (a : TeichmullerSpace.{u, u} R) : Fin (3 * g - 3) → ℂ :=
-  linearBersCoordinates R hg hgenus hPresentation hΓ hp
-    ⟨LiZhongQC.bersMapGamma Γ (gammaEquiv R hg hgenus hPresentation hΓ hfree hp a),
+  linearBersCoordinates R hg hgenus hΓ hp
+    ⟨LiZhongQC.bersMapGamma Γ (gammaEquiv R hg hgenus hΓ hfree hp a),
       (LiZhongQC.bersMapGamma_mem hΓ _).1⟩
 
 theorem bersCoordinates_injective : Function.Injective
-    (bersCoordinates R hg hgenus hPresentation hΓ hfree hp) :=
-  (linearBersCoordinates_spec R hg hgenus hPresentation hΓ hp).2.1.comp
-    (gammaEquiv R hg hgenus hPresentation hΓ hfree hp).injective
+    (bersCoordinates R hg hgenus hΓ hfree hp) :=
+  (linearBersCoordinates_spec R hg hgenus hΓ hp).2.1.comp
+    (gammaEquiv R hg hgenus hΓ hfree hp).injective
 
 theorem range_bersCoordinates :
-    range (bersCoordinates R hg hgenus hPresentation hΓ hfree hp) =
+    range (bersCoordinates R hg hgenus hΓ hfree hp) =
       range (fun t : LiZhongQC.TeichGamma Γ =>
-        linearBersCoordinates R hg hgenus hPresentation hΓ hp
+        linearBersCoordinates R hg hgenus hΓ hp
           ⟨LiZhongQC.bersMapGamma Γ t, (LiZhongQC.bersMapGamma_mem hΓ t).1⟩) := by
   ext v
   constructor
   · rintro ⟨a, rfl⟩
-    exact ⟨gammaEquiv R hg hgenus hPresentation hΓ hfree hp a, rfl⟩
+    exact ⟨gammaEquiv R hg hgenus hΓ hfree hp a, rfl⟩
   · rintro ⟨t, rfl⟩
-    refine ⟨(gammaEquiv R hg hgenus hPresentation hΓ hfree hp).symm t, ?_⟩
+    refine ⟨(gammaEquiv R hg hgenus hΓ hfree hp).symm t, ?_⟩
     simp only [bersCoordinates, Equiv.apply_symm_apply]
 
 theorem isOpen_range_bersCoordinates :
-    IsOpen (range (bersCoordinates R hg hgenus hPresentation hΓ hfree hp)) := by
-  rw [range_bersCoordinates R hg hgenus hPresentation hΓ hfree hp]
-  exact (linearBersCoordinates_spec R hg hgenus hPresentation hΓ hp).2.2
+    IsOpen (range (bersCoordinates R hg hgenus hΓ hfree hp)) := by
+  rw [range_bersCoordinates R hg hgenus hΓ hfree hp]
+  exact (linearBersCoordinates_spec R hg hgenus hΓ hp).2.2
 
 theorem isConnected_range_bersCoordinates :
-    IsConnected (range (bersCoordinates R hg hgenus hPresentation hΓ hfree hp)) := by
-  rw [range_bersCoordinates R hg hgenus hPresentation hΓ hfree hp]
+    IsConnected (range (bersCoordinates R hg hgenus hΓ hfree hp)) := by
+  rw [range_bersCoordinates R hg hgenus hΓ hfree hp]
   exact LiZhongQC.s33dim_coords_connected hΓ
-    (linearBersCoordinates R hg hgenus hPresentation hΓ hp)
+    (linearBersCoordinates R hg hgenus hΓ hp)
 
 /-- Actual weighted Bers norm controls differences in these finite-dimensional coordinates. -/
 theorem bersCoordinates_norm_comparison : ∃ c > 0,
     ∀ a b : TeichmullerSpace.{u, u} R,
-      ENNReal.ofReal (c * ‖bersCoordinates R hg hgenus hPresentation hΓ hfree hp a -
-        bersCoordinates R hg hgenus hPresentation hΓ hfree hp b‖) ≤
+      ENNReal.ofReal (c * ‖bersCoordinates R hg hgenus hΓ hfree hp a -
+        bersCoordinates R hg hgenus hΓ hfree hp b‖) ≤
       LiZhongQC.bersNormL
-        (LiZhongQC.bersMapGamma Γ (gammaEquiv R hg hgenus hPresentation hΓ hfree hp a) -
-          LiZhongQC.bersMapGamma Γ (gammaEquiv R hg hgenus hPresentation hΓ hfree hp b)) := by
+        (LiZhongQC.bersMapGamma Γ (gammaEquiv R hg hgenus hΓ hfree hp a) -
+          LiZhongQC.bersMapGamma Γ (gammaEquiv R hg hgenus hΓ hfree hp b)) := by
   have hn : 0 < 3 * g - 3 := by omega
   obtain ⟨c, d, hc, _, hcompare⟩ := LiZhongQC.s33dim_coordinate_comparison hn
-    (linearBersCoordinates R hg hgenus hPresentation hΓ hp)
-    (linearBersCoordinates_spec R hg hgenus hPresentation hΓ hp).1
+    (linearBersCoordinates R hg hgenus hΓ hp)
+    (linearBersCoordinates_spec R hg hgenus hΓ hp).1
   refine ⟨c, hc, fun a b => ?_⟩
   simpa only [bersCoordinates, map_sub, Submodule.coe_sub] using
     (hcompare (⟨LiZhongQC.bersMapGamma Γ
-      (gammaEquiv R hg hgenus hPresentation hΓ hfree hp a),
+      (gammaEquiv R hg hgenus hΓ hfree hp a),
         (LiZhongQC.bersMapGamma_mem hΓ _).1⟩ -
       ⟨LiZhongQC.bersMapGamma Γ
-        (gammaEquiv R hg hgenus hPresentation hΓ hfree hp b),
+        (gammaEquiv R hg hgenus hΓ hfree hp b),
         (LiZhongQC.bersMapGamma_mem hΓ _).1⟩)).1
 
 theorem isBounded_range_bersCoordinates :
     Bornology.IsBounded
-      (range (bersCoordinates R hg hgenus hPresentation hΓ hfree hp)) := by
-  rw [range_bersCoordinates R hg hgenus hPresentation hΓ hfree hp]
+      (range (bersCoordinates R hg hgenus hΓ hfree hp)) := by
+  rw [range_bersCoordinates R hg hgenus hΓ hfree hp]
   have hn : 0 < 3 * g - 3 := by omega
   obtain ⟨c, d, hc, _, hcompare⟩ := LiZhongQC.s33dim_coordinate_comparison hn
-    (linearBersCoordinates R hg hgenus hPresentation hΓ hp)
-    (linearBersCoordinates_spec R hg hgenus hPresentation hΓ hp).1
+    (linearBersCoordinates R hg hgenus hΓ hp)
+    (linearBersCoordinates_spec R hg hgenus hΓ hp).1
   exact LiZhongQC.s33dim_coords_bounded hΓ
-    (linearBersCoordinates R hg hgenus hPresentation hΓ hp) hc fun φ => (hcompare φ).1
+    (linearBersCoordinates R hg hgenus hΓ hp) hc fun φ => (hcompare φ).1
 
 /-- The actual full-log metric makes the actual Bers coordinates continuous. -/
 theorem continuous_bersCoordinates_fromQC :
     let : MetricSpace (TeichmullerSpace.{u, u} R) :=
-      fromQCMetricSpace R hg hgenus hPresentation
-    Continuous (bersCoordinates R hg hgenus hPresentation hΓ hfree hp) := by
+      fromQCMetricSpace R hg hgenus
+    Continuous (bersCoordinates R hg hgenus hΓ hfree hp) := by
   let : MetricSpace (TeichmullerSpace.{u, u} R) :=
-    fromQCMetricSpace R hg hgenus hPresentation
+    fromQCMetricSpace R hg hgenus
   obtain ⟨c, hc, hcompare⟩ :=
-    bersCoordinates_norm_comparison R hg hgenus hPresentation hΓ hfree hp
+    bersCoordinates_norm_comparison R hg hgenus hΓ hfree hp
   apply continuous_iff_continuousAt.2
   intro a
   apply Metric.continuousAt_iff.2
@@ -211,18 +210,18 @@ theorem continuous_bersCoordinates_fromQC :
     ring
   refine ⟨δ, hδ, fun b hb => ?_⟩
   have hd : LiZhongQC.teichDistanceGamma
-      (gammaEquiv R hg hgenus hPresentation hΓ hfree hp b)
-      (gammaEquiv R hg hgenus hPresentation hΓ hfree hp a) < δ / 2 := by
+      (gammaEquiv R hg hgenus hΓ hfree hp b)
+      (gammaEquiv R hg hgenus hΓ hfree hp a) < δ / 2 := by
     change fromQCDistance R b a < δ at hb
-    rw [fromQCDistance_eq_two_mul_gamma R hg hgenus hPresentation hΓ hfree hp] at hb
+    rw [fromQCDistance_eq_two_mul_gamma R hg hgenus hΓ hfree hp] at hb
     linarith
   have hbers : LiZhongQC.bersNormL
-      (LiZhongQC.bersMapGamma Γ (gammaEquiv R hg hgenus hPresentation hΓ hfree hp b) -
-        LiZhongQC.bersMapGamma Γ (gammaEquiv R hg hgenus hPresentation hΓ hfree hp a)) <
+      (LiZhongQC.bersMapGamma Γ (gammaEquiv R hg hgenus hΓ hfree hp b) -
+        LiZhongQC.bersMapGamma Γ (gammaEquiv R hg hgenus hΓ hfree hp a)) <
       ENNReal.ofReal (3 / 2 * (Real.exp δ - 1)) := by
     obtain ⟨h0, h1, hrep⟩ := LiZhongQC.bg_d_teichDelta_spec
-      (gammaEquiv R hg hgenus hPresentation hΓ hfree hp b)
-      (gammaEquiv R hg hgenus hPresentation hΓ hfree hp a)
+      (gammaEquiv R hg hgenus hΓ hfree hp b)
+      (gammaEquiv R hg hgenus hΓ hfree hp a)
     obtain ⟨μ, ν, hμ, hν, hμν⟩ := hrep _ (LiZhongQC.bg_d_lt_of_log_lt h0 h1 hd)
     rw [LiZhongQC.bg_bersMapGamma_eq hμ, LiZhongQC.bg_bersMapGamma_eq hν]
     have hE : 1 < Real.exp δ := Real.one_lt_exp_iff.2 hδ
@@ -239,52 +238,52 @@ theorem continuous_bersCoordinates_fromQC :
 @[instance_reducible]
 def bersTopology : TopologicalSpace (TeichmullerSpace.{u, u} R) :=
   TopologicalSpace.induced
-    (bersCoordinates R hg hgenus hPresentation hΓ hfree hp) inferInstance
+    (bersCoordinates R hg hgenus hΓ hfree hp) inferInstance
 
 /-- In its coordinate topology, the native space is homeomorphic to its actual open image. -/
 def bersCoordinateHomeomorph :
     let : TopologicalSpace (TeichmullerSpace.{u, u} R) :=
-      bersTopology R hg hgenus hPresentation hΓ hfree hp
+      bersTopology R hg hgenus hΓ hfree hp
     TeichmullerSpace.{u, u} R ≃ₜ
-      range (bersCoordinates R hg hgenus hPresentation hΓ hfree hp) := by
+      range (bersCoordinates R hg hgenus hΓ hfree hp) := by
   let : TopologicalSpace (TeichmullerSpace.{u, u} R) :=
-    bersTopology R hg hgenus hPresentation hΓ hfree hp
+    bersTopology R hg hgenus hΓ hfree hp
   exact (show Topology.IsEmbedding
-      (bersCoordinates R hg hgenus hPresentation hΓ hfree hp) from
-    ⟨⟨rfl⟩, bersCoordinates_injective R hg hgenus hPresentation hΓ hfree hp⟩).toHomeomorph
+      (bersCoordinates R hg hgenus hΓ hfree hp) from
+    ⟨⟨rfl⟩, bersCoordinates_injective R hg hgenus hΓ hfree hp⟩).toHomeomorph
 
 /-- The proved open range makes these actual coordinates an open embedding. -/
 theorem bersCoordinates_isOpenEmbedding :
     let : TopologicalSpace (TeichmullerSpace.{u, u} R) :=
-      bersTopology R hg hgenus hPresentation hΓ hfree hp
+      bersTopology R hg hgenus hΓ hfree hp
     Topology.IsOpenEmbedding
-      (bersCoordinates R hg hgenus hPresentation hΓ hfree hp) := by
+      (bersCoordinates R hg hgenus hΓ hfree hp) := by
   let : TopologicalSpace (TeichmullerSpace.{u, u} R) :=
-    bersTopology R hg hgenus hPresentation hΓ hfree hp
-  exact ⟨⟨⟨rfl⟩, bersCoordinates_injective R hg hgenus hPresentation hΓ hfree hp⟩,
-    isOpen_range_bersCoordinates R hg hgenus hPresentation hΓ hfree hp⟩
+    bersTopology R hg hgenus hΓ hfree hp
+  exact ⟨⟨⟨rfl⟩, bersCoordinates_injective R hg hgenus hΓ hfree hp⟩,
+    isOpen_range_bersCoordinates R hg hgenus hΓ hfree hp⟩
 
 /-- An actual complex atlas, carried by the explicit Bers coordinate topology. -/
 @[instance_reducible]
 def bersChartedSpace :
     let : TopologicalSpace (TeichmullerSpace.{u, u} R) :=
-      bersTopology R hg hgenus hPresentation hΓ hfree hp
+      bersTopology R hg hgenus hΓ hfree hp
     ChartedSpace (Fin (3 * g - 3) → ℂ) (TeichmullerSpace.{u, u} R) := by
   let : TopologicalSpace (TeichmullerSpace.{u, u} R) :=
-    bersTopology R hg hgenus hPresentation hΓ hfree hp
+    bersTopology R hg hgenus hΓ hfree hp
   exact Topology.IsOpenEmbedding.singletonChartedSpace
-    (bersCoordinates_isOpenEmbedding R hg hgenus hPresentation hΓ hfree hp)
+    (bersCoordinates_isOpenEmbedding R hg hgenus hΓ hfree hp)
 
 /-- The coordinate atlas has analytic transition maps. -/
 theorem bers_isManifold :
     let : TopologicalSpace (TeichmullerSpace.{u, u} R) :=
-      bersTopology R hg hgenus hPresentation hΓ hfree hp
+      bersTopology R hg hgenus hΓ hfree hp
     let : ChartedSpace (Fin (3 * g - 3) → ℂ) (TeichmullerSpace.{u, u} R) :=
-      bersChartedSpace R hg hgenus hPresentation hΓ hfree hp
+      bersChartedSpace R hg hgenus hΓ hfree hp
     IsManifold 𝓘(ℂ, Fin (3 * g - 3) → ℂ) ω (TeichmullerSpace.{u, u} R) := by
   let : TopologicalSpace (TeichmullerSpace.{u, u} R) :=
-    bersTopology R hg hgenus hPresentation hΓ hfree hp
+    bersTopology R hg hgenus hΓ hfree hp
   exact Topology.IsOpenEmbedding.isManifold_singleton
-    (bersCoordinates_isOpenEmbedding R hg hgenus hPresentation hΓ hfree hp)
+    (bersCoordinates_isOpenEmbedding R hg hgenus hΓ hfree hp)
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

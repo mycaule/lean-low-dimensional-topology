@@ -4,7 +4,7 @@ public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalChordCovering
 public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalChordIdealEndpoints
 public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalAxisSeparationCore
 public import LowDimensionalTopology.Geometry.Teichmuller.NormalizedCanonicalBetaExpansion
-public import LowDimensionalTopology.Statements.Teichmuller.CanonicalLastPairAxisAlternation
+public import LowDimensionalTopology.Geometry.Teichmuller.NormalizedCanonicalFuchsianModel
 
 /-!
 # Alternation of the actual final canonical axes
@@ -147,7 +147,7 @@ theorem last_alpha_offDiagonal_pos (P : NormalizedCanonicalFuchsianModel hg e m)
 /-- The full original final-pair alternation obligation follows for the supplied
 actual normalized model, without assuming availability of such a model. -/
 theorem canonicalLastPairAxisAlternation (P : NormalizedCanonicalFuchsianModel hg e m) :
-    LowDimensionalTopology.Unproved.Teichmuller.CanonicalLastPairAxisAlternation P :=
+    0 < P.matrices (finalHandle hg, 0) 0 1 * P.matrices (finalHandle hg, 0) 1 0 :=
   P.last_alpha_offDiagonal_pos
 
 end LowDimensionalTopology.Geometry.Teichmuller.NormalizedCanonicalFuchsianModel

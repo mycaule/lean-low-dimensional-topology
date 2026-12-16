@@ -13,7 +13,7 @@ open Set
 open scoped UpperHalfPlane
 
 namespace LowDimensionalTopology.Geometry.Surfaces
-open Hyperbolic Mobius Fuchsian
+open Hyperbolic Mobius LowDimensionalTopology.Geometry.Fuchsian
 
 theorem OriginalClosedGeodesic.exists_full_axis_frame
     {X : Type} [TopologicalSpace X] {R : RiemannSurface X}

@@ -211,7 +211,6 @@ actual coordinate supplied by the local Beltrami solution. Elliptic regularity
 is explicit. The identity acts on all original tangent vectors and uses the
 actual derivative of the actual composite, without assuming a new atlas. -/
 theorem exists_rawMetric_local_isothermal_density_of_regularity
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
     (g : SmoothSurfaceMetric R) (e : OriginalComplexChart R) (x₀ : X)
     (hx₀ : x₀ ∈ e.val.source) :
     let := R.toRiemannAtlas.toChartedSpace
@@ -238,7 +237,7 @@ theorem exists_rawMetric_local_isothermal_density_of_regularity
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   obtain ⟨V, w, hV, hzV, hVU, hw, hwi, hPDE, hJ⟩ :=
-    exists_smooth_local_beltrami_homeomorph_of_regularity hreg e.val.open_target
+    exists_smooth_local_beltrami_homeomorph e.val.open_target
         (e.val.map_source hx₀) (metric_chart_coefficient_contDiffOn g e)
         (metric_chart_coefficient_norm_lt_one g e (e.val.map_source hx₀))
   have hρ : ContDiffOn ℝ ∞ (rawMetricIsothermalDensity g e (w : ℂ → ℂ)) V :=

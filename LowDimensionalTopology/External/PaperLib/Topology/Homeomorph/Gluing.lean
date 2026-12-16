@@ -10,8 +10,8 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import LowDimensionalTopology.External.TauCeti.Topology.ContinuousMap.Glue.ClosedEmbeddings
-import LowDimensionalTopology.External.TauCeti.Topology.Homeomorph.Extend
+import TauCeti.Topology.ContinuousMap.Glue.ClosedEmbeddings
+import TauCeti.Topology.Homeomorph.Extend
 
 /-!
 # Global Gluing and Piecewise Assembly of Homeomorphisms

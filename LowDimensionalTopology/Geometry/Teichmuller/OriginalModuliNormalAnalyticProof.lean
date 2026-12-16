@@ -9,8 +9,7 @@ public import LowDimensionalTopology.Geometry.Teichmuller.OriginalModuliNormalRe
 public import LowDimensionalTopology.Geometry.Teichmuller.FiniteLinearAnalyticRealization
 public import LowDimensionalTopology.Geometry.Teichmuller.AnalyticGermNoetherian
 public import LowDimensionalTopology.Geometry.Teichmuller.AnalyticGermIntegrallyClosed
-
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalModuliNormalAnalyticSpace
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalModuliNormalAnalyticDefinition
 
 /-! Normal analytic structure and exact complex dimension on the original moduli quotient. -/
 
@@ -21,14 +20,19 @@ open Set Topology Filter Metric
 open scoped ENNReal NNReal
 namespace LowDimensionalTopology.Geometry.Teichmuller
 
-
-open QuotientGerm
+open QuotientGerm Surfaces
 
 /-- The full moduli quotient has normal analytic charts at all points.
 The local rings have dimension three times the genus minus three, also
 where the marking has nontrivial stabilizer. -/
 theorem originalModuliNormalAnalyticSpace_proved :
-    LowDimensionalTopology.Unproved.Teichmuller.OriginalModuliNormalAnalyticSpace := by
+    ∀ {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
+      {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
+      {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)}
+      (hΓ : LiZhongQC.IsFuchsian Γ) {p : UpperHalfPlane → X}
+      (hp : letI := R.toRiemannAtlas.toChartedSpace;
+        LiZhongQC.IsUniformization Γ p),
+      Geometry.Teichmuller.HasOriginalModuliNormalAnalyticPresentation R hg hgenus hΓ hp := by
   intro X _ R g hg hgenus Γ hΓ p hp
   exact originalModuli_normal_of_ordinary_analytic_theorems R hg hgenus hΓ hp
     (finiteLinearAnalyticRealization _) analyticGerms_noetherian

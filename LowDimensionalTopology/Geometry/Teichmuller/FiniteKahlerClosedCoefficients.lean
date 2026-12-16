@@ -19,7 +19,7 @@ set_option autoImplicit false
 open Set Filter Topology
 open scoped ComplexConjugate ContDiff Matrix.Norms.Elementwise
 
-namespace LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+namespace LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract
 
 theorem hermitian_smul_smul {n : ℕ} (H : Coeff n) (x u v : E n) (a b : ℂ) :
     hermitian H x (a • u) (b • v) = a * conj b * hermitian H x u v := by
@@ -115,4 +115,4 @@ theorem dz_coefficient_symm_of_cyclic {n : ℕ} (H : Coeff n) (x : E n)
       Complex.div_re, Complex.div_im] <;>
     linarith [h1, h2, h3, h4, hm, hb]
 
-end LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+end LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract

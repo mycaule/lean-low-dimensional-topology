@@ -13,9 +13,9 @@ import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.Dis
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.EquivariantNonLinking
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.IdealBoundaryMap
 import Mathlib.Topology.Algebra.Order.Field
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.DiscCoordinate
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
-import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.FilledHull
+import TauCeti.Analysis.Complex.UpperHalfPlane.DiscCoordinate
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
+import TauCeti.Analysis.Normed.Module.FilledHull
 
 /-!
 # Adjacent-Handle Bridge Curves and Transverse Axis Intersections

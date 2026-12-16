@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticZeroEndpointRay
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeZeroJoinCost
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeHorizontalSideSegment
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticSmoothSubpath
@@ -8,7 +9,7 @@ public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticSmoothSubpath
 # Actual zero-endpoint rays of two original horizontal sides
 
 The proper sides are literal subpaths of the original source-smooth path.
-The explicit endpoint-ray input supplies their images in the same normalized
+The proved endpoint-ray theorem supplies their images in the same normalized
 coordinate. Only pointwise affine clock identities transfer those images back
 to the original parameter; the native weighted integral is never reparametrized.
 -/
@@ -20,7 +21,7 @@ open Set Filter Metric MeasureTheory
 open scoped Topology ENNReal NNReal
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open Surfaces LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open Surfaces LiZhongQC
 
 private theorem subpath_endpoint_ray_pullback
     {a b : UpperHalfPlane} (δ : Path a b) (s t : unitInterval) (hst : s < t)
@@ -75,9 +76,8 @@ private theorem subpath_endpoint_ray_pullback
   exact heq
 
 /-- The two actual proper horizontal sides of the same source-smooth path
-are locally minimizing across their common zero, using the explicit zero-ray input. -/
+are locally minimizing across their common zero, using the proved zero-ray theorem. -/
 theorem native_horizontal_zero_join_crossing_minimum
-    (hzero : NativeQuadraticZeroEndpointRay)
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
@@ -124,10 +124,10 @@ theorem native_horizontal_zero_join_crossing_minimum
   have hSegR := native_horizontal_subpath_isQuadraticSegment R q hp δ τ r hτr
     (hi.mono (Icc_subset_Icc hlτ.le le_rfl)) hR
   obtain ⟨εL, hεL, hεL1, vL, hvL, hRayL⟩ :=
-    hzero R q hq hp (δ.subpath l τ) hSmoothL hSegL false hψτ
+    nativeQuadraticZeroEndpointRay R q hq hp (δ.subpath l τ) hSmoothL hSegL false hψτ
       m hm ξ hξa hξ0 hξd hξq
   obtain ⟨εR, hεR, hεR1, vR, hvR, hRayR⟩ :=
-    hzero R q hq hp (δ.subpath τ r) hSmoothR hSegR true hψτ
+    nativeQuadraticZeroEndpointRay R q hq hp (δ.subpath τ r) hSmoothR hSegR true hψτ
       m hm ξ hξa hξ0 hξd hξq
   obtain ⟨ηL, hηL, hηLl, hleftRay⟩ :=
     subpath_endpoint_ray_pullback δ l τ hlτ false ξ εL hεL hεL1 vL hRayL

@@ -2,7 +2,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Auxiliary.Topology.CircleHomeomorphHomotopy
 public import LowDimensionalTopology.External.LiZhongQC.Lemmas.Winding
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
+public import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
 
 /-!
 # Logarithmic increments of actual circle homeomorphisms

@@ -135,7 +135,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 /-- The unchanged native finite Fricke coordinates at the actual coefficient
 point are an explicit function of five normalized-solution evaluations. -/
 theorem finiteFrickeCoordinates_coefficient_boundary
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (μ : Ball Γ) (i : Fin (g - 1)) (b : Fin 2)
     (u v : ℝ) (huv : u ≠ v)
     (hu : P.firstBookMatrix i b 1 0 * u + P.firstBookMatrix i b 1 1 ≠ 0)
@@ -143,12 +143,12 @@ theorem finiteFrickeCoordinates_coefficient_boundary
     let f : ℝ → ℝ := fun x => (normalizedMap μ x).re
     let M := P.firstBookMatrix i b
     ambientFirstBookTriple (finiteFrickeCoordinates hA
-      (coefficientProjectionBall R hg hgenus (canonicalHandleGroupPresentation g)
+      (coefficientProjectionBall R hg hgenus
         hΓ hfree hp μ)) i b =
       bookCoordinatesFromBoundary (f u) (f v) (f (M 0 0 / M 1 0))
         (f ((M 0 0 * u + M 0 1) / (M 1 0 * u + M 1 1)))
         (f ((M 0 0 * v + M 0 1) / (M 1 0 * v + M 1 1))) := by
-  let q := coefficientProjectionBall R hg hgenus (canonicalHandleGroupPresentation g)
+  let q := coefficientProjectionBall R hg hgenus
     hΓ hfree hp μ
   let m := Quotient.out q
   let Q := chosenCanonicalModel hA m

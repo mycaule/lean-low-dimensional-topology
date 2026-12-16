@@ -28,23 +28,21 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "T" => TeichmullerSpace R
 local notation "B" => Space Γ
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "TI" => 𝓘(ℂ, E)
 local notation "RI" => 𝓘(ℝ, E)
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "BC" => bersCoordinates R hg hgenus hP hΓ hfree hp
-local notation "W" => weightedLinearBersCoordinates R hg hgenus hP hΓ hp
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "BC" => bersCoordinates R hg hgenus hΓ hfree hp
+local notation "W" => weightedLinearBersCoordinates R hg hgenus hΓ hp
 local notation "b" => basePoint R
-local notation "c" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth b
+local notation "c" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree b
 local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv
-  R hp hg hgenus hΓ hfree hsmooth
-local notation "r" => nativeRealComplexTangentEquiv R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
+local notation "r" => nativeRealComplexTangentEquiv R hp hg hgenus hΓ hfree
 
 /-- A same original weighted Bers curve through the identity marking has
 the actual coefficient-projection tangent in the actual native real chart. -/
@@ -62,7 +60,7 @@ theorem sameOriginalCoefficientCurve_native_base_tangent
         (D b ((r b).symm (mfderiv 𝓘(ℂ, B) TI β 0 ν))) 0 := by
   let := C
   let : IsManifold RI ω T :=
-    (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hP hΓ hfree hp hsmooth).isManifold_singleton
+    (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hΓ hfree hp).isManifold_singleton
   let := NormedSpace.restrictScalars ℝ ℂ (BersWeighted.Automorphic Γ)
   let := IsScalarTower.restrictScalars ℝ ℂ (BersWeighted.Automorphic Γ)
   let : ContinuousSMul ℝ (BersWeighted.Automorphic Γ) := IsScalarTower.continuousSMul ℂ

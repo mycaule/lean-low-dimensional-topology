@@ -3,7 +3,7 @@ module
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandleBoundaryWord
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandleRelatorAlgebra
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandlePuncturedRetraction
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
+public import TauCeti.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
 @[expose] public section
 noncomputable section
 set_option autoImplicit false
@@ -102,7 +102,7 @@ theorem homotopyEquiv_mapOfEq_bijective {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] (e : X ≃ₕ Y) (x : X) (y : Y) (h : e.toFun x = y) :
     Function.Bijective (FundamentalGroup.mapOfEq e.toFun h) := by
   subst y
-  rw [TauCeti.FundamentalGroup.mapOfEq_rfl]
+  rw [_root_.FundamentalGroup.mapOfEq_rfl]
   exact e.fundamentalGroup_map_bijective x
 
 /-- The actual radial retraction identifies fundamental groups at the specified boundary base.

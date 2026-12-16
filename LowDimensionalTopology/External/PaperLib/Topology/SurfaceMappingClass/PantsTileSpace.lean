@@ -8,9 +8,9 @@ module
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.BoundaryOrientation
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicAxes
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Segment
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Segment
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
 
 /-!
 # Abstract Glued Right-Angled Hexagon Space for Hyperbolic Pants Decompositions

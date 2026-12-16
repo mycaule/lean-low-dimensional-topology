@@ -6,7 +6,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Riemann.ComplexHomologicalOrientation
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.LocalHomology.System
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.System
 public import Mathlib.Topology.Homotopy.Affine
 public import LowDimensionalTopology.External.PaperLib.Topology.Circle.MapDegree
 

@@ -7,10 +7,10 @@ module
 public import Mathlib.Algebra.QuaternionBasis
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.NumberTheory.NumberField.Basic
-public import LowDimensionalTopology.External.TauCeti.Algebra.Quaternion.NormForm
+public import TauCeti.Algebra.Quaternion.NormForm
 
 import Mathlib.Analysis.SpecialFunctions.Sqrt
-import LowDimensionalTopology.External.TauCeti.Algebra.Quaternion.SymbolEquiv
+import TauCeti.Algebra.Quaternion.SymbolEquiv
 
 /-!
 # $\mathrm{SL}(2)$ Trace Identities and Quaternion Matrix Representations

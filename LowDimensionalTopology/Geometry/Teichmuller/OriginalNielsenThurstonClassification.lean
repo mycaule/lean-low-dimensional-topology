@@ -1,16 +1,22 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.FiniteCyclicNielsenProof
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalPseudoAnosovModularProof
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalReducibleModularDichotomyProof
 public import LowDimensionalTopology.Geometry.Teichmuller.IrreducibleNativeMinimizer
 public import LowDimensionalTopology.Geometry.Teichmuller.ConditionalEllipticFiniteOrder
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalReducibleModularDichotomy
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalPseudoAnosovModularCharacterization
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeModularDisplacementTypes
+public import LowDimensionalTopology.Geometry.Surfaces.AdmissibleReduction
+public import Mathlib.GroupTheory.OrderOfElement
+public import LowDimensionalTopology.Geometry.Surfaces.PseudoAnosov
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeComplexMinimizers
 
 /-!
 # The exclusive nonperiodic classification on the original surface
 
 Finite cyclic conformal realization supplies an actual periodic representative
 by conjugation with its own smooth positive marking. The original modular
-dichotomies and the explicit pseudo-Anosov dynamic input then give the
+dichotomies and the proved pseudo-Anosov characterization then give the
 exclusive alternatives for every original positive homeomorphism.
 -/
 
@@ -22,7 +28,7 @@ open scoped Manifold ContDiff
 namespace LowDimensionalTopology.Geometry.Teichmuller.NativeMinimizers
 
 open Surfaces LiZhongQC
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 
@@ -32,7 +38,6 @@ local notation "AutR" =>
 /-- Ellipticity supplies an actual positive periodic representative through
 the conformal realization of the same finite cyclic modular subgroup. -/
 theorem exists_positive_periodic_of_isElliptic_of_nielsen
-    (hNielsen : FiniteCyclicNielsenRealization R)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (q : AutR)
     (helliptic : let := R.toRiemannAtlas.toChartedSpace
       let := R.toRiemannAtlas.isManifold
@@ -50,7 +55,7 @@ theorem exists_positive_periodic_of_isElliptic_of_nielsen
   have hfinite : Finite C := finite_zpowers.mpr
     (isOfFinOrder_of_isElliptic R hg hgenus (SourceQCModular.mk q) helliptic)
   obtain ⟨M, ρ, _hinjective, hmark⟩ :=
-    hNielsen g hg hgenus C hfinite (inferInstance : IsCyclic C)
+    (finiteCyclicNielsenRealization_proved R) g hg hgenus C hfinite (inferInstance : IsCyclic C)
   let := M.surface.toRiemannAtlas.toChartedSpace
   let := M.surface.toRiemannAtlas.isManifold
   let F : X ≃ₜ M.carrier := M.marking.toHomeomorph
@@ -97,20 +102,6 @@ theorem exists_positive_periodic_of_isElliptic_of_nielsen
 is homotopic to a pseudo-Anosov map or is reducible, and never both. -/
 theorem original_nonperiodic_pseudoAnosov_or_reducible_exclusive
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hSimple : ∀ σ : PositiveComplexStructure R,
-      LowDimensionalTopology.Unproved.Surfaces.SimpleClosedGeodesicRepresentatives
-        σ.surface g (σ.marked.geodesicLengthModel R (Nat.succ_le_of_lt hg) hgenus))
-    (hCard : ∀ σ : PositiveComplexStructure R,
-      LowDimensionalTopology.Unproved.Surfaces.ClosedDecomposingSystemCardinalities
-        σ.surface (Nat.succ_le_of_lt hg) hgenus
-        (σ.marked.geodesicLengthModel R (Nat.succ_le_of_lt hg) hgenus))
-    (hCircle : LowDimensionalTopology.Unproved.Topology.CircleHomeomorphHomotopyDichotomy)
-    (hStraight : LowDimensionalTopology.Unproved.Surfaces.SimultaneousAdmissibleCurveStraightening
-      R g)
-    (hMumford : NativeMumfordSequentialCompactness R hg hgenus)
-    (hNielsen : FiniteCyclicNielsenRealization R)
-    (hReducible : OriginalReducibleModularDichotomy R g)
-    (hPA : OriginalPseudoAnosovModularCharacterization R g)
     (f : X ≃ₜ X)
     (hf : let := R.toRiemannAtlas.toChartedSpace
       let := R.toRiemannAtlas.isManifold
@@ -129,13 +120,13 @@ theorem original_nonperiodic_pseudoAnosov_or_reducible_exclusive
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   obtain ⟨q, hfq⟩ := exists_qc_representative R hg hgenus f hf
-  have hPAiff := hPA hg hgenus f hf q hfq
+  have hPAiff := (originalPseudoAnosovModularCharacterization_proved R g) hg hgenus f hf q hfq
   have hdisjoint : ¬ ((∃ h : X ≃ₜ X, IsPseudoAnosov R h ∧
       ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass h)) ∧
         IsReducible f) := by
     rintro ⟨hpa, hred⟩
     have hattained := (hPAiff.mp hpa).2
-    rcases hReducible hg hgenus f hf hred hperiodic q hfq with hp | hph
+    rcases (originalReducibleModularDichotomy_proved R g) hg hgenus f hf hred hperiodic q hfq with hp | hph
     · exact hp.2 hattained
     · exact hph.2 hattained
   refine ⟨?_, hdisjoint⟩
@@ -143,9 +134,9 @@ theorem original_nonperiodic_pseudoAnosov_or_reducible_exclusive
   · exact Or.inr hred
   · have hirred : IsIrreducible f := hred
     rcases elliptic_or_hyperbolic_of_irreducible_originalHomeomorph_of_mumford
-        R hg hgenus hSimple hCard hCircle hStraight hMumford f hf hirred q hfq with he | hh
+        R hg hgenus f hf hirred q hfq with he | hh
     · obtain ⟨h, hpositive, hfinite, hqh⟩ :=
-        exists_positive_periodic_of_isElliptic_of_nielsen R hNielsen hg hgenus q he
+        exists_positive_periodic_of_isElliptic_of_nielsen R hg hgenus q he
       exact (hperiodic ⟨h, hpositive, hfinite, hfq.trans hqh⟩).elim
     · exact Or.inl (hPAiff.mpr hh)
 

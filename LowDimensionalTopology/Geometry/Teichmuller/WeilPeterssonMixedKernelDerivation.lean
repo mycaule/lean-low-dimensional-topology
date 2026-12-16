@@ -1,6 +1,10 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.WeilPeterssonMixedKernelControl
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalQuasiconformalSmoothing
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalWPPrincipalValueSecondVariation
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonDiagonalControlFromSecondVariation
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonSourceKernels
+public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.Tactic.Ring
 
 /-!
@@ -105,15 +109,13 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3*g-3) → ℂ
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
 local notation "TH" => nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
 variable (ν : Ball Γ)
     (P : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν).map Hyperbolic.realSLMobius))
@@ -123,7 +125,7 @@ private theorem sourceDirection_add_ae (u w : E) :
     μ ν P F hF (u + w) =ᵐ[flatArea] μ ν P F hF u + μ ν P F hF w := by
   let := C
   apply ae_hyperbolic_iff.mp
-  change (fun z => (TH ν P F hF hsmooth ((K (β ν.val)).symm (u + w))).val.val z) =ᵐ[volume] _
+  change (fun z => (TH ν P F hF ((K (β ν.val)).symm (u + w))).val.val z) =ᵐ[volume] _
   rw [map_add, map_add]
   exact Lp.coeFn_add _ _
 
@@ -131,44 +133,55 @@ private theorem sourceDirection_smul_ae (c : ℂ) (u : E) :
     μ ν P F hF (c • u) =ᵐ[flatArea] c • μ ν P F hF u := by
   let := C
   apply ae_hyperbolic_iff.mp
-  change (fun z => (TH ν P F hF hsmooth ((K (β ν.val)).symm (c • u))).val.val z) =ᵐ[volume] _
+  change (fun z => (TH ν P F hF ((K (β ν.val)).symm (c • u))).val.val z) =ᵐ[volume] _
   rw [map_smul, map_smul]
   exact Lp.coeFn_smul c _
 
 omit ν P F hF in
 /-- The proposed mixed control is a consequence of the original PV and
 diagonal obligations. No new unresolved analytic premise is required. -/
-theorem nativeWeilPeterssonMixedKernelControl_of_secondVariation_diagonal
-    (hvary : Unproved.Teichmuller.WeilPeterssonPrincipalValueSecondVariation
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hdiag : Unproved.Teichmuller.WeilPeterssonDiagonalKernelControl
-      R hp hg hgenus hΓ hfree hsmooth) :
-    LowDimensionalTopology.Unproved.Teichmuller.WeilPeterssonMixedKernelControl
-      R hp hg hgenus hΓ hfree hsmooth := by
+theorem nativeWeilPeterssonMixedKernelControl_of_secondVariation_diagonal :
+    ∀ (ν : Ball Γ)
+      (P : Geometry.Fuchsian.HalfPlaneFuchsianGroup
+        ((deformedGroup hΓ ν).map Geometry.Hyperbolic.realSLMobius))
+      (F : Set ℍ) (hF : Geometry.Fuchsian.IsHalfPlaneFundamentalRegion P F) (v : E),
+      IsLinearMap ℂ (fun u : E =>
+        SourceKernel.sesquilinear (μ ν P F hF u) (μ ν P F hF v)) ∧
+      ∀ u : E,
+        let e := fun ζ z : ℍ =>
+          ‖SourceKernel.bilinear (μ ν P F hF u) (μ ν P F hF v) ζ z +
+            SourceKernel.bilinear (μ ν P F hF v) (μ ν P F hF u) ζ z‖ ^ 2 +
+            2 * ‖SourceKernel.sesquilinear (μ ν P F hF u) (μ ν P F hF v) ζ z‖ ^ 2
+        (∀ ζ : ℍ, Integrable (e ζ) flatArea) ∧
+        IntegrableOn (fun ζ => ∫ z : ℍ, e ζ z ∂flatArea) F flatArea ∧
+        ∀ ζ : ℍ, Continuous
+          (SourceKernel.sesquilinear (μ ν P F hF u) (μ ν P F hF v) ζ) := by
   intro ν P F hF v
   let B (u w : E) := SourceKernel.sesquilinear (μ ν P F hF u) (μ ν P F hF w)
-  have he := (hvary (β ν.val) ν P F hF).1.2.1
+  have he :=
+    ((TeichmullerSpace.nativeWeilPeterssonPrincipalValueSecondVariation
+      R hp hg hgenus hΓ hfree) (β ν.val) ν P F hF).1.2.1
   have ha (u w s : E) : B (u + w) s = B u s + B w s := by
     funext ζ z
     exact (SourceKernel.sesquilinear_congr_ae
-      (sourceDirection_add_ae R hp hg hgenus hΓ hfree hsmooth ν P F hF u w)
+      (sourceDirection_add_ae R hp hg hgenus hΓ hfree ν P F hF u w)
       EventuallyEq.rfl ζ z).trans
         (SourceKernel.sesquilinear_add_left _ _ _ ζ z (he u s ζ z) (he w s ζ z))
   have hs (c : ℂ) (u s : E) : B (c • u) s = c • B u s := by
     funext ζ z
     exact (SourceKernel.sesquilinear_congr_ae
-      (sourceDirection_smul_ae R hp hg hgenus hΓ hfree hsmooth ν P F hF c u)
+      (sourceDirection_smul_ae R hp hg hgenus hΓ hfree ν P F hF c u)
       EventuallyEq.rfl ζ z).trans
         (SourceKernel.sesquilinear_smul_left c _ _ ζ z)
   have ha' (u w s : E) : B u (w + s) = B u w + B u s := by
     funext ζ z
     exact (SourceKernel.sesquilinear_congr_ae EventuallyEq.rfl
-      (sourceDirection_add_ae R hp hg hgenus hΓ hfree hsmooth ν P F hF w s) ζ z).trans
+      (sourceDirection_add_ae R hp hg hgenus hΓ hfree ν P F hF w s) ζ z).trans
         (SourceKernel.sesquilinear_add_right _ _ _ ζ z (he u w ζ z) (he u s ζ z))
   have hs' (c : ℂ) (u s : E) : B u (c • s) = conj c • B u s := by
     funext ζ z
     exact (SourceKernel.sesquilinear_congr_ae EventuallyEq.rfl
-      (sourceDirection_smul_ae R hp hg hgenus hΓ hfree hsmooth ν P F hF c s) ζ z).trans
+      (sourceDirection_smul_ae R hp hg hgenus hΓ hfree ν P F hF c s) ζ z).trans
         (SourceKernel.sesquilinear_smul_right c _ _ ζ z)
   refine ⟨⟨fun u w => ha u w v, fun c u => hs c u v⟩, ?_⟩
   intro u
@@ -176,7 +189,9 @@ theorem nativeWeilPeterssonMixedKernelControl_of_secondVariation_diagonal
     ‖SourceKernel.bilinear (μ ν P F hF u) (μ ν P F hF v) ζ z +
       SourceKernel.bilinear (μ ν P F hF v) (μ ν P F hF u) ζ z‖ ^ 2 +
       2 * ‖B u v ζ z‖ ^ 2
-  have hfour := (hvary (β ν.val) ν P F hF).1.2.2 u v v u
+  have hfour :=
+    ((TeichmullerSpace.nativeWeilPeterssonPrincipalValueSecondVariation
+      R hp hg hgenus hΓ hfree) (β ν.val) ν P F hF).1.2.2 u v v u
   have hreal (ζ z : ℍ) :
       SourceKernel.four (μ ν P F hF u) (μ ν P F hF v)
         (μ ν P F hF v) (μ ν P F hF u) ζ z = (e ζ z : ℂ) :=
@@ -189,7 +204,8 @@ theorem nativeWeilPeterssonMixedKernelControl_of_secondVariation_diagonal
   refine ⟨hi, ho, ?_⟩
   intro ζ
   have hc (w : E) : Continuous (B w w ζ) :=
-    (hdiag (β ν.val) ν P F hF w).2.2.1 ζ
+    ((TeichmullerSpace.nativeWeilPeterssonDiagonalKernelControl_of_secondVariation
+      R hp hg hgenus hΓ hfree) (β ν.val) ν P F hF w).2.2.1 ζ
   have hpol : B u v ζ = fun z =>
       (B (u + v) (u + v) ζ z + Complex.I * B (u + Complex.I • v) (u + Complex.I • v) ζ z -
         (1 + Complex.I) * (B u u ζ z + B v v ζ z)) / 2 := by

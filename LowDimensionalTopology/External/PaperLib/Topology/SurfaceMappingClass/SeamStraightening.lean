@@ -8,8 +8,8 @@ module
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.SeamBigon
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.SeamApproximation
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
-import LowDimensionalTopology.External.TauCeti.Topology.FilledHull
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Topology.FilledHull
 
 /-!
 # Equivariant Straightening of Transverse Orthogeodesic Seams

@@ -9,7 +9,7 @@ THIRD_PARTY_NOTICES.md and External/TauCeti/Topology/Homeomorph/Extend.lean.
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalAngularCorrectionSupport
-public import LowDimensionalTopology.External.TauCeti.Topology.Homeomorph.Extend
+public import TauCeti.Topology.Homeomorph.Extend
 
 /-! Extend the actual inward half-collar correction to the whole completed
 source pants, by the identity off its proved compact support. The side is

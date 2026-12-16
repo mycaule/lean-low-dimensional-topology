@@ -75,7 +75,6 @@ open Surfaces
 universe u
 variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hPresentation : Unproved.HandleGroupPresentation g)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)}
     (hΓ : LiZhongQC.IsFuchsian Γ) {p : UpperHalfPlane → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
@@ -84,28 +83,28 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 def weightedLinearBersEquiv :
     BersWeighted.Automorphic Γ ≃ₗ[ℂ] (Fin (3 * g - 3) → ℂ) :=
   (BersWeighted.sourceEquivOfFiniteNorm Γ
-    (linearBersCoordinates_spec R hg hgenus hPresentation hΓ hp).1).trans
-      (linearBersCoordinates R hg hgenus hPresentation hΓ hp).toLinearEquiv
+    (linearBersCoordinates_spec R hg hgenus hΓ hp).1).trans
+      (linearBersCoordinates R hg hgenus hΓ hp).toLinearEquiv
 
 /-- Continuity is for the literal weighted supremum norm, proved by actual
 finite dimensionality of this same vector space. -/
 def weightedLinearBersCoordinates :
     BersWeighted.Automorphic Γ ≃L[ℂ] (Fin (3 * g - 3) → ℂ) := by
-  let e := weightedLinearBersEquiv R hg hgenus hPresentation hΓ hp
+  let e := weightedLinearBersEquiv R hg hgenus hΓ hp
   letI : FiniteDimensional ℂ (BersWeighted.Automorphic Γ) :=
     FiniteDimensional.of_injective e.toLinearMap e.injective
   exact e.toContinuousLinearEquiv
 
 /-- The source function and the original coordinate values are retained literally. -/
 @[simp] theorem weightedLinearBersCoordinates_apply (φ : BersWeighted.Automorphic Γ) :
-    weightedLinearBersCoordinates R hg hgenus hPresentation hΓ hp φ =
-      linearBersCoordinates R hg hgenus hPresentation hΓ hp φ.toSource := rfl
+    weightedLinearBersCoordinates R hg hgenus hΓ hp φ =
+      linearBersCoordinates R hg hgenus hΓ hp φ.toSource := rfl
 
 /-- Inverting these coordinates recovers the actual original automorphic function. -/
 theorem weightedLinearBersCoordinates_symm_toSource (v : Fin (3 * g - 3) → ℂ) :
-    ((weightedLinearBersCoordinates R hg hgenus hPresentation hΓ hp).symm v).toSource =
-      (linearBersCoordinates R hg hgenus hPresentation hΓ hp).symm v := by
-  apply (linearBersCoordinates R hg hgenus hPresentation hΓ hp).injective
+    ((weightedLinearBersCoordinates R hg hgenus hΓ hp).symm v).toSource =
+      (linearBersCoordinates R hg hgenus hΓ hp).symm v := by
+  apply (linearBersCoordinates R hg hgenus hΓ hp).injective
   rw [← weightedLinearBersCoordinates_apply,
     ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearEquiv.apply_symm_apply]
 

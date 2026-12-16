@@ -11,9 +11,9 @@ their original notices are retained in the imported source files.
 module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.AlexanderSeam
-public import LowDimensionalTopology.External.TauCeti.Topology.Homeomorph.Extend
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Isotopy.Basic
-public import LowDimensionalTopology.External.TauCeti.Geometry.Manifold.Boundary.Collar.Global
+public import TauCeti.Topology.Homeomorph.Extend
+public import TauCeti.Topology.Homotopy.Isotopy.Basic
+public import LowDimensionalTopology.Geometry.Auxiliary.TauCeti.Collar
 
 /-! Positive boundary clocks extend through actual collars by an ambient
 isotopy supported in their shallow part. All collar maps and original

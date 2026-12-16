@@ -5,7 +5,9 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalGeneratorMarkingComparison
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalGeneratorPrescribedRealization
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalGeneratorMarkedSurface
+public import LowDimensionalTopology.Geometry.Teichmuller.Marking
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.OriginalCanonicalCutHomExt
 public import LowDimensionalTopology.Geometry.Teichmuller.HalfPlaneCommonPathHomotopy
 public import LowDimensionalTopology.Geometry.Teichmuller.Space
@@ -31,7 +33,6 @@ namespace LowDimensionalTopology.Geometry.Teichmuller
 open Surfaces
 
 variable {g : ℕ} (hg : 1 < g) (B : OriginalGeneratorMarkedSurface g)
-  (hTransport : Unproved.Teichmuller.OriginalCanonicalFamilyMarkingTransport hg B)
 
 /-- Retain the actual target and send the fixed original point and every
 ordered class through the given original smooth marking. -/
@@ -45,13 +46,13 @@ def originalGeneratorMarkedTarget (m : MarkedRiemannSurface.{0, 0} B.surface) :
     exact ⟨m.marking.toHomeomorph.symm.trans e⟩
   point := m.markingMap B.point
   classes := fun d => FundamentalGroup.map m.markingMap B.point (B.classes d)
-  canonical := hTransport m
+  canonical := (originalCanonicalFamilyMarkingTransport_proved hg B) m
 
 theorem originalGeneratorMarkedTarget_equivalent
     {m n : MarkedRiemannSurface.{0, 0} B.surface}
     (hmn : MarkedRiemannSurface.Equivalent m n) :
-    (originalGeneratorMarkedTarget hg B hTransport m).Equivalent
-      (originalGeneratorMarkedTarget hg B hTransport n) := by
+    (originalGeneratorMarkedTarget hg B m).Equivalent
+      (originalGeneratorMarkedTarget hg B n) := by
   obtain ⟨k, hk, H⟩ := hmn
   obtain ⟨H⟩ := H
   apply OriginalGeneratorMarkedSurface.equivalent_symm
@@ -65,29 +66,28 @@ theorem originalGeneratorMarkedTarget_equivalent
 
 /-- The original target and actual induced ordered family define a map from
 the fixed-reference smooth-marked quotient to the geometrically marked
-quotient. Its only constructor premise is geometric canonicality transport. -/
+quotient. The marking transport theorem provides the canonical family. -/
 def originalGeneratorComparison :
     TeichmullerSpace.{0, 0} B.surface → OriginalGeneratorTeichmullerSpace g :=
   Quotient.lift
     (fun m => OriginalGeneratorTeichmullerSpace.mk
-      (originalGeneratorMarkedTarget hg B hTransport m))
+      (originalGeneratorMarkedTarget hg B m))
     (by
       intro m n hmn
-      exact Quotient.sound (originalGeneratorMarkedTarget_equivalent hg B hTransport hmn))
+      exact Quotient.sound (originalGeneratorMarkedTarget_equivalent hg B hmn))
 
 /-- On a genuine representative the comparison is exactly the unchanged
 target with the actual image point and all induced ordered classes. -/
 theorem originalGeneratorComparison_mk (m : MarkedRiemannSurface.{0, 0} B.surface) :
-    originalGeneratorComparison hg B hTransport (TeichmullerSpace.mk m) =
-      OriginalGeneratorTeichmullerSpace.mk (originalGeneratorMarkedTarget hg B hTransport m) := rfl
+    originalGeneratorComparison hg B (TeichmullerSpace.mk m) =
+      OriginalGeneratorTeichmullerSpace.mk (originalGeneratorMarkedTarget hg B m) := rfl
 
-/-- The same literal comparison is bijective under geometric family
-transport and prescribed positive smooth realization. The injection uses
+/-- Geometric family transport and prescribed positive smooth realization
+prove bijectivity of the comparison. The injection uses
 the actual common-path condition, and the surjection retains the prescribed
 target, map and one transporting path. -/
-theorem originalGeneratorComparison_bijective
-    (hRealize : Unproved.Teichmuller.OriginalGeneratorPrescribedPositiveSmoothRealization hg B) :
-    Function.Bijective (originalGeneratorComparison hg B hTransport) := by
+theorem originalGeneratorComparison_bijective :
+    Function.Bijective (originalGeneratorComparison hg B) := by
   classical
   have hpos : 0 < g := lt_trans Nat.zero_lt_one hg
   obtain ⟨D, hD⟩ : HasOriginalCanonicalCut B.surface g hpos B.point B.classes := by
@@ -105,10 +105,10 @@ theorem originalGeneratorComparison_bijective
     refine Quotient.inductionOn₂ p q ?_
     intro m n heq
     apply Quotient.sound
-    change OriginalGeneratorTeichmullerSpace.mk (originalGeneratorMarkedTarget hg B hTransport m) =
-      OriginalGeneratorTeichmullerSpace.mk (originalGeneratorMarkedTarget hg B hTransport n) at heq
-    have hEquivalent : (originalGeneratorMarkedTarget hg B hTransport m).Equivalent
-        (originalGeneratorMarkedTarget hg B hTransport n) := Quotient.exact heq
+    change OriginalGeneratorTeichmullerSpace.mk (originalGeneratorMarkedTarget hg B m) =
+      OriginalGeneratorTeichmullerSpace.mk (originalGeneratorMarkedTarget hg B n) at heq
+    have hEquivalent : (originalGeneratorMarkedTarget hg B m).Equivalent
+        (originalGeneratorMarkedTarget hg B n) := Quotient.exact heq
     dsimp only [OriginalGeneratorMarkedSurface.Equivalent, originalGeneratorMarkedTarget] at hEquivalent
     obtain ⟨h, hh, c, hc⟩ := hEquivalent
     let f : B.carrier ≃ₜ m.carrier := n.marking.toHomeomorph.trans h
@@ -130,7 +130,7 @@ theorem originalGeneratorComparison_bijective
     let := m.surface.connectedSpace
     let := m.surface.toRiemannAtlas.toChartedSpace
     have hmgenus : m.surface.HasGenus g :=
-      (originalGeneratorMarkedTarget hg B hTransport m).genus
+      (originalGeneratorMarkedTarget hg B m).genus
     obtain ⟨M₁⟩ := (isHyperbolicType_iff_nonempty_model m.surface.toRiemannSurface).mp
       (m.surface.isHyperbolicType_of_genus_ge_two (by omega) hmgenus)
     obtain ⟨Γ₁, _, hp₁⟩ := M₁.exists_halfPlaneCover_uniformization
@@ -141,7 +141,7 @@ theorem originalGeneratorComparison_bijective
   · intro q
     refine Quotient.inductionOn q ?_
     intro N
-    obtain ⟨F, hF, c, hc⟩ := hRealize N
+    obtain ⟨F, hF, c, hc⟩ := (originalGeneratorPrescribedPositiveSmoothRealization_proved hg B) N
     let m : MarkedRiemannSurface.{0, 0} B.surface :=
       { carrier := N.carrier
         topology := N.topology
@@ -149,7 +149,7 @@ theorem originalGeneratorComparison_bijective
         marking := F
         orientation_preserving := hF }
     refine ⟨TeichmullerSpace.mk m, ?_⟩
-    change OriginalGeneratorTeichmullerSpace.mk (originalGeneratorMarkedTarget hg B hTransport m) =
+    change OriginalGeneratorTeichmullerSpace.mk (originalGeneratorMarkedTarget hg B m) =
       OriginalGeneratorTeichmullerSpace.mk N
     apply Quotient.sound
     apply OriginalGeneratorMarkedSurface.equivalent_symm

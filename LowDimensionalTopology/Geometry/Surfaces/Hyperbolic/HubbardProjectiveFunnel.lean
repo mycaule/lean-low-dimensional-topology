@@ -12,7 +12,7 @@ open Set
 open scoped UpperHalfPlane
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Mobius Fuchsian DiscreteGroups.Action
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- The real cut along the given open component is a metric half-annulus
 when its actual full stabilizer and actual lifted side have the positive

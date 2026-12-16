@@ -32,14 +32,12 @@ local notation "Q" => CompactGenusModuliSpace g
 local notation "hfree" =>
   @LiZhongQC.s27g_actsFreely X inferInstance R.toRiemannAtlas.toChartedSpace Γ p hp
 local notation "Bers" => TeichmullerSpace.bersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
-
+  hΓ hfree hp
 
 open TeichmullerSpace
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "G" => gammaBersCoordinates R hg hgenus hΓ hfree hp
 local notation "D" => Set.range Bers
-local notation "B" => (Equiv.ofInjective Bers (bersCoordinates_injective R hg hgenus hP hΓ hfree hp))
+local notation "B" => (Equiv.ofInjective Bers (bersCoordinates_injective R hg hgenus hΓ hfree hp))
 
 local notation "ρ" => originalModuliBersAction R hg hgenus hΓ hp
 local notation "π" => originalModuliAmbientProjection R hg hgenus hΓ hp
@@ -66,14 +64,14 @@ theorem originalModuliStabilizer_analytic (χ : H) : AnalyticAt ℂ (F χ) (Bers
 /-- The local orbit relation at the actual Bers lift. -/
 theorem originalModuliStabilizer_local_orbit :
     Finite H ∧ ∃ U ∈ 𝓝 (Bers a), ∀ x ∈ U, ∀ y ∈ U, π x = π y → ∃ χ : H, F χ x = y := by
-  let mt := fromQCMetricSpace R hg hgenus hP
+  let mt := fromQCMetricSpace R hg hgenus
   let : MetricSpace (TeichmullerSpace.{0,0} R) := mt
   let : TopologicalSpace (TeichmullerSpace.{0,0} R) :=
     mt.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
   obtain ⟨r, hr, hf, hb⟩ := exists_originalModuli_stabilizer_ball R hg hgenus a
   have ho : Topology.IsOpenEmbedding Bers :=
-    (isOpen_range_bersCoordinates R hg hgenus hP hΓ hfree hp).isOpenEmbedding_subtypeVal.comp
-      (fromQCBersCoordinateHomeomorph R hg hgenus hP hΓ hfree hp).isOpenEmbedding
+    (isOpen_range_bersCoordinates R hg hgenus hΓ hfree hp).isOpenEmbedding_subtypeVal.comp
+      (fromQCBersCoordinateHomeomorph R hg hgenus hΓ hfree hp).isOpenEmbedding
   refine ⟨hf.to_subtype, Bers '' ball a r, ho.image_mem_nhds.mpr (ball_mem_nhds a hr), ?_⟩
   rintro _ ⟨b, hb', rfl⟩ _ ⟨c, hc', rfl⟩ he
   rw [originalModuliAmbientProjection_bers, originalModuliAmbientProjection_bers] at he
@@ -98,7 +96,7 @@ def originalModuliHolomorphicGermRingEquivFixed :
     (fun f => mem_originalModuliNearHolomorphicRing_iff R hg hgenus hΓ hp f hz)
     (map_nhds_originalModuliAmbientProjection R hg hgenus hΓ hp _ hz) ?_ hs.2
   intro χ
-  filter_upwards [(isOpen_range_bersCoordinates R hg hgenus hP hΓ hfree hp).mem_nhds hz] with w hw
+  filter_upwards [(isOpen_range_bersCoordinates R hg hgenus hΓ hfree hp).mem_nhds hz] with w hw
   exact (originalModuliAmbientProjection_action R hg hgenus hΓ hp χ.val hw).symm
 
 end LowDimensionalTopology.Geometry.Teichmuller

@@ -62,7 +62,6 @@ theorem exists_quasiconformal_map_of_distance_lt
 /-- A sufficiently small actual QC metric displacement has a realized smooth
 coefficient close to the original actual marking. -/
 theorem exists_close_coefficient_of_distance_lt
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{u})
     (M : MarkedRiemannSurface.{u, u} R) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ q : TeichmullerSpace.{u, u} R,
       TeichmullerSpace.fromQCDistance R (TeichmullerSpace.mk M) q < δ →
@@ -94,7 +93,7 @@ theorem exists_close_coefficient_of_distance_lt
     div_nonneg (sub_nonneg.mpr hK) (by linarith)
   have hs : (K - 1) / (K + 1) + r / 2 < r := by linarith
   obtain ⟨P, hP, hnorm⟩ := exists_close_marking_of_quasiconformal_smoothing
-    hsmooth M N f hK hf hhom (by linarith : 0 < r / 2) (hs.trans hr1)
+    M N f hK hf hhom (by linarith : 0 < r / 2) (hs.trans hr1)
   refine ⟨P, hP, hnorm.trans_lt ?_⟩
   have hrat : 2 * ((K - 1) / (K + 1) + r / 2) /
       (1 - ((K - 1) / (K + 1) + r / 2)) ≤ 2 * r / (1 - r) := by
@@ -114,13 +113,12 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 /-- Quantitative global smoothing makes the identity from the actual QC metric
 to the actual realized-coefficient quotient continuous. -/
 theorem continuous_fromQC_to_beltrami_of_smoothing {g : ℕ} (hg : 1 < g)
-    (hgenus : R.HasGenus g) (hPresentation : Unproved.HandleGroupPresentation g)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{u}) :
+    (hgenus : R.HasGenus g) :
     @Continuous (TeichmullerSpace.{u, u} R) (TeichmullerSpace.{u, u} R)
-      (fromQCMetricSpace R hg hgenus hPresentation).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
+      (fromQCMetricSpace R hg hgenus).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
       (beltramiTopology R) id := by
   let : MetricSpace (TeichmullerSpace.{u, u} R) :=
-    fromQCMetricSpace R hg hgenus hPresentation
+    fromQCMetricSpace R hg hgenus
   apply continuous_def.2
   intro U hU
   apply Metric.isOpen_iff.2
@@ -138,7 +136,7 @@ theorem continuous_fromQC_to_beltrami_of_smoothing {g : ℕ} (hg : 1 < g)
     exact hq
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hpre _ hM
   obtain ⟨δ, hδ, hrep⟩ :=
-    MarkedRiemannSurface.exists_close_coefficient_of_distance_lt hsmooth M hε
+    MarkedRiemannSurface.exists_close_coefficient_of_distance_lt M hε
   refine ⟨δ, hδ, fun p hp => ?_⟩
   have hp' : fromQCDistance R (mk M) p < δ := by
     change dist p (mk M) < δ at hp
@@ -157,32 +155,31 @@ theorem continuous_fromQC_to_beltrami_of_smoothing {g : ℕ} (hg : 1 < g)
 /-- The unconditional quantitative coefficient estimate descends through the
 actual coinduced quotient to the actual QC metric topology. -/
 theorem continuous_beltrami_to_fromQC {g : ℕ} (hg : 1 < g)
-    (hgenus : R.HasGenus g) (hPresentation : Unproved.HandleGroupPresentation g) :
+    (hgenus : R.HasGenus g) :
     @Continuous (TeichmullerSpace.{u, u} R) (TeichmullerSpace.{u, u} R)
       (beltramiTopology R)
-      (fromQCMetricSpace R hg hgenus hPresentation).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
+      (fromQCMetricSpace R hg hgenus).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
       id := by
   change @Continuous (TeichmullerSpace.{u, u} R) (TeichmullerSpace.{u, u} R)
     (TopologicalSpace.coinduced
       (RealizedBeltramiCoefficients.beta : RealizedBeltramiCoefficients.{u, u} R →
         TeichmullerSpace.{u, u} R) inferInstance)
-    (fromQCMetricSpace R hg hgenus hPresentation).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (fromQCMetricSpace R hg hgenus).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
     id
   rw [continuous_coinduced_dom]
-  exact RealizedBeltramiCoefficients.continuous_beta_fromQCMetric hg hgenus hPresentation
+  exact RealizedBeltramiCoefficients.continuous_beta_fromQCMetric hg hgenus
 
 /-- The two actual topologies agree under exactly the displayed quantitative
 global QC smoothing theorem. Both continuity directions have full proof bodies. -/
 theorem beltramiTopology_eq_fromQC_of_smoothing {g : ℕ} (hg : 1 < g)
-    (hgenus : R.HasGenus g) (hPresentation : Unproved.HandleGroupPresentation g)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{u}) :
+    (hgenus : R.HasGenus g) :
     beltramiTopology R =
-      (fromQCMetricSpace R hg hgenus hPresentation).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace := by
+      (fromQCMetricSpace R hg hgenus).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace := by
   apply le_antisymm
   · exact continuous_id_iff_le.mp
-      (continuous_beltrami_to_fromQC R hg hgenus hPresentation)
+      (continuous_beltrami_to_fromQC R hg hgenus)
   · exact continuous_id_iff_le.mp
-      (continuous_fromQC_to_beltrami_of_smoothing R hg hgenus hPresentation hsmooth)
+      (continuous_fromQC_to_beltrami_of_smoothing R hg hgenus)
 
 end TeichmullerSpace
 end LowDimensionalTopology.Geometry.Teichmuller

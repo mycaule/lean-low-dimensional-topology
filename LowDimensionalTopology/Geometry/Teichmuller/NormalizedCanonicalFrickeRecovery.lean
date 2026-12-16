@@ -1,6 +1,7 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.CanonicalLastPairAxisAlternation
+public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalLastPairAxisAlternationProof
+public import LowDimensionalTopology.Geometry.Teichmuller.NormalizedCanonicalFuchsianModel
 public import LowDimensionalTopology.Geometry.Teichmuller.NormalizedCanonicalBookCoordinates
 public import LowDimensionalTopology.Geometry.Teichmuller.NormalizedCanonicalProjectiveRelator
 public import Mathlib.Tactic.Linarith
@@ -9,8 +10,8 @@ public import Mathlib.Tactic.NormNum
 /-!
 # Conditional recovery of all actual normalized canonical generators
 
-The only unproved input is alternation of each supplied model's actual final
-canonical pair. Diagonal expansion, the actual sole projective surface relation,
+The argument uses alternation of each model's final canonical pair, proved by
+`canonicalLastPairAxisAlternation`. Diagonal expansion, the projective surface relation,
 positive-c representatives and literal first-coordinate recovery are derived.
 The last-pair matrix algebra is reused from Wu Xiaobin's credited
 Li-Zhong-QC-formalization, commit
@@ -98,8 +99,6 @@ converse is asserted. -/
 theorem generators_eq_of_firstBookCoordinates
     (P : NormalizedCanonicalFuchsianModel hg e m)
     (Q : NormalizedCanonicalFuchsianModel hg e n)
-    (hP : Unproved.Teichmuller.CanonicalLastPairAxisAlternation P)
-    (hQ : Unproved.Teichmuller.CanonicalLastPairAxisAlternation Q)
     (hcoords : P.firstBookCoordinates = Q.firstBookCoordinates) :
     ∀ d : Edge g, realSLMobius (P.matrices d) = realSLMobius (Q.matrices d) := by
   have hpm (i : Fin (g - 1)) (b : Fin 2) :
@@ -122,7 +121,9 @@ theorem generators_eq_of_firstBookCoordinates
     exact prefix_relation Q
   obtain ⟨hβ, hα⟩ := LiZhongQC.s27t_last_pair_core
     P.final_beta_diagonal_expanding Q.final_beta_diagonal_expanding
-    (prefix_relation P) hrelQ (final_alpha_fixes_one P) (final_alpha_fixes_one Q) hP hQ
+    (prefix_relation P) hrelQ (final_alpha_fixes_one P) (final_alpha_fixes_one Q)
+      (NormalizedCanonicalFuchsianModel.canonicalLastPairAxisAlternation P)
+        (NormalizedCanonicalFuchsianModel.canonicalLastPairAxisAlternation Q)
   rintro ⟨i, b⟩
   by_cases hi : i = finalHandle hg
   · subst i

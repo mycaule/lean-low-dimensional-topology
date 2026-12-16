@@ -89,13 +89,12 @@ variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
     {p : ℍ → X}
     (hp : letI := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{u})
 
 local notation "TI" => 𝓘(ℂ, Fin (3 * g - 3) → ℂ)
 local notation "C" => TeichmullerSpace.canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "E" => TeichmullerSpace.baseTangentHarmonicEquiv
-  R hg hgenus hΓ hfree hp hsmooth
+  R hg hgenus hΓ hfree hp
 
 /-- The same actual horizontal tensor image is in bijection with the tangent
 at the original identity marking, through its literal harmonic coefficients. -/
@@ -116,7 +115,7 @@ theorem horizontalOriginalTangentEquiv_apply_quadratic
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
     (Q : HolomorphicQuadraticDifferential R.toRiemannAtlas) :
     letI := C
-    horizontalOriginalTangentEquiv R hg hgenus hΓ hfree hp hsmooth P F hF
+    horizontalOriginalTangentEquiv R hg hgenus hΓ hfree hp P F hF
         ⟨(2 : ℝ) • quadraticDifferentialTensor R Q, ⟨Q, rfl⟩⟩ =
       mfderiv 𝓘(ℂ, GammaMeasurableBeltrami.Space Γ) TI
         (TeichmullerSpace.baseCoefficientProjection R hg hgenus hΓ hfree hp) 0

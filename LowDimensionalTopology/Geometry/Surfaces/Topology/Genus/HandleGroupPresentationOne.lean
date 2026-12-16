@@ -118,7 +118,9 @@ end SurfaceGroupOne
 /-- The actual canonical one-handle surface has the specified surface-group
 presentation at its original chosen basepoint. The torus winding isomorphism is
 applied at the image of that exact point, so no basepoint replacement is assumed. -/
-theorem handleGroupPresentation_one : Unproved.HandleGroupPresentation 1 := by
+theorem handleGroupPresentation_one :
+  Nonempty (FundamentalGroup (CanonicalHandleSurface 1) (canonicalHandleBasePoint 1) ≃*
+    LiZhongQC.surfaceGroup 1) := by
   let e := canonicalHandleSurfaceOneHomeomorph
   let x := canonicalHandleBasePoint 1
   exact ⟨((fundamentalGroupHomeomorphMulEquiv e x).trans
@@ -126,7 +128,13 @@ theorem handleGroupPresentation_one : Unproved.HandleGroupPresentation 1 := by
 
 /-- The analytic-to-topological genus comparison is unconditional in genus one. -/
 theorem ClosedRiemannSurface.genusComparison_one {X : Type*} [TopologicalSpace X]
-    (R : ClosedRiemannSurface X) : Unproved.Surfaces.GenusComparison R 1 :=
-  R.genusComparison_of_handleGroupPresentation handleGroupPresentation_one
+    (R : ClosedRiemannSurface X) :
+      let := R.t2Space
+      let := R.compactSpace
+      let := R.connectedSpace
+      let := R.toRiemannAtlas.toChartedSpace
+      let := R.toRiemannAtlas.isManifold
+      R.HasGenus 1 → _root_.genus X = 1 :=
+  R.genusComparison_of_handleGroupPresentation
 
 end LowDimensionalTopology.Geometry.Surfaces

@@ -20,8 +20,6 @@ open scoped ENNReal ContDiff
 
 namespace LowDimensionalTopology.Geometry.Quasiconformal
 
-open LowDimensionalTopology.Unproved.Quasiconformal
-
 private theorem directionalHilbertTransform_rotation (φ : ℂ → ℂ) (θ : ℝ) (ζ : ℂ) :
     directionalHilbertTransform φ θ ζ =
       directionalHilbertTransform (φ ∘ rotation (Circle.exp θ)) 0

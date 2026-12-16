@@ -28,16 +28,15 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3 * g - 3)
 local notation "L" => weightedLinearBersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hp
+  hΓ hp
 local notation "N" => nativeWeilPeterssonHarmonicParameter
   (Γ := Γ) (p := p) (g := g) R hp hg hgenus hΓ
 local notation "μ" => fun j : I => NativeHarmonicBeltrami.ofQuadratic (Γ := Γ) R p hp
   (nativeWeilPeterssonHarmonicFrame (Γ := Γ) R hp hg hgenus hΓ j)
-local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree hsmooth
+local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree
 
 /-- The actual finite Bers family equals the source pairing for any
 representative of its actual Cayley coefficient. Both source slots are
@@ -54,7 +53,7 @@ theorem nativeWeilPeterssonLocalCoefficient_harmonicFamily_eq_gGamma_of_ae
       TakhtajanTeo.gGamma (DiskPoincare.liftedDiscGroup Γ)
         (cayleyBeltrami (μ j).val) (cayleyBeltrami (μ k).val) κ := by
   exact (nativeWeilPeterssonLocalCoefficient_harmonicFamily
-    R hp hg hgenus hΓ hfree hsmooth t ht P F hF j k).1.trans
+    R hp hg hgenus hΓ hfree t ht P F hF j k).1.trans
       (gGamma_cayley_eq_nativeHarmonicPairing R hp hgenus hΓ (N t ht) P F hF
         hfree κ hκae (μ j) (μ k)).symm
 
@@ -71,7 +70,7 @@ theorem nativeWeilPeterssonLocalCoefficient_harmonicFamily_eq_gGamma
         (cayleyBeltrami (μ j).val) (cayleyBeltrami (μ k).val)
         (nativeCayleyCoefficient (N t ht)) :=
   nativeWeilPeterssonLocalCoefficient_harmonicFamily_eq_gGamma_of_ae
-    R hp hg hgenus hΓ hfree hsmooth t ht P F hF
+    R hp hg hgenus hΓ hfree t ht P F hF
     (nativeCayleyCoefficient (N t ht)) Filter.EventuallyEq.rfl j k
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

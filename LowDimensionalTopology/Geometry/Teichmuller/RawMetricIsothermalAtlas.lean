@@ -109,7 +109,6 @@ theorem chart_inner_eq (P : RawMetricIsothermalPatch g) :
   exact P.inner_eq x hx v t
 
 theorem exists_at_point
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
     (g : SmoothSurfaceMetric R) (x : X) :
     ∃ P : RawMetricIsothermalPatch g, x ∈ P.chart.source := by
   let := R.toRiemannAtlas.toChartedSpace
@@ -118,7 +117,7 @@ theorem exists_at_point
   have hx : x ∈ e.val.source := (R.cover x).choose_spec.2
   obtain ⟨V, w, hV, _hzV, hVU, hw, hwi, hPDE, hJ, hρ, hρpos, _hW, hxW,
       hρNative, hinner⟩ :=
-    exists_rawMetric_local_isothermal_density_of_regularity hreg g e x hx
+    exists_rawMetric_local_isothermal_density_of_regularity g e x hx
   let P : RawMetricIsothermalPatch g :=
     { oldChart := e
       domain := V
@@ -140,14 +139,12 @@ theorem exists_at_point
 /-- Choose the actual producer output at each original point. The only hard
 input is the existing explicit regularity statement. -/
 def atPoint
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
     (g : SmoothSurfaceMetric R) (x : X) : RawMetricIsothermalPatch g :=
-  (exists_at_point hreg g x).choose
+  (exists_at_point g x).choose
 
 theorem atPoint_mem_source
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
-    (g : SmoothSurfaceMetric R) (x : X) : x ∈ (atPoint hreg g x).chart.source :=
-  (exists_at_point hreg g x).choose_spec
+    (g : SmoothSurfaceMetric R) (x : X) : x ∈ (atPoint g x).chart.source :=
+  (exists_at_point g x).choose_spec
 
 /-- Analytic compatibility is proved from the same actual metric on all of
 its original tangent vectors, using the concrete overlap theorem. -/
@@ -192,49 +189,43 @@ end RawMetricIsothermalPatch
 
 /-- One genuine new chart at each original point, on the homeomorphic copy. -/
 def rawMetricIsothermalChartAt (R : RiemannSurface X)
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
     (g : SmoothSurfaceMetric R) (x : X) : OpenPartialHomeomorph (ULift.{0} X) ℂ :=
-  (RawMetricIsothermalPatch.atPoint hreg g x).liftedChart
+  (RawMetricIsothermalPatch.atPoint g x).liftedChart
 
 /-- The full covering atlas constructed from the actual local solutions of
 the same original arbitrary metric. No compatible-atlas hypothesis occurs. -/
 def rawMetricIsothermalAtlas (R : RiemannSurface X)
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
     (g : SmoothSurfaceMetric R) : RiemannAtlas (ULift.{0} X) where
-  charts := Set.range (rawMetricIsothermalChartAt R hreg g)
+  charts := Set.range (rawMetricIsothermalChartAt R g)
   cover y := by
-    refine ⟨rawMetricIsothermalChartAt R hreg g y.down, ⟨y.down, rfl⟩, ?_⟩
-    exact RawMetricIsothermalPatch.atPoint_mem_source hreg g y.down
+    refine ⟨rawMetricIsothermalChartAt R g y.down, ⟨y.down, rfl⟩, ?_⟩
+    exact RawMetricIsothermalPatch.atPoint_mem_source g y.down
   compatible e he f hf := by
     obtain ⟨x, rfl⟩ := he
     obtain ⟨y, rfl⟩ := hf
-    exact (RawMetricIsothermalPatch.atPoint hreg g x).lifted_overlap_analytic
-      (RawMetricIsothermalPatch.atPoint hreg g y)
+    exact (RawMetricIsothermalPatch.atPoint g x).lifted_overlap_analytic
+      (RawMetricIsothermalPatch.atPoint g y)
 
 theorem rawMetricIsothermalAtlas_chart_mem (R : RiemannSurface X)
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
     (g : SmoothSurfaceMetric R) (x : X) :
-    rawMetricIsothermalChartAt R hreg g x ∈ (rawMetricIsothermalAtlas R hreg g).charts :=
+    rawMetricIsothermalChartAt R g x ∈ (rawMetricIsothermalAtlas R g).charts :=
   ⟨x, rfl⟩
 
 theorem rawMetricIsothermalAtlas_mem_iff (R : RiemannSurface X)
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
     (g : SmoothSurfaceMetric R) (c : OpenPartialHomeomorph (ULift.{0} X) ℂ) :
-    c ∈ (rawMetricIsothermalAtlas R hreg g).charts ↔
-      ∃ x : X, rawMetricIsothermalChartAt R hreg g x = c := Iff.rfl
+    c ∈ (rawMetricIsothermalAtlas R g).charts ↔
+      ∃ x : X, rawMetricIsothermalChartAt R g x = c := Iff.rfl
 
 theorem rawMetricIsothermalChartAt_mem_source (R : RiemannSurface X)
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
     (g : SmoothSurfaceMetric R) (x : X) :
-    ULift.up x ∈ (rawMetricIsothermalChartAt R hreg g x).source :=
-  RawMetricIsothermalPatch.atPoint_mem_source hreg g x
+    ULift.up x ∈ (rawMetricIsothermalChartAt R g x).source :=
+  RawMetricIsothermalPatch.atPoint_mem_source g x
 
 /-- The genuinely new complex surface with the original topology transported
 by the actual ULift homeomorphism. No compactness or genus is required. -/
 def rawMetricIsothermalSurface (R : RiemannSurface X)
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
     (g : SmoothSurfaceMetric R) : RiemannSurface (ULift.{0} X) where
-  toRiemannAtlas := rawMetricIsothermalAtlas R hreg g
+  toRiemannAtlas := rawMetricIsothermalAtlas R g
   t2Space := by
     let := R.t2Space
     exact (Homeomorph.ulift : ULift.{0} X ≃ₜ X).isEmbedding.t2Space
@@ -244,9 +235,8 @@ def rawMetricIsothermalSurface (R : RiemannSurface X)
 /-- An originally closed reference gives a closed new surface by transporting
 its given compactness, without adding any assumption to the raw metric. -/
 def rawMetricIsothermalClosedSurface (R : ClosedRiemannSurface X)
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
     (g : SmoothSurfaceMetric R.toRiemannSurface) : ClosedRiemannSurface (ULift.{0} X) where
-  toRiemannSurface := rawMetricIsothermalSurface R.toRiemannSurface hreg g
+  toRiemannSurface := rawMetricIsothermalSurface R.toRiemannSurface g
   compactSpace := by
     let := R.compactSpace
     exact (Homeomorph.ulift : ULift.{0} X ≃ₜ X).symm.compactSpace

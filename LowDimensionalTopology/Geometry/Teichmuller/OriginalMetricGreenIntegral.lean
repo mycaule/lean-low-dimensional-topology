@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalSmoothMetricAreaMeasure
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricGreenLocalization
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalTensorL2Pairing
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
@@ -29,11 +30,10 @@ the same prescribed metric-area measure and its actual Gram density. -/
 theorem scalar_integral_preferred_chart
     {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (g : SmoothSurfaceMetric R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R g)
     (F : X → ℝ) (hF : Continuous F) (p : X) :
     let := R.toRiemannAtlas.toChartedSpace
     letI : MeasurableSpace X := borel X
-    let μ : Measure X := harea.exists.choose
+    let μ : Measure X := (originalSmoothMetricAreaMeasure R g).exists.choose
     let e : OriginalComplexChart R.toRiemannSurface :=
       ⟨chartAt ℂ p, chart_mem_atlas ℂ p⟩
     (∫ x in e.val.source, F x ∂μ) =
@@ -41,14 +41,14 @@ theorem scalar_integral_preferred_chart
   let := R.toRiemannAtlas.toChartedSpace
   let : MeasurableSpace X := borel X
   let : BorelSpace X := ⟨rfl⟩
-  let μ : Measure X := harea.exists.choose
+  let μ : Measure X := (originalSmoothMetricAreaMeasure R g).exists.choose
   let e : OriginalComplexChart R.toRiemannSurface :=
     ⟨chartAt ℂ p, chart_mem_atlas ℂ p⟩
   let f : ℂ → ℝ := fun z => F (e.val.symm z)
   let ρ : ℂ → ℝ := metricAreaDensity g e
   let ν : Measure ℂ := volume.withDensity (fun z => ENNReal.ofReal (ρ z))
   have hmap : Measure.map (e.val : X → ℂ) (μ.restrict e.val.source) =
-      ν.restrict e.val.target := harea.exists.choose_spec.2 p
+      ν.restrict e.val.target := (originalSmoothMetricAreaMeasure R g).exists.choose_spec.2 p
   have he : AEMeasurable (e.val : X → ℂ) (μ.restrict e.val.source) :=
     e.val.continuousOn.aemeasurable e.val.open_source.measurableSet
   have hf : ContinuousOn f e.val.target :=

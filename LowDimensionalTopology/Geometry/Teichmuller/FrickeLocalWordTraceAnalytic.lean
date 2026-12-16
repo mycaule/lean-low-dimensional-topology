@@ -12,9 +12,7 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
 
 /-- A scalar trace-square germ for the original covering word extends the literal length locally. -/
 theorem exists_local_analytic_frickeLength_extension_of_word_covers
@@ -42,7 +40,7 @@ theorem exists_local_analytic_frickeLength_extension_of_word_covers
       AnalyticAt ℝ F (v : Fin (6 * g - 6) → ℝ) ∧
       ∃ W ∈ 𝓝 (v : Fin (6 * g - 6) → ℝ),
         ∀ t : nativeFrickeImage hA, (t : Fin (6 * g - 6) → ℝ) ∈ W →
-          F t = frickeGeodesicLength R hg hgenus hA hAlt α t := by
+          F t = frickeGeodesicLength R hg hgenus hA α t := by
   refine ⟨fun y => Real.arcosh (T y / 2 - 1),
     analyticAt_arcosh_traceSquare hT ht, U, hU, ?_⟩
   intro t htU
@@ -57,7 +55,7 @@ theorem exists_local_analytic_frickeLength_extension_of_word_covers
   have htrace := traceSquare_gt_four_of_essential_word_covers
     R hg hgenus α hα m P.model β hβ A hdeck hcov
   have hlen := frickeGeodesicLength_coordinates_eq_arcosh_of_word_covers
-    R hg hgenus hA hAlt α m P.model β hβ A hdeck htrace hcov
+    R hg hgenus hA α m P.model β hβ A hdeck htrace hcov
   change Real.arcosh
       (T (finiteFrickeCoordinates hA (TeichmullerSpace.mk m)) / 2 - 1) = _
   rw [hmatch m htU]

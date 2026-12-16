@@ -147,7 +147,7 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 def inverseBersDerivativeEquiv (hΓ : LiZhongQC.IsFuchsian Γ) (ν : Ball Γ) :
     BersWeighted.Automorphic (deformedGroup hΓ ν) ≃L[ℂ] BersWeighted.Automorphic Γ := by
   let e := TeichmullerSpace.weightedLinearBersEquiv R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hp
+    hΓ hp
   letI : FiniteDimensional ℂ (BersWeighted.Automorphic Γ) :=
     FiniteDimensional.of_injective e.toLinearMap e.injective
   letI : FiniteDimensional ℂ (BersWeighted.Automorphic (deformedGroup hΓ ν)) :=

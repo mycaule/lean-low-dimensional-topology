@@ -6,7 +6,8 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNSelfMarkingShift
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTransverseLengthBridges
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNThreeBlockData
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNTwistCurve
 
 /-! A positive smooth self marking with its genuine ordered pants transport,
 one signed full-angle value at the identity, and the actual once-twisted
@@ -79,9 +80,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc) (B : OriginalFNThreeBlockData D₀)
     (φ : C(nativeFrickeImage hA, Fin (3*g-3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3*g-3) → ℝ))
@@ -95,8 +94,8 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 
 local notation "T" => TeichmullerSpace R
 local notation "I" => Fin (3*g-3)
-local notation "H" => nativeFrickeHomeomorph hA hAlt
-local notation "F" => originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+local notation "H" => nativeFrickeHomeomorph hA
+local notation "F" => originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
 
 include hφ hΘ in
 private theorem originalFN_curve_shift_of_coordinates
@@ -116,7 +115,7 @@ private theorem originalFN_curve_shift_of_coordinates
   intro s
   apply (H).injective
   apply (originalFNRealCoordinateMap_isHomeomorph_proved
-    R hg hgenus hA hAlt D₀ φ Θ hφ hΘ).injective
+    R hg hgenus hA D₀ φ Θ hφ hΘ).injective
   apply Prod.ext
   · exact (hQ (γ s)).1.trans
       ((congrArg Prod.fst (hγ s)).trans (congrArg Prod.fst (hγ (s + δ))).symm)
@@ -157,27 +156,40 @@ theorem originalFNSignedDehnLengthShift_of_selfMarkings
            LiZhongQC.FreelyHomotopic
             ⟨f.toHomeomorph.symm (B.tau0 j).toLoop.1,
               (B.tau0 j).toLoop.2.map f.toHomeomorph.symm.continuous⟩ (B.tau1 j).toLoop)) :
-    Unproved.Teichmuller.OriginalFNSignedDehnLengthShift R hg hgenus hA hAlt D₀ B φ Θ := by
+    letI := nativeFrickeTopology hA
+    ∃ ε : Fin (3 * g - 3) → ℝ, (∀ j, ε j = 1 ∨ ε j = -1) ∧
+      ∀ (t₀ : nativeFrickeImage hA) (j : Fin (3 * g - 3))
+        (γ : C(ℝ, TeichmullerSpace.{0, 0} R)),
+        (∀ s : ℝ,
+          originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+            (nativeFrickeHomeomorph hA (γ s)) =
+              ((originalFNRealCoordinateMap R hg hgenus hA D₀ Θ t₀).1,
+                Function.update
+                  (originalFNRealCoordinateMap R hg hgenus hA D₀ Θ t₀).2 j
+                  ((originalFNRealCoordinateMap R hg hgenus hA D₀ Θ t₀).2 j + s))) →
+        ∀ s : ℝ,
+          frickeGeodesicLength R hg hgenus hA (B.tau1 j).toLoop
+            (nativeFrickeHomeomorph hA (γ s)) =
+          frickeGeodesicLength R hg hgenus hA (B.tau0 j).toLoop
+            (nativeFrickeHomeomorph hA (γ (s + ε j * (2 * Real.pi)))) := by
   let := nativeFrickeTopology hA
-  unfold Unproved.Teichmuller.OriginalFNSignedDehnLengthShift
-  intro _hU _hφ _hΘ _hRigid _hRealize
   have hsingle (j : I) : ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧
       ∀ (t₀ : nativeFrickeImage hA) (γ : C(ℝ, T)),
         (∀ s : ℝ, F (H (γ s)) =
           ((F t₀).1, Function.update (F t₀).2 j ((F t₀).2 j + s))) →
         ∀ s : ℝ,
-          frickeGeodesicLength R hg hgenus hA hAlt (B.tau1 j).toLoop (H (γ s)) =
-          frickeGeodesicLength R hg hgenus hA hAlt (B.tau0 j).toLoop
+          frickeGeodesicLength R hg hgenus hA (B.tau1 j).toLoop (H (γ s)) =
+          frickeGeodesicLength R hg hgenus hA (B.tau0 j).toLoop
             (H (γ (s + ε * (2 * Real.pi)))) := by
     obtain ⟨f, hf, tf, ε, hε, hbase, hfree⟩ := hdata j
     let P := originalFNSelfMarkingAction R hg hgenus f hf
     have hglobal := originalFNSelfMarkingAction_global_coordinates
-      R hg hgenus hA hAlt D₀ φ Θ hφ hΘ f hf tf
+      R hg hgenus hA D₀ φ Θ hφ hΘ f hf tf
       (fun k => if k = j then ε * (2 * Real.pi) else 0) hbase
     rcases hfree with hfree | hfree
     · refine ⟨ε, hε, ?_⟩
       intro t₀ γ hγ s
-      have hpoint := originalFN_curve_shift_of_coordinates R hg hgenus hA hAlt D₀ φ Θ hφ hΘ
+      have hpoint := originalFN_curve_shift_of_coordinates R hg hgenus hA D₀ φ Θ hφ hΘ
         P j (ε * (2 * Real.pi)) hglobal t₀ γ hγ s
       have hlength := selfMarking_length_covariance R hg hgenus f hf
         (B.tau0 j).toLoop (B.tau1 j).toLoop hfree (γ s)
@@ -206,7 +218,7 @@ theorem originalFNSignedDehnLengthShift_of_selfMarkings
           linarith only [hk]
         · simp only [hkj, ite_false, add_zero] at hk ⊢
           exact hk.symm
-      have hpoint := originalFN_curve_shift_of_coordinates R hg hgenus hA hAlt D₀ φ Θ hφ hΘ
+      have hpoint := originalFN_curve_shift_of_coordinates R hg hgenus hA D₀ φ Θ hφ hΘ
         P.symm j (-ε * (2 * Real.pi)) hinv t₀ γ hγ s
       have hlength := selfMarking_inverse_length_covariance R hg hgenus f hf
         (B.tau0 j).toLoop (B.tau1 j).toLoop hfree (γ s)

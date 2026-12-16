@@ -20,13 +20,11 @@ open Set Topology Filter
 open scoped ENNReal NNReal
 namespace LowDimensionalTopology.Geometry.Surfaces
 
-
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
 local notation "C₀" => EssentialSimpleCircle X
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hR hGeom
+local notation "ι" => geometricIntersectionNumber R hg hR
 variable (M : HyperbolicSurfaceModel R.toRiemannSurface)
 local notation "G₀" => OriginalClosedGeodesic M
 
@@ -35,10 +33,10 @@ theorem compact_originalThurstonBoundary_of_intersection_bound
       Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X) →
       ∀ c : C₀, range c.val = range q.curve →
         (ι c.freeClass b : ℝ) ≤ C * q.length.toReal) :
-    IsCompact (originalThurstonBoundary R hg hR hGeom) := by
-  obtain ⟨F, _, D, _, hD⟩ := exists_finite_geodesic_intersection_length_bound R hg hR hGeom M
+    IsCompact (originalThurstonBoundary R hg hR) := by
+  obtain ⟨F, _, D, _, hD⟩ := exists_finite_geodesic_intersection_length_bound R hg hR M
   apply compact_projective_closure_of_testMass F EssentialSimpleCircle.freeClass
-    (intersectionSpectrum R hg hR hGeom)
+    (intersectionSpectrum R hg hR)
   intro b
   obtain ⟨C, hc, h⟩ := hupper b
   refine ⟨C * D, ?_⟩
@@ -50,9 +48,9 @@ theorem compact_originalThurstonBoundary_of_intersection_bound
 
 /-- The full projective intersection boundary of the original closed surface is compact. -/
 theorem isCompact_originalThurstonBoundary :
-    IsCompact (originalThurstonBoundary R hg hR hGeom) :=
-  compact_originalThurstonBoundary_of_intersection_bound R hg hR hGeom
+    IsCompact (originalThurstonBoundary R hg hR) :=
+  compact_originalThurstonBoundary_of_intersection_bound R hg hR
     (R.hyperbolicOfGenusGeTwo hg hR).model
-    (exists_geometricIntersectionNumber_le_geodesic_length R hg hR hGeom _)
+    (exists_geometricIntersectionNumber_le_geodesic_length R hg hR _)
 
 end LowDimensionalTopology.Geometry.Surfaces

@@ -22,33 +22,32 @@ open Surfaces
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
     {ι : Type*} [Fintype ι] [Nonempty ι] (L : ι → EssentialSimpleCircle X)
 
 /-- The unchanged weighted-intersection closure where every specified pants
 coordinate is strictly positive. -/
 def pantsIntersectionSpectrumDomain : Set (NonnegativeSpectrum X) :=
-  {f | f ∈ nonzeroWeightedIntersectionSpectrumClosure R hg hgenus hGeom ∧
+  {f | f ∈ nonzeroWeightedIntersectionSpectrumClosure R hg hgenus ∧
     ∀ j, 0 < (f (L j).freeClass : ℝ)}
 
 /-- The positive finite-coordinate ray domain restricted to the actual
 projective intersection boundary. -/
 def pantsBoundaryRayDomain : Set (finiteSpectrumProjectiveDomain Finset.univ
     (fun j => (L j).freeClass)) :=
-  {w | w.val ∈ originalThurstonBoundary R hg hgenus hGeom}
+  {w | w.val ∈ originalThurstonBoundary R hg hgenus}
 
 /-- The same actual intersection cone, inside the minimum-coordinate domain,
 with its selected minimum strictly greater than one. -/
 def pantsMinimumChartSource : Set (positiveFiniteSpectrumDomain Finset.univ
     (fun j => (L j).freeClass)) :=
-  {f | projectivizeNonnegativeSpectrum f.val ∈ originalThurstonBoundary R hg hgenus hGeom ∧
+  {f | projectivizeNonnegativeSpectrum f.val ∈ originalThurstonBoundary R hg hgenus ∧
     1 < testMin Finset.univ Finset.univ_nonempty (fun j => (L j).freeClass) f.val.val}
 
 /-- Only subtype regrouping is needed to view the original thick cone in the
 already proved positive-spectrum minimum chart. -/
 def pantsIntersectionMinSourceHomeomorph :
-    pantsSpectrumThickPart (pantsIntersectionSpectrumDomain R hg hgenus hGeom L) L 1 ≃ₜ
-      pantsMinimumChartSource R hg hgenus hGeom L where
+    pantsSpectrumThickPart (pantsIntersectionSpectrumDomain R hg hgenus L) L 1 ≃ₜ
+      pantsMinimumChartSource R hg hgenus L where
   toFun x := by
     let v : NonzeroNonnegativeSpectrum X := ⟨x.val.val, by
       intro he
@@ -57,12 +56,12 @@ def pantsIntersectionMinSourceHomeomorph :
       ⟨v, fun j _ => zero_lt_one.trans (x.property j)⟩
     refine ⟨f, ?_, ?_⟩
     · exact (projectivizeNonnegativeSpectrum_mem_originalThurstonBoundary_iff
-        R hg hgenus hGeom v).mpr x.val.property.1.1
+        R hg hgenus v).mpr x.val.property.1.1
     · exact (lt_testMin_iff Finset.univ Finset.univ_nonempty (fun j => (L j).freeClass) _ 1).mpr
         (fun j _ => x.property j)
   invFun f := by
     have hclosure := (projectivizeNonnegativeSpectrum_mem_originalThurstonBoundary_iff
-      R hg hgenus hGeom f.val.val).mp f.property.1
+      R hg hgenus f.val.val).mp f.property.1
     have hthick : ∀ j, 1 < (f.val.val.val (L j).freeClass : ℝ) := by
       exact fun j => (lt_testMin_iff Finset.univ Finset.univ_nonempty
         (fun j => (L j).freeClass) _ 1).mp f.property.2 j (Finset.mem_univ j)
@@ -83,30 +82,30 @@ def pantsIntersectionMinSourceHomeomorph :
 /-- The original thick positive intersection cone is the product of its
 boundary ray domain and the actual reciprocal-minimum open unit interval. -/
 def pantsIntersectionMinCoordinates :
-    pantsSpectrumThickPart (pantsIntersectionSpectrumDomain R hg hgenus hGeom L) L 1 ≃ₜ
-      pantsBoundaryRayDomain R hg hgenus hGeom L × Ioo (0 : ℝ) 1 :=
-  (pantsIntersectionMinSourceHomeomorph R hg hgenus hGeom L).trans
+    pantsSpectrumThickPart (pantsIntersectionSpectrumDomain R hg hgenus L) L 1 ≃ₜ
+      pantsBoundaryRayDomain R hg hgenus L × Ioo (0 : ℝ) 1 :=
+  (pantsIntersectionMinSourceHomeomorph R hg hgenus L).trans
     (restrictRadialProductAboveOne
       (finiteSpectrumMinHomeomorph Finset.univ Finset.univ_nonempty (fun j => (L j).freeClass))
-      (pantsBoundaryRayDomain R hg hgenus hGeom L))
+      (pantsBoundaryRayDomain R hg hgenus L))
 
 @[simp] theorem pantsIntersectionMinCoordinates_fst_val
-    (x : pantsSpectrumThickPart (pantsIntersectionSpectrumDomain R hg hgenus hGeom L) L 1) :
-    (pantsIntersectionMinCoordinates R hg hgenus hGeom L x).1.val.val =
+    (x : pantsSpectrumThickPart (pantsIntersectionSpectrumDomain R hg hgenus L) L 1) :
+    (pantsIntersectionMinCoordinates R hg hgenus L x).1.val.val =
       projectivizeNonnegativeSpectrum ⟨x.val.val, by
         intro he
         exact x.val.property.1.2 (mem_singleton_iff.mpr he)⟩ := rfl
 
 @[simp] theorem pantsIntersectionMinCoordinates_snd_val
-    (x : pantsSpectrumThickPart (pantsIntersectionSpectrumDomain R hg hgenus hGeom L) L 1) :
-    (pantsIntersectionMinCoordinates R hg hgenus hGeom L x).2.val =
+    (x : pantsSpectrumThickPart (pantsIntersectionSpectrumDomain R hg hgenus L) L 1) :
+    (pantsIntersectionMinCoordinates R hg hgenus L x).2.val =
       (testMin Finset.univ Finset.univ_nonempty (fun j => (L j).freeClass) x.val.val)⁻¹ := rfl
 
 /-- The inverse chart rescales the unique minimum-one representative by the
 reciprocal interval parameter, in every original spectrum coordinate. -/
 @[simp] theorem pantsIntersectionMinCoordinates_symm_val
-    (w : pantsBoundaryRayDomain R hg hgenus hGeom L) (t : Ioo (0 : ℝ) 1) :
-    ((pantsIntersectionMinCoordinates R hg hgenus hGeom L).symm (w, t)).val.val =
+    (w : pantsBoundaryRayDomain R hg hgenus L) (t : Ioo (0 : ℝ) 1) :
+    ((pantsIntersectionMinCoordinates R hg hgenus L).symm (w, t)).val.val =
       scaleNonnegativeSpectrumPositive ⟨t.val⁻¹, inv_pos.mpr t.property.1⟩
         (finiteSpectrumMinSection Finset.univ Finset.univ_nonempty
           (fun j => (L j).freeClass) w.val).val := rfl

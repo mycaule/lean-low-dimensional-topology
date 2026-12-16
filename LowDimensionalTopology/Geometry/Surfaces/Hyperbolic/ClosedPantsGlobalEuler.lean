@@ -7,7 +7,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.ClosedPantsPositiveCollar
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.ClosedPantsCutEulerSum
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.MayerVietoris
+public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.MayerVietoris
 
 /-!
 # Genuine Euler additivity for all original finite geodesic cut pieces
@@ -29,7 +29,7 @@ open Set Topology
 namespace LowDimensionalTopology.Geometry.Surfaces
 
 open Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] {R : RiemannSurface X}
   (M : HyperbolicSurfaceModel R) (L : Set (Set X))

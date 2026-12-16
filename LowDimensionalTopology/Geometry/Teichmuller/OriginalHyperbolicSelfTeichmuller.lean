@@ -40,7 +40,7 @@ theorem minimizingPoint_displacement_square
   let := QCBookMetric.metricSpace hg (R.hasSourceGenus hgenus)
   obtain ⟨ℓ, hℓ, hpℓ, hinvariant⟩ :=
     exists_invariantLine_of_minimizingPoint_of_pos R hg hgenus
-      (originalTeichmullerStraightLineGeometry_proved R hg hgenus) γ p hp hpos
+      γ p hp hpos
   rcases invariantLine_reflection_or_orbit_minimum
       R hg hgenus γ p ℓ hℓ hpℓ hinvariant with ⟨c, hc⟩ | ⟨horbit, _⟩
   · have hfix : γ • ℓ (c / 2) = ℓ (c / 2) := by

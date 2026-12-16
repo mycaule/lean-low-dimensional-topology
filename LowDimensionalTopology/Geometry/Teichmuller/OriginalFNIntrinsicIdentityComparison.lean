@@ -5,7 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalPantsModelSeedComparison
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRealization
 
 /-! Compare two actual intrinsic pants records over the same physical
 component, with arbitrary ambient models, seeds and given own-extension

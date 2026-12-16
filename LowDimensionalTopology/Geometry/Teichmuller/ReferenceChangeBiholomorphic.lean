@@ -57,18 +57,18 @@ theorem exists_original_reference_maps_biholomorphic
     let := R.toRiemannAtlas.isManifold
     let := R1.toRiemannAtlas.isManifold
     let : TopologicalSpace (TeichmullerSpace.{u,u} R) :=
-      bersTopology R hg hgenus (canonicalHandleGroupPresentation g)
+      bersTopology R hg hgenus
         hΓ (LiZhongQC.s27g_actsFreely hp) hp
     let : TopologicalSpace (TeichmullerSpace.{u,u} R1) :=
-      bersTopology R1 hg hgenus1 (canonicalHandleGroupPresentation g)
+      bersTopology R1 hg hgenus1
         hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
     letI := gammaQCMetricSpace R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
     letI := gammaQCMetricSpace R1 hg hgenus1 hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
     letI := betaMetricSpace R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
     letI := betaMetricSpace R1 hg hgenus1 hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
-    letI := bersChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
+    letI := bersChartedSpace R hg hgenus
       hΓ (LiZhongQC.s27g_actsFreely hp) hp
-    letI := bersChartedSpace R1 hg hgenus1 (canonicalHandleGroupPresentation g)
+    letI := bersChartedSpace R1 hg hgenus1
       hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
     letI := gammaBersChartedSpace R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
     letI := gammaBersChartedSpace R1 hg hgenus1 hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
@@ -102,18 +102,18 @@ theorem exists_original_reference_maps_biholomorphic
   let := R.toRiemannAtlas.isManifold
   let := R1.toRiemannAtlas.isManifold
   let : TopologicalSpace (TeichmullerSpace.{u,u} R) :=
-    bersTopology R hg hgenus (canonicalHandleGroupPresentation g)
+    bersTopology R hg hgenus
       hΓ (LiZhongQC.s27g_actsFreely hp) hp
   let : TopologicalSpace (TeichmullerSpace.{u,u} R1) :=
-    bersTopology R1 hg hgenus1 (canonicalHandleGroupPresentation g)
+    bersTopology R1 hg hgenus1
       hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
   let := gammaQCMetricSpace R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
   let := gammaQCMetricSpace R1 hg hgenus1 hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
   let := betaMetricSpace R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
   let := betaMetricSpace R1 hg hgenus1 hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
-  let := bersChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
+  let := bersChartedSpace R hg hgenus
     hΓ (LiZhongQC.s27g_actsFreely hp) hp
-  let := bersChartedSpace R1 hg hgenus1 (canonicalHandleGroupPresentation g)
+  let := bersChartedSpace R1 hg hgenus1
     hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
   let := gammaBersChartedSpace R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
   let := gammaBersChartedSpace R1 hg hgenus1 hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1

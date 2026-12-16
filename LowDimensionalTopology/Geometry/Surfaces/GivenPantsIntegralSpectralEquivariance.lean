@@ -17,9 +17,7 @@ open Surfaces Surfaces.HandlePresentation
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g) {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R (Nat.lt_of_succ_le hg) e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (Geometry.Teichmuller.NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Every integer vector acts by one fixed original class permutation on
@@ -30,11 +28,11 @@ theorem givenPants_integral_spectral_reindexing
     (D₀ : OriginalFNRealization M inc) (L : Fin (3 * g - 3) → EssentialSimpleCircle X)
     (htrace : ∀ j, range (D₀.cuff j).curve = range (L j).val)
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
-    (H : nativeNonnegativeLengthImage R hg hR hA hAlt ≃ₜ
+    (H : nativeNonnegativeLengthImage R hg hR hA ≃ₜ
       ((Fin (3 * g - 3) → Ioi (0 : ℝ)) × (Fin (3 * g - 3) → ℝ)))
     (hlen : ∀ x j, ((H x).1 j : ℝ) = (x.val (L j).freeClass : ℝ))
     (htwist : ∀ x j, (H x).2 j = (x.val (L j).freeClass : ℝ) / (2 * Real.pi) *
-      Θ ((nativeNonnegativeLengthHomeomorph R hg hR hA hAlt).symm x) j)
+      Θ ((nativeNonnegativeLengthHomeomorph R hg hR hA).symm x) j)
     (hphase : ∀ (m : MarkedRiemannSurface.{0, 0} R)
       (N : HyperbolicSurfaceModel m.surface.toRiemannSurface) (D : OriginalFNRealization N inc)
       (_transport : OriginalFNMarkedTransport D₀ m D) (j : Fin (3 * g - 3)),
@@ -49,7 +47,7 @@ theorem givenPants_integral_spectral_reindexing
   let F := fun x b => (H.symm x).val b
   have hunits (j : Fin (3 * g - 3)) : HasIntegralTwistReindexing F (Pi.single j 1) := by
     obtain ⟨f, ε, hε, hshift⟩ := givenPants_signed_integral_spectral_shift
-      R hg hR hA hAlt D₀ L htrace Θ H hlen htwist hphase j
+      R hg hR hA D₀ L htrace Θ H hlen htwist hphase j
     exact hasIntegralTwistReindexing_unit_of_signed F j ε hε
       (essentialSimpleFreeClassEquiv f.toHomeomorph) hshift
   obtain ⟨σ, hσ⟩ := hasIntegralTwistReindexing_of_units F hunits v
@@ -65,12 +63,12 @@ theorem exists_givenPants_length_twist_coordinates_with_integer_shifts
     (hsys : IsGeodesicDecomposingSystem M (range (fun j => range (L j).val))) :
     ∃ (inc : OriginalFNCuffIncidence g) (D₀ : OriginalFNRealization M inc)
       (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
-      (H : nativeNonnegativeLengthImage R hg hR hA hAlt ≃ₜ
+      (H : nativeNonnegativeLengthImage R hg hR hA ≃ₜ
         ((Fin (3 * g - 3) → Ioi (0 : ℝ)) × (Fin (3 * g - 3) → ℝ))),
       (∀ j, range (D₀.cuff j).curve = range (L j).val) ∧
       (∀ x j, ((H x).1 j : ℝ) = (x.val (L j).freeClass : ℝ)) ∧
       (∀ x j, (H x).2 j = (x.val (L j).freeClass : ℝ) / (2 * Real.pi) *
-        Θ ((nativeNonnegativeLengthHomeomorph R hg hR hA hAlt).symm x) j) ∧
+        Θ ((nativeNonnegativeLengthHomeomorph R hg hR hA).symm x) j) ∧
       (∀ (m : MarkedRiemannSurface.{0, 0} R)
         (N : HyperbolicSurfaceModel m.surface.toRiemannSurface) (D : OriginalFNRealization N inc)
         (_transport : OriginalFNMarkedTransport D₀ m D) (j : Fin (3 * g - 3)),
@@ -82,8 +80,8 @@ theorem exists_givenPants_length_twist_coordinates_with_integer_shifts
           (H.symm (ℓ, fun j => τ j + (v j : ℝ) * (ℓ j : ℝ))).val b =
             (H.symm (ℓ, τ)).val (σ b) := by
   obtain ⟨inc, D₀, Θ, H, htrace, hlen, htwist, hphase⟩ :=
-    exists_givenPants_length_twist_spectral_coordinates R hg hR hA hAlt M L hinj hsys
+    exists_givenPants_length_twist_spectral_coordinates R hg hR hA M L hinj hsys
   exact ⟨inc, D₀, Θ, H, htrace, hlen, htwist, hphase,
-    givenPants_integral_spectral_reindexing R hg hR hA hAlt D₀ L htrace Θ H hlen htwist hphase⟩
+    givenPants_integral_spectral_reindexing R hg hR hA D₀ L htrace Θ H hlen htwist hphase⟩
 
 end LowDimensionalTopology.Geometry.Teichmuller

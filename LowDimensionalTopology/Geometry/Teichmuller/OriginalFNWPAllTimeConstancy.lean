@@ -25,12 +25,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
 
 local notation "T" => TeichmullerSpace R
@@ -39,18 +36,17 @@ local notation "F" => (Fin (3*g-3) → ℝ) × (Fin (3*g-3) → ℝ)
 local notation "RI" => 𝓘(ℝ, E)
 local notation "FI" => 𝓘(ℝ, F)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "c" => nativeWeilPeterssonCoordinateChart
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   (I := RI) (n := ω)
   (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 
 variable
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3*g-3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3*g-3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0,0} R)
@@ -60,34 +56,26 @@ variable
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m,rfl⟩⟩ j = D₁.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
 
-local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
+local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
 local notation "K" => FN ∘ OpenPartialHomeomorph.symm c
-local notation "Compat" => Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-  R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
 
 local notation "J" => Fin (3*g-3) ⊕ Fin (3*g-3)
 local notation "b" => (fun a : J => match a with
   | Sum.inl j => (Pi.single j (1 : ℝ), (0 : Fin (3*g-3) → ℝ))
   | Sum.inr j => ((0 : Fin (3*g-3) → ℝ), Pi.single j (1 : ℝ)))
-local notation "sigma" => sameOriginalFNUnitCurve R hg hgenus hA hAlt D₀
-  hU φ Θ hφ hΘ hRigid hRealize
-local notation "W" => sameOriginalFNSignedTwistField R hp hg hgenus hΓ hfree hsmooth
-  hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
+local notation "sigma" => sameOriginalFNUnitCurve R hg hgenus hA D₀
+  φ Θ hφ hΘ
+local notation "W" => sameOriginalFNSignedTwistField R hp hg hgenus hΓ hfree
+  hA D₀ φ Θ hφ hΘ
 local notation "omegaWP" => nativeWeilPeterssonRealFundamentalForm
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "lengthOf" => markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus
 
 local notation "Omega" => nativeWeilPeterssonFundamentalRealCoordinateForm
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 
-private theorem nativeWP_fieldPairing_contMDiff
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth) :
+private theorem nativeWP_fieldPairing_contMDiff :
     letI := C
     letI : IsManifold RI ω T := realManifold
     ∀ Y Z : FormInterior.SmoothVectorField RI (M := T),
@@ -99,13 +87,13 @@ private theorem nativeWP_fieldPairing_contMDiff
   let z : E → E := fun w => D ((c).symm w) (Z ((c).symm w))
   have hY : ContMDiffOn RI RI ∞ y (c).target :=
     (nativeWP_vectorFieldCoordinates_contDiffOn
-      R hp hg hgenus hΓ hfree hsmooth Y).contMDiffOn
+      R hp hg hgenus hΓ hfree Y).contMDiffOn
   have hZ : ContMDiffOn RI RI ∞ z (c).target :=
     (nativeWP_vectorFieldCoordinates_contDiffOn
-      R hp hg hgenus hΓ hfree hsmooth Z).contMDiffOn
+      R hp hg hgenus hΓ hfree Z).contMDiffOn
   have hOmega :=
     (contDiffOn_nativeWeilPeterssonFundamentalRealCoordinateForm_of_localSmoothness
-      R hp hg hgenus hΓ hfree hsmooth hWP (basePoint R)).contMDiffOn
+      R hp hg hgenus hΓ hfree (basePoint R)).contMDiffOn
   have hEval : ContMDiffOn RI 𝓘(ℝ) ∞
       (fun w : E => Omega w ![y w,z w]) (c).target := by
     apply hOmega.continuousAlternatingMap_apply (f := fun i w => ![y w,z w] i)
@@ -130,29 +118,10 @@ private theorem nativeWP_fieldPairing_contMDiff
 /-- Every original FN coordinate coefficient is constant for all real times
 along the actual signed FN curve, under the same explicit length duality. -/
 theorem sameOriginalFN_wpCoefficient_unitCurve_constant
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hFrickeBers : Unproved.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
-      R hg hgenus hΓ hfree hp hsmooth hA)
-    (hvariation : ∀ ν : Ball Γ,
-      Unproved.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
-        (deformedNativeSurface R hgenus hΓ hp ν)
-        (deformedNativeSurface_uniformization R hgenus hΓ hp ν) hg
-        (deformedNativeSurface_hasGenus R hgenus hΓ hp ν)
-        (deformedGroup_spec hΓ ν).1
-        (deformedNativeSurface_actsFreely R hgenus hΓ hp ν) hsmooth)
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0})
-    (hCompat : Compat) (k : Fin (3*g-3)) (side : Fin 2) :
+    (k : Fin (3*g-3)) (side : Fin 2) :
     letI := C
     letI : IsManifold RI ω T := realManifold
-    let Phi : ℝ → T → T := fun t a => sigma a k side t
-    let Wk := W hCompat k side
-    let h := sameOriginalFN_unitCurve_localFlowData R hp hg hgenus hΓ hfree hsmooth
-      hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k side
-    (∀ Y Z : FormInterior.SmoothVectorField RI (M := T),
-      Unproved.Teichmuller.OriginalWeilPeterssonFormCartanAlong
-        R hp hg hgenus hΓ hfree hsmooth hWP ⊤ 1 (by norm_num) Phi Wk Y Z
-        h.1 h.2.1 h.2.2.1 h.2.2.2) →
+    let Wk := W k side
     (∀ (q : T) (v : TangentSpace RI q),
       omegaWP q ![Wk q,v] = mfderiv RI 𝓘(ℝ) (lengthOf (D₀.cuff k).toLoop) q v) →
     ∃ frame : J → FormInterior.SmoothVectorField RI (M := T),
@@ -165,21 +134,21 @@ theorem sameOriginalFN_wpCoefficient_unitCurve_constant
   let := C
   let : IsManifold RI ω T := realManifold
   dsimp only
-  intro hCartan hDual
+  intro hDual
   rcases (sameOriginalFN_wpCoefficient_twistDerivative_zero
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
-      hWP hFrickeBers hvariation hjets hCompat k side hCartan hDual).2 with
+      R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ
+      k side hDual).2 with
     ⟨frame,hframe,hzero⟩
   refine ⟨frame,hframe,?_⟩
   intro a d r s q t
   let A : T → ℝ := fun x => omegaWP x ![(r • frame a) x,(s • frame d) x]
   let curve : ℝ → T := sigma q k side
   have hCoeff : ContMDiff RI 𝓘(ℝ) ∞ A :=
-    nativeWP_fieldPairing_contMDiff R hp hg hgenus hΓ hfree hsmooth
-      hWP (r • frame a) (s • frame d)
+    nativeWP_fieldPairing_contMDiff R hp hg hgenus hΓ hfree
+      (r • frame a) (s • frame d)
   have hcurve : ContMDiff 𝓘(ℝ) RI ∞ curve := by
-    have hjoint := sameOriginalFN_unitCurve_jointSmooth R hp hg hgenus hΓ hfree hsmooth
-      hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k side
+    have hjoint := sameOriginalFN_unitCurve_jointSmooth R hp hg hgenus hΓ hfree
+      hA D₀ φ Θ hφ hΘ k side
     simpa only [Function.comp_def] using
       (hjoint.comp (I := 𝓘(ℝ)) (I' := (𝓘(ℝ)).prod RI) (I'' := RI)
         (f := fun u : ℝ => (u, q))
@@ -193,11 +162,11 @@ theorem sameOriginalFN_wpCoefficient_unitCurve_constant
       ((hcurve u).mdifferentiableAt (by simp))
       ((NormedSpace.fromTangentSpace (𝕜 := ℝ) u).symm 1)
     have hgen := sameOriginalFN_unitCurve_native_generator
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
-      hCompat k side u q
+      R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ
+      k side u q
     change mfderiv 𝓘(ℝ) RI curve u
       ((NormedSpace.fromTangentSpace (𝕜 := ℝ) u).symm 1) =
-        W hCompat k side (curve u) at hgen
+        W k side (curve u) at hgen
     rw [hgen, hzero a d r s (curve u)] at h
     have hv := congrArg (NormedSpace.fromTangentSpace
       (𝕜 := ℝ) ((A ∘ curve) u)) h
@@ -206,8 +175,8 @@ theorem sameOriginalFN_wpCoefficient_unitCurve_constant
       fderiv_apply_one_eq_deriv, map_zero] using hv
   have heq := is_const_of_deriv_eq_zero (hscalar.differentiable (by simp)) hderiv t 0
   have hstart : curve 0 = q :=
-    (sameOriginalFN_unitCurve_native_coordinates R hg hgenus hA hAlt D₀
-      hU φ Θ hφ hΘ hRigid hRealize q k side).1
+    (sameOriginalFN_unitCurve_native_coordinates R hg hgenus hA D₀
+      φ Θ hφ hΘ q k side).1
   simpa only [Function.comp_def, hstart] using heq
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

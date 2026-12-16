@@ -26,19 +26,18 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (hΓ : IsFuchsian Γ)
-    (hfree : ActsFreely Γ) (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
+    (hfree : ActsFreely Γ)
 
 local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
 local notation "q" => nativeWeilPeterssonHarmonicFrame R hp hg hgenus hΓ
 local notation "h" => nativeWeilPeterssonLocalCoefficient
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 
 /-- The original coefficient has its mixed line derivative expressed by the
 three ordered terms with factor 24/pi³. Inner integrability holds on the same
 full-measure set used by the genuine fundamental-region outer integral. -/
 theorem nativeWeilPeterssonLocalCoefficient_line_mixed_three_term_integral
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     (P₀ : Fuchsian.HalfPlaneFuchsianGroup (Γ.map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P₀ F)
     (hcompact : IsCompact (closure F)) (j k : I) (v : E) :
@@ -65,11 +64,11 @@ theorem nativeWeilPeterssonLocalCoefficient_line_mixed_three_term_integral
   have hc : c ≠ 0 := div_ne_zero (by norm_num) (pow_ne_zero 2 hpi)
   obtain ⟨_, _, _, _, _, hMouter, hMetric⟩ :=
     nativeWeilPeterssonLocalCoefficient_line_mixed_second_integral
-      R hp hg hgenus hΓ hfree hsmooth P₀ F hF hcompact j k v
+      R hp hg hgenus hΓ hfree P₀ F hF hcompact j k v
   obtain ⟨_, _, hMinner⟩ :=
     nativeWeilPeterssonPulledQuadratic_line_mixed_inner
       R hp hg hgenus hΓ k v (closure F) hcompact
-  have hsource := canonicalBiparameterKernelIntegrand_mixed_three_terms_joint_ae R p hcomm hp Q (q k)
+  have hsource := canonicalBiparameterKernelIntegrand_mixed_three_terms_joint_ae R p hp Q (q k)
   have hFae : ∀ᵐ x : ℍ ∂flatArea.restrict F, x ∈ F := ae_restrict_mem hF.1.measurableSet
   have hsection : ∀ᵐ x : ℍ ∂flatArea.restrict F, M x =ᵐ[flatArea] B x :=
     ae_restrict_of_ae hsource

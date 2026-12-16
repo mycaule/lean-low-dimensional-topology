@@ -5,7 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.HubbardCutInclusion
-public import LowDimensionalTopology.External.LeanPool.GraphMinor.Surface.Defs
+public import LeanPool.GraphMinor.Surface.Defs
 
 /-! Topological prerequisites for applying the existing LeanPool surface
 classification to the literal Hubbard cut: actual half-space charts give its
@@ -17,7 +17,7 @@ set_option autoImplicit false
 open Set Topology
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Mobius
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- Actual half-space charts on a compact Hausdorff space supply the precise
 surface predicate used by the already vendored LeanPool classification. -/

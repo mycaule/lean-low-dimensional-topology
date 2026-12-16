@@ -26,8 +26,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
 
 local notation "hfree" => s27g_actsFreely hp
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "E" => gammaEquiv R hg hR hP hΓ hfree hp
+local notation "E" => gammaEquiv R hg hR hΓ hfree hp
 
 /-- The sharp extended-value upper bound for the actual original Gamma
 QC quotient with its original Bers complex structure. -/
@@ -74,24 +73,24 @@ theorem gamma_kobayashiEDist_le_teichDistance :
   let := gammaBers_isManifold S hg hS hΓ₁ hfree₁ hp₁
   let T := referenceGammaEquiv R S hg hR hS e he hΓ hΓ₁ hp hp₁
   have hTa : T a = TeichGamma.origin Γ₁ := by
-    change (gammaEquiv S hg hS hP hΓ₁ (s27g_actsFreely hp₁) hp₁)
+    change (gammaEquiv S hg hS hΓ₁ (s27g_actsFreely hp₁) hp₁)
       (referenceChangeEquiv R S hg hR hS e he ((E).symm a)) = _
     rw [← hM]
-    change (gammaEquiv S hg hS hP hΓ₁ (s27g_actsFreely hp₁) hp₁)
+    change (gammaEquiv S hg hS hΓ₁ (s27g_actsFreely hp₁) hp₁)
       (referenceChangeEquiv R S hg hR hS e he (mk M)) = _
-    exact (congrArg (gammaEquiv S hg hS hP hΓ₁ (s27g_actsFreely hp₁) hp₁)
+    exact (congrArg (gammaEquiv S hg hS hΓ₁ (s27g_actsFreely hp₁) hp₁)
       (referenceChangeEquiv_marked_center R hg hR M hS he)).trans
-        (gammaEquiv_basePoint S hg hS hP hΓ₁ (s27g_actsFreely hp₁) hp₁)
+        (gammaEquiv_basePoint S hg hS hΓ₁ (s27g_actsFreely hp₁) hp₁)
   have hsource (c : TeichGamma Γ) :
-      sourceGammaEquiv S hg hS hP hΓ₁ (s27g_actsFreely hp₁) hp₁ (T c) =
-        SourceReferenceChange.quotientMap e he (sourceGammaEquiv R hg hR hP hΓ hfree hp c) := by
+      sourceGammaEquiv S hg hS hΓ₁ (s27g_actsFreely hp₁) hp₁ (T c) =
+        SourceReferenceChange.quotientMap e he (sourceGammaEquiv R hg hR hΓ hfree hp c) := by
     simp only [T, referenceGammaEquiv, gammaEquiv, referenceChangeEquiv,
       Equiv.trans_apply, Equiv.symm_trans_apply, Equiv.apply_symm_apply]
     rfl
   have hdist : teichDistanceGamma (T a) (T b) = teichDistanceGamma a b := by
-    rw [sourceGammaEquiv_distance S hg hS hP hΓ₁ (s27g_actsFreely hp₁) hp₁,
+    rw [sourceGammaEquiv_distance S hg hS hΓ₁ (s27g_actsFreely hp₁) hp₁,
       hsource, hsource, SourceReferenceChange.teichDistance_quotientMap e he,
-      ← sourceGammaEquiv_distance R hg hR hP hΓ hfree hp]
+      ← sourceGammaEquiv_distance R hg hR hΓ hfree hp]
   obtain ⟨hT, hTi⟩ := referenceGammaEquiv_contMDiff_bothDirections R S hg hR hS
     e he hΓ hΓ₁ hp hp₁ w hw
   have hκ : kobayashiEDist (d := 3 * g - 3) (T a) (T b) =

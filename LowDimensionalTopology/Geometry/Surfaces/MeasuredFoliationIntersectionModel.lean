@@ -21,8 +21,8 @@ namespace LowDimensionalTopology.Geometry.Surfaces
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
-variable (hCurve : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
-variable (H : Unproved.Surfaces.OriginalMeasuredFoliationIntersectionGeometry R hg hgenus hCurve)
+
+variable (H : Unproved.Surfaces.OriginalMeasuredFoliationIntersectionGeometry R hg hgenus)
 
 include H in
 /-- A genuinely finite regular cost makes the same-class infimum finite. -/
@@ -68,7 +68,7 @@ def measuredFoliationRepresentativeIntersectionSpectrum
   refine ⟨fun β => (measuredFoliationRegularIntersection F β).toNNReal, ?_⟩
   intro hzero
   obtain ⟨β, hpos⟩ := H.2.2.2.1 F
-  have hfinite := measuredFoliationRegularIntersection_lt_top R hg hgenus hCurve H F β
+  have hfinite := measuredFoliationRegularIntersection_lt_top R hg hgenus H F β
   have hzeroβ : (measuredFoliationRegularIntersection F β).toNNReal = 0 :=
     congrFun hzero β
   have hJzero : measuredFoliationRegularIntersection F β = 0 := by
@@ -84,75 +84,75 @@ def measuredFoliationRepresentativeIntersectionSpectrum
 /-- Finite conversion retains the exact original measured infimum at every coordinate. -/
 theorem measuredFoliationRepresentativeIntersectionSpectrum_apply
     (F : nondegenerateMeasuredFoliation R) (β : EssentialSimpleFreeClass X) :
-    ((measuredFoliationRepresentativeIntersectionSpectrum R hg hgenus hCurve H F).val β :
+    ((measuredFoliationRepresentativeIntersectionSpectrum R hg hgenus H F).val β :
       ℝ≥0∞) = measuredFoliationRegularIntersection F β := by
   change ((measuredFoliationRegularIntersection F β).toNNReal : ℝ≥0∞) = _
   exact ENNReal.coe_toNNReal
-    (measuredFoliationRegularIntersection_lt_top R hg hgenus hCurve H F β).ne
+    (measuredFoliationRegularIntersection_lt_top R hg hgenus H F β).ne
 
 /-- The concrete representative profile respects the actual geometric equivalence. -/
 theorem measuredFoliationRepresentativeIntersectionSpectrum_eq_of_eqvGen
     {F G : nondegenerateMeasuredFoliation R}
     (h : Relation.EqvGen measuredFoliationElementaryStep F G) :
-    measuredFoliationRepresentativeIntersectionSpectrum R hg hgenus hCurve H F =
-      measuredFoliationRepresentativeIntersectionSpectrum R hg hgenus hCurve H G := by
+    measuredFoliationRepresentativeIntersectionSpectrum R hg hgenus H F =
+      measuredFoliationRepresentativeIntersectionSpectrum R hg hgenus H G := by
   apply Subtype.ext
   funext β
   apply ENNReal.coe_injective
   rw [measuredFoliationRepresentativeIntersectionSpectrum_apply,
     measuredFoliationRepresentativeIntersectionSpectrum_apply]
-  exact measuredFoliationRegularIntersection_eq_of_eqvGen R hg hgenus hCurve H h β
+  exact measuredFoliationRegularIntersection_eq_of_eqvGen R hg hgenus H h β
 
 /-- The actual spectrum map descends from the constructed representative coordinates. -/
 def measuredFoliationIntersectionSpectrum :
     NondegenerateMeasuredFoliationQuotient R → NonzeroNonnegativeSpectrum X :=
-  Quotient.lift (measuredFoliationRepresentativeIntersectionSpectrum R hg hgenus hCurve H)
+  Quotient.lift (measuredFoliationRepresentativeIntersectionSpectrum R hg hgenus H)
     (fun _ _ h => measuredFoliationRepresentativeIntersectionSpectrum_eq_of_eqvGen
-      R hg hgenus hCurve H h)
+      R hg hgenus H h)
 
 /-- The quotient map retains the same original foliation and its measured coordinates. -/
 theorem measuredFoliationIntersectionSpectrum_apply
     (F : nondegenerateMeasuredFoliation R) (β : EssentialSimpleFreeClass X) :
-    ((measuredFoliationIntersectionSpectrum R hg hgenus hCurve H
+    ((measuredFoliationIntersectionSpectrum R hg hgenus H
       (nondegenerateMeasuredFoliationQuotientMk F)).val β : ℝ≥0∞) =
         measuredFoliationRegularIntersection F β :=
-  measuredFoliationRepresentativeIntersectionSpectrum_apply R hg hgenus hCurve H F β
+  measuredFoliationRepresentativeIntersectionSpectrum_apply R hg hgenus H F β
 
 /-- These same quotient coordinates also equal the infimum allowing singular vertices. -/
 theorem measuredFoliationIntersectionSpectrum_apply_general
     (F : nondegenerateMeasuredFoliation R) (β : EssentialSimpleFreeClass X) :
-    ((measuredFoliationIntersectionSpectrum R hg hgenus hCurve H
+    ((measuredFoliationIntersectionSpectrum R hg hgenus H
       (nondegenerateMeasuredFoliationQuotientMk F)).val β : ℝ≥0∞) =
         measuredFoliationGeneralIntersection F β := by
-  exact (measuredFoliationIntersectionSpectrum_apply R hg hgenus hCurve H F β).trans
-    (measuredFoliationRegularIntersection_eq_general R hg hgenus hCurve H F β)
+  exact (measuredFoliationIntersectionSpectrum_apply R hg hgenus H F β).trans
+    (measuredFoliationRegularIntersection_eq_general R hg hgenus H F β)
 
 /-- The independent nonzero cone in the original weighted curve-intersection closure. -/
 def OriginalMeasuredFoliationSpectrumCone :=
   {f : NonzeroNonnegativeSpectrum X //
     f.val ∈ closure (Set.range (fun w : Set.Ioi (0 : ℝ) × EssentialSimpleFreeClass X =>
-      (weightedIntersectionSpectrum R hg hgenus hCurve w).val))}
+      (weightedIntersectionSpectrum R hg hgenus w).val))}
 
 /-- Package the actual descended spectrum in that independently defined cone. -/
 def measuredFoliationIntersectionConeMap (q : NondegenerateMeasuredFoliationQuotient R) :
-    OriginalMeasuredFoliationSpectrumCone R hg hgenus hCurve := by
-  refine ⟨measuredFoliationIntersectionSpectrum R hg hgenus hCurve H q, ?_⟩
+    OriginalMeasuredFoliationSpectrumCone R hg hgenus := by
+  refine ⟨measuredFoliationIntersectionSpectrum R hg hgenus H q, ?_⟩
   refine Quotient.inductionOn q ?_
   intro F
   exact ((H.2.2.2.2.2 _).mpr ⟨F, fun β =>
-    measuredFoliationIntersectionSpectrum_apply R hg hgenus hCurve H F β⟩).2
+    measuredFoliationIntersectionSpectrum_apply R hg hgenus H F β⟩).2
 
 /-- Cone packaging preserves every literal original measured coordinate. -/
 theorem measuredFoliationIntersectionConeMap_apply
     (F : nondegenerateMeasuredFoliation R) (β : EssentialSimpleFreeClass X) :
-    (((measuredFoliationIntersectionConeMap R hg hgenus hCurve H
+    (((measuredFoliationIntersectionConeMap R hg hgenus H
       (nondegenerateMeasuredFoliationQuotientMk F)).val.val β) : ℝ≥0∞) =
         measuredFoliationRegularIntersection F β :=
-  measuredFoliationIntersectionSpectrum_apply R hg hgenus hCurve H F β
+  measuredFoliationIntersectionSpectrum_apply R hg hgenus H F β
 
 /-- Equal concrete cone coordinates force equality in the actual geometric quotient. -/
 theorem measuredFoliationIntersectionConeMap_injective :
-    Function.Injective (measuredFoliationIntersectionConeMap R hg hgenus hCurve H) := by
+    Function.Injective (measuredFoliationIntersectionConeMap R hg hgenus H) := by
   intro q r
   refine Quotient.inductionOn₂ q r ?_
   intro F G hFG
@@ -161,19 +161,19 @@ theorem measuredFoliationIntersectionConeMap_injective :
   intro β
   calc
     measuredFoliationRegularIntersection F β =
-        (((measuredFoliationIntersectionConeMap R hg hgenus hCurve H
+        (((measuredFoliationIntersectionConeMap R hg hgenus H
           (nondegenerateMeasuredFoliationQuotientMk F)).val.val β) : ℝ≥0∞) :=
-      (measuredFoliationIntersectionConeMap_apply R hg hgenus hCurve H F β).symm
-    _ = (((measuredFoliationIntersectionConeMap R hg hgenus hCurve H
+      (measuredFoliationIntersectionConeMap_apply R hg hgenus H F β).symm
+    _ = (((measuredFoliationIntersectionConeMap R hg hgenus H
         (nondegenerateMeasuredFoliationQuotientMk G)).val.val β) : ℝ≥0∞) :=
-      congrArg (fun z : OriginalMeasuredFoliationSpectrumCone R hg hgenus hCurve =>
+      congrArg (fun z : OriginalMeasuredFoliationSpectrumCone R hg hgenus =>
         (z.val.val β : ℝ≥0∞)) hFG
     _ = measuredFoliationRegularIntersection G β :=
-      measuredFoliationIntersectionConeMap_apply R hg hgenus hCurve H G β
+      measuredFoliationIntersectionConeMap_apply R hg hgenus H G β
 
 /-- Every independent nonzero closure spectrum has an actual foliation representative. -/
 theorem measuredFoliationIntersectionConeMap_surjective :
-    Function.Surjective (measuredFoliationIntersectionConeMap R hg hgenus hCurve H) := by
+    Function.Surjective (measuredFoliationIntersectionConeMap R hg hgenus H) := by
   rintro ⟨f, hf⟩
   obtain ⟨F, hF⟩ := (H.2.2.2.2.2 f.val).mp ⟨f.property, hf⟩
   refine ⟨nondegenerateMeasuredFoliationQuotientMk F, ?_⟩
@@ -181,15 +181,15 @@ theorem measuredFoliationIntersectionConeMap_surjective :
   apply Subtype.ext
   funext β
   apply ENNReal.coe_injective
-  exact (measuredFoliationIntersectionConeMap_apply R hg hgenus hCurve H F β).trans
+  exact (measuredFoliationIntersectionConeMap_apply R hg hgenus H F β).trans
     (hF β).symm
 
 /-- The equivalence is induced by the actual intersection-coordinate map. -/
 def measuredFoliationIntersectionConeEquiv :
     NondegenerateMeasuredFoliationQuotient R ≃
-      OriginalMeasuredFoliationSpectrumCone R hg hgenus hCurve :=
-  Equiv.ofBijective (measuredFoliationIntersectionConeMap R hg hgenus hCurve H)
-    ⟨measuredFoliationIntersectionConeMap_injective R hg hgenus hCurve H,
-      measuredFoliationIntersectionConeMap_surjective R hg hgenus hCurve H⟩
+      OriginalMeasuredFoliationSpectrumCone R hg hgenus :=
+  Equiv.ofBijective (measuredFoliationIntersectionConeMap R hg hgenus H)
+    ⟨measuredFoliationIntersectionConeMap_injective R hg hgenus H,
+      measuredFoliationIntersectionConeMap_surjective R hg hgenus H⟩
 
 end LowDimensionalTopology.Geometry.Surfaces

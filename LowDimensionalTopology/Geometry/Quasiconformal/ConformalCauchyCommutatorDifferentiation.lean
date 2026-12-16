@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Quasiconformal.ConformalCauchyCommutatorDomination
-public import LowDimensionalTopology.Statements.Quasiconformal.ConformalCauchyCommutator
+public import LowDimensionalTopology.External.LiZhongQC.Ch03.S15_Distortion
 
 /-!
 # Differentiating the original ordinary conformal Cauchy commutator
@@ -27,7 +27,26 @@ open LiZhongQC
 /-- The original fixed-map conformal Cauchy commutator has its actual
 pointwise derivative under exactly the registered hypotheses. -/
 theorem conformalCauchyCommutatorDifferentiation :
-    LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation := by
+    ∀ (F h : ℂ → ℂ) (a : ℂ),
+      IsKQCNormalizedPlane F 3 → DifferentiableOn ℂ F upperHalf → a ∈ lowerHalf →
+        MemLp h 2 (volume : Measure ℂ) → ContDiffOn ℝ 1 h upperHalf →
+        (∀ y ∉ upperHalf, h y = 0) →
+        (∀ ξ : ℍ, Integrable
+          (fun y : ℂ => h y * (1 / (y - ξ) - 1 / (y - a))) volume) →
+        (∀ ξ : ℍ, IntegrableOn
+          (fun y : ℂ => h y * deriv F y / (F y - F ξ)) upperHalf) →
+        ∀ x : ℍ,
+          MemLp (upperHalf.indicator (fun y : ℂ =>
+            deriv F x * deriv F y / (F x - F y) ^ 2 - 1 / ((x : ℂ) - y) ^ 2))
+            2 (volume : Measure ℂ) →
+          let U := fun v : ℂ => -(1 / Real.pi : ℂ) *
+            ∫ y : ℂ in upperHalf, h y * deriv F y / (F y - F v)
+          let P := fun v : ℂ => -(1 / Real.pi : ℂ) *
+            ∫ y : ℂ, h y * (1 / (y - v) - 1 / (y - a))
+          DifferentiableAt ℝ (fun v : ℂ => U v - P v) (x : ℂ) ∧
+            dz (fun v : ℂ => U v - P v) x = -(1 / Real.pi : ℂ) *
+              ∫ y : ℂ in upperHalf, h y *
+                (deriv F x * deriv F y / (F x - F y) ^ 2 - 1 / ((x : ℂ) - y) ^ 2) := by
   intro F h a hF he ha hh₂ hh₁ hsupp hOrd hPull x hR
   have hhom : IsHomeomorphOnto F univ univ := by
     simpa only [hF.2.1] using hF.1.2.2.1

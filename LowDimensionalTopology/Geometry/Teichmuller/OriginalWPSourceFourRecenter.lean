@@ -29,13 +29,11 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3 * g - 3) → ℂ
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "BC" => bersCoordinates R hg hgenus hP hΓ hfree hp
-local notation "μR" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "BC" => bersCoordinates R hg hgenus hΓ hfree hp
+local notation "μR" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
 variable (ν μ : Ball Γ)
 
@@ -45,7 +43,7 @@ local notation "hpY" => deformedNativeSurface_uniformization R hgenus hΓ hp ν
 local notation "Δ" => deformedGroup hΓ ν
 local notation "hΔ" => And.left (deformedGroup_spec hΓ ν)
 local notation "hfY" => deformedNativeSurface_actsFreely R hgenus hΓ hp ν
-local notation "μY" => nativeWeilPeterssonSourceDirection Y hpY hg hY hΔ hfY hsmooth
+local notation "μY" => nativeWeilPeterssonSourceDirection Y hpY hg hY hΔ hfY
 local notation "κ" => translatedBall hΓ ν μ
 local notation "f" => deformedReferenceWeilPeterssonCoordinateMap R hp hg hgenus hΓ ν
 local notation "J" => fderiv ℝ f (BC (β μ.val))
@@ -66,13 +64,13 @@ theorem nativeWeilPeterssonSourceFour_deformedReference
         (μR μ P F hF w) (μR μ P F hF s) ζ z := by
   apply SourceKernel.four_eq_of_aeEq
   · exact nativeWeilPeterssonSourceDirection_deformedReference_ae
-      R hp hg hgenus hΓ hfree hsmooth ν μ P F hF P' F' hF' u
+      R hp hg hgenus hΓ hfree ν μ P F hF P' F' hF' u
   · exact nativeWeilPeterssonSourceDirection_deformedReference_ae
-      R hp hg hgenus hΓ hfree hsmooth ν μ P F hF P' F' hF' v
+      R hp hg hgenus hΓ hfree ν μ P F hF P' F' hF' v
   · exact nativeWeilPeterssonSourceDirection_deformedReference_ae
-      R hp hg hgenus hΓ hfree hsmooth ν μ P F hF P' F' hF' w
+      R hp hg hgenus hΓ hfree ν μ P F hF P' F' hF' w
   · exact nativeWeilPeterssonSourceDirection_deformedReference_ae
-      R hp hg hgenus hΓ hfree hsmooth ν μ P F hF P' F' hF' s
+      R hp hg hgenus hΓ hfree ν μ P F hF P' F' hF' s
 
 /-- The full native source integral has the same value in the recentered
 surface for any genuine original and target fundamental regions. -/
@@ -100,8 +98,8 @@ theorem nativeWeilPeterssonSourceFour_integral_deformedReference
       apply integral_congr_ae
       exact Eventually.of_forall fun ζ => integral_congr_ae
         (Eventually.of_forall fun z => nativeWeilPeterssonSourceFour_deformedReference
-          R hp hg hgenus hΓ hfree hsmooth ν μ P F' hF₀ P' F' hF' u v w s ζ z)
+          R hp hg hgenus hΓ hfree ν μ P F' hF₀ P' F' hF' u v w s ζ z)
     _ = _ := (nativeWeilPeterssonSourceFour_integral_eq_of_regions
-      R hp hg hgenus hΓ hfree hsmooth μ P F F' hF hF₀ u v w s).symm
+      R hp hg hgenus hΓ hfree μ P F F' hF hF₀ u v w s).symm
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

@@ -38,6 +38,6 @@ theorem native_sourceSmooth_globalMinimizer_isAllPathMinimum_realized
         ∀ δ : Path a b, phiLengthPath (qH : UpperHalfPlane → ℂ → ℂ) L ≤
           phiLengthPath (qH : UpperHalfPlane → ℂ → ℂ) δ := by
   exact native_sourceSmooth_globalMinimizer_isAllPathMinimum
-    nativeQuadraticSmoothCofinality R g hg hgenus q hq
+    R g hg hgenus q hq
 
 end LowDimensionalTopology.Geometry.Teichmuller

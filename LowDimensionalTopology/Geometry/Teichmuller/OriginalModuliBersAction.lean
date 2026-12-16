@@ -32,14 +32,12 @@ local notation "Q" => CompactGenusModuliSpace g
 local notation "hfree" =>
   @LiZhongQC.s27g_actsFreely X inferInstance R.toRiemannAtlas.toChartedSpace Γ p hp
 local notation "Bers" => TeichmullerSpace.bersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
-
+  hΓ hfree hp
 
 open TeichmullerSpace
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "GC" => gammaBersCoordinates R hg hgenus hΓ hfree hp
 local notation "D" => Set.range Bers
-local notation "B" => (Equiv.ofInjective Bers (bersCoordinates_injective R hg hgenus hP hΓ hfree hp))
+local notation "B" => (Equiv.ofInjective Bers (bersCoordinates_injective R hg hgenus hΓ hfree hp))
 
 /-- Extend by the identity outside the chart image. Only its values inside the
 Bers domain are used for analysis. -/
@@ -68,9 +66,9 @@ theorem analyticAt_originalModuliBersAction (χ : MappingClassGroup R) (z : E)
   let := gammaBersChartedSpace R hg hgenus hΓ hfree hp
   let σ := MappingClassGroup.toQCModular R χ
   let F := gammaModularRepresentation R hg hgenus hΓ hp σ
-  let L := gammaEquiv R hg hgenus hP hΓ hfree hp
+  let L := gammaEquiv R hg hgenus hΓ hfree hp
   have hχ (a : TeichmullerSpace.{0,0} R) : F (L a) = L (χ • a) := by
-    let J := sourceGammaEquiv R hg hgenus hP hΓ hfree hp
+    let J := sourceGammaEquiv R hg hgenus hΓ hfree hp
     apply J.injective
     rw [gammaModularRepresentation_source R hg hgenus hΓ hp]
     change σ • J (J.symm (toSource R a)) = J (J.symm (toSource R (χ • a)))
@@ -85,7 +83,7 @@ theorem analyticAt_originalModuliBersAction (χ : MappingClassGroup R) (z : E)
   apply hf.analyticAt.congr
   change (GC ∘ F ∘ (extChartAt 𝓘(ℂ, E) (L a)).symm) =ᶠ[𝓝 (GC (L a))] (ρ χ)
   rw [hL]
-  filter_upwards [(isOpen_range_bersCoordinates R hg hgenus hP hΓ hfree hp).mem_nhds
+  filter_upwards [(isOpen_range_bersCoordinates R hg hgenus hΓ hfree hp).mem_nhds
     (show Bers a ∈ D from ⟨a, rfl⟩)] with y hy
   obtain ⟨b, rfl⟩ := hy
   change GC (F ((extChartAt 𝓘(ℂ, E) (L a)).symm (Bers b))) = ρ χ (Bers b)

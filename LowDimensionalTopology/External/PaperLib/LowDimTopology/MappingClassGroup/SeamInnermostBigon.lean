@@ -13,8 +13,8 @@ module
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.SeamWeakBigon
 
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.WeakBigon
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
-import LowDimensionalTopology.External.TauCeti.Topology.FilledHull
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Topology.FilledHull
 
 /-!
 # Innermost Seam Bigon Disjointness

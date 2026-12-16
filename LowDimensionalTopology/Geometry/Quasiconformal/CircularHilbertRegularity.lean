@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Statements.Quasiconformal.RealDirectionalHilbert
+public import LowDimensionalTopology.Geometry.Quasiconformal.CircularHilbertExtension
 public import Mathlib.Analysis.Calculus.BumpFunction.Normed
 public import Mathlib.Analysis.Complex.Isometry
 public import Mathlib.MeasureTheory.Integral.Prod
@@ -21,8 +21,6 @@ open Set MeasureTheory Filter Topology Complex
 open scoped ENNReal ContDiff
 
 namespace LowDimensionalTopology.Geometry.Quasiconformal
-
-open LowDimensionalTopology.Unproved.Quasiconformal
 
 private theorem affineLine_isometry (θ : ℝ) (ζ : ℂ) :
     Isometry (fun x : ℝ => (x : ℂ) * Complex.exp ((θ : ℂ) * I) + ζ) := by

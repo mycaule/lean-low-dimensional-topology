@@ -5,7 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.HubbardCutSurfaceTopology
-public import LowDimensionalTopology.External.LeanPool.GraphMinor.Surface.Gluing
+public import LeanPool.GraphMinor.Surface.Gluing
 
 /-! Identifying the topological boundary of literal region subtypes by
 reusing LeanPool's invariance of domain in the plane. -/

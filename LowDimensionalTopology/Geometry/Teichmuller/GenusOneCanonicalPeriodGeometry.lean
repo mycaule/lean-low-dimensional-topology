@@ -27,25 +27,25 @@ open Surfaces
 
 /-- The existing native period chart, with its period-coordinate premise proved. -/
 abbrev canonicalPeriodChart (τ₀ : ℍ) :=
-  nativePeriodChart τ₀ (originalGenusOnePeriodCoordinates τ₀)
+  nativePeriodChart τ₀
 
 theorem canonicalPeriodChart_source (τ₀ : ℍ) :
     (canonicalPeriodChart τ₀).source = univ :=
-  nativePeriodChart_source τ₀ (originalGenusOnePeriodCoordinates τ₀)
+  nativePeriodChart_source τ₀
 
 /-- The actual original normalized family has its literal period coordinate. -/
 theorem canonicalPeriodChart_normalizedFamilyPoint (τ₀ σ : ℍ) :
     canonicalPeriodChart τ₀ (normalizedFamilyPoint τ₀ σ) = (σ : ℂ) :=
-  nativePeriodChart_normalizedFamilyPoint τ₀ (originalGenusOnePeriodCoordinates τ₀) σ
+  nativePeriodChart_normalizedFamilyPoint τ₀ σ
 
 /-- The existing native singleton atlas, on the unchanged quotient topology. -/
 abbrev canonicalPeriodChartedSpace (τ₀ : ℍ) :=
-  nativePeriodChartedSpace τ₀ (originalGenusOnePeriodCoordinates τ₀)
+  nativePeriodChartedSpace τ₀
 
 theorem canonicalPeriod_isComplexManifold (τ₀ : ℍ) :
     letI := canonicalPeriodChartedSpace τ₀
     IsManifold 𝓘(ℂ, ℂ) ω (TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀)) :=
-  nativePeriod_isManifold τ₀ (originalGenusOnePeriodCoordinates τ₀)
+  nativePeriod_isManifold τ₀
 
 theorem canonicalPeriod_isRealManifold (τ₀ : ℍ) :
     letI := canonicalPeriodChartedSpace τ₀
@@ -55,15 +55,15 @@ theorem canonicalPeriod_isRealManifold (τ₀ : ℍ) :
 /-- The actual differential of the same original period chart. -/
 abbrev canonicalPeriodTangentCoordinateEquiv (τ₀ : ℍ)
     (q : TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀)) :=
-  nativePeriodTangentCoordinateEquiv τ₀ (originalGenusOnePeriodCoordinates τ₀) q
+  nativePeriodTangentCoordinateEquiv τ₀ q
 
 abbrev canonicalPeriodTangentBasis (τ₀ : ℍ)
     (q : TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀)) :=
-  nativePeriodTangentBasis τ₀ (originalGenusOnePeriodCoordinates τ₀) q
+  nativePeriodTangentBasis τ₀ q
 
 /-- The actual native tangent representative in the original torus tensor space. -/
 abbrev canonicalPeriodBeltramiRepresentative (τ₀ τ : ℍ) :=
-  nativePeriodBeltramiRepresentative τ₀ (originalGenusOnePeriodCoordinates τ₀) τ
+  nativePeriodBeltramiRepresentative τ₀ τ
 
 /-- The actual marked-family derivative has the original tensor representative. -/
 theorem hasDerivAt_canonicalRelativePeriodCurve_nativeDerivative (τ₀ τ : ℍ) :
@@ -74,12 +74,12 @@ theorem hasDerivAt_canonicalRelativePeriodCurve_nativeDerivative (τ₀ τ : ℍ
           (fun t : ℂ => normalizedFamilyPoint τ₀ (nearbyPeriod τ t)) 0
           ((NormedSpace.fromTangentSpace (0 : ℂ)).symm 1))) 0 :=
   hasDerivAt_nativeRelativePeriodCurve_nativeDerivative τ₀
-    (originalGenusOnePeriodCoordinates τ₀) τ
+    τ
 
 /-- The existing positive Hermitian core on each original complex tangent fibre. -/
 abbrev canonicalPeriodHermitianCore (τ₀ : ℍ)
     (q : TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀)) :=
-  nativePeriodHermitianCore τ₀ (originalGenusOnePeriodCoordinates τ₀) q
+  nativePeriodHermitianCore τ₀ q
 
 /-- The full original torus integral equals the actual native Hermitian data. -/
 theorem canonicalPeriodHermitianCore_integral (τ₀ τ : ℍ) :
@@ -91,7 +91,7 @@ theorem canonicalPeriodHermitianCore_integral (τ₀ τ : ℍ) :
       torusAtlasBeltramiPairing τ
         (BeltramiDifferential.toTensor (canonicalPeriodBeltramiRepresentative τ₀ τ v))
         (BeltramiDifferential.toTensor (canonicalPeriodBeltramiRepresentative τ₀ τ w)) :=
-  nativePeriodHermitianCore_integral τ₀ (originalGenusOnePeriodCoordinates τ₀) τ
+  nativePeriodHermitianCore_integral τ₀ τ
 
 /-- The coefficient is `1 / (4 Im(τ)^2)` in the actual native complex basis. -/
 theorem canonicalPeriodHermitianCore_basis (τ₀ τ : ℍ) :
@@ -100,7 +100,7 @@ theorem canonicalPeriodHermitianCore_basis (τ₀ τ : ℍ) :
     (canonicalPeriodHermitianCore τ₀ q₀).inner
       (canonicalPeriodTangentBasis τ₀ q₀ 0)
       (canonicalPeriodTangentBasis τ₀ q₀ 0) = ((1 / (4 * τ.im ^ 2) : ℝ) : ℂ) :=
-  nativePeriodHermitianCore_basis τ₀ (originalGenusOnePeriodCoordinates τ₀) τ
+  nativePeriodHermitianCore_basis τ₀ τ
 
 /-- The Hermitian coefficients are smooth in the same original period frame. -/
 theorem contMDiff_canonicalPeriodHermitianCore_coordinates (τ₀ : ℍ) (u v : ℂ) :
@@ -112,17 +112,17 @@ theorem contMDiff_canonicalPeriodHermitianCore_coordinates (τ₀ : ℍ) (u v : 
           ((canonicalPeriodTangentCoordinateEquiv τ₀ q).symm v)
           ((canonicalPeriodTangentCoordinateEquiv τ₀ q).symm u)) :=
   contMDiff_nativePeriodHermitianCore_coordinates τ₀
-    (originalGenusOnePeriodCoordinates τ₀) u v
+    u v
 
 /-- The existing native real tensor, with no unproved period premise. -/
 abbrev canonicalPeriodRealTensor (τ₀ : ℍ)
     (q : TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀)) :=
-  nativePeriodRealTensor τ₀ (originalGenusOnePeriodCoordinates τ₀) q
+  nativePeriodRealTensor τ₀ q
 
 /-- The existing native fundamental form, with no unproved period premise. -/
 abbrev canonicalPeriodFundamentalForm (τ₀ : ℍ)
     (q : TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀)) :=
-  nativePeriodFundamentalForm τ₀ (originalGenusOnePeriodCoordinates τ₀) q
+  nativePeriodFundamentalForm τ₀ q
 
 /-- Both original fibre families are smooth in the actual period atlas. -/
 theorem contMDiff_canonicalPeriodRealTensor_and_fundamentalForm (τ₀ : ℍ) :
@@ -137,7 +137,6 @@ theorem contMDiff_canonicalPeriodRealTensor_and_fundamentalForm (τ₀ : ℍ) :
       (fun q : TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀) =>
         TotalSpace.mk' (ℂ [⋀^Fin 2]→L[ℝ] ℝ) q (canonicalPeriodFundamentalForm τ₀ q)) :=
   contMDiff_nativePeriodRealTensor_and_fundamentalForm τ₀
-    (originalGenusOnePeriodCoordinates τ₀)
 
 /-- An actual smooth Riemannian metric supplied by the existing native constructor. -/
 def canonicalPeriodSmoothRealMetric (τ₀ : ℍ) :
@@ -146,7 +145,7 @@ def canonicalPeriodSmoothRealMetric (τ₀ : ℍ) :
     Bundle.ContMDiffRiemannianMetric 𝓘(ℝ, ℂ) ∞ ℂ
       (fun q : TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀) =>
         TangentSpace 𝓘(ℝ, ℂ) q) :=
-  (exists_nativePeriodSmoothRealMetric τ₀ (originalGenusOnePeriodCoordinates τ₀)).choose
+  (exists_nativePeriodSmoothRealMetric τ₀).choose
 
 /-- The chosen smooth metric has exactly the existing original real tensor. -/
 theorem canonicalPeriodSmoothRealMetric_inner (τ₀ : ℍ) :
@@ -156,7 +155,7 @@ theorem canonicalPeriodSmoothRealMetric_inner (τ₀ : ℍ) :
         (v w : TangentSpace 𝓘(ℝ, ℂ) q),
       (canonicalPeriodSmoothRealMetric τ₀).inner q v w = canonicalPeriodRealTensor τ₀ q v w :=
   (exists_nativePeriodSmoothRealMetric τ₀
-    (originalGenusOnePeriodCoordinates τ₀)).choose_spec
+   ).choose_spec
 
 /-- The actual real tensor is twice the Hermitian real part, and its line element
 and fundamental form have the English normalization on the same tangent fibre. -/
@@ -177,7 +176,7 @@ theorem canonicalPeriodRealTensor_form_at_period (τ₀ τ : ℍ) :
       canonicalPeriodFundamentalForm τ₀ q₀ ![v, w] =
         fderiv ℝ parameterTwist (τ : ℂ) (dτ v) * fderiv ℝ parameterLength (τ : ℂ) (dτ w) -
         fderiv ℝ parameterTwist (τ : ℂ) (dτ w) * fderiv ℝ parameterLength (τ : ℂ) (dτ v) :=
-  nativePeriodRealTensor_form_at_period τ₀ (originalGenusOnePeriodCoordinates τ₀) τ
+  nativePeriodRealTensor_form_at_period τ₀ τ
 
 /-- The actual real fundamental form has the positive complex wedge coefficient. -/
 theorem canonicalPeriodFundamentalForm_complex_coefficient (τ₀ τ : ℍ) :
@@ -191,6 +190,6 @@ theorem canonicalPeriodFundamentalForm_complex_coefficient (τ₀ τ : ℍ) :
         Complex.I / (4 * (τ.im : ℂ) ^ 2) *
           (dτ v * conj (dτ w) - dτ w * conj (dτ v)) :=
   nativePeriodFundamentalForm_complex_coefficient τ₀
-    (originalGenusOnePeriodCoordinates τ₀) τ
+    τ
 
 end LowDimensionalTopology.Geometry.Teichmuller.GenusOne

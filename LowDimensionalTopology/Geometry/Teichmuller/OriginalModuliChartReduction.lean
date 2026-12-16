@@ -31,8 +31,7 @@ local notation "Q" => CompactGenusModuliSpace g
 local notation "hfree" =>
   @LiZhongQC.s27g_actsFreely X inferInstance R.toRiemannAtlas.toChartedSpace Γ p hp
 local notation "Bers" => TeichmullerSpace.bersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
-
+  hΓ hfree hp
 
 open TeichmullerSpace
 local notation "G" => gammaBersCoordinates R hg hgenus hΓ hfree hp
@@ -40,8 +39,7 @@ local notation "D" => Set.range Bers
 
 local notation "π" => originalModuliAmbientProjection R hg hgenus hΓ hp
 
-
-/-- The outstanding finite invariant theory input, phrased entirely for
+/-- The finite invariant theory statement proved by `finiteLinearAnalyticRealization` for
 linear actions on open subsets of a complex vector space. The last clause
 asks for local extensions of invariant scalar functions to the ambient space. -/
 def FiniteLinearAnalyticRealization (d : ℕ) : Prop :=

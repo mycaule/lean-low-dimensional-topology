@@ -5,17 +5,20 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNMarkedGluing
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNMarkedGluing
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNMarkedRigidityProof
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNAnalyticRealCoordinates
 public import LowDimensionalTopology.External.LiZhongQC.LiZhongExternal.Topology.InvarianceOfDomain
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Topology.Homeomorph.Lemmas
 
 /-!
-# The conditional homeomorphism of the prescribed original coordinate map
+# The homeomorphism of the prescribed original coordinate map
 
-The explicit geometric premises provide actual marked rigidity and actual
-marked realization. The same positive-length and chosen-real-angle map is
+The proved marked rigidity and marked realization theorems supply the
+geometric steps. The same positive-length and chosen-real-angle map is
 therefore bijective. Its proved continuity and the independent Euclidean
 topology of the original Fricke image give inverse continuity by the existing
 invariance-of-domain theorem.
@@ -35,17 +38,15 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
 variable {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
+
 variable (D₀ : OriginalFNRealization M inc)
 
 /-- The SAME prescribed positive-length and full-real-twist map is a
-homeomorphism onto its whole target, conditional on the explicit actual
-marked rigidity and marked gluing realization statements. The branch is any
+homeomorphism onto its whole target, using the proved marked rigidity
+and marked gluing realization theorems. The branch is any
 fixed admissible continuous real branch. -/
 theorem originalFNRealCoordinateMap_isHomeomorph
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -54,16 +55,12 @@ theorem originalFNRealCoordinateMap_isHomeomorph
       (j : Fin (3 * g - 3)),
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j)
-    (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ) :
-    IsHomeomorph (originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ) := by
+    (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j) :
+    IsHomeomorph (originalFNRealCoordinateMap R hg hgenus hA D₀ Θ) := by
   classical
-  let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+  let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
   have hfull := originalFNRealCoordinateMap_analytic_and_coordinates
-    R hg hgenus hA hAlt D₀ hU φ Θ hφ hΘ
+    R hg hgenus hA D₀ φ Θ hφ hΘ
   have hraw : Continuous (fun t : nativeFrickeImage hA =>
       ((fun j => ((F t).1 j : ℝ)), (F t).2)) :=
     (hfull.1.continuousOn.domRestrict).congr (fun t => dite_eq_left t.property)
@@ -85,7 +82,8 @@ theorem originalFNRealCoordinateMap_isHomeomorph
         ⟨TeichmullerSpace.mk n, rfl⟩⟩ := Subtype.ext hq.symm
     have hcoords := heq
     rw [ht, hu] at hcoords
-    obtain ⟨k, hk, hmark⟩ := hRigid hU hφ hΘ m n hcoords
+    obtain ⟨k, hk, hmark⟩ := (originalFNMarkedCoordinateRigidity_proved
+      R hg hgenus hA D₀ φ Θ) hφ hΘ m n hcoords
     have hmn : TeichmullerSpace.mk m = TeichmullerSpace.mk n :=
       (TeichmullerSpace.mk_eq_mk_iff m n).mpr ⟨k, hk, hmark⟩
     apply Subtype.ext
@@ -93,7 +91,8 @@ theorem originalFNRealCoordinateMap_isHomeomorph
   have hFs : Function.Surjective F := by
     rintro ⟨lengths, angles⟩
     obtain ⟨m, N, D, transport, hlengths, hangles⟩ :=
-      hRealize hU hφ hΘ lengths angles
+      (originalFNMarkedGluingRealization_proved R hg hgenus hA D₀ φ Θ)
+        hφ hΘ lengths angles
     refine ⟨⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
       ⟨TeichmullerSpace.mk m, rfl⟩⟩, ?_⟩
     apply Prod.ext
@@ -101,7 +100,7 @@ theorem originalFNRealCoordinateMap_isHomeomorph
       apply Subtype.ext
       exact (hfull.2 m N D transport j).1.trans (hlengths j)
     · exact hangles
-  obtain ⟨J⟩ := (nativeFrickeImage_domain R hg hgenus hA hAlt).2.2.2
+  obtain ⟨J⟩ := (nativeFrickeImage_domain R hg hgenus hA).2.2.2
   let count := 3 * g - 3
   have hdim : count + count = 6 * g - 6 := by
     dsimp [count]

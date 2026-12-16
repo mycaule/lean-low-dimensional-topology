@@ -34,11 +34,8 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -48,16 +45,12 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun x => Θ x j) = fun x => φ x j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
     (left : Fin (3 * g - 3) → Fin 2)
 
-local notation "sigma" => sameOriginalFNUnitCurve R hg hgenus hA hAlt D₀
-  hU φ Θ hφ hΘ hRigid hRealize
+local notation "sigma" => sameOriginalFNUnitCurve R hg hgenus hA D₀
+  φ Θ hφ hΘ
 local notation "Rebase" => Unproved.Teichmuller.OriginalFNSameCurveDeformedReferenceMarking
-  R hp hg hgenus hΓ hfree hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left
+  R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left
 
 variable (ν : Ball Γ)
 
@@ -70,11 +63,10 @@ local notation "hΔ" => And.left (deformedGroup_spec hΓ ν)
 local notation "hfY" => deformedNativeSurface_actsFreely R hgenus hΓ hp ν
 local notation "hgY" => deformedNativeSurface_hasGenus R hgenus hΓ hp ν
 local notation "a" => coefficientProjectionBall R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp ν
+  hΓ hfree hp ν
 local notation "Aν" => deformedReferenceChangeEquiv R hp hg hgenus hΓ ν
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "BCY" => bersCoordinates Y hg hgY hP hΔ hfY hpY
-local notation "WY" => weightedLinearBersCoordinates Y hg hgY hP hΔ hpY
+local notation "BCY" => bersCoordinates Y hg hgY hΔ hfY hpY
+local notation "WY" => weightedLinearBersCoordinates Y hg hgY hΔ hpY
 
 /-- The same rebased physical unit curve has an actual coefficient direction
 whose harmonic representative is its prescribed full-cuff endpoint series.
@@ -148,10 +140,10 @@ theorem sameOriginalFN_deformedReference_curve_harmonic
       =ᵐ[volume.restrict LiZhongQC.upperHalf] rightCosetCoefficientSum θ ΔQ s t :=
     (hsame t).trans (ae_restrict_of_ae (hμP t))
   have hpointQ (t : ℝ) :
-      coefficientProjectionBall Y hg hgY hP hΔQ (LiZhongQC.s27g_actsFreely hpQ)
+      coefficientProjectionBall Y hg hgY hΔQ (LiZhongQC.s27g_actsFreely hpQ)
         hpQ (μQ t) = γ t := by
     apply toSource_injective Y
-    exact (coefficientProjectionBall_realization Y hg hgY hP hΔQ
+    exact (coefficientProjectionBall_realization Y hg hgY hΔQ
       (LiZhongQC.s27g_actsFreely hpQ) hpQ (μQ t) (m t)
       ((hmcoeff t).trans (hraw t).symm)).trans (hmclass t)
   let I := coefficientRealMobiusIsometry Δ Q
@@ -164,7 +156,7 @@ theorem sameOriginalFN_deformedReference_curve_harmonic
   have hOriginalDeriv : HasDerivAt (fun t : ℝ => (μOriginal t).val) η 0 :=
     IR.hasFDerivAt.comp_hasDerivAt 0 hderiv
   have hOriginalPoint (t : ℝ) :
-      coefficientProjectionBall Y hg hgY hP hΔ hfY hpY (μOriginal t) = γ t := by
+      coefficientProjectionBall Y hg hgY hΔ hfY hpY (μOriginal t) = γ t := by
     have h := coefficientProjectionBall_realMobius_conjugate Y hg hgY hΔ hpY Q (μOriginal t)
     have hball : (coefficientRealMobiusBallEquiv Δ Q).symm (μOriginal t) = μQ t :=
       (coefficientRealMobiusBallEquiv Δ Q).symm_apply_apply (μQ t)
@@ -172,7 +164,7 @@ theorem sameOriginalFN_deformedReference_curve_harmonic
     exact h.trans (hpointQ t)
   have hcoord (t : ℝ) : (WY).symm (BCY (γ t)) =
       BersWeighted.automorphicProjection hΔ (μOriginal t).val := by
-    have hc := coefficientProjectionBall_coordinates Y hg hgY hP hΔ hfY hpY (μOriginal t)
+    have hc := coefficientProjectionBall_coordinates Y hg hgY hΔ hfY hpY (μOriginal t)
     exact (congrArg (WY).symm ((congrArg BCY (hOriginalPoint t)).symm.trans hc)).trans
       ((WY).symm_apply_apply _)
   refine ⟨η, ?_, ?_⟩

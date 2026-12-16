@@ -7,7 +7,10 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.ThickRemarking
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.DeckAutomorphismRealization
-public import LowDimensionalTopology.Statements.Teichmuller.NativeMumfordSequentialCompactness
+public import LowDimensionalTopology.Geometry.Teichmuller.MarkedLengthSpectrum
+public import LowDimensionalTopology.Geometry.Teichmuller.MappingClassGroup
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeTeichmullerMetric
+public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandleGenusBridge
 
 /-! Mumford sequential compactness for the native marked quotient.
 An actual bounded family of marked spectra lies in a compact box of
@@ -27,12 +30,21 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 /-- Thick native marked surfaces are sequentially compact modulo the
 original mapping class action for the full-log quasiconformal metric. -/
 theorem nativeMumfordSequentialCompactness_proved :
-    Unproved.Teichmuller.NativeMumfordSequentialCompactness R hg hgenus := by
+    let metric : MetricSpace (TeichmullerSpace.{0, 0} R) :=
+      TeichmullerSpace.fromQCMetricSpace R hg hgenus
+    letI : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=
+      metric.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ∀ points : ℕ → TeichmullerSpace.{0, 0} R,
+      (∃ δ : ℝ, 0 < δ ∧ ∀ (n : ℕ) (c : EssentialSimpleFreeClass X),
+        δ < (markedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus (points n) c : ℝ)) →
+      ∃ σ : ℕ → ℕ, StrictMono σ ∧
+        ∃ (χ : ℕ → MappingClassGroup R) (q : TeichmullerSpace.{0, 0} R),
+          Tendsto (fun n => χ n • points (σ n)) atTop (𝓝 q) := by
   let mT := TeichmullerSpace.qcMetricSpace R hg hgenus
   let : MetricSpace (TeichmullerSpace.{0, 0} R) := mT
   let : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=
     mT.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
-  intro points h
+  intro _ points h
   obtain ⟨δ, hδ, hs⟩ := h
   have hg' := Nat.succ_le_of_lt hg
   let B := (R.hyperbolicOfGenusGeTwo hg' hgenus).model

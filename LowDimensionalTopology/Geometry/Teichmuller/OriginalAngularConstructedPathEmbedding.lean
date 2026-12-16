@@ -32,9 +32,7 @@ theorem OriginalFNRealization.exists_constructed_angular_closed_embedding
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ n : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA n))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -53,8 +51,8 @@ theorem OriginalFNRealization.exists_constructed_angular_closed_embedding
     (hQA : realSLMobius (Q * A * Q⁻¹) = realSLMobius (hLogDilationSL s)) :
     let := R.toRiemannAtlas.toChartedSpace
     let := nativeFrickeTopology hA
-    let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D Θ
-    let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+    let F := originalFNRealCoordinateMap R hg hgenus hA D Θ
+    let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
     let lengths₀ := (F x₀).1
     let angles₀ := (F x₀).2
     ∃ (b : Fin 2) (v : C(I, ℍ)) (δ : C(ℝ, TeichmullerSpace.{0, 0} R))
@@ -69,10 +67,10 @@ theorem OriginalFNRealization.exists_constructed_angular_closed_embedding
       (∀ t, LiZhongQC.s27u_liftCoeff (LiZhongQC.adjustProjection M.halfPlaneCover Q) (μ t).marking =ᵐ[
         volume.restrict LiZhongQC.upperHalf] rightCosetCoefficientSum (canonicalBandWidth s hs)
           (Γ.map (MulAut.conj Q).toMonoidHom) s t) ∧
-      (∀ t, F (nativeFrickeHomeomorph hA hAlt (δ t)) =
+      (∀ t, F (nativeFrickeHomeomorph hA (δ t)) =
         (lengths₀, Function.update angles₀ j
           (angles₀ j + (if b = 0 then 1 else -1) * (2 * Real.pi / (D.cuff j).length.toReal) * t))) ∧
-      Function.LeftInverse (originalFNAngularRetraction hA hAlt Θ j (angles₀ j)
+      Function.LeftInverse (originalFNAngularRetraction hA Θ j (angles₀ j)
         ((if b = 0 then 1 else -1) * (2 * Real.pi / (D.cuff j).length.toReal))) δ ∧
       IsClosedEmbedding δ ∧
       (∀ t u : ℝ, δ t = δ u ↔ t = u) ∧
@@ -80,13 +78,13 @@ theorem OriginalFNRealization.exists_constructed_angular_closed_embedding
         Quot.mk (LiZhongQC.MarkedRS.Equiv (S₀ := X)) (μ u) ↔ t = u := by
   let := R.toRiemannAtlas.toChartedSpace
   let := nativeFrickeTopology hA
-  let C := originalFNRealCoordinateMap R hg hgenus hA hAlt D Θ
-  let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+  let C := originalFNRealCoordinateMap R hg hgenus hA D Θ
+  let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
   let lengths := (C x₀).1
   let angles := (C x₀).2
   dsimp only
   obtain ⟨b, v, δ, μ, hb, hv, hv₀, hneg, hδ₀, hclass, hcoeff, hcoords⟩ :=
-    OriginalFNRealization.exists_constructed_angular_coordinate_path R hg hgenus hA hAlt D
+    OriginalFNRealization.exists_constructed_angular_coordinate_path R hg hgenus hA D
       φ Θ hφ hΘ hp j A Q s hs hAΓ hcov hQA
   let a : ℝ := (if b = 0 then 1 else -1) * (2 * Real.pi / (D.cuff j).length.toReal)
   have ha : a ≠ 0 := by
@@ -94,7 +92,7 @@ theorem OriginalFNRealization.exists_constructed_angular_closed_embedding
     · split_ifs <;> norm_num
     · exact (div_pos (mul_pos (by norm_num) Real.pi_pos) (D.cuff j).length_toReal_pos).ne'
   obtain ⟨hret, hemb⟩ := originalFN_coordinate_path_leftInverse_and_isClosedEmbedding
-    hA hAlt hgenus D Θ lengths angles j a ha δ hcoords
+    hA hgenus D Θ lengths angles j a ha δ hcoords
   refine ⟨b, v, δ, μ, hb, hv, hv₀, hneg, hδ₀, hclass, hcoeff, hcoords, hret, hemb, ?_, ?_⟩
   · intro t u
     exact hemb.isEmbedding.injective.eq_iff

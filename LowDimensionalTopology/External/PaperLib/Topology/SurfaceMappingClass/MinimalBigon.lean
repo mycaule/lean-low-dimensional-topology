@@ -7,9 +7,9 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.WeakBigon
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.LocalSeparation
-import LowDimensionalTopology.External.TauCeti.Topology.FilledHull
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Analysis.Complex.PlaneSeparation.LocalSeparation
+import TauCeti.Topology.FilledHull
 
 /-!
 # Minimal Bigons Free of Interior Geodesic and Curve Arcs

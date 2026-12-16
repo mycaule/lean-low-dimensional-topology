@@ -33,9 +33,8 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
 variable {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
+
 variable (D₀ : OriginalFNRealization M inc)
 
 /-- The unchanged positive-length and full-real-angle map is an open
@@ -51,11 +50,11 @@ theorem originalFNRealCoordinateMap_isOpenEmbedding
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j) :
-    IsOpenEmbedding (originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ) := by
+    IsOpenEmbedding (originalFNRealCoordinateMap R hg hgenus hA D₀ Θ) := by
   classical
-  let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+  let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
   have hfull := originalFNRealCoordinateMap_analytic_and_coordinates_from_reference
-    R hg hgenus hA hAlt D₀ φ Θ hφ hΘ
+    R hg hgenus hA D₀ φ Θ hφ hΘ
   have hraw : Continuous (fun t : nativeFrickeImage hA =>
       ((fun j => ((F t).1 j : ℝ)), (F t).2)) :=
     (hfull.1.continuousOn.domRestrict).congr (fun t => dite_eq_left t.property)
@@ -78,13 +77,13 @@ theorem originalFNRealCoordinateMap_isOpenEmbedding
     have hcoords := heq
     rw [ht, hu] at hcoords
     obtain ⟨k, hk, hmark⟩ :=
-      originalFNMarkedCoordinateRigidity_proved R hg hgenus hA hAlt D₀ φ Θ
-        (originalFNTwistPhaseAnalytic_proved D₀ hg hgenus hA hAlt) hφ hΘ m n hcoords
+      originalFNMarkedCoordinateRigidity_proved R hg hgenus hA D₀ φ Θ
+        hφ hΘ m n hcoords
     have hmn : TeichmullerSpace.mk m = TeichmullerSpace.mk n :=
       (TeichmullerSpace.mk_eq_mk_iff m n).mpr ⟨k, hk, hmark⟩
     apply Subtype.ext
     exact hp.symm.trans ((congrArg (finiteFrickeCoordinates hA) hmn).trans hq)
-  obtain ⟨J⟩ := (nativeFrickeImage_domain R hg hgenus hA hAlt).2.2.2
+  obtain ⟨J⟩ := (nativeFrickeImage_domain R hg hgenus hA).2.2.2
   let count := 3 * g - 3
   have hdim : count + count = 6 * g - 6 := by
     dsimp [count]
@@ -125,13 +124,9 @@ theorem originalFNRealCoordinateMap_isHomeomorph_of_gluing
       (j : Fin (3 * g - 3)),
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j)
-    (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ) :
-    IsHomeomorph (originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ) :=
-  originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA hAlt D₀
-    (originalFNTwistPhaseAnalytic_proved D₀ hg hgenus hA hAlt) φ Θ hφ hΘ
-    (originalFNMarkedCoordinateRigidity_proved R hg hgenus hA hAlt D₀ φ Θ) hRealize
+    (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j) :
+    IsHomeomorph (originalFNRealCoordinateMap R hg hgenus hA D₀ Θ) :=
+  originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA D₀
+    φ Θ hφ hΘ
 
 end LowDimensionalTopology.Geometry.Teichmuller

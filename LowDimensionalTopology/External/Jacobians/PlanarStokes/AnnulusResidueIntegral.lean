@@ -33,7 +33,7 @@
 -/
 module
 
-public import Mathlib
+public import LowDimensionalTopology.External.AnalysisImports
 public import LowDimensionalTopology.External.Jacobians.Dbar.DbarDisk
 public import LowDimensionalTopology.External.Jacobians.PlanarStokes.PlanarCompactSupportStokes
 public import LowDimensionalTopology.External.Jacobians.ResidueCalculus.Residue

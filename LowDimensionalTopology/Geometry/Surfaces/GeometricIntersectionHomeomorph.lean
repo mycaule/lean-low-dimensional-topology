@@ -56,11 +56,9 @@ homeomorphism, including independently supplied genus and geometry proofs. -/
 theorem geometricIntersectionNumber_homeomorph
     (R : ClosedRiemannSurface X) (S : ClosedRiemannSurface Y)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g) (hS : S.HasGenus g)
-    (hGeomR : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
-    (hGeomS : Unproved.Surfaces.ClosedCurveIntersectionGeometry S hg hS)
     (e : X ≃ₜ Y) (a b : EssentialSimpleFreeClass X) :
-    geometricIntersectionNumber S hg hS hGeomS (essentialSimpleFreeClassEquiv e a)
-      (essentialSimpleFreeClassEquiv e b) = geometricIntersectionNumber R hg hR hGeomR a b := by
+    geometricIntersectionNumber S hg hS (essentialSimpleFreeClassEquiv e a)
+      (essentialSimpleFreeClassEquiv e b) = geometricIntersectionNumber R hg hR a b := by
   apply ENat.natCast_inj.mp
   rw [natCast_geometricIntersectionNumber, natCast_geometricIntersectionNumber,
     geometricIntersectionNumberENat_homeomorph]
@@ -69,19 +67,17 @@ theorem geometricIntersectionNumber_homeomorph
 theorem finite_intersection_filling_homeomorph
     (R : ClosedRiemannSurface X) (S : ClosedRiemannSurface Y)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g) (hS : S.HasGenus g)
-    (hGeomR : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
-    (hGeomS : Unproved.Surfaces.ClosedCurveIntersectionGeometry S hg hS)
     (e : X ≃ₜ Y) (F : Finset (EssentialSimpleFreeClass X))
-    (hfill : ∀ a, ∃ b ∈ F, 0 < geometricIntersectionNumber R hg hR hGeomR a b) :
+    (hfill : ∀ a, ∃ b ∈ F, 0 < geometricIntersectionNumber R hg hR a b) :
     ∀ a, ∃ b ∈ F.image (essentialSimpleFreeClassEquiv e),
-      0 < geometricIntersectionNumber S hg hS hGeomS a b := by
+      0 < geometricIntersectionNumber S hg hS a b := by
   classical
   let E := essentialSimpleFreeClassEquiv e
   intro a
   obtain ⟨b, hb, hpos⟩ := hfill (E.symm a)
   refine ⟨E b, Finset.mem_image.mpr ⟨b, hb, rfl⟩, ?_⟩
-  have hnum := geometricIntersectionNumber_homeomorph R S hg hR hS hGeomR hGeomS e (E.symm a) b
-  change geometricIntersectionNumber S hg hS hGeomS (E (E.symm a)) (E b) = _ at hnum
+  have hnum := geometricIntersectionNumber_homeomorph R S hg hR hS e (E.symm a) b
+  change geometricIntersectionNumber S hg hS (E (E.symm a)) (E b) = _ at hnum
   rw [E.apply_symm_apply] at hnum
   rwa [hnum]
 

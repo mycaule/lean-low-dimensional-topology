@@ -30,16 +30,14 @@ variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
 variable {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
 
+include hgenus in
 /-- One normalized real branch on the entire original Fricke image, with
 the exact circle-exponential equation and actual marked-target BV values.
 Simple connectivity comes from the independent quadratic Teichmüller
 parametrization and original QC topology. -/
 theorem exists_originalFNContinuousRealBranch
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (t₀ : nativeFrickeImage hA) :
     ∃ (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
       (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ)),
@@ -52,8 +50,8 @@ theorem exists_originalFNContinuousRealBranch
         Circle.exp (Θ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
           ⟨TeichmullerSpace.mk m, rfl⟩⟩ j) = D.phase j := by
   classical
-  obtain ⟨φ, hφ⟩ := exists_originalFNContinuousPhase R hg hgenus hA hAlt D₀ hU
-  have hdomain := nativeFrickeImage_domain R hg hgenus hA hAlt
+  obtain ⟨φ, hφ⟩ := exists_originalFNContinuousPhase R hg hgenus hA D₀
+  have hdomain := nativeFrickeImage_domain R hg hgenus hA
   let : SimplyConnectedSpace (nativeFrickeImage hA) := hdomain.2.2.1
   let : LocallyPathConnectedSpace (nativeFrickeImage hA) :=
     hdomain.1.locallyPathConnectedSpace

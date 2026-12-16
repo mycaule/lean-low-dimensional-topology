@@ -20,7 +20,6 @@ open Set
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
 open Surfaces LiZhongQC
-open LowDimensionalTopology.Unproved.Teichmuller
 
 /-- Two original local quadratic geodesics with distinct endpoints have the
 same range in a fixed endpoint homotopy class, using finite bigon geometry and the local angle bound. -/
@@ -32,15 +31,13 @@ theorem phiGeodesic_range_eq_of_homotopic_of_endpoints_ne
     letI := R.toRiemannAtlas.isManifold
     ∀ (Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ))
       (p : UpperHalfPlane → X) (_hp : IsUniformization Γ p)
-      (_hbigon : QuadraticGeodesicBigonExtraction R q hq (Γ := Γ) (p := p))
-      (_hangle : QuadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p := p))
       {a b : X} (_hab : a ≠ b) (α β : Path a b),
       IsNativeQuadraticLocalGeodesic (q : X → ℂ → ℂ) α →
       IsNativeQuadraticLocalGeodesic (q : X → ℂ → ℂ) β →
       α.Homotopic β → Set.range α = Set.range β := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
-  intro Γ p hp hbigon hangle a b hab α β hα hβ hhom
+  intro Γ p hp a b hab α β hα hβ hhom
   let ψ : ℂ → ℂ := utm_liftQD (q : X → ℂ → ℂ) p
   let qH := upperHalfNativeQuadratic ψ (utm_liftQD_differentiableOn q.property hp)
   let := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
@@ -80,7 +77,7 @@ theorem phiGeodesic_range_eq_of_homotopic_of_endpoints_ne
       _ = b := (hAlift 1).trans α.target
   have htraces : Set.range δA = Set.range δB :=
     native_quadratic_geodesic_range_eq_of_bigon_inputs
-      R q hq hbigon hangle hp δA δB hends hδA hδB
+      R q hq hp δA δB hends hδA hδB
   have hAp : (p ∘ δA) = (α : unitInterval → X) := funext hAlift
   have hBp : (p ∘ δB) = (β : unitInterval → X) := funext hBlift
   have hproject := congrArg (fun S : Set UpperHalfPlane => p '' S) htraces

@@ -8,7 +8,7 @@ module
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.Defs
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicRealization
 public import Mathlib.Topology.Homotopy.Lifting
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Isotopy.Basic
+public import TauCeti.Topology.Homotopy.Isotopy.Basic
 
 /-!
 # Covering-Space and Deck-Group Bridge for Surface Mapping Class Groups

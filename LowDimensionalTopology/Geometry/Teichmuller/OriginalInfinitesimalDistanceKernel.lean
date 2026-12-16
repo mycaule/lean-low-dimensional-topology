@@ -40,8 +40,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
 
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "π" => coefficientProjection R hg hgenus hP hΓ hfree hp
+local notation "π" => coefficientProjection R hg hgenus hΓ hfree hp
 local notation "B" => BersWeighted.automorphicProjection hΓ
 
 include hg hgenus in

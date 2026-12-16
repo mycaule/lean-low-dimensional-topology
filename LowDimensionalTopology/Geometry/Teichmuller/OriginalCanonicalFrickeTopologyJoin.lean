@@ -24,24 +24,21 @@ variable {g : ℕ} (hg : 1 < g) (B : OriginalGeneratorMarkedSurface g)
   (D : OriginalOrientedCanonicalCut B.surface g
     (lt_trans Nat.zero_lt_one hg) B.point)
   (hD : D.family = B.classes)
-  (hGeom : Unproved.Teichmuller.OriginalCanonicalCutQCPositiveTransport
-    B.surface hg B.point D)
-  (hRealize : Unproved.Teichmuller.OriginalGeneratorPrescribedPositiveSmoothRealization hg B)
-  (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable B.surface hg D.polygon)
+  (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := B.surface) hg D.polygon m))
 
 /-- The literal original QC coordinate value agrees with the existing native
 value through the actual source equivalences, without an axis hypothesis. -/
 theorem originalQCFrickeCoordinates_eq_native (z : GeneralQC.ClosedSpace B.surface) :
-    originalCanonicalFrickeCoordinates hg B D hD hGeom hRealize hA
-        (originalQCGeneratorComparison hg B D hD hGeom z) =
+    originalCanonicalFrickeCoordinates hg B D hD hA
+        (originalQCGeneratorComparison hg B D hD z) =
       finiteFrickeCoordinates hA
         ((TeichmullerSpace.qcEquiv B.surface hg B.genus).symm
           (GeneralQC.closedSourceEquiv B.surface z)) := by
   let E := GeneralQC.closedSourceEquiv B.surface
   let Q := TeichmullerSpace.qcEquiv B.surface hg B.genus
   have hrep : ∀ t : TeichmullerSpace.{0, 0} B.surface, Q t = E z →
-      originalCanonicalFrickeCoordinates hg B D hD hGeom hRealize hA
-        (originalQCGeneratorComparison hg B D hD hGeom z) = finiteFrickeCoordinates hA t := by
+      originalCanonicalFrickeCoordinates hg B D hD hA
+        (originalQCGeneratorComparison hg B D hD z) = finiteFrickeCoordinates hA t := by
     intro t
     induction t using Quotient.inductionOn with
     | _ m =>
@@ -55,54 +52,51 @@ theorem originalQCFrickeCoordinates_eq_native (z : GeneralQC.ClosedSpace B.surfa
       have hsource : E (GeneralQC.mk zₘ) = Q (TeichmullerSpace.mk m) := by
         rfl
       have hz : z = GeneralQC.mk zₘ := E.injective (ht.symm.trans hsource.symm)
-      have hPhi : originalQCGeneratorComparison hg B D hD hGeom (GeneralQC.mk zₘ) =
+      have hPhi : originalQCGeneratorComparison hg B D hD (GeneralQC.mk zₘ) =
           originalGeneratorComparison hg B
-            (originalCanonicalFamilyMarkingTransport_of_qcCutPositiveTransport hg B D hD hGeom)
             (TeichmullerSpace.mk m) := by
         rfl
       rw [hz, hPhi]
-      exact originalCanonicalFrickeCoordinates_comparison hg B D hD hGeom hRealize hA _
+      exact originalCanonicalFrickeCoordinates_comparison hg B D hD hA _
   exact hrep (Q.symm (E z)) (Q.apply_symm_apply _)
 
 /-- For the original coordinate-induced topology, the same native comparison
 is a homeomorphism under the existing pointwise canonical-axis obligations. -/
-theorem originalGeneratorComparison_fricke_isHomeomorph
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} B.surface,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m)) :
+theorem originalGeneratorComparison_fricke_isHomeomorph :
     let mT : MetricSpace (TeichmullerSpace.{0, 0} B.surface) :=
       TeichmullerSpace.qcMetricSpace B.surface hg B.genus
     letI : TopologicalSpace (TeichmullerSpace.{0, 0} B.surface) :=
       mT.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
     letI : TopologicalSpace (OriginalGeneratorTeichmullerSpace g) :=
       TopologicalSpace.induced
-        (originalCanonicalFrickeCoordinates hg B D hD hGeom hRealize hA) inferInstance
+        (originalCanonicalFrickeCoordinates hg B D hD hA) inferInstance
     IsHomeomorph
       (originalGeneratorComparison hg B
-        (originalCanonicalFamilyMarkingTransport_of_qcCutPositiveTransport hg B D hD hGeom)) := by
+       ) := by
   let mT : MetricSpace (TeichmullerSpace.{0, 0} B.surface) :=
     TeichmullerSpace.qcMetricSpace B.surface hg B.genus
   let : TopologicalSpace (TeichmullerSpace.{0, 0} B.surface) :=
     mT.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
-  let F := originalCanonicalFrickeCoordinates hg B D hD hGeom hRealize hA
+  let F := originalCanonicalFrickeCoordinates hg B D hD hA
   let : TopologicalSpace (OriginalGeneratorTeichmullerSpace g) :=
     TopologicalSpace.induced F inferInstance
   let hTransport := originalCanonicalFamilyMarkingTransport_of_qcCutPositiveTransport
-    hg B D hD hGeom
-  let C := originalGeneratorComparison hg B hTransport
+    hg B D hD
+  let C := originalGeneratorComparison hg B
   have hF : Function.Injective F := by
     intro p q hpq
-    apply (originalCanonicalFrickeMap_bijective hg B D hD hGeom hRealize hA hAlt).1
+    apply (originalCanonicalFrickeMap_bijective hg B D hD hA).1
     exact Subtype.ext hpq
   have hFe : IsEmbedding F := IsEmbedding.induced hF
   have hcomm : F ∘ C = finiteFrickeCoordinates hA := by
     funext t
-    exact originalCanonicalFrickeCoordinates_comparison hg B D hD hGeom hRealize hA t
+    exact originalCanonicalFrickeCoordinates_comparison hg B D hD hA t
   have hCF : IsEmbedding (F ∘ C) := by
     rw [hcomm]
-    exact (finiteFrickeCoordinates_qc_isOpenEmbedding B.surface hg B.genus hA hAlt).isEmbedding
+    exact (finiteFrickeCoordinates_qc_isOpenEmbedding B.surface hg B.genus hA).isEmbedding
   have hCe : IsEmbedding C := hFe.of_comp_iff.mp hCF
   have hCs : Function.Surjective C :=
-    (originalGeneratorComparison_bijective hg B hTransport hRealize).2
+    (originalGeneratorComparison_bijective hg B).2
   exact isHomeomorph_iff_isEmbedding_surjective.mpr ⟨hCe, hCs⟩
 
 end LowDimensionalTopology.Geometry.Teichmuller

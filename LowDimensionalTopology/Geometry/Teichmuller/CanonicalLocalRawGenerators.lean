@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalLastPairAxisAlternationProof
 public import LowDimensionalTopology.Geometry.Teichmuller.AmbientFirstBookMatrices
 public import LowDimensionalTopology.Geometry.Teichmuller.NormalizedCanonicalLastPairRational
 public import LowDimensionalTopology.Geometry.Teichmuller.FrickeRawWordTrace
@@ -142,18 +143,16 @@ theorem ambientFirstCommutatorPrefix_entry_analyticAt_model
   simpa only [List.map_ofFn, Function.comp_def, ambientFirstCommutatorPrefix, C, v0] using
     hL (List.ofFn fun i : Fin (g - 1) => i)
 
-/-- One concrete ambient family works for EVERY nearby actual model. The
-only existing unproved input is actual last-pair axis alternation. -/
+/-- One ambient family works for every nearby model. The axis alternation
+argument is supplied by `canonicalLastPairAxisAlternation`. -/
 theorem exists_canonicalLocalRawGenerators
-    (P : NormalizedCanonicalFuchsianModel hg e m)
-    (hP : Unproved.Teichmuller.CanonicalLastPairAxisAlternation P) :
+    (P : NormalizedCanonicalFuchsianModel hg e m) :
     ∃ A : (Fin (6 * g - 6) → ℝ) → Edge g → LastPairRawMatrix,
       (∀ d i j, AnalyticAt ℝ (fun v => A v d i j)
         (flattenFirstBookData P.firstBookCoordinates)) ∧
       ∀ᶠ v in 𝓝 (flattenFirstBookData P.firstBookCoordinates),
         ∀ (n : MarkedRiemannSurface.{0, 0} R)
           (Q : NormalizedCanonicalFuchsianModel hg e n),
-          Unproved.Teichmuller.CanonicalLastPairAxisAlternation Q →
           flattenFirstBookData Q.firstBookCoordinates = v →
           ∀ d, ∃ c : ℝ, c ≠ 0 ∧ A v d = c • (Q.matrices d).val := by
   let v0 := flattenFirstBookData P.firstBookCoordinates
@@ -165,7 +164,8 @@ theorem exists_canonicalLocalRawGenerators
   have hrel : eta * LiZhongQC.commutatorSL gamma delta = 1 ∨
       eta * LiZhongQC.commutatorSL gamma delta = -1 :=
     P.firstCommutatorProduct_mul_final_commutator
-  have hM := LiZhongQC.s27t_comm_inv_11 gamma delta P.final_beta_diagonal_expanding hP
+  have hM := LiZhongQC.s27t_comm_inv_11 gamma delta P.final_beta_diagonal_expanding
+    (NormalizedCanonicalFuchsianModel.canonicalLastPairAxisAlternation P)
   have heta : eta 1 1 ≠ 0 := by
     rcases LiZhongQC.s27t_eta_eq hrel with h | h
     · rw [h]
@@ -177,7 +177,7 @@ theorem exists_canonicalLocalRawGenerators
     rw [ambientFirstCommutatorPrefix_model]
     have hs := congrArg (fun A : RealSL => A.val)
       (lastPair_inverse_commutator_from_prefix eta gamma delta
-        P.final_beta_diagonal_expanding hP hrel)
+        P.final_beta_diagonal_expanding (NormalizedCanonicalFuchsianModel.canonicalLastPairAxisAlternation P) hrel)
     by_cases hp : 0 < eta 1 1
     · simpa only [epsilon, hp, ite_true, one_smul] using hs.symm
     · simpa only [epsilon, hp, ite_false, neg_one_smul,
@@ -190,7 +190,7 @@ theorem exists_canonicalLocalRawGenerators
     intro j
     exact analyticAt_const.mul (he i j)
   have hr := lastPairRational_recovery gamma delta P.final_beta_diagonal_expanding
-    P.finalAlpha_fixes_one hP
+    P.finalAlpha_fixes_one (NormalizedCanonicalFuchsianModel.canonicalLastPairAxisAlternation P)
   rw [← LiZhongQC.s27t_comm_inv gamma delta] at hr
   have hlast : AnalyticAt ℝ (fun v => lastPairAlphaRaw (B v)) v0 ∧
       AnalyticAt ℝ (fun v => lastPairBetaRaw (B v)) v0 := by
@@ -224,7 +224,8 @@ theorem exists_canonicalLocalRawGenerators
           exact hn
         filter_upwards [hcont.eventually_lt continuousAt_const hn0] with v hv
         exact iff_of_false (not_lt_of_gt hv) hp
-    filter_upwards [hsign] with v hv n Q hQ hcoord
+    filter_upwards [hsign] with v hv n Q hcoord
+    have hQ := Q.canonicalLastPairAxisAlternation
     let gammaQ := Q.matrices (finalHandle hg, 0)
     let deltaQ := Q.matrices (finalHandle hg, 1)
     have hrelQ : canonicalPrefixSL Q * LiZhongQC.commutatorSL gammaQ deltaQ = 1 ∨

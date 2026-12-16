@@ -19,7 +19,6 @@ open Set
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
 open Surfaces LiZhongQC
-open LowDimensionalTopology.Unproved.Teichmuller
 
 /-- Every fixed-phase arc of the actual lifted differential is injective,
 including its continuous endpoints. -/
@@ -82,9 +81,7 @@ theorem native_thetaArc_phase_eq_of_zero_endpoints_without_injective
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (g : ℕ) (hg : 2 ≤ g) (hgenus : R.HasGenus g)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
-    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X}
-    (hbigon : QuadraticGeodesicBigonExtraction R q hq (Γ := Γ) (p := p))
-    (hangle : QuadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p := p)) :
+    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     ∀ _hp : IsUniformization Γ p,
@@ -106,7 +103,7 @@ theorem native_thetaArc_phase_eq_of_zero_endpoints_without_injective
   let := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
   dsimp only
   intro a b α β θα θβ ha hb hαSmooth hβSmooth hαArc hβArc
-  exact native_thetaArc_phase_eq_of_zero_endpoints R g hg hgenus q hq hbigon hangle hp
+  exact native_thetaArc_phase_eq_of_zero_endpoints R g hg hgenus q hq hp
     α β θα θβ ha hb hαSmooth hβSmooth
     (native_thetaArc_injective R q hq hp α θα hαArc)
     (native_thetaArc_injective R q hq hp β θβ hβArc) hαArc hβArc

@@ -11,7 +11,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 The L1 topology of the original differential ball and the full-log QC topology
 of the native marked quotient are fixed independently of their coordinates.
 The existing finite-dimensional invariance-of-domain theorem then supplies
-openness from the proved coordinate continuity and explicit separation input.
+openness from the proved coordinate continuity and separation theorems.
 -/
 
 @[expose] public section
@@ -26,11 +26,9 @@ variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
 
 /-- The actual finite coordinates are an open embedding for the original QC
-metric, under the original model availability and geometric separation inputs. -/
+metric, using the supplied models and the proved geometric separation theorem. -/
 theorem finiteFrickeCoordinates_qc_isOpenEmbedding
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m)) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
     let mT : MetricSpace (TeichmullerSpace.{0, 0} R) :=
       TeichmullerSpace.qcMetricSpace R hg hgenus
     let : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=
@@ -50,7 +48,7 @@ theorem finiteFrickeCoordinates_qc_isOpenEmbedding
     nativeFrickeCoordinateContinuity R hg hgenus e hA
   have hFc : Continuous F := hc.comp J.symm.continuous
   have hFi : Function.Injective F :=
-    (finiteFrickeCoordinates_injective hA hAlt).comp J.symm.injective
+    (finiteFrickeCoordinates_injective hA).comp J.symm.injective
   have hFo : IsOpenMap F := by
     intro U hU
     exact LiZhongExternal.Topology.invariance_of_domain_finiteDimensional
@@ -62,9 +60,7 @@ theorem finiteFrickeCoordinates_qc_isOpenEmbedding
 /-- The entire original L1 parameter ball has open Euclidean Fricke image,
 and the same map is a homeomorphism onto the actual full native Fricke image. -/
 theorem nativeFrickeParameterMap_open_embedding
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m)) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
     let mQ : MetricSpace ↥(QuadraticL1.openUnitBall R) := QuadraticL1.unitBallMetricSpace R
     let : TopologicalSpace ↥(QuadraticL1.openUnitBall R) :=
       mQ.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
@@ -85,7 +81,7 @@ theorem nativeFrickeParameterMap_open_embedding
   have hF : IsOpenEmbedding F := by
     change IsOpenEmbedding (finiteFrickeCoordinates hA ∘
       TeichmullerSpace.l1ParameterMap R hg hgenus)
-    exact (finiteFrickeCoordinates_qc_isOpenEmbedding R hg hgenus hA hAlt).comp
+    exact (finiteFrickeCoordinates_qc_isOpenEmbedding R hg hgenus hA).comp
       (TeichmullerSpace.l1ParameterMap_topology R hg hgenus).1
   refine ⟨hF.isOpen_range, hF, ?_⟩
   apply isHomeomorph_iff_isEmbedding_surjective.mpr

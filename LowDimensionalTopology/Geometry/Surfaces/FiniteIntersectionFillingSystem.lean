@@ -38,11 +38,10 @@ theorem IsGeodesicDecomposingSystem.exists_intersecting_member
 every such class by a strictly positive original geometric intersection. -/
 theorem exists_finite_intersection_filling_system
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
-    {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR) :
+    {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g) :
     ∃ S : Finset (EssentialSimpleFreeClass X),
       ∀ a : EssentialSimpleFreeClass X, ∃ b ∈ S,
-        0 < geometricIntersectionNumber R hg hR hGeom a b := by
+        0 < geometricIntersectionNumber R hg hR a b := by
   classical
   let := R.compactSpace
   let := R.t2Space
@@ -55,7 +54,7 @@ theorem exists_finite_intersection_filling_system
   choose c hctrace hcfree using fun C : L => (q C).exists_essentialSimpleCircle (hq C)
   have hcL (C : L) : range (c C).val = C.val := (hctrace C).trans (hqtrace C)
   choose dual hdual using fun C : L =>
-    exists_geometricIntersectionNumber_pos R hg hR hGeom (c C).freeClass
+    exists_geometricIntersectionNumber_pos R hg hR (c C).freeClass
   let S : Finset (EssentialSimpleFreeClass X) :=
     Finset.univ.image (fun C : L => (c C).freeClass) ∪ Finset.univ.image dual
   refine ⟨S, ?_⟩
@@ -83,7 +82,7 @@ theorem exists_finite_intersection_filling_system
     have hcross' : (range r.curve ∩ range (q j).curve).Nonempty := by
       simpa only [hqtrace j] using hcross
     have hnumber := r.intersection_ncard_eq_geometricIntersectionNumber
-      R hg hR hGeom (q j) hr (hq j) hne d (c j) hdtrace (hctrace j)
+      R hg hR (q j) hr (hq j) hne d (c j) hdtrace (hctrace j)
     rw [← hdclass, ← hnumber]
     exact (Set.ncard_pos (r.finite_inter_of_trace_ne (q j) hne)).mpr hcross'
 

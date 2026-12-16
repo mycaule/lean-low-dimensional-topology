@@ -37,9 +37,7 @@ theorem translationLength_eq_arcosh_traceSquare
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
 
 /-- Any freely homotopic actual target loop computes the same marked free-class length. -/
 theorem markedGeodesicLength_mk_eq_freeLength_of_freelyHomotopic
@@ -64,7 +62,7 @@ theorem frickeGeodesicLength_coordinates_eq_arcosh_of_word_covers
     (A : Matrix.SpecialLinearGroup (Fin 2) ℝ)
     (hdeck : ∀ z : ℍ, M.halfPlaneCover (A • z) = M.halfPlaneCover z)
     (ht : 4 < (Matrix.trace A.val) ^ 2) (hcov : LiZhongQC.Covers M.halfPlaneCover A β) :
-    frickeGeodesicLength R hg hgenus hA hAlt α
+    frickeGeodesicLength R hg hgenus hA α
       ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m), ⟨TeichmullerSpace.mk m, rfl⟩⟩ =
       Real.arcosh ((Matrix.trace A.val) ^ 2 / 2 - 1) := by
   rw [frickeGeodesicLength_coordinates,

@@ -55,9 +55,7 @@ theorem isClosedEmbedding_of_affine_real_coordinate
 
 variable {X : Type} [TopologicalSpace X] {R : ClosedRiemannSurface X} {g : ℕ}
   {hg : 1 < g} {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
 
 /-- The actual j-th angular coordinate recovers the real parameter on
 the native Teichmuller space. Only the supplied continuous branch is used. -/
@@ -68,8 +66,8 @@ def originalFNAngularRetraction
     C(TeichmullerSpace.{0, 0} R, ℝ) := by
   let := nativeFrickeTopology hA
   let f : C(TeichmullerSpace.{0, 0} R, ℝ) :=
-    ⟨fun x => Θ (nativeFrickeHomeomorph hA hAlt x) j,
-      (continuous_apply j).comp (Θ.continuous.comp (nativeFrickeHomeomorph hA hAlt).continuous)⟩
+    ⟨fun x => Θ (nativeFrickeHomeomorph hA x) j,
+      (continuous_apply j).comp (Θ.continuous.comp (nativeFrickeHomeomorph hA).continuous)⟩
   exact affineRealCoordinateRetraction f b a
 
 /-- A genuine native class path with an affine j-th real angle has its
@@ -80,17 +78,17 @@ theorem originalFN_angular_path_leftInverse_and_isClosedEmbedding
     (j : Fin (3 * g - 3)) (b a : ℝ) (ha : a ≠ 0) :
     let := nativeFrickeTopology hA
     ∀ δ : C(ℝ, TeichmullerSpace.{0, 0} R),
-      (∀ t, Θ (nativeFrickeHomeomorph hA hAlt (δ t)) j = b + a * t) →
-      Function.LeftInverse (originalFNAngularRetraction hA hAlt Θ j b a) δ ∧ IsClosedEmbedding δ := by
+      (∀ t, Θ (nativeFrickeHomeomorph hA (δ t)) j = b + a * t) →
+      Function.LeftInverse (originalFNAngularRetraction hA Θ j b a) δ ∧ IsClosedEmbedding δ := by
   let := nativeFrickeTopology hA
-  let : T2Space (TeichmullerSpace.{0, 0} R) := (nativeFricke_isEmbedding hA hAlt).t2Space
+  let : T2Space (TeichmullerSpace.{0, 0} R) := (nativeFricke_isEmbedding hA).t2Space
   dsimp only
   intro δ hclock
-  have hi : Function.LeftInverse (originalFNAngularRetraction hA hAlt Θ j b a) δ := by
+  have hi : Function.LeftInverse (originalFNAngularRetraction hA Θ j b a) δ := by
     intro t
-    change (Θ (nativeFrickeHomeomorph hA hAlt (δ t)) j - b) / a = t
+    change (Θ (nativeFrickeHomeomorph hA (δ t)) j - b) / a = t
     rw [hclock, add_sub_cancel_left, mul_div_cancel_left₀ _ ha]
-  exact ⟨hi, hi.isClosedEmbedding (originalFNAngularRetraction hA hAlt Θ j b a).continuous δ.continuous⟩
+  exact ⟨hi, hi.isClosedEmbedding (originalFNAngularRetraction hA Θ j b a).continuous δ.continuous⟩
 
 /-- The original length-angle formula along an actual native path already
 implies a closed embedding. No inverse, injectivity, gluing or surjectivity
@@ -103,15 +101,15 @@ theorem originalFN_coordinate_path_leftInverse_and_isClosedEmbedding
     (j : Fin (3 * g - 3)) (a : ℝ) (ha : a ≠ 0) :
     let := nativeFrickeTopology hA
     ∀ δ : C(ℝ, TeichmullerSpace.{0, 0} R),
-      (∀ t, originalFNRealCoordinateMap R hg hgenus hA hAlt D Θ
-        (nativeFrickeHomeomorph hA hAlt (δ t)) =
+      (∀ t, originalFNRealCoordinateMap R hg hgenus hA D Θ
+        (nativeFrickeHomeomorph hA (δ t)) =
           (lengths, Function.update angles j (angles j + a * t))) →
-      Function.LeftInverse (originalFNAngularRetraction hA hAlt Θ j (angles j) a) δ ∧
+      Function.LeftInverse (originalFNAngularRetraction hA Θ j (angles j) a) δ ∧
         IsClosedEmbedding δ := by
   let := nativeFrickeTopology hA
   dsimp only
   intro δ hcoords
-  apply originalFN_angular_path_leftInverse_and_isClosedEmbedding hA hAlt Θ j (angles j) a ha δ
+  apply originalFN_angular_path_leftInverse_and_isClosedEmbedding hA Θ j (angles j) a ha δ
   intro t
   have he := congrArg (fun p => p.2 j) (hcoords t)
   simpa only [originalFNRealCoordinateMap, Function.update_self] using he

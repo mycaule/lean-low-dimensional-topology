@@ -1,9 +1,10 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalHarmonicEichlerJets
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHarmonicPulledFirstParameters
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHarmonicInverseDensityControl
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHarmonicCoefficientIntegrals
-public import LowDimensionalTopology.Statements.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonHarmonicVariations
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Calculus.FDeriv.Pow
@@ -209,7 +210,6 @@ private theorem first_outer_integral_derivative
   exact integral_congr_ae (Eventually.of_forall heval)
 
 private theorem second_outer_integral_derivative
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0})
     (F : Set ℍ) (hF : MeasurableSet F) (hK : IsCompact (closure F)) (j k l : I) :
     ∃ T : ℂ →L[ℝ] ℂ,
       HasFDerivAt (fun s : ℂ => ∫ z in F,
@@ -250,7 +250,8 @@ private theorem second_outer_integral_derivative
   obtain ⟨εk, Lk, hεk, hLk, hmk, hbk⟩ := hcompact k l (closure F) hK
   obtain ⟨εr, Lr, hεr, hLr, hbr⟩ :=
     canonicalFamily_inverse_density_compact_lipschitz R p hp (q l) (closure F) hK
-  obtain ⟨_, _, _, _, _, _, _, ⟨εc, hεc, hC1⟩, _⟩ := hjets X R Γ p hp (q l)
+  obtain ⟨_, _, _, _, _, _, _, ⟨εc, hεc, hC1⟩, _⟩ :=
+    HarmonicFirstVariation.canonicalHarmonicEichlerJets X R Γ p hp (q l)
   let ε := min (min εj εk) (min εr (min εc 1))
   have hε : 0 < ε := lt_min (lt_min hεj hεk) (lt_min hεr (lt_min hεc zero_lt_one))
   have hej : ε ≤ εj := (min_le_left _ _).trans (min_le_left _ _)
@@ -320,7 +321,7 @@ private theorem second_outer_integral_derivative
       (Complex.continuous_conj.measurable.comp (hmj s (hs'.trans_le hej)))).mul
       (hδmeas s)).mul (hrmeas s (hs'.trans_le hec))).aestronglyMeasurable
   have hDr0 (z : ℍ) : Dr z = 0 :=
-    (hasFDerivAt_nativeWeilPeterssonInverseDensity_zero R hp hg hgenus hΓ hjets l z).fderiv
+    (hasFDerivAt_nativeWeilPeterssonInverseDensity_zero R hp hg hgenus hΓ l z).fderiv
   have hDrmeas : Measurable Dr := by
     have heq : Dr = fun _ : ℍ => (0 : ℂ →L[ℝ] ℂ) := funext hDr0
     rw [heq]
@@ -391,7 +392,7 @@ private theorem second_outer_integral_derivative
       harmonic_axis_weight_hasFDerivAt_zero (ν z)
     have hr : HasFDerivAt (fun s : ℂ => r s z) (Dr z) 0 :=
       (hasFDerivAt_nativeWeilPeterssonInverseDensity_zero
-        R hp hg hgenus hΓ hjets l z).differentiableAt.hasFDerivAt
+        R hp hg hgenus hΓ l z).differentiableAt.hasFDerivAt
     have hprod := ((hk.fun_mul hj).fun_mul hδ).fun_mul hr
     convert hprod using 1
     apply ContinuousLinearMap.ext
@@ -444,13 +445,28 @@ variations on every genuine compact source region. Both pairing terms are
 absolutely integrable separately, and the actual density correction is
 retained. -/
 theorem nativeWeilPeterssonHarmonicIntegralFirstVariation
-    (hfree : ActsFreely Γ) (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0}) :
-    LowDimensionalTopology.Unproved.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
-      R hp hg hgenus hΓ hfree hsmooth := by
+    (hfree : ActsFreely Γ) :
+    let h := nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree (basePoint R)
+    ∀ (P : Geometry.Fuchsian.HalfPlaneFuchsianGroup (Γ.map Geometry.Hyperbolic.realSLMobius)) (F : Set ℍ),
+      Geometry.Fuchsian.IsHalfPlaneFundamentalRegion P F → IsCompact (closure F) →
+        (∀ j k l : I, DifferentiableAt ℝ (fun s : ℂ => h j k (Pi.single l s)) 0) ∧
+        (∀ (j l : I) (z : ℍ),
+          DifferentiableAt ℝ (fun s : ℂ => ψ j (Pi.single l s) z) 0) ∧
+        ∀ (j k l : I) (a : ℂ),
+          Integrable (fun z => (z.im ^ 2 : ℂ) * φ k z * conj (Dψ j l a z))
+            (WeilPetersson.flatArea.restrict F) ∧
+          Integrable (fun z => (z.im ^ 2 : ℂ) * Dψ k l a z * conj (φ j z))
+            (WeilPetersson.flatArea.restrict F) ∧
+          fderiv ℝ (fun s : ℂ => h j k (Pi.single l s)) 0 a =
+            WeilPetersson.quadraticPairing F (φ k) (Dψ j l a) +
+            WeilPetersson.quadraticPairing F (Dψ k l a) (φ j) +
+            nativeWeilPeterssonDensityCorrection R hp hg hgenus hΓ F j k l a ∧
+          fderiv ℝ (fun s : ℂ => h j k (Pi.single l s)) 0 a =
+            WeilPetersson.quadraticPairing F (Dψ k l a) (φ j) := by
   classical
+  dsimp only
   intro P F hF hK
-  let h := nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  let h := nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree (basePoint R)
   have hFmeas : MeasurableSet F := hF.1.measurableSet
   have hfirst (j k l : I) : ∃ T : ℂ →L[ℝ] ℂ,
       HasFDerivAt (fun s : ℂ => h j k (Pi.single l s)) T 0 ∧
@@ -464,7 +480,7 @@ theorem nativeWeilPeterssonHarmonicIntegralFirstVariation
         (fun s : ℂ => ∫ z in F,
           harmonicPlane R p (q j) z * ψ k (Pi.single l s) z ∂WeilPetersson.flatArea) :=
       (nativeWeilPeterssonLocalCoefficient_axis_integral_representations
-        R hp hg hgenus hΓ hfree hsmooth hjets P F hF j k l).mono (fun _ hs => hs.2.2.1)
+        R hp hg hgenus hΓ hfree P F hF j k l).mono (fun _ hs => hs.2.2.1)
     exact ⟨T, hd.congr_of_eventuallyEq heq, hformula⟩
   have hsecond (j k l : I) : ∃ T : ℂ →L[ℝ] ℂ,
       HasFDerivAt (fun s : ℂ => h j k (Pi.single l s)) T 0 ∧
@@ -473,7 +489,7 @@ theorem nativeWeilPeterssonHarmonicIntegralFirstVariation
         WeilPetersson.quadraticPairing F (Dψ k l a) (φ j) +
         nativeWeilPeterssonDensityCorrection R hp hg hgenus hΓ F j k l a := by
     obtain ⟨T, hd, hformula⟩ := second_outer_integral_derivative
-      R hp hg hgenus hΓ hjets F hFmeas hK j k l
+      R hp hg hgenus hΓ F hFmeas hK j k l
     have heq : (fun s : ℂ => h j k (Pi.single l s)) =ᶠ[𝓝 0]
         (fun s : ℂ => ∫ z in F,
           ψ k (Pi.single l s) z * conj (ψ j (Pi.single l s) z) *
@@ -481,7 +497,7 @@ theorem nativeWeilPeterssonHarmonicIntegralFirstVariation
               ((coordinateDensity R p q (Pi.single l s) z)⁻¹ : ℂ)
                 ∂WeilPetersson.flatArea) := by
       filter_upwards [nativeWeilPeterssonLocalCoefficient_axis_integral_representations
-        R hp hg hgenus hΓ hfree hsmooth hjets P F hF j k l] with s hs
+        R hp hg hgenus hΓ hfree P F hF j k l] with s hs
       simpa only [Complex.ofReal_inv, div_eq_mul_inv] using hs.2.2.2
     exact ⟨T, hd.congr_of_eventuallyEq heq, hformula⟩
   obtain ⟨hψdiff, _, _⟩ :=

@@ -11,8 +11,8 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Topology.Compactification.OnePoint.Basic
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
-import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.FilledHull
+import TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
+import TauCeti.Analysis.Normed.Module.FilledHull
 
 /-!
 # Equivariant Curve Convergence and Planar Non-Linking Criteria

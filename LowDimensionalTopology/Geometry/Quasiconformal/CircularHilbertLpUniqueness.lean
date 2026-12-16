@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import LowDimensionalTopology.Statements.Quasiconformal.RealDirectionalHilbert
+public import LowDimensionalTopology.Geometry.Quasiconformal.CircularHilbertExtension
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 
 /-!
@@ -24,8 +24,6 @@ open MeasureTheory Filter Topology
 open scoped ENNReal ContDiff
 
 namespace LowDimensionalTopology.Geometry.Quasiconformal
-
-open LowDimensionalTopology.Unproved.Quasiconformal
 
 variable {p : ℝ} [Fact (1 ≤ ENNReal.ofReal p)]
 

@@ -1,7 +1,10 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalWPCartanAlong
 public import LowDimensionalTopology.Geometry.Teichmuller.WolpertLengthContractionCoordinates
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalWeilPeterssonFormCartan
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalWeilPeterssonFormLieDerivative
+public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 
 /-!
 # Original WP coefficient invariance from length duality and Cartan
@@ -26,28 +29,27 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "T" => TeichmullerSpace R
 local notation "E" => Fin (3*g-3) → ℂ
 local notation "RI" => 𝓘(ℝ, E)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "c" => nativeWeilPeterssonCoordinateChart
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "Ω" => nativeWeilPeterssonFundamentalRealCoordinateForm
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "ωWP" => nativeWeilPeterssonRealFundamentalForm
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "Along" => nativeWeilPeterssonFormLieDerivativeAlong
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "lengthOf" => markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   (I := RI) (n := ω)
   (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 
 private theorem nativeWP_contraction_closed_of_lengthDuality
     (α : LiZhongQC.Loop X) (V : TopologicalSpace.Opens T) :
@@ -55,8 +57,8 @@ private theorem nativeWP_contraction_closed_of_lengthDuality
     letI : IsManifold RI ω T := realManifold
     ∀ (W : FormInterior.SmoothVectorField RI (M := T)),
       ContMDiffOn RI 𝓘(ℝ) ∞ (lengthOf α) (V : Set T) →
-      (∀ q ∈ V, Unproved.Teichmuller.WolpertLengthDualityAt
-        R hp hg hgenus hΓ hfree hsmooth q α (W q)) →
+      (∀ q ∈ V, Geometry.Teichmuller.WolpertLengthDualityAt
+        R hp hg hgenus hΓ hfree q α (W q)) →
       ∀ q ∈ V,
         extDerivWithin
           (fun z : E => (Ω z).curryLeft (D ((c).symm z) (W ((c).symm z))))
@@ -96,7 +98,7 @@ private theorem nativeWP_contraction_closed_of_lengthDuality
     have hLengthr : MDifferentiableAt RI 𝓘(ℝ) (lengthOf α) r :=
       ((hLength r hv).contMDiffAt (V.isOpen.mem_nhds hv)).mdifferentiableAt (by simp)
     have hc := nativeWP_contraction_coordinates_eq_lengthDeriv
-      R hp hg hgenus hΓ hfree hsmooth α r (W r) hLengthr (hDual r hv)
+      R hp hg hgenus hΓ hfree α r (W r) hLengthr (hDual r hv)
     apply ContinuousAlternatingMap.ext
     intro v
     rw [extDeriv_constOfIsEmpty]
@@ -121,36 +123,33 @@ local coefficient smoothness, harmonic naturality, the variation family
 over the deformed references and the Eichler-jet input. Its target and
 original coordinate form are unchanged. -/
 theorem nativeWP_coefficient_twistDerivative_zero_of_lengthDuality
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
     (α : LiZhongQC.Loop X) (V : TopologicalSpace.Opens T)
     (ε : ℝ) (hε : 0 < ε) (Φ : ℝ → T → T) :
     letI := C
     letI : IsManifold RI ω T := realManifold
     ∀ (W Y Z : FormInterior.SmoothVectorField RI (M := T))
-      (hzero : ∀ r ∈ V, Φ 0 r = r)
-      (hflow : ∀ s ∈ Ioo (-ε) ε, ∀ t ∈ Ioo (-ε) ε,
+      (_hzero : ∀ r ∈ V, Φ 0 r = r)
+      (_hflow : ∀ s ∈ Ioo (-ε) ε, ∀ t ∈ Ioo (-ε) ε,
         ∀ r ∈ V, s+t ∈ Ioo (-ε) ε → Φ t r ∈ V → Φ (s+t) r = Φ s (Φ t r))
-      (hΦ : ContMDiffOn (𝓘(ℝ).prod RI) RI ∞
+      (_hΦ : ContMDiffOn (𝓘(ℝ).prod RI) RI ∞
         (fun z : ℝ × T => Φ z.1 z.2) (Ioo (-ε) ε ×ˢ (V : Set T)))
-      (hgen : ∀ t ∈ Ioo (-ε) ε, ∀ r ∈ V,
+      (_hgen : ∀ t ∈ Ioo (-ε) ε, ∀ r ∈ V,
         mfderiv 𝓘(ℝ) RI (fun s : ℝ => Φ s r) t
           ((NormedSpace.fromTangentSpace (𝕜 := ℝ) t).symm 1) = W (Φ t r)),
-    Unproved.Teichmuller.OriginalWeilPeterssonFormCartanAlong
-      R hp hg hgenus hΓ hfree hsmooth hWP V ε hε Φ W Y Z hzero hflow hΦ hgen →
     ContMDiffOn RI 𝓘(ℝ) ∞ (lengthOf α) (V : Set T) →
-    (∀ q ∈ V, Unproved.Teichmuller.WolpertLengthDualityAt
-      R hp hg hgenus hΓ hfree hsmooth q α (W q)) →
+    (∀ q ∈ V, Geometry.Teichmuller.WolpertLengthDualityAt
+      R hp hg hgenus hΓ hfree q α (W q)) →
     (∀ z ∈ (c).target, extDerivWithin Ω (c).target z = 0) →
     (∀ q ∈ V, VectorField.mlieBracket RI W Y q = 0) →
     (∀ q ∈ V, VectorField.mlieBracket RI W Z q = 0) →
     ∀ q ∈ V, mfderiv RI 𝓘(ℝ) (fun r => ωWP r ![Y r,Z r]) q (W q) = 0 := by
   let := C
   let : IsManifold RI ω T := realManifold
-  intro W Y Z hzero hflow hΦ hgen hClassical hLength hDual hClosed hWY hWZ q hq
-  rcases hClassical with ⟨hCartan, hEval⟩
+  intro W Y Z hzero hflow hΦ hgen hLength hDual hClosed hWY hWZ q hq
+  obtain ⟨hCartan, hEval⟩ := originalWeilPeterssonFormCartanAlong R hp hg hgenus hΓ hfree
+    V ε hε Φ W Y Z hzero hflow hΦ hgen
   have hη := nativeWP_contraction_closed_of_lengthDuality
-    R hp hg hgenus hΓ hfree hsmooth α V W hLength hDual q hq
+    R hp hg hgenus hΓ hfree α V W hLength hDual q hq
   have ht : c q ∈ (c).target := (c).map_source (mem_chart_source E q)
   have hLie := hCartan q hq (Y q) (Z q)
   rw [hη, hClosed (c q) ht] at hLie

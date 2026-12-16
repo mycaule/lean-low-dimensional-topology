@@ -1,7 +1,8 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.AxisTeichmullerLines
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalTeichmullerStraightLineGeometry
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeComplexMinimizers
+public import Mathlib.Topology.MetricSpace.Isometry
 
 /-! Any two distinct original QC marked classes lie on a complete full-log metric line. -/
 

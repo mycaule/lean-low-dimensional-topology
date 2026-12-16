@@ -26,7 +26,7 @@ open Set Topology UniformSpace
 open scoped UpperHalfPlane unitInterval ENNReal
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- A proof-only copy keeps the two actual point metrics separate during
 variation comparison; every point is immediately mapped back to X. -/

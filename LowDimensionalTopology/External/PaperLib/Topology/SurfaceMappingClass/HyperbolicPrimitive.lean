@@ -7,8 +7,8 @@ module
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicCover
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
-import LowDimensionalTopology.External.TauCeti.Topology.ConnectedComponents
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Topology.ConnectedComponents
 
 /-!
 # Primitivity of Simple Closed Curves on Hyperbolic Surfaces

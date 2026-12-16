@@ -35,7 +35,7 @@ theorem not_injOn_of_fderiv_zero_on_zero_set_unconditional
     {F : (Fin n → ℂ) → (Fin n → ℂ)} (hF : AnalyticOnNhd ℂ F D)
     (hDF : ∀ z ∈ D, g z = 0 → fderiv ℂ F z = 0) :
     ¬Set.InjOn F D :=
-  not_injOn_of_fderiv_zero_on_zero_set holomorphicZeroSetContainsDisk
+  not_injOn_of_fderiv_zero_on_zero_set
     hn hD hDc hg hzero hproper hF hDF
 
 /-- The derivative of every original injective analytic map in positive
@@ -44,7 +44,7 @@ theorem fderiv_injective_of_injOn_unconditional :
     ∀ (n : ℕ), 1 ≤ n → ∀ (D : Set (Fin n → ℂ)), IsOpen D → IsPreconnected D →
       ∀ (F : (Fin n → ℂ) → (Fin n → ℂ)), AnalyticOnNhd ℂ F D → Set.InjOn F D →
         ∀ a ∈ D, Function.Injective (fderiv ℂ F a) :=
-  fderiv_injective_of_injOn holomorphicZeroSetContainsDisk
+  fderiv_injective_of_injOn
 
 /-- The actual standard-coordinate complex Jacobian of the original
 injective holomorphic map is nowhere zero. -/
@@ -54,6 +54,6 @@ theorem finiteComplexJacobian_ne_zero_of_injOn_unconditional
     {F : (Fin n → ℂ) → (Fin n → ℂ)} (hF : AnalyticOnNhd ℂ F D)
     (hInj : Set.InjOn F D) {a : Fin n → ℂ} (ha : a ∈ D) :
     finiteComplexJacobian F a ≠ 0 :=
-  finiteComplexJacobian_ne_zero_of_injOn holomorphicZeroSetContainsDisk hn hD hDc hF hInj ha
+  finiteComplexJacobian_ne_zero_of_injOn hn hD hDc hF hInj ha
 
 end LowDimensionalTopology.Geometry.SeveralComplexVariables

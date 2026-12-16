@@ -25,12 +25,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
 
 local notation "T" => TeichmullerSpace R
@@ -39,18 +36,17 @@ local notation "F" => (Fin (3*g-3) → ℝ) × (Fin (3*g-3) → ℝ)
 local notation "RI" => 𝓘(ℝ, E)
 local notation "FI" => 𝓘(ℝ, F)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "c" => nativeWeilPeterssonCoordinateChart
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   (I := RI) (n := ω)
   (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 
 variable
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3*g-3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3*g-3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0,0} R)
@@ -60,26 +56,18 @@ variable
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m,rfl⟩⟩ j = D₁.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
 
-local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
+local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
 local notation "K" => FN ∘ OpenPartialHomeomorph.symm c
-local notation "Compat" => Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-  R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
 
 local notation "unitTwist" => (fun j : Fin (3*g-3) =>
   ((0 : Fin (3*g-3) → ℝ), Pi.single (M := fun _ => ℝ) j (1 : ℝ)))
-local notation "sigma" => sameOriginalFNUnitCurve R hg hgenus hA hAlt D₀
-  hU φ Θ hφ hΘ hRigid hRealize
+local notation "sigma" => sameOriginalFNUnitCurve R hg hgenus hA D₀
+  φ Θ hφ hΘ
 
 /-- The same signed unit curve has its exact real-analytic native field,
 with the original affine coordinate line and native velocity at every point. -/
 theorem sameOriginalFN_signed_unit_field_realAnalytic_and_velocity
-    (hFrickeBers : Unproved.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
-      R hg hgenus hΓ hfree hp hsmooth hA) (hCompat : Compat)
     (j : Fin (3*g-3)) (side : Fin 2) :
     letI := C
     letI : IsManifold RI ω T := realManifold
@@ -99,12 +87,12 @@ theorem sameOriginalFN_signed_unit_field_realAnalytic_and_velocity
   let : IsManifold RI ω T := realManifold
   dsimp only
   have hraw := (sameOriginalFN_native_analytic_coordinate_fields
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
-    hFrickeBers hCompat).2 (Sum.inr j)
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ
+   ).2 (Sum.inr j)
   refine ⟨?_, ?_⟩
   · exact hraw.const_smul_section (a := originalFNUnitSideSign side)
   · intro a
     exact sameOriginalFN_unitCurve_native_twistDerivative
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat a j side
+      R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ a j side
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

@@ -25,13 +25,12 @@ original decomposing system in the same original hyperbolic model. -/
 theorem OriginalFNRealization.exists_positive_geodesic_cuffs_of_twist_data
     {X : Type} [TopologicalSpace X] {R : ClosedRiemannSurface X}
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
     (D₀ : OriginalFNRealization M inc)
     (f : NonzeroNonnegativeSpectrum X)
-    (hpartner : HasPositiveCrossingPartners R hg hR hGeom f)
-    (hfixed : ZeroIntersectionDehnClassesFixed R hg hR hGeom)
-    (hgrowth : PositiveBoundaryDehnGrowth R hg hR hGeom f) :
+    (hpartner : HasPositiveCrossingPartners R hg hR f)
+    (hfixed : ZeroIntersectionDehnClassesFixed R hg hR)
+    (hgrowth : PositiveBoundaryDehnGrowth R hg hR f) :
     ∃ (φ : OrientedSurfaceAut R)
       (K L : Fin (3 * g - 3) → EssentialSimpleCircle X),
       (∀ j, range (K j).val = range (D₀.cuff j).curve) ∧
@@ -43,7 +42,7 @@ theorem OriginalFNRealization.exists_positive_geodesic_cuffs_of_twist_data
   let := R.compactSpace
   let := R.t2Space
   choose K hKtrace hKfree using fun j => (D₀.cuff j).exists_essentialSimpleCircle (D₀.simple j)
-  obtain ⟨φ, hφ⟩ := exists_oriented_smooth_making_finite_circles_positive R hg hR hGeom f
+  obtain ⟨φ, hφ⟩ := exists_oriented_smooth_making_finite_circles_positive R hg hR f
     hpartner hfixed hgrowth K
   let m := originalFNSelfMarkedSurface R φ.smooth φ.orientation_preserving
   let := m.surface.compactSpace
@@ -77,11 +76,10 @@ geodesic pants system on the unchanged original closed surface. -/
 theorem exists_positive_geodesic_pants_of_twist_data
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (f : NonzeroNonnegativeSpectrum X)
-    (hpartner : HasPositiveCrossingPartners R hg hR hGeom f)
-    (hfixed : ZeroIntersectionDehnClassesFixed R hg hR hGeom)
-    (hgrowth : PositiveBoundaryDehnGrowth R hg hR hGeom f) :
+    (hpartner : HasPositiveCrossingPartners R hg hR f)
+    (hfixed : ZeroIntersectionDehnClassesFixed R hg hR)
+    (hgrowth : PositiveBoundaryDehnGrowth R hg hR f) :
     ∃ L : Fin (3 * g - 3) → EssentialSimpleCircle X,
       Function.Injective (fun j => range (L j).val) ∧
       IsGeodesicDecomposingSystem (R.hyperbolicOfGenusGeTwo hg hR).model
@@ -89,7 +87,7 @@ theorem exists_positive_geodesic_pants_of_twist_data
       ∀ j, 0 < (f.val (L j).freeClass : ℝ) := by
   obtain ⟨inc, ⟨D₀⟩⟩ := exists_original_fn_realization R hg hR (R.hyperbolicOfGenusGeTwo hg hR).model
   obtain ⟨φ, K, L, _hK, hL, hdecomp, hclass⟩ :=
-    D₀.exists_positive_geodesic_cuffs_of_twist_data hg hR hGeom f hpartner hfixed hgrowth
+    D₀.exists_positive_geodesic_cuffs_of_twist_data hg hR f hpartner hfixed hgrowth
   exact ⟨L, hL, hdecomp, fun j => (hclass j).2⟩
 
 /-- Under the explicit twist inputs, positive actual geodesic pants
@@ -97,15 +95,14 @@ domains cover the entire original projective intersection boundary. -/
 theorem originalThurstonBoundary_positive_pants_cover_of_twist_data
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (hpartner : ∀ f : NonzeroNonnegativeSpectrum X,
-      projectivizeNonnegativeSpectrum f ∈ originalThurstonBoundary R hg hR hGeom →
-      HasPositiveCrossingPartners R hg hR hGeom f)
-    (hfixed : ZeroIntersectionDehnClassesFixed R hg hR hGeom)
+      projectivizeNonnegativeSpectrum f ∈ originalThurstonBoundary R hg hR →
+      HasPositiveCrossingPartners R hg hR f)
+    (hfixed : ZeroIntersectionDehnClassesFixed R hg hR)
     (hgrowth : ∀ f : NonzeroNonnegativeSpectrum X,
-      projectivizeNonnegativeSpectrum f ∈ originalThurstonBoundary R hg hR hGeom →
-      PositiveBoundaryDehnGrowth R hg hR hGeom f)
-    (w : ProjectiveNonnegativeSpectrum X) (hw : w ∈ originalThurstonBoundary R hg hR hGeom) :
+      projectivizeNonnegativeSpectrum f ∈ originalThurstonBoundary R hg hR →
+      PositiveBoundaryDehnGrowth R hg hR f)
+    (w : ProjectiveNonnegativeSpectrum X) (hw : w ∈ originalThurstonBoundary R hg hR) :
     ∃ L : Fin (3 * g - 3) → EssentialSimpleCircle X,
       Function.Injective (fun j => range (L j).val) ∧
       IsGeodesicDecomposingSystem (R.hyperbolicOfGenusGeTwo hg hR).model
@@ -114,7 +111,7 @@ theorem originalThurstonBoundary_positive_pants_cover_of_twist_data
   classical
   obtain ⟨f, rfl⟩ := Quotient.exists_rep w
   obtain ⟨L, hL, hdecomp, hpos⟩ := exists_positive_geodesic_pants_of_twist_data
-    R hg hR hGeom f (hpartner f hw) hfixed (hgrowth f hw)
+    R hg hR f (hpartner f hw) hfixed (hgrowth f hw)
   exact ⟨L, hL, hdecomp, f, (fun j _ => hpos j), rfl⟩
 
 end LowDimensionalTopology.Geometry.Surfaces

@@ -23,19 +23,17 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3*g-3) → ℂ
 local notation "TI" => 𝓘(ℂ, E)
 local notation "RI" => 𝓘(ℝ, E)
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "BC" => bersCoordinates R hg hgenus hP hΓ hfree hp
-local notation "coord" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
-local notation "realify" => nativeRealComplexTangentEquiv R hp hg hgenus hΓ hfree hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "BC" => bersCoordinates R hg hgenus hΓ hfree hp
+local notation "coord" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
+local notation "realify" => nativeRealComplexTangentEquiv R hp hg hgenus hΓ hfree
 local notation "realManifold" =>
   Topology.IsOpenEmbedding.isManifold_singleton (I := RI) (n := ω)
-    (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hP hΓ hfree hp hsmooth)
+    (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hΓ hfree hp)
 
 /-- The existing actual complex coordinate map, on the original real tangent. -/
 def nativeWeilPeterssonRealTangentCoordinateEquiv (a : TeichmullerSpace.{0,0} R) :
@@ -49,7 +47,7 @@ def nativeWeilPeterssonRealTangentCoordinateEquiv (a : TeichmullerSpace.{0,0} R)
   exact (realify a).trans L
 
 local notation "realCoord" =>
-  nativeWeilPeterssonRealTangentCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
+  nativeWeilPeterssonRealTangentCoordinateEquiv R hp hg hgenus hΓ hfree
 
 /-- This coordinate equivalence is the actual real Bers differential. -/
 theorem nativeWeilPeterssonRealTangentCoordinateEquiv_apply (a : TeichmullerSpace.{0,0} R) :
@@ -58,7 +56,7 @@ theorem nativeWeilPeterssonRealTangentCoordinateEquiv_apply (a : TeichmullerSpac
       realCoord a v = (NormedSpace.fromTangentSpace (𝕜 := ℝ) (BC a))
         (mfderiv RI RI BC a v) := by
   let := C
-  exact nativeRealComplexTangentEquiv_coordinate_apply R hp hg hgenus hΓ hfree hsmooth a
+  exact nativeRealComplexTangentEquiv_coordinate_apply R hp hg hgenus hΓ hfree a
 
 /-- Every actual tangent trivialization is the same actual real Bers differential. -/
 theorem nativeWeilPeterssonRealTangentCoordinateEquiv_trivialization
@@ -74,7 +72,7 @@ theorem nativeWeilPeterssonRealTangentCoordinateEquiv_trivialization
   apply ContinuousLinearMap.ext
   intro v
   have hc : realCoord q v = mfderiv RI RI (extChartAt RI a) q v :=
-    nativeWeilPeterssonRealTangentCoordinateEquiv_apply R hp hg hgenus hΓ hfree hsmooth q v
+    nativeWeilPeterssonRealTangentCoordinateEquiv_apply R hp hg hgenus hΓ hfree q v
   exact (congrArg (fun L : TangentSpace RI q →L[ℝ] E => L v) ht).trans hc.symm
 
 /-- The inverse actual tangent trivialization is the inverse real Bers differential. -/
@@ -89,7 +87,7 @@ theorem nativeWeilPeterssonRealTangentCoordinateEquiv_symmL
   let e := trivializationAt E (TangentSpace RI) a
   have hq : q ∈ e.baseSet := mem_chart_source E q
   have ht : e.continuousLinearMapAt ℝ q = (realCoord q).toContinuousLinearMap :=
-    nativeWeilPeterssonRealTangentCoordinateEquiv_trivialization R hp hg hgenus hΓ hfree hsmooth a q
+    nativeWeilPeterssonRealTangentCoordinateEquiv_trivialization R hp hg hgenus hΓ hfree a q
   apply ContinuousLinearMap.ext
   intro v
   apply (realCoord q).injective

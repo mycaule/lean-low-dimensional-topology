@@ -23,39 +23,32 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 local notation "P₀" => ProjectiveNonnegativeSpectrum X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hgenus hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA
+local notation "B₀" => originalThurstonBoundary R hg hgenus
 local notation "V₀" => NonzeroNonnegativeSpectrum X
 local notation "W₀" => Ioi (0 : ℝ)
 local notation "π₀" => projectivizeNonnegativeSpectrum (X := X)
-local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA
 
 local notation "J₀" => Fin (3 * g - 3)
 local notation "L₁" => J₀ → EssentialSimpleCircle X
 
-local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus hGeom
+local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus
 local notation "K₀" => (fun a₀ => C₀ a₀ \ range (I₀ a₀))
 
-
 local notation "N₀" => NonnegativeSpectrum X
-local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA hAlt
-local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA hAlt
+local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA
+local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA
 
 local notation "M₁" => ClosedHyperbolicSurface.model (ClosedRiemannSurface.hyperbolicOfGenusGeTwo R hg hgenus)
 local notation "P₁" => (J₀ → Ioi (0 : ℝ)) × (J₀ → ℝ)
-
 
 set_option quotPrecheck false in
 local notation "T₁" => TeichmullerSpace.{0,0} R
@@ -68,16 +61,16 @@ theorem exists_fricke_remainder_realizing_sequence (a₀ : A₀) (f : V₀)
     ∃ d : ℕ → D₀, ∀ b, Tendsto (fun n : ℕ => (1 / ((n : ℝ) + 1)) * ((d n).val b : ℝ))
       atTop (𝓝 (f.val b : ℝ)) := by
   let := nativeFrickeTopology hA
-  obtain ⟨t,C,ht⟩ := exists_fricke_dominating_ray R hg hgenus hA hAlt a₀ f hf
+  obtain ⟨t,C,ht⟩ := exists_fricke_dominating_ray R hg hgenus hA a₀ f hf
   let r (n : ℕ) : W₀ := ⟨(n : ℝ)+1,show (0 : ℝ) < _ by positivity⟩
   have hr : Tendsto r atTop atTop := by
     refine tendsto_atTop.2 fun z => ?_
     filter_upwards [tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop z.val)] with n hn
     exact hn.trans (le_add_of_nonneg_right zero_le_one)
-  let d := fun n => Y₀ (nativeFrickeHomeomorph hA hAlt (t (r n)))
+  let d := fun n => Y₀ (nativeFrickeHomeomorph hA (t (r n)))
   have hd (n) (b : A₀) : ((d n).val b : ℝ) = (ℓ (t (r n)) b : ℝ) := by
-    change (ℓ ((nativeFrickeHomeomorph hA hAlt).symm
-      (nativeFrickeHomeomorph hA hAlt (t (r n)))) b : ℝ) = _
+    change (ℓ ((nativeFrickeHomeomorph hA).symm
+      (nativeFrickeHomeomorph hA (t (r n)))) b : ℝ) = _
     rw [Homeomorph.symm_apply_apply]
   refine ⟨d,fun b => ?_⟩
   have hu : Tendsto (fun n : ℕ => (f.val b : ℝ) + 1 / (↑n + 1) * C b) atTop (𝓝 (f.val b : ℝ)) := by
@@ -100,8 +93,8 @@ theorem PantsSublinearEstimate.exists_subordinate_cost
     {H : D₀ ≃ₜ ((J → Ioi (0 : ℝ)) × (J → ℝ))}
     (Q : PantsSublinearEstimate _ a H) (a₀ : A₀) (f : V₀) (hf : π₀ f ∈ K₀ a₀) :
     ∃ v : J → ℝ, Q.spectrum ((fun j => (f.val (a j) : ℝ)),v) ≤ f.val := by
-  obtain ⟨d,hd⟩ := exists_fricke_remainder_realizing_sequence R hg hgenus hA hAlt a₀ f hf
-  obtain ⟨F,hF⟩ := compact_sublevels_of_native_length_image R hg hgenus hA hAlt
+  obtain ⟨d,hd⟩ := exists_fricke_remainder_realizing_sequence R hg hgenus hA a₀ f hf
+  obtain ⟨F,hF⟩ := compact_sublevels_of_native_length_image R hg hgenus hA
   let r (n : ℕ) : W₀ := ⟨1 / ((n : ℝ)+1),show (0 : ℝ) < _ by positivity⟩
   obtain ⟨_,v,_,_,hle⟩ := Q.scaled_parameters_subsequence F hF (fun n => H (d n)) r f.val (by
     intro b

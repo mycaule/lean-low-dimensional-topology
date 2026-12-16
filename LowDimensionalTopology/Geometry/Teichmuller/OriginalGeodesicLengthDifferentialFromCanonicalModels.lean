@@ -27,29 +27,28 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : ℍ → X}
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
 
 local notation "T" => TeichmullerSpace R
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "RI" => 𝓘(ℝ, E)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 
 /-- The actual original length and its tangent-chart differential coefficients
 are real analytic, using the proved alternation and Fricke/Bers compatibility
 of the supplied canonical models. -/
 theorem originalClosedGeodesic_nativeLength_realAnalytic_differential_of_canonicalModels
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     {M : HyperbolicSurfaceModel R.toRiemannSurface} (q : OriginalClosedGeodesic M) :
     let := C
     let : IsManifold RI ω T :=
       (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth).isManifold_singleton
+        hΓ hfree hp).isManifold_singleton
     let L : T → ℝ :=
       markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus q.toLoop
     let dL := originalClosedGeodesic_nativeLengthDifferential
-      R hg hgenus hΓ hfree hp hsmooth q
+      R hg hgenus hΓ hfree hp q
     ContMDiff RI 𝓘(ℝ, ℝ) ω L ∧
       (∀ a : T, MDifferentiableAt RI 𝓘(ℝ, ℝ) L a) ∧
       (∀ a : T,
@@ -58,8 +57,7 @@ theorem originalClosedGeodesic_nativeLength_realAnalytic_differential_of_canonic
             (mfderiv RI 𝓘(ℝ, ℝ) L) a) a) ∧
       ∀ a : T, dL a = mvfderiv RI L a := by
   exact originalClosedGeodesic_nativeLength_realAnalytic_differential
-    R hg hgenus hΓ hfree hp hsmooth hA
-    (fun m => (chosenCanonicalModel hA m).canonicalLastPairAxisAlternation)
-    (nativeFrickeBersRealAnalyticCompatibility R hg hgenus hΓ hfree hp hsmooth hA) q
+    R hg hgenus hΓ hfree hp hA
+    q
 
 end LowDimensionalTopology.Geometry.Teichmuller

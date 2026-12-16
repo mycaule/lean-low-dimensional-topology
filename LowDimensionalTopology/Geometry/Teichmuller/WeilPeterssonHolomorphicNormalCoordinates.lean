@@ -1,6 +1,7 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.WeilPeterssonHolomorphicNormalCoordinates
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonSmoothForm
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonSmoothRealMetric
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonChristoffelTorsion
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticHermitianDerivative
 
@@ -28,18 +29,17 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3*g-3)
 local notation "E" => I → ℂ
 local notation "TI" => 𝓘(ℂ, E)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
-local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
-local notation "H" => nativeWeilPeterssonCore R hp hg hgenus hΓ hfree hsmooth
-local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree hsmooth
-local notation "M" => nativeWeilPeterssonCoefficientMatrix R hp hg hgenus hΓ hfree hsmooth
+  hΓ hfree hp
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
+local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
+local notation "H" => nativeWeilPeterssonCore R hp hg hgenus hΓ hfree
+local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree
+local notation "M" => nativeWeilPeterssonCoefficientMatrix R hp hg hgenus hΓ hfree
 
 /-- The complex finite pairing evaluates the unchanged original WP Core
 on the actual inverse Bers differential. -/
@@ -90,25 +90,39 @@ theorem nativeWeilPeterssonComplexCoordinatePairing_eq_sum
 normal-coordinate proposition, including the factor two and zero real
 first derivative of the actual transported native metric. -/
 theorem weilPeterssonHolomorphicNormalCoordinates :
-    LowDimensionalTopology.Unproved.Teichmuller.WeilPeterssonHolomorphicNormalCoordinates
-      R hp hg hgenus hΓ hfree hsmooth := by
+    letI := C
+    let U := (chart (basePoint R)).target
+    let coefficient (χ : OpenPartialHomeomorph E E) (x : E) (j k : I) : ℂ :=
+      let q := (chart (basePoint R)).symm (χ x)
+      let L := K q
+      let A := fderiv ℂ (χ : E → E) x
+      (H q).inner (L.symm (A (Pi.single k 1))) (L.symm (A (Pi.single j 1)))
+    ∀ t ∈ U, ∃ χ : OpenPartialHomeomorph E E,
+      0 ∈ χ.source ∧ χ 0 = t ∧ χ.target ⊆ U ∧
+      DifferentiableOn ℂ (χ : E → E) χ.source ∧
+      DifferentiableOn ℂ (χ.symm : E → E) χ.target ∧
+      ∀ j k : I,
+        2 * coefficient χ 0 j k = (if j = k then 1 else 0) ∧
+        HasFDerivAt (fun x : E => 2 * coefficient χ x j k) (0 : E →L[ℝ] ℂ) 0 := by
   classical
   let := C
-  intro hWP hclosed t ht
+  dsimp only
+  intro t ht
   let a := basePoint R
   let N := M a
   let D (j k : I) := fderiv ℝ (fun x => N x j k) t
   let Γc (r j l : I) := nativeWeilPeterssonChristoffelExpression
-    R hp hg hgenus hΓ hfree hsmooth a r j l t
+    R hp hg hgenus hΓ hfree a r j l t
   let B := connectionBilinear Γc
   have hN : (N t).PosDef :=
-    nativeWeilPeterssonCoefficientMatrix_posDef R hp hg hgenus hΓ hfree hsmooth a t
+    nativeWeilPeterssonCoefficientMatrix_posDef R hp hg hgenus hΓ hfree a t
   have hdiff (j k : I) : DifferentiableAt ℝ (fun x => N x j k) t :=
-    ((hWP a j k).contDiffAt ((chart a).open_target.mem_nhds ht)).differentiableAt (by simp)
+    ((nativeWeilPeterssonLocalCoefficientSmoothness R hp hg hgenus hΓ hfree a j k).contDiffAt
+      ((chart a).open_target.mem_nhds ht)).differentiableAt (by simp)
   have hD (j k : I) (w : E) : D k j w = conj (D j k w) := by
     have hfun : (fun x => conj (coeff a j k x)) = coeff a k j :=
       funext (nativeWeilPeterssonLocalCoefficient_conj
-        R hp hg hgenus hΓ hfree hsmooth a j k)
+        R hp hg hgenus hΓ hfree a j k)
     change fderiv ℝ (coeff a k j) t w = conj (fderiv ℝ (coeff a j k) t w)
     rw [← hfun]
     simpa only [Function.comp_def, ContinuousLinearMap.comp_apply,
@@ -118,13 +132,15 @@ theorem weilPeterssonHolomorphicNormalCoordinates :
   have hcontract (j l k : I) :
       (∑ r, Γc r j l * N t r k) = holSlot (D j k) l :=
     nativeWeilPeterssonChristoffelExpression_contract
-      R hp hg hgenus hΓ hfree hsmooth a j l k t
+      R hp hg hgenus hΓ hfree a j l k t
   have hΓsymm (r j l : I) : Γc r j l = Γc r l j := by
     dsimp only [Γc, nativeWeilPeterssonChristoffelExpression]
     apply Finset.sum_congr rfl
     intro q _
     rw [nativeWeilPeterssonCoefficientDz_symm_of_closed
-      R hp hg hgenus hΓ hfree hsmooth hWP t ht (hclosed t ht) j l q]
+      R hp hg hgenus hΓ hfree t ht
+      (nativeWeilPeterssonCoordinateForm_closed_of_harmonicVariation
+        R hp hg hgenus hΓ hfree t ht) j l q]
   have hB (u v : E) : B u v = B v u := connectionBilinear_symm Γc hΓsymm u v
   have hcompat (w u v : E) :
       (∑ j, ∑ k, u j * conj (v k) * fderiv ℝ (fun x => N x j k) t w) =
@@ -135,9 +151,8 @@ theorem weilPeterssonHolomorphicNormalCoordinates :
     quadraticMap_localBiholomorph t B hB L (chart a).open_target ht
   refine ⟨χ, hzero, hcenter, htarget, hhol, hinv, ?_⟩
   intro j k
-  dsimp only
   simp_rw [nativeWeilPeterssonComplexCoordinatePairing_eq_sum
-    R hp hg hgenus hΓ hfree hsmooth (basePoint R), hχ]
+    R hp hg hgenus hΓ hfree (basePoint R), hχ]
   constructor
   · simpa only [N, a, quadraticMap_zero,
       (quadraticMap_hasFDerivAt_zero t B hB L).fderiv,

@@ -25,6 +25,6 @@ theorem ClosedRiemannSurface.automorphismGroup_finite_card_le
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) :
     Finite R.toRiemannAtlas.analyticAutomorphismSubgroup ∧
       Nat.card R.toRiemannAtlas.analyticAutomorphismSubgroup ≤ 84 * (g - 1) := by
-  exact R.analyticAutomorphism_finite_card_le hg hgenus (canonicalHandleGroupPresentation g)
+  exact R.analyticAutomorphism_finite_card_le hg hgenus
 
 end LowDimensionalTopology.Geometry.Surfaces

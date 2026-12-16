@@ -642,11 +642,11 @@ public import LowDimensionalTopology.Geometry.Fuchsian.CanonicalRegion.Primitive
 
 public import LowDimensionalTopology.Geometry.Fuchsian.Geodesic.SimpleClosedCurves
 
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.GeometricTriangulation
+public import LeanPool.ClassificationOfSurfaces.Moise.GeometricTriangulation
 
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.PlaneComplex
+public import LeanPool.ClassificationOfSurfaces.Moise.PlaneComplex
 
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.PolygonalJordan
+public import LeanPool.ClassificationOfSurfaces.Moise.PolygonalJordan
 
 public import LowDimensionalTopology.Geometry.Polygon.Support.CyclicDiscPolygonSupports
 
@@ -746,9 +746,9 @@ public import LowDimensionalTopology.Geometry.Hyperbolic.Isometry.Products.Parab
 
 public import LowDimensionalTopology.Geometry.Polygon.Angle.PolygonCornerAngles
 
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.LineSubdivision
+public import LeanPool.ClassificationOfSurfaces.Moise.LineSubdivision
 
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.PolygonalPolyhedron
+public import LeanPool.ClassificationOfSurfaces.Moise.PolygonalPolyhedron
 
 public import LowDimensionalTopology.Geometry.Polygon.Pentagon.FourRightPentagonAdapters
 
@@ -786,7 +786,7 @@ public import LowDimensionalTopology.Geometry.Hyperbolic.Convexity.IdealHull.Nie
 
 public import LowDimensionalTopology.Geometry.Hyperbolic.Isometry.Displacement.FullDisplacementDetermination
 
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.FreeTriangle
+public import LeanPool.ClassificationOfSurfaces.Moise.FreeTriangle
 
 public import LowDimensionalTopology.Geometry.Fuchsian.TriangleGroup.TriangleReflectionAngles
 
@@ -816,17 +816,17 @@ public import LowDimensionalTopology.Geometry.Fuchsian.Nielsen.NielsenModelGeome
 
 public import LowDimensionalTopology.Geometry.Fuchsian.Nielsen.NielsenOriginalRegion
 
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.AmbientHomeomorph
+public import LeanPool.ClassificationOfSurfaces.Moise.AmbientHomeomorph
 
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.ElementaryMove
+public import LeanPool.ClassificationOfSurfaces.Moise.ElementaryMove
 
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.ThinKiteMove
+public import LeanPool.ClassificationOfSurfaces.Moise.ThinKiteMove
 
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.FreeTriangleMove
+public import LeanPool.ClassificationOfSurfaces.Moise.FreeTriangleMove
 
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.PolygonalCrosscut
+public import LeanPool.ClassificationOfSurfaces.Moise.PolygonalCrosscut
 
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.PolygonalDiskDeletion
+public import LowDimensionalTopology.Geometry.Auxiliary.LeanPool.PolygonalDiskDeletion
 
 public import LowDimensionalTopology.Geometry.Hyperbolic.Angle.Measure.AngularMeasure
 
@@ -1379,153 +1379,153 @@ public import LowDimensionalTopology.Geometry.Polygon.Development.PoincarePointQ
 
 public import LowDimensionalTopology.Geometry.Polygon.Development.ReflectionChamberDouble
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Graph.Degree
+public import LeanPool.Schoenflies.Graph.Degree
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Graph.Walk
+public import LeanPool.Schoenflies.Graph.Walk
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Plane
+public import LeanPool.Schoenflies.Plane
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Accessible
+public import LeanPool.Schoenflies.Accessible
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Curve
+public import LeanPool.Schoenflies.Curve
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Direction
+public import LeanPool.Schoenflies.Direction
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Graph.Cycle
+public import LeanPool.Schoenflies.Graph.Cycle
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Graph.PathGraph
+public import LeanPool.Schoenflies.Graph.PathGraph
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Graph.TwoConnected
+public import LeanPool.Schoenflies.Graph.TwoConnected
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.PolyPath
+public import LeanPool.Schoenflies.PolyPath
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.SegmentCut
+public import LeanPool.Schoenflies.SegmentCut
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Square
+public import LeanPool.Schoenflies.Square
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Topology
+public import LeanPool.Schoenflies.Topology
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.UniformBound
+public import LeanPool.Schoenflies.UniformBound
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Bounded
+public import LeanPool.Schoenflies.Bounded
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Concatenate
+public import LeanPool.Schoenflies.Concatenate
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Graph.Component
+public import LeanPool.Schoenflies.Graph.Component
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Graph.Ear
+public import LeanPool.Schoenflies.Graph.Ear
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Graph.Tree
+public import LeanPool.Schoenflies.Graph.Tree
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Polygonal
+public import LeanPool.Schoenflies.Polygonal
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.PolygonalCarrier
+public import LeanPool.Schoenflies.PolygonalCarrier
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.SegmentMeet
+public import LeanPool.Schoenflies.SegmentMeet
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.SegmentOrder
+public import LeanPool.Schoenflies.SegmentOrder
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.SquareMover
+public import LeanPool.Schoenflies.SquareMover
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Strip
+public import LeanPool.Schoenflies.Strip
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Subarc
+public import LeanPool.Schoenflies.Subarc
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.CrosscutAtMostTwo
+public import LeanPool.Schoenflies.CrosscutAtMostTwo
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.CrosscutCells
+public import LeanPool.Schoenflies.CrosscutCells
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Graph.Drawing
+public import LeanPool.Schoenflies.Graph.Drawing
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Graph.RelativeEar
+public import LeanPool.Schoenflies.Graph.RelativeEar
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.LocallyPolygonal
+public import LeanPool.Schoenflies.LocallyPolygonal
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.ModelCurve
+public import LeanPool.Schoenflies.ModelCurve
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.StripConnected
+public import LeanPool.Schoenflies.StripConnected
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.StripConstants
+public import LeanPool.Schoenflies.StripConstants
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Subdivide
+public import LeanPool.Schoenflies.Subdivide
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.TwoArcs
+public import LeanPool.Schoenflies.TwoArcs
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.CombinatorialInvariance
+public import LeanPool.Schoenflies.CombinatorialInvariance
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.GeneralCrosscut
+public import LeanPool.Schoenflies.GeneralCrosscut
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Graph.CycleJordan
+public import LeanPool.Schoenflies.Graph.CycleJordan
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Graph.OuterFace
+public import LeanPool.Schoenflies.Graph.OuterFace
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Graph.VertexSquares
+public import LeanPool.Schoenflies.Graph.VertexSquares
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Overlay
+public import LeanPool.Schoenflies.Overlay
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Parity
+public import LeanPool.Schoenflies.Parity
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.PolyLocal
+public import LeanPool.Schoenflies.PolyLocal
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.StripLocal
+public import LeanPool.Schoenflies.StripLocal
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.ArcCollars
+public import LeanPool.Schoenflies.ArcCollars
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.FaceCycles
+public import LeanPool.Schoenflies.FaceCycles
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Graph.K33
+public import LeanPool.Schoenflies.Graph.K33
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Graph.Redrawing
+public import LeanPool.Schoenflies.Graph.Redrawing
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.OverlayGraph
+public import LeanPool.Schoenflies.OverlayGraph
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.PolygonBridge
+public import LeanPool.Schoenflies.PolygonBridge
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.PolygonalJordan
+public import LeanPool.Schoenflies.PolygonalJordan
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.SimpleArc
+public import LeanPool.Schoenflies.SimpleArc
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.AccessibleJoin
+public import LeanPool.Schoenflies.AccessibleJoin
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.ArcComplementPrep
+public import LeanPool.Schoenflies.ArcComplementPrep
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.ParitySplitting
+public import LeanPool.Schoenflies.ParitySplitting
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.PolygonalCrosscut
+public import LeanPool.Schoenflies.PolygonalCrosscut
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.AlternatingCrosscuts
+public import LeanPool.Schoenflies.AlternatingCrosscuts
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Realization
+public import LeanPool.Schoenflies.Realization
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.FaceCyclesProof
+public import LeanPool.Schoenflies.FaceCyclesProof
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Graph.K33Planar
+public import LeanPool.Schoenflies.Graph.K33Planar
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.PolyArcRealize
+public import LeanPool.Schoenflies.PolyArcRealize
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.PrePolygonSep
+public import LeanPool.Schoenflies.PrePolygonSep
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Graph.K33Closed
+public import LeanPool.Schoenflies.Graph.K33Closed
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.PrePolygonArc
+public import LeanPool.Schoenflies.PrePolygonArc
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.FaceCyclesLand
+public import LeanPool.Schoenflies.FaceCyclesLand
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.Graph.K33Land
+public import LeanPool.Schoenflies.Graph.K33Land
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.JordanSeparates
+public import LeanPool.Schoenflies.JordanSeparates
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.OuterChain
+public import LeanPool.Schoenflies.OuterChain
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.CrosscutEncloses
+public import LeanPool.Schoenflies.CrosscutEncloses
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.CrosscutExists
+public import LeanPool.Schoenflies.CrosscutExists
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.OuterChainClosed
+public import LeanPool.Schoenflies.OuterChainClosed
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.SquareCycle
+public import LeanPool.Schoenflies.SquareCycle
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.JordanClosed
+public import LeanPool.Schoenflies.JordanClosed
 
 public import LowDimensionalTopology.Geometry.Hyperbolic.Convexity.UnitDiscCrossing
 
@@ -1837,7 +1837,7 @@ public import LowDimensionalTopology.Geometry.Fuchsian.FundamentalDomain.Refinem
 
 public import LowDimensionalTopology.Geometry.Fuchsian.Dirichlet.NativeDirichletMeasureDomains
 
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.NormalForm
+public import LeanPool.ClassificationOfSurfaces.NormalForm
 
 public import LowDimensionalTopology.Geometry.Auxiliary.Topology.CompactClosedQuotients
 
@@ -2041,191 +2041,191 @@ public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.CanonicalH
 
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.CanonicalHandleEuler
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
+public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Singular
+public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Singular
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
+public import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 
-public import LowDimensionalTopology.External.TauCeti.Topology.CWComplex.Classical.FiniteCWType
+public import TauCeti.Topology.CWComplex.Classical.FiniteCWType
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.Comparison
+public import TauCeti.AlgebraicTopology.Cellular.Comparison
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Basic
+public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Basic
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.Homology.HomotopyInvariance
+public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.HomotopyInvariance
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Empty
+public import TauCeti.AlgebraicTopology.Singular.Empty
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Homotopy.Basic
+public import TauCeti.AlgebraicTopology.Singular.Homotopy.Basic
 
-public import LowDimensionalTopology.External.TauCeti.Topology.CWComplex.Classical.CWType
+public import TauCeti.Topology.CWComplex.Classical.CWType
 
-public import LowDimensionalTopology.External.TauCeti.Topology.Category.TopPair
+public import TauCeti.Topology.Category.TopPair
 
-public import LowDimensionalTopology.External.TauCeti.Algebra.Homology.EulerCharacteristic.ChainComplex
+public import TauCeti.Algebra.Homology.EulerCharacteristic.ChainComplex
 
-public import LowDimensionalTopology.External.TauCeti.Algebra.Homology.Homotopy
+public import TauCeti.Algebra.Homology.Homotopy
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.Coproduct
+public import TauCeti.AlgebraicTopology.Cellular.Coproduct
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.Homology
+public import TauCeti.AlgebraicTopology.Cellular.Homology
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialObject.ChainHomotopy
+public import TauCeti.AlgebraicTopology.SimplicialObject.ChainHomotopy
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.Homology.Relative.Basic
+public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Relative.Basic
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.Homotopy
+public import TauCeti.AlgebraicTopology.SimplicialSet.Homotopy
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.DirectedUnion
+public import TauCeti.AlgebraicTopology.Singular.DirectedUnion
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Relative
+public import TauCeti.AlgebraicTopology.Singular.Relative
 
-public import LowDimensionalTopology.External.TauCeti.Topology.CWComplex.Classical.CompactSupport
+public import TauCeti.Topology.CWComplex.Classical.CompactSupport
 
-public import LowDimensionalTopology.External.TauCeti.Topology.CWComplex.Classical.Skeleton.Colimit
+public import TauCeti.Topology.CWComplex.Classical.Skeleton.Colimit
 
-public import LowDimensionalTopology.External.TauCeti.Algebra.Category.ModuleCat.Finrank
+public import TauCeti.Algebra.Category.ModuleCat.Finrank
 
-public import LowDimensionalTopology.External.TauCeti.Algebra.Homology.HomologicalComplex.Basic
+public import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 
-public import LowDimensionalTopology.External.TauCeti.Algebra.Homology.ShortComplex.Colimit
+public import TauCeti.Algebra.Homology.ShortComplex.Colimit
 
-public import LowDimensionalTopology.External.TauCeti.Algebra.Homology.ShortComplex.ModuleCat
+public import TauCeti.Algebra.Homology.ShortComplex.ModuleCat
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.CharacteristicMap
+public import TauCeti.AlgebraicTopology.Cellular.CharacteristicMap
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.Homology.Coproduct
+public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Coproduct
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.Restrict
+public import TauCeti.AlgebraicTopology.SimplicialSet.Restrict
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
+public import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Additivity
+public import TauCeti.AlgebraicTopology.Singular.Additivity
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Basic
+public import TauCeti.AlgebraicTopology.Singular.Basic
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.DiskSphere
+public import TauCeti.AlgebraicTopology.Singular.DiskSphere
 
-public import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.Ball.Homeomorph
+public import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
 
-public import LowDimensionalTopology.External.TauCeti.CategoryTheory.Limits.Shapes.Kernels
+public import TauCeti.CategoryTheory.Limits.Shapes.Kernels
 
-public import LowDimensionalTopology.External.TauCeti.CategoryTheory.Limits.Shapes.Products
+public import TauCeti.CategoryTheory.Limits.Shapes.Products
 
-public import LowDimensionalTopology.External.TauCeti.Topology.CWComplex.Classical.Skeleton.Induction
+public import TauCeti.Topology.CWComplex.Classical.Skeleton.Induction
 
-public import LowDimensionalTopology.External.TauCeti.Topology.Category.TopCat.Subspace
+public import TauCeti.Topology.Category.TopCat.Subspace
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.SkeletonNeighborhood
+public import TauCeti.AlgebraicTopology.Cellular.SkeletonNeighborhood
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Excision
+public import TauCeti.AlgebraicTopology.Singular.Excision
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Sphere
+public import TauCeti.AlgebraicTopology.Singular.Sphere
 
-public import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.Ball.Radial.Push
+public import TauCeti.Analysis.Normed.Module.Ball.Radial.Push
 
-public import LowDimensionalTopology.External.TauCeti.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
+public import TauCeti.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
 
-public import LowDimensionalTopology.External.TauCeti.Geometry.Convex.ConvexSpace.Topology
+public import TauCeti.Geometry.Convex.ConvexSpace.Topology
 
-public import LowDimensionalTopology.External.TauCeti.Topology.CWComplex.Classical.OpenCells
+public import TauCeti.Topology.CWComplex.Classical.OpenCells
 
-public import LowDimensionalTopology.External.TauCeti.Topology.CWComplex.Classical.Quotient
+public import TauCeti.Topology.CWComplex.Classical.Quotient
 
-public import LowDimensionalTopology.External.TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
+public import TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.Chains
+public import TauCeti.AlgebraicTopology.Cellular.Chains
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Disk
+public import TauCeti.AlgebraicTopology.Disk
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.Homology.Excision
+public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Excision
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.MayerVietoris.Reduced
+public import TauCeti.AlgebraicTopology.Singular.MayerVietoris.Reduced
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Relative
+public import TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Relative
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Triple
+public import TauCeti.AlgebraicTopology.Singular.Triple
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Sphere.Equator
+public import TauCeti.AlgebraicTopology.Sphere.Equator
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Sphere.Puncture
+public import TauCeti.AlgebraicTopology.Sphere.Puncture
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Sphere.Zero
+public import TauCeti.AlgebraicTopology.Sphere.Zero
 
-public import LowDimensionalTopology.External.TauCeti.Analysis.InnerProductSpace.LinearIsometry
+public import TauCeti.Analysis.InnerProductSpace.LinearIsometry
 
-public import LowDimensionalTopology.External.TauCeti.Analysis.InnerProductSpace.OrthogonalLast
+public import TauCeti.Analysis.InnerProductSpace.OrthogonalLast
 
-public import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Group.BallSphere
+public import TauCeti.Analysis.Normed.Group.BallSphere
 
-public import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.Ball.Retraction
+public import TauCeti.Analysis.Normed.Module.Ball.Retraction
 
-public import LowDimensionalTopology.External.TauCeti.Geometry.Sphere.LinearIsometry
+public import TauCeti.Geometry.Sphere.LinearIsometry
 
-public import LowDimensionalTopology.External.TauCeti.Topology.CWComplex.Classical.Skeleton.Neighborhood
+public import TauCeti.Topology.CWComplex.Classical.Skeleton.Neighborhood
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.Homology.Restrict
+public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Restrict
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Contractible
+public import TauCeti.AlgebraicTopology.Singular.Contractible
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.MayerVietoris.Basic
+public import TauCeti.AlgebraicTopology.Singular.MayerVietoris.Basic
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Equiv
+public import TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Equiv
 
-public import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.FiniteDimension
+public import TauCeti.Analysis.Normed.Module.FiniteDimension
 
-public import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.Normalize
+public import TauCeti.Analysis.Normed.Module.Normalize
 
-public import LowDimensionalTopology.External.TauCeti.CategoryTheory.Abelian.DiagramLemmas.CokernelComp
+public import TauCeti.CategoryTheory.Abelian.DiagramLemmas.CokernelComp
 
-public import LowDimensionalTopology.External.TauCeti.Topology.CWComplex.Classical.Skeleton.CellDeformation
+public import TauCeti.Topology.CWComplex.Classical.Skeleton.CellDeformation
 
-public import LowDimensionalTopology.External.TauCeti.Topology.Category.TopTriple
+public import TauCeti.Topology.Category.TopTriple
 
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Cube.Radius
+public import TauCeti.Topology.Homotopy.Cube.Radius
 
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Path
+public import TauCeti.Topology.Homotopy.Path
 
-public import LowDimensionalTopology.External.TauCeti.Topology.PathComponent
+public import TauCeti.Topology.PathComponent
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.Homology.MayerVietoris
+public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.MayerVietoris
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.ReducedRelative
+public import TauCeti.AlgebraicTopology.Singular.ReducedRelative
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Homotopy
+public import TauCeti.AlgebraicTopology.Singular.Subdivision.Subcomplex
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Subspace
+public import TauCeti.AlgebraicTopology.Singular.Subspace
 
-public import LowDimensionalTopology.External.TauCeti.CategoryTheory.Limits.Shapes.ZeroMorphisms
+public import TauCeti.CategoryTheory.Limits.Shapes.ZeroMorphisms
 
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Cube.Basic
+public import TauCeti.Topology.Homotopy.Cube.Basic
 
-public import LowDimensionalTopology.External.TauCeti.Topology.Sets.FinTwo
+public import TauCeti.Topology.Sets.FinTwo
 
-public import LowDimensionalTopology.External.TauCeti.Topology.UnitInterval
+public import TauCeti.Topology.UnitInterval
 
-public import LowDimensionalTopology.External.TauCeti.Algebra.Homology.HomologySequenceBiprod
+public import TauCeti.Algebra.Homology.HomologySequenceBiprod
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Subdivision.Homotopy
+public import TauCeti.AlgebraicTopology.Singular.Subdivision.Homotopy
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Chains
+public import TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Chains
 
-public import LowDimensionalTopology.External.TauCeti.Topology.PiCurry
+public import TauCeti.Topology.PiCurry
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.Homology.Zero
+public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Zero
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Subdivision.AffineChain
+public import TauCeti.AlgebraicTopology.Singular.Subdivision.AffineChain
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Basic
+public import TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Basic
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Subdivision.Basic
+public import TauCeti.AlgebraicTopology.Singular.Subdivision.Basic
 
-public import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Affine.Centroid
+public import TauCeti.Analysis.Normed.Affine.Centroid
 
-public import LowDimensionalTopology.External.TauCeti.Geometry.Convex.ConvexSpace.Dist
+public import TauCeti.Geometry.Convex.ConvexSpace.Dist
 
-public import LowDimensionalTopology.External.TauCeti.Geometry.Convex.ConvexSpace.Barycenter
+public import TauCeti.Geometry.Convex.ConvexSpace.Barycenter
 
 public import LowDimensionalTopology.Geometry.Fuchsian.Signature.Area.OriginalSignatureArea
 

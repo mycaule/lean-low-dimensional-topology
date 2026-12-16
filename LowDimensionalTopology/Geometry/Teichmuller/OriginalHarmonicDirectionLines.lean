@@ -92,7 +92,7 @@ local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
 local notation "q" => nativeWeilPeterssonHarmonicFrame R hp hg hgenus hΓ
 local notation "L" => weightedLinearBersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hp
+  hΓ hp
 local notation "N" => nativeWeilPeterssonHarmonicParameter
   (Γ := Γ) (p := p) (g := g) R hp hg hgenus hΓ
 

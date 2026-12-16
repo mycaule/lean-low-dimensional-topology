@@ -1,4 +1,6 @@
 module
+
+public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.AnnularOriginalCoreArea
 public import LowDimensionalTopology.Geometry.Hyperbolic.Geodesic.PrescribedAnnularMirrors
 public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.ThreePeripheralMatrices
 public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.AnnularPairRecognizedCore
@@ -12,7 +14,6 @@ noncomputable section
 original boundary geodesics on the same actual annular quotient, with its
 proved pants core and all frontier components. -/
 theorem exists_prescribed_original_annular_pants
-    (hRecognition : LowDimensionalTopology.Unproved.Fuchsian.AnnularPairBoundaryRecognition)
     (a1 a2 a3 : ℝ) (ha1 : 0 < a1) (ha2 : 0 < a2) (ha3 : 0 < a3) :
     ∃ E r x : ℝ, ∃ hE : 1 < E, ∃ hr : 0 < r,
       ∃ hin : 1 + r < x, ∃ hout : x + r < E,
@@ -46,11 +47,11 @@ theorem exists_prescribed_original_annular_pants
   let hno := annularPairReflectionDiscGroup_noElliptic E r x hE hr hin hout
   let M := threeBoundaryQuotientModel P hno
   let A := annularPeripheralMatrix E r x (zero_lt_one.trans hE) hr
-  obtain ⟨hB, _hArea⟩ := hRecognition E r x hE hr hin hout
+  obtain ⟨hB, _hArea⟩ := annularPairBoundaryRecognition E r x hE hr hin hout
   have hsig := annularPair_hasNielsenSignature_of_boundaryRecognition
-    hRecognition E r x hE hr hin hout
+    E r x hE hr hin hout
   have hcore := annularPair_originalCore_isPants_and_closedCore_compact
-    hRecognition E r x hE hr hin hout
+    E r x hE hr hin hout
   dsimp only at hcore
   have hproj : ∀ i, cayleyMobius * realSLMobius (A i) * cayleyMobius⁻¹ =
       (annularDiscPeripheralWord E r x hE hr hin hout i).val := by

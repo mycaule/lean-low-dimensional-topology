@@ -19,7 +19,6 @@ open scoped UpperHalfPlane Manifold ContDiff
 namespace LowDimensionalTopology.Geometry.Teichmuller
 open Surfaces Surfaces.HandlePresentation
 
-
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 
@@ -40,26 +39,24 @@ theorem markedLengthSpectrum_embeddings :
     m.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
   obtain ⟨p, ⟨D⟩⟩ := R.exists_originalOrientedCanonicalCut (by omega : 0 < g) hgenus
   let hA := canonicalNormalizedModelsAvailable_of_originalOrientedCut (Nat.lt_of_succ_le hg) D
-  let hAlt := fun m => (chosenCanonicalModel hA m).canonicalLastPairAxisAlternation
   let e : TeichmullerSpace.{0, 0} R ≃ₜ nativeFrickeImage hA :=
     (finiteFrickeCoordinates_openEmbedding_of_originalOrientedCut R (Nat.lt_of_succ_le hg) D
       hgenus).isEmbedding.toHomeomorph
-  let F := frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+  let F := frickeMarkedLengthSpectrum R hg hgenus hA
   have he : markedLengthSpectrum R hg hgenus = F ∘ e := by
     funext t
     let := nativeFrickeTopology hA
-    let H := nativeFrickeHomeomorph hA hAlt
+    let H := nativeFrickeHomeomorph hA
     exact congrArg (markedLengthSpectrum R hg hgenus) (H.symm_apply_apply t).symm
   dsimp only
   rw [he]
   refine ⟨?_, ?_, ?_⟩
-  · obtain ⟨c, hc, hp⟩ := nativeFiniteLengthEmbedding_proved R hg hgenus hA hAlt
+  · obtain ⟨c, hc, hp⟩ := nativeFiniteLengthEmbedding_proved R hg hgenus hA
     exact ⟨c, hc.comp e.isEmbedding, hp.comp e.isProperMap⟩
-  · obtain ⟨hf, hp⟩ := frickeMarkedLengthSpectrum_properEmbedding_proved R hg hgenus hA hAlt
+  · obtain ⟨hf, hp⟩ := frickeMarkedLengthSpectrum_properEmbedding_proved R hg hgenus hA
     exact ⟨hf.comp e.isEmbedding, hp.comp e.isProperMap⟩
   · have hproj : IsEmbedding (projectivizePositiveSpectrum ∘ F) :=
-      nativeProjectiveMarkedLengthEmbedding_proved R hg hgenus hA hAlt
+      nativeProjectiveMarkedLengthEmbedding_proved R hg hgenus hA
     exact hproj.comp e.isEmbedding
-
 
 end LowDimensionalTopology.Geometry.Teichmuller

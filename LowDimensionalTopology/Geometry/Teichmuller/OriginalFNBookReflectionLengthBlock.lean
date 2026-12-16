@@ -31,12 +31,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (hΓ : LiZhongQC.IsFuchsian Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc) (J : X ≃ₜ X)
     (hJ : @LiZhongQC.IsAnticonformalInvolution X inferInstance
       R.toRiemannAtlas.toChartedSpace J)
@@ -51,15 +48,14 @@ local notation "RI" => 𝓘(ℝ, E)
 local notation "FI" => 𝓘(ℝ, F)
 local notation "hfree" => closedUniformization_deckActsFreely R hp
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   («I» := RI) (n := ω)
   (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 local notation "rN" => originalNativeTeichmullerReflection R hg hgenus J hJ
 
 variable
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -68,16 +64,11 @@ variable
       (j : Fin (3 * g - 3)), φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D₁.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
     (left : Fin (3 * g - 3) → Fin 2)
 
-local notation "Nraw" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
-local notation "Nbook" => originalFNBookNativeCoordinateMap R hg hgenus hA hAlt D₀ Θ left
-local notation "Compat" => Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-  R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
+local notation "Nraw" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
+local notation "Nbook" => originalFNBookNativeCoordinateMap R hg hgenus hA D₀ Θ left
+
 local notation "b" => (fun a : I ⊕ I => match a with
   | Sum.inl j => (Pi.single (M := fun _ => ℝ) j (1 : ℝ), (0 : I → ℝ))
   | Sum.inr j => ((0 : I → ℝ), Pi.single (M := fun _ => ℝ) j (1 : ℝ)))
@@ -87,18 +78,14 @@ local notation "V" => (fun (j : I) (q : T) => VectorField.mpullback RI FI Nbook
   (fun y : F => (ContinuousLinearEquiv.symm (NormedSpace.fromTangentSpace (𝕜 := ℝ) y)) (b (Sum.inr j))) q)
 
 local notation "omega" => nativeWeilPeterssonRealFundamentalForm
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "length" => (fun j : I =>
   markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus (OriginalClosedGeodesic.toLoop (D₀.cuff j)))
 
+include hJcuffs hJpants hφ hΘ in
 /-- The SAME given compatible reflection negates the actual book LL block
 between q and its actual reflected point, using internal preceding length duality. -/
 theorem originalFNBook_length_length_reflection_negates
-    (hCompat : Compat)
-    (hGeom : Unproved.Teichmuller.OriginalFNMarkedReflectionPhaseGeometry
-      R hg hgenus hA hAlt D₀ J hJ hJcuffs hJpants)
-    (hWP : Unproved.Teichmuller.OriginalTeichmullerReflectionWPIsometry
-      R hp hg hgenus hΓ J hJ hsmooth)
     (hDual : letI := C
       ∀ (a : T) (j : I) (z : TangentSpace RI a),
         omega a ![V j a, z] = mfderiv RI 𝓘(ℝ) (length j) a z) :
@@ -113,13 +100,13 @@ theorem originalFNBook_length_length_reflection_negates
   let : IsManifold RI ω T := realManifold
   dsimp only at hDual ⊢
   obtain ⟨n, hL, _hV⟩ := exists_originalFNBookReflection_native_frame
-    R hp hg hgenus hΓ hsmooth hA hAlt D₀ J hJ hJcuffs hJpants
-    hU φ Θ hφ hΘ hRigid hRealize left hCompat hGeom
+    R hp hg hgenus hΓ hA D₀ J hJ hJcuffs hJpants
+    φ Θ hφ hΘ left
   have hblocks := sameOriginalFN_book_twist_blocks_of_length_duality
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left hCompat hDual
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left hDual
   intro q
   have hanti := originalNativeTeichmullerReflection_antiSymplectic
-    R hp hg hgenus hΓ hsmooth J hJ hWP q
+    R hp hg hgenus hΓ J hJ q
   let A := omega (rN q)
   let leftLinear (y : TangentSpace RI (rN q)) : TangentSpace RI (rN q) →ₗ[ℝ] ℝ :=
     A.toAlternatingMap.toMultilinearMap.toLinearMap ![0, y] 0

@@ -1,7 +1,11 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalSmoothMetricAreaMeasure
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricScaleTwoPointwise
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalSmoothMetricAreaMeasure
+public import LowDimensionalTopology.Geometry.Teichmuller.RawMetricGramSmooth
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 
 /-!
 # The prescribed original area of twice an original metric
@@ -86,18 +90,16 @@ private theorem density_scaleTwo
 /-- The exact prescribed areas of g and its actual double satisfy μ₂ = 2μ
 on the same original Borel carrier. -/
 theorem originalMetricArea_scaleTwo
-    (g : SmoothSurfaceMetric R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R g)
-    (harea₂ : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R
-      (scaleTwoOriginalMetric R g)) :
+    (g : SmoothSurfaceMetric R.toRiemannSurface) :
     letI : MeasurableSpace X := borel X
-    harea₂.exists.choose = (2 : ℝ≥0∞) • harea.exists.choose := by
+    (originalSmoothMetricAreaMeasure R (scaleTwoOriginalMetric R g)).exists.choose =
+      (2 : ℝ≥0∞) • (originalSmoothMetricAreaMeasure R g).exists.choose := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   let : MeasurableSpace X := borel X
   let : BorelSpace X := ⟨rfl⟩
-  let μ : Measure X := harea.exists.choose
-  let : IsFiniteMeasure μ := harea.exists.choose_spec.1
+  let μ : Measure X := (originalSmoothMetricAreaMeasure R g).exists.choose
+  let : IsFiniteMeasure μ := (originalSmoothMetricAreaMeasure R g).exists.choose_spec.1
   have hfinite : IsFiniteMeasure ((2 : ℝ≥0∞) • μ) := by
     constructor
     rw [smul_apply, smul_eq_mul]
@@ -115,7 +117,7 @@ theorem originalMetricArea_scaleTwo
       ⟨chartAt ℂ p, chart_mem_atlas ℂ p⟩
     have hmap : Measure.map (e.val : X → ℂ) (μ.restrict e.val.source) =
         ((volume : Measure ℂ).withDensity (chartAreaDensity R g e)).restrict e.val.target :=
-      harea.exists.choose_spec.2 p
+      (originalSmoothMetricAreaMeasure R g).exists.choose_spec.2 p
     have hmeas : AEMeasurable (e.val : X → ℂ) (μ.restrict e.val.source) :=
       e.val.continuousOn.aemeasurable e.val.open_source.measurableSet
     change Measure.map (e.val : X → ℂ) (((2 : ℝ≥0∞) • μ).restrict e.val.source) =
@@ -128,7 +130,8 @@ theorem originalMetricArea_scaleTwo
       exact density_scaleTwo R g e z
     rw [hdensity, withDensity_smul' (2 : ℝ≥0∞) _ (by norm_num),
       Measure.restrict_smul]
-  change harea₂.exists.choose = (2 : ℝ≥0∞) • μ
-  exact harea₂.unique harea₂.exists.choose_spec hcandidate
+  change (originalSmoothMetricAreaMeasure R (scaleTwoOriginalMetric R g)).exists.choose = (2 : ℝ≥0∞) • μ
+  exact (originalSmoothMetricAreaMeasure R (scaleTwoOriginalMetric R g)).unique
+    (originalSmoothMetricAreaMeasure R (scaleTwoOriginalMetric R g)).exists.choose_spec hcandidate
 
 end LowDimensionalTopology.Geometry.Teichmuller

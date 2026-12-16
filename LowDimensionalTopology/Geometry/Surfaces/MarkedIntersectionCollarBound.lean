@@ -18,13 +18,12 @@ satisfies the collar product inequality for positively intersecting classes. -/
 theorem simple_length_function_collar_product
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (M : HyperbolicSurfaceModel R.toRiemannSurface) (ℓ : EssentialSimpleFreeClass X → ℝ)
     (hlen : ∀ q : OriginalClosedGeodesic M,
       Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X) →
       ∀ c : EssentialSimpleCircle X, range c.val = range q.curve → ℓ c.freeClass = q.length.toReal)
     (a b : EssentialSimpleFreeClass X)
-    (hpos : 0 < geometricIntersectionNumber R hg hR hGeom a b) :
+    (hpos : 0 < geometricIntersectionNumber R hg hR a b) :
     1 ≤ Real.sinh (ℓ a / 2) * Real.sinh (ℓ b / 2) := by
   let := R.t2Space
   obtain ⟨q, c, hq, hc, hca⟩ := choose_simple_representative R hg hR M a
@@ -35,9 +34,9 @@ theorem simple_length_function_collar_product
     intro he
     have hab : a = b := hca.symm.trans
       ((c.freeClass_eq_of_range_eq d (hc.trans (he.trans hd.symm))).trans hdb)
-    rw [hab, geometricIntersectionNumber_self R hg hR hGeom] at hpos
+    rw [hab, geometricIntersectionNumber_self R hg hR] at hpos
     exact hpos.false
-  have hcount := q.intersection_ncard_eq_geometricIntersectionNumber R hg hR hGeom
+  have hcount := q.intersection_ncard_eq_geometricIntersectionNumber R hg hR
     r hq hr hne c d hc hd
   rw [hca, hdb] at hcount
   have hcross : ¬ Disjoint (range q.curve) (range r.curve) := by
@@ -57,9 +56,8 @@ product inequality on every marked target in the same original marking. -/
 theorem markedLengthSpectrum_collar_product
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (a b : EssentialSimpleFreeClass X)
-    (hpos : 0 < geometricIntersectionNumber R hg hR hGeom a b)
+    (hpos : 0 < geometricIntersectionNumber R hg hR a b)
     (t : TeichmullerSpace.{0, 0} R) :
     1 ≤ Real.sinh ((markedLengthSpectrum R hg hR t a : ℝ) / 2) *
       Real.sinh ((markedLengthSpectrum R hg hR t b : ℝ) / 2) := by
@@ -71,7 +69,6 @@ theorem markedLengthSpectrum_collar_product
   have hS : m.surface.HasGenus g := by
     obtain ⟨u⟩ := hR
     exact ⟨e.symm.trans u⟩
-  let hGeomS := closedCurveIntersectionGeometry m.surface hg hS
   let M := m.geodesicLengthModel R hg hR
   let ℓ : EssentialSimpleFreeClass m.carrier → ℝ := fun c =>
     (markedLengthSpectrum R hg hR (TeichmullerSpace.mk m) (E.symm c) : ℝ)
@@ -80,10 +77,10 @@ theorem markedLengthSpectrum_collar_product
       (c : EssentialSimpleCircle m.carrier) (hc : range c.val = range q.curve) :
       ℓ c.freeClass = q.length.toReal :=
     markedLengthSpectrum_inverse_marking_geodesic R hg hR m M q hq c hc
-  have hposS : 0 < geometricIntersectionNumber m.surface hg hS hGeomS (E a) (E b) := by
-    rw [geometricIntersectionNumber_homeomorph R m.surface hg hR hS hGeom hGeomS e]
+  have hposS : 0 < geometricIntersectionNumber m.surface hg hS (E a) (E b) := by
+    rw [geometricIntersectionNumber_homeomorph R m.surface hg hR hS e]
     exact hpos
   simpa only [ℓ, E.symm_apply_apply] using
-    simple_length_function_collar_product m.surface hg hS hGeomS M ℓ hlen (E a) (E b) hposS
+    simple_length_function_collar_product m.surface hg hS M ℓ hlen (E a) (E b) hposS
 
 end LowDimensionalTopology.Geometry.Teichmuller

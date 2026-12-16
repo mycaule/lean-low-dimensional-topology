@@ -17,7 +17,7 @@ set_option autoImplicit false
 
 open scoped ComplexConjugate Matrix
 
-namespace LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+namespace LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract
 
 variable {n : ℕ} (H : Coeff n) (x : E n)
     (hR : ∀ (u v w : E n) (j : Fin n),
@@ -147,4 +147,4 @@ theorem realScalar_of_componentFormula (hH : (H x).IsHermitian) :
           ∑ j, (∑ k, (H x)⁻¹ k j * ricci H x j k).re from
         map_sum Complex.reCLM _ _, Finset.mul_sum]
 
-end LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+end LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract

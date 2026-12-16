@@ -5,7 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
-public import LowDimensionalTopology.External.LeanPool.GraphMinor.Surface.Epstein
+public import LeanPool.GraphMinor.Surface.Epstein
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.ThreeCapsCircleSide
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.NestedDiscBoundaryHomotopy
 

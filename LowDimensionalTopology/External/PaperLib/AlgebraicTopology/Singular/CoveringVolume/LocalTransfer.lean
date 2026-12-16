@@ -5,8 +5,8 @@ Local adaptation: project-local import paths; original mathematical declarations
 See the adjacent LICENSE and source notices for attribution. -/
 module
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.LocalHomology.OpenEmbedding
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Transfer.Basic
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.OpenEmbedding
+public import TauCeti.AlgebraicTopology.Singular.Transfer.Basic
 
 /-!
 # Local Excision Identification of the Singular Covering Transfer

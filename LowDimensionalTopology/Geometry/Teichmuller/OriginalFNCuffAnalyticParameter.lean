@@ -5,6 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalLastPairAxisAlternationProof
 public import LowDimensionalTopology.Geometry.Teichmuller.HyperbolicAnalyticParameterAction
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNCuffFixedWord
 public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalLocalRawGenerators
@@ -49,7 +50,6 @@ parameters for the SAME fixed word, at every nearby actual model. -/
 theorem exists_canonicalLocal_analytic_word_parameter
     {m : MarkedRiemannSurface.{0, 0} R}
     (P : NormalizedCanonicalFuchsianModel hg e m)
-    (hP : Unproved.Teichmuller.CanonicalLastPairAxisAlternation P)
     (w : FreeGroup (StandardLabels g))
     (ht : 4 < (Matrix.trace
       (FreeGroup.lift (fun s => P.matrices ((edgeLabelEquiv g).symm s)) w).val) ^ 2) :
@@ -67,11 +67,10 @@ theorem exists_canonicalLocal_analytic_word_parameter
         (E x)⁻¹.val * (ε • W x) * (E x).val =
           !![rawHyperbolicEigenPlus (ε • W x), 0; 0, rawHyperbolicEigenMinus (ε • W x)] ∧
         ∀ (n : MarkedRiemannSurface.{0, 0} R) (Q : NormalizedCanonicalFuchsianModel hg e n),
-          Unproved.Teichmuller.CanonicalLastPairAxisAlternation Q →
           flattenFirstBookData Q.firstBookCoordinates = x →
           ∃ q : ℝ, q ≠ 0 ∧ W x = q •
             (FreeGroup.lift (fun s => Q.matrices ((edgeLabelEquiv g).symm s)) w).val := by
-  obtain ⟨B, hB, hnear⟩ := exists_canonicalLocalRawGenerators P hP
+  obtain ⟨B, hB, hnear⟩ := exists_canonicalLocalRawGenerators P
   let v := flattenFirstBookData P.firstBookCoordinates
   let W : (Fin (6 * g - 6) → ℝ) → Matrix (Fin 2) (Fin 2) ℝ := fun x =>
     frickeRawWordEval w (fun s => B x ((edgeLabelEquiv g).symm s))
@@ -79,19 +78,19 @@ theorem exists_canonicalLocal_analytic_word_parameter
     frickeRawWordEval_entry_analyticAt w _ v (fun s i j => hB _ i j)
   have hmatch : ∀ᶠ x in 𝓝 v,
       ∀ (n : MarkedRiemannSurface.{0, 0} R) (Q : NormalizedCanonicalFuchsianModel hg e n),
-        Unproved.Teichmuller.CanonicalLastPairAxisAlternation Q →
         flattenFirstBookData Q.firstBookCoordinates = x →
         ∃ q : ℝ, q ≠ 0 ∧ W x = q •
           (FreeGroup.lift (fun s => Q.matrices ((edgeLabelEquiv g).symm s)) w).val := by
-    filter_upwards [hnear] with x hx n Q hQ hcoord
-    have hs := hx n Q hQ hcoord
+    filter_upwards [hnear] with x hx n Q hcoord
+    have hs := hx n Q hcoord
     choose c hc hBc using hs
     exact frickeRawWordEval_eq_smul_lift w _
       (fun s => Q.matrices ((edgeLabelEquiv g).symm s))
       (fun s => c ((edgeLabelEquiv g).symm s))
       (fun s => hc ((edgeLabelEquiv g).symm s))
       (fun s => hBc ((edgeLabelEquiv g).symm s))
-  obtain ⟨q₀, hq₀, hW₀⟩ := hmatch.self_of_nhds m P hP rfl
+  obtain ⟨q₀, hq₀, hW₀⟩ :=
+    hmatch.self_of_nhds m P rfl
   have hspec : 0 < (W v).det ∧ 0 < rawHyperbolicDiscriminant (W v) := by
     rw [hW₀]
     exact rawHyperbolic_smul_SL_spec _ q₀ hq₀ ht
@@ -125,8 +124,7 @@ theorem OriginalFNRealization.exists_analytic_full_cuff_word_parameter
     (D₀ : OriginalFNRealization M inc) (hgenus : R.HasGenus g)
     (j : Fin (3 * g - 3)) :
     ∃ w : FreeGroup (StandardLabels g),
-      ∀ (m : MarkedRiemannSurface.{0, 0} R) (P : NormalizedCanonicalFuchsianModel hg e m)
-        (_hP : Unproved.Teichmuller.CanonicalLastPairAxisAlternation P),
+      ∀ (m : MarkedRiemannSurface.{0, 0} R) (P : NormalizedCanonicalFuchsianModel hg e m),
       ∃ (ε : ℝ)
         (W : (Fin (6 * g - 6) → ℝ) → Matrix (Fin 2) (Fin 2) ℝ)
         (E : (Fin (6 * g - 6) → ℝ) → Matrix.SpecialLinearGroup (Fin 2) ℝ),
@@ -137,7 +135,6 @@ theorem OriginalFNRealization.exists_analytic_full_cuff_word_parameter
           (flattenFirstBookData P.firstBookCoordinates) ∧
         ∀ᶠ x in 𝓝 (flattenFirstBookData P.firstBookCoordinates),
           ∀ (n : MarkedRiemannSurface.{0, 0} R) (Q : NormalizedCanonicalFuchsianModel hg e n),
-            Unproved.Teichmuller.CanonicalLastPairAxisAlternation Q →
             flattenFirstBookData Q.firstBookCoordinates = x →
             ∀ (D : OriginalFNRealization Q.model inc) (_t : OriginalFNMarkedTransport D₀ n D),
             let S := FreeGroup.lift (fun s => Q.matrices ((edgeLabelEquiv g).symm s)) w
@@ -158,11 +155,11 @@ theorem OriginalFNRealization.exists_analytic_full_cuff_word_parameter
       (D₀.cuff j).toLoop (D₀.cuff j).not_isNullHomotopicLoop m P.model _ hfree _
       (canonicalWord_preserves_halfPlaneCover P w) hcov
   refine ⟨w, ?_⟩
-  intro m P hP
+  intro m P
   obtain ⟨ε, W, E, hε, hW, hE, hL, hnear⟩ :=
-    exists_canonicalLocal_analytic_word_parameter P hP w (htrace m P)
+    exists_canonicalLocal_analytic_word_parameter P w (htrace m P)
   refine ⟨ε, W, E, hε, hW, hE, hL, ?_⟩
-  filter_upwards [hnear] with x hx n Q hQ hcoord D t
+  filter_upwards [hnear] with x hx n Q hcoord D t
   let := n.surface.toRiemannAtlas.toChartedSpace
   let S := FreeGroup.lift (fun s => Q.matrices ((edgeLabelEquiv g).symm s)) w
   obtain ⟨Γ, hΓ, hp⟩ := Q.model.exists_halfPlaneCover_uniformization
@@ -171,7 +168,7 @@ theorem OriginalFNRealization.exists_analytic_full_cuff_word_parameter
   have hDcov : LiZhongQC.Covers Q.model.halfPlaneCover S (D.cuff j).toLoop :=
     covers_of_oriented_free_homotopy hp S hSΓ hcov
       (LiZhongQC.s30b_fh_trans (LiZhongQC.s30b_fh_symm hfree) (t.cuff_orientation j))
-  obtain ⟨q, hq, hraw⟩ := hx.2.2.2 n Q hQ hcoord
+  obtain ⟨q, hq, hraw⟩ := hx.2.2.2 n Q hcoord
   have hεq : ε * q ≠ 0 := mul_ne_zero (by rcases hε with rfl | rfl <;> norm_num) hq
   have hεraw : ε • W x = (ε * q) • S.val := by rw [hraw, smul_smul]
   have hnontrivial : realSLMobius S ≠ 1 := by

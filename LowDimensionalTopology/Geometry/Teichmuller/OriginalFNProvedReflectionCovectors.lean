@@ -28,12 +28,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (hΓ : LiZhongQC.IsFuchsian Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc) (J : X ≃ₜ X)
     (hJ : @LiZhongQC.IsAnticonformalInvolution X inferInstance
       R.toRiemannAtlas.toChartedSpace J)
@@ -57,11 +54,11 @@ local notation "RI" => 𝓘(ℝ, E)
 local notation "FI" => 𝓘(ℝ, F)
 local notation "hfree" => closedUniformization_deckActsFreely R hp
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   («I» := RI) (n := ω) (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
-local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
+    hΓ hfree hp)
+local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
 local notation "rN" => originalNativeTeichmullerReflection R hg hgenus J hJ
 local notation "b" => (fun a : I ⊕ I => match a with
   | Sum.inl j => (Pi.single (M := fun _ => ℝ) j (1 : ℝ), (0 : I → ℝ))
@@ -87,16 +84,9 @@ theorem exists_originalFNReflection_native_covectors_and_frame_proved :
         frame (Sum.inl j) (rN q) + ((n j : ℝ) / 2) • frame (Sum.inr j) (rN q)) ∧
       (∀ (q : T) j, mfderiv RI RI rN q (frame (Sum.inr j) q) =
         -frame (Sum.inr j) (rN q)) := by
-  have hU := originalFNTwistPhaseAnalytic_proved D₀ hg hgenus hA hAlt
-  have hRigid := originalFNMarkedCoordinateRigidity_proved R hg hgenus hA hAlt D₀ φ Θ
-  have hRealize := originalFNMarkedGluingRealization_proved R hg hgenus hA hAlt D₀ φ Θ
-  have hCompat := originalFNNativeSmoothInverse_proved R hp hg hgenus hΓ hfree hsmooth
-    hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
   exact exists_originalFNReflection_native_covectors_and_frame
-    R hp hg hgenus hΓ hsmooth hA hAlt D₀ J hJ hJcuffs hJpants
-    hU φ Θ hφ hΘ hRigid hRealize hCompat
-    (originalFNMarkedReflectionPhaseGeometry_proved
-      R hg hgenus hA hAlt D₀ J hJ hJcuffs hJpants)
+    R hp hg hgenus hΓ hA D₀ J hJ hJcuffs hJpants
+    φ Θ hφ hΘ
 
 end LowDimensionalTopology.Geometry.Teichmuller
 
@@ -114,15 +104,15 @@ theorem originalNativeTeichmullerReflection_antiSymplectic_proved
     (hJ : @IsAnticonformalInvolution X inferInstance R.toRiemannAtlas.toChartedSpace J) :
     let := R.toRiemannAtlas.toChartedSpace
     let := canonicalComplexChartedSpace R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓ (closedUniformization_deckActsFreely R hp)
-      hp quasiconformalSmoothing_proved
+      hΓ (closedUniformization_deckActsFreely R hp)
+      hp
     let RI := 𝓘(ℝ, Fin (3*g-3) → ℂ)
     let rN := originalNativeTeichmullerReflection R hg hgenus J hJ
     let omega := nativeWeilPeterssonRealFundamentalForm R hp hg hgenus hΓ
-      (closedUniformization_deckActsFreely R hp) quasiconformalSmoothing_proved
+      (closedUniformization_deckActsFreely R hp)
     ∀ q : TeichmullerSpace R,
       (omega (rN q)).compContinuousLinearMap (mfderiv RI RI rN q) = -omega q :=
   originalNativeTeichmullerReflection_antiSymplectic_of_smoothing
-    R hp hg hgenus hΓ quasiconformalSmoothing_proved J hJ
+    R hp hg hgenus hΓ J hJ
 
 end LowDimensionalTopology.Geometry.Teichmuller.GeneralQC

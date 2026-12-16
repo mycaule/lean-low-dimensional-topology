@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalSmoothMetricTensorDivergence
+public import LowDimensionalTopology.Geometry.Teichmuller.MetricTensorDivergenceCoordinates
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricGreenMatrices
 
 /-!

@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonLocalCoefficientSmoothnessProof
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalWPBaseMixedHessian
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
@@ -106,21 +107,20 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
+  hΓ hfree hp
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
 local notation "U" => PartialEquiv.target (PartialHomeomorph.toPartialEquiv
   (OpenPartialHomeomorph.toPartialHomeomorph (chart (basePoint R))))
 local notation "H" => nativeWeilPeterssonLocalCoefficient
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "Dz" => nativeWeilPeterssonCoordinateDz (g := g)
 local notation "Dbar" => nativeWeilPeterssonCoordinateDbar (g := g)
 local notation "C4" => nativeWeilPeterssonLoweredContraction
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 
 private theorem wp_line_origin_mem_target : (0 : E) ∈ U := by
   let := C
@@ -130,14 +130,14 @@ private theorem wp_line_origin_mem_target : (0 : E) ∈ U := by
 /-- The mixed Hessian on the genuine scalar complex line is the finite
 contraction of the original full coordinate mixed derivatives. -/
 theorem nativeWeilPeterssonBaseCoefficient_line_mixedHessian
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth) (j k : I) (v : E) :
+    (j k : I) (v : E) :
     LiZhongQC.dz (fun s : ℂ => LiZhongQC.dzbar (fun z : ℂ => H j k (z • v)) s) 0 =
       ∑ l, ∑ m, Dz (fun t => Dbar (H j k) m t) l 0 * v l * conj (v m) := by
   classical
-  have h0 := wp_line_origin_mem_target R hp hg hgenus hΓ hfree hsmooth
+  have h0 := wp_line_origin_mem_target R hp hg hgenus hΓ hfree
   have hF : ContDiffAt ℝ ∞ (H j k) 0 :=
-    (hWP (basePoint R) j k).contDiffAt ((chart (basePoint R)).open_target.mem_nhds h0)
+    ((TeichmullerSpace.nativeWeilPeterssonLocalCoefficientSmoothness
+      R hp hg hgenus hΓ hfree) (basePoint R) j k).contDiffAt ((chart (basePoint R)).open_target.mem_nhds h0)
   have hdF : ContDiffAt ℝ 1 (fderiv ℝ (H j k)) 0 := hF.fderiv_right (by simp)
   have hDB (m : I) : DifferentiableAt ℝ (Dbar (H j k) m) 0 := by
     have h₁ := hdF.clm_apply (contDiffAt_const (c := (Pi.single m 1 : E)))
@@ -151,7 +151,8 @@ theorem nativeWeilPeterssonBaseCoefficient_line_mixedHessian
       (fun s => ∑ m, Dbar (H j k) m (s • v) * conj (v m)) := by
     filter_upwards [hnear] with s hs
     exact (wp_complex_line_partials (H j k) v s
-      (((hWP (basePoint R) j k).contDiffAt
+      ((((TeichmullerSpace.nativeWeilPeterssonLocalCoefficientSmoothness
+        R hp hg hgenus hΓ hfree) (basePoint R) j k).contDiffAt
         ((chart (basePoint R)).open_target.mem_nhds hs)).differentiableAt (by simp))).2
   have hscalar (m : I) : DifferentiableAt ℝ (fun s : ℂ => Dbar (H j k) m (s • v)) 0 := by
     have hf : HasFDerivAt (Dbar (H j k) m) (fderiv ℝ (Dbar (H j k) m) 0)
@@ -175,17 +176,13 @@ theorem nativeWeilPeterssonBaseCoefficient_line_mixedHessian
 /-- The original lowered contraction with equal last directions is the
 finite contraction of those actual scalar line Hessians. -/
 theorem nativeWeilPeterssonBaseLoweredContraction_eq_line_mixedHessians
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hvariation : Unproved.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0}) (u v w : E) :
+    (u v w : E) :
     C4 u v w w 0 = ∑ j, ∑ k, u j * conj (v k) *
       LiZhongQC.dz (fun s : ℂ => LiZhongQC.dzbar (fun z : ℂ => H j k (z • w)) s) 0 := by
   rw [nativeWeilPeterssonBaseLoweredContraction_eq_actual_mixedHessianSum
-    R hp hg hgenus hΓ hfree hsmooth hWP hvariation hjets]
+    R hp hg hgenus hΓ hfree]
   simp_rw [nativeWeilPeterssonBaseCoefficient_line_mixedHessian
-    R hp hg hgenus hΓ hfree hsmooth hWP]
+    R hp hg hgenus hΓ hfree]
   simp only [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _

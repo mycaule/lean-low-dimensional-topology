@@ -7,8 +7,8 @@ module
 
 public import Mathlib.Algebra.Group.Units.Opposite
 public import Mathlib.GroupTheory.Perm.Fin
-public import LowDimensionalTopology.External.TauCeti.CategoryTheory.Equivalence.Transport
-public import LowDimensionalTopology.External.TauCeti.CategoryTheory.Groupoid.SingleObj
+public import TauCeti.CategoryTheory.Equivalence.Transport
+public import TauCeti.CategoryTheory.Groupoid.SingleObj
 
 /-!
 # Skeleton Permutations, Discrete Autoequivalences, and Outer Automorphisms of Groupoids

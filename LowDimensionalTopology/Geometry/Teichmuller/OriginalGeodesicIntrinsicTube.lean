@@ -40,7 +40,7 @@ theorem originalGeodesic_metricTube_eq_normalizedAngularImage
         LiZhongQC.adjustProjection M.halfPlaneCover Q ''
           hypercyclicStrip (hypercyclicWidthAngle a) :=
   givenOriginalGeodesic_metricTube_eq_normalizedAngularImage
-    R q hp A Q s hs hAΓ hcov hQA (originalGeodesicIntrinsicLiftDistance q Q)
+    R q hp A Q s hs hAΓ hcov hQA
 
 /-- A single-traversal original geodesic has a small intrinsic annulus and the
 actual connected lifted component through its normalized axis. -/

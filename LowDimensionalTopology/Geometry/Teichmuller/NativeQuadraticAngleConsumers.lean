@@ -16,15 +16,14 @@ noncomputable section
 set_option autoImplicit false
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open Surfaces LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open Surfaces LiZhongQC
 
 /-- Two native local geodesics have the same range under the remaining
 finite bigon extraction input. -/
 theorem native_quadratic_geodesic_range_eq_of_bigonExtraction
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
-    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X}
-    (hbigon : QuadraticGeodesicBigonExtraction R q hq (Γ := Γ) (p := p)) :
+    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     ∀ hp : IsUniformization Γ p,
@@ -35,20 +34,15 @@ theorem native_quadratic_geodesic_range_eq_of_bigonExtraction
         IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) α →
         IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) β →
         Set.range α = Set.range β := by
-  exact native_quadratic_geodesic_range_eq_of_bigon_inputs R q hq hbigon
-    (quadraticGeodesicLocalAngleBound R q hq)
+  exact native_quadratic_geodesic_range_eq_of_bigon_inputs R q hq
 
 /-- The original source-smooth segment is the unique minimizing range
 under the remaining normalization, cofinality and extraction inputs. -/
 theorem native_sourceSmooth_segment_uniqueGlobalMinimizer_of_normalization_and_extraction
-    (happrox : NativeQuadraticSmoothCofinality)
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (g : ℕ) (hg : 2 ≤ g) (hgenus : R.HasGenus g)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
-    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X}
-    (hregular : QuadraticGeodesicSourceSmoothTrace R q hq (Γ := Γ) (p := p))
-    (hbigon : QuadraticGeodesicBigonExtraction R q hq (Γ := Γ) (p := p))
-    (hextract : QuadraticGeodesicFinitePolygonExtraction R q hq (Γ := Γ) (p := p)) :
+    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     ∀ hp : IsUniformization Γ p,
@@ -62,7 +56,6 @@ theorem native_sourceSmooth_segment_uniqueGlobalMinimizer_of_normalization_and_e
           ∀ δ : Path a b, IsGlobalQuadraticMinimizer upperHalfNativeSurface qH δ →
             Set.range δ = Set.range L := by
   exact native_sourceSmooth_segment_uniqueGlobalMinimizer_of_normalization_and_geometry
-    happrox R g hg hgenus q hq hregular hbigon hextract
-    (quadraticGeodesicLocalAngleBound R q hq)
+    R g hg hgenus q hq
 
 end LowDimensionalTopology.Geometry.Teichmuller

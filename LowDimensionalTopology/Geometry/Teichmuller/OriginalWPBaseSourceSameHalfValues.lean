@@ -25,7 +25,6 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
@@ -37,7 +36,7 @@ variable (P : Fuchsian.HalfPlaneFuchsianGroup (Γ.map Hyperbolic.realSLMobius))
       ((deformedGroup hΓ (zeroCoefficient Γ)).map Hyperbolic.realSLMobius))
     (hF₀ : Fuchsian.IsHalfPlaneFundamentalRegion P₀ F)
 
-include hfree hsmooth P hF P₀ hF₀
+include hfree P hF P₀ hF₀
 
 private theorem base_sameHalf_grouped_integrable (j k : I) (w : E) (third : Bool) :
     let Q := ∑ i : I, conj (w i) • q i
@@ -49,26 +48,26 @@ private theorem base_sameHalf_grouped_integrable (j k : I) (w : E) (third : Bool
       ((flatArea.restrict F).prod flatArea) := by
   classical
   have hj := nativeWeilPeterssonSourceDirection_zeroCoefficient_frame_ae
-    R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ j
+    R hp hg hgenus hΓ hfree P F hF P₀ hF₀ j
   have hk := nativeWeilPeterssonSourceDirection_zeroCoefficient_frame_ae
-    R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ k
+    R hp hg hgenus hΓ hfree P F hF P₀ hF₀ k
   have hw := nativeWeilPeterssonSourceDirection_zeroCoefficient_line_ae
-    R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ w
+    R hp hg hgenus hΓ hfree P F hF P₀ hF₀ w
   simp only [harmonicPlane_eq_coefficient] at hj hk hw
   have ha := nativeWeilPetersson_bilinear_region_memLp_two
-    R hp hg hgenus hΓ hfree hsmooth (zeroCoefficient Γ) P₀ F hF₀ (Pi.single j 1) w
+    R hp hg hgenus hΓ hfree (zeroCoefficient Γ) P₀ F hF₀ (Pi.single j 1) w
   have hA := SourceKernel.bilinear_eq_of_aeEq hj hw
   cases third with
   | false =>
       have hb := nativeWeilPetersson_bilinear_region_memLp_two
-        R hp hg hgenus hΓ hfree hsmooth (zeroCoefficient Γ) P₀ F hF₀ (Pi.single k 1) w
+        R hp hg hgenus hΓ hfree (zeroCoefficient Γ) P₀ F hF₀ (Pi.single k 1) w
       have hB := SourceKernel.bilinear_eq_of_aeEq hk hw
       refine (ha.integrable_mul hb.star).congr (Eventually.of_forall fun a => ?_)
       simp only [Pi.mul_apply, Pi.star_apply, hA, hB, starRingEnd_apply,
         Bool.false_eq_true, ↓reduceIte]
   | true =>
       have hb := nativeWeilPetersson_bilinear_region_memLp_two
-        R hp hg hgenus hΓ hfree hsmooth (zeroCoefficient Γ) P₀ F hF₀ w (Pi.single k 1)
+        R hp hg hgenus hΓ hfree (zeroCoefficient Γ) P₀ F hF₀ w (Pi.single k 1)
       have hB := SourceKernel.bilinear_eq_of_aeEq hw hk
       refine (ha.integrable_mul hb.star).congr (Eventually.of_forall fun a => ?_)
       simp only [Pi.mul_apply, Pi.star_apply, hA, hB, starRingEnd_apply, ↓reduceIte]
@@ -77,7 +76,6 @@ private theorem base_sameHalf_grouped_integrable (j k : I) (w : E) (third : Bool
 and equals the literal second grouped product with its full insertion
 normalization, in the original inner-before-outer order. -/
 theorem nativeWeilPeterssonBaseFrame_second_pairing_integral
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     (j k : I) (w : E) :
     let Q := ∑ i : I, conj (w i) • q i
     let paired := canonicalMixedSecondCompletedPairingDensity R p Q (q j) (q k)
@@ -105,7 +103,7 @@ theorem nativeWeilPeterssonBaseFrame_second_pairing_integral
   let outer : ℝ → ℂ := fun e => ∫ ξ in F, ∫ η : ℍ,
     canonicalMixedSecondInvariantPairingDensity R p Q (q j) (q k) e (ξ, η) ∂flatArea ∂flatArea
   have hs := canonicalMixedSecondInput_original_conjugate_pairing_ordered_integral
-    R p hp hcomm Q (q j) (q k) P F hF
+    R p hp Q (q j) (q k) P F hF
   have heq : (fun e : ℝ => Filter.limUnder (𝓝[>] (0 : ℝ)) fun t : ℝ => raw e t)
       =ᶠ[𝓝[>] (0 : ℝ)] outer := by
     filter_upwards [Ioo_mem_nhdsGT (by norm_num : (0 : ℝ) < 1 / 16)] with e he
@@ -114,13 +112,13 @@ theorem nativeWeilPeterssonBaseFrame_second_pairing_integral
       (𝓝[>] (0 : ℝ)) (𝓝 (∫ ξ in F, ∫ η : ℍ, paired (ξ, η) ∂flatArea ∂flatArea)) :=
     hs.2.2.congr' heq.symm
   have ht := nativeWeilPeterssonBaseFrame_raw_sameHalf_ordered_integral
-    R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ j k w false
+    R hp hg hgenus hΓ hfree P F hF P₀ hF₀ j k w false
   have hv : (∫ ξ in F, ∫ η : ℍ, paired (ξ, η) ∂flatArea ∂flatArea) =
       ((Real.pi : ℂ) ^ 2)⁻¹ * ∫ a : ℍ × ℍ, grouped a ∂((flatArea.restrict F).prod flatArea) := by
     simpa only [Bool.false_eq_true, ↓reduceIte] using tendsto_nhds_unique hsource ht.1
   have hi : Integrable grouped ((flatArea.restrict F).prod flatArea) := by
     simpa only [Bool.false_eq_true, ↓reduceIte] using
-      base_sameHalf_grouped_integrable R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ j k w false
+      base_sameHalf_grouped_integrable R hp hg hgenus hΓ hfree P F hF P₀ hF₀ j k w false
   refine ⟨hs.1, hi, ?_⟩
   exact hv.trans (congrArg (fun z : ℂ => ((Real.pi : ℂ) ^ 2)⁻¹ * z) (integral_prod grouped hi))
 
@@ -163,13 +161,13 @@ theorem nativeWeilPeterssonBaseFrame_third_pairing_integral (j k : I) (w : E) :
       (𝓝[>] (0 : ℝ)) (𝓝 (∫ ξ in F, ∫ η : ℍ, paired (ξ, η) ∂flatArea ∂flatArea)) :=
     hs.2.2.congr' heq.symm
   have ht := nativeWeilPeterssonBaseFrame_raw_sameHalf_ordered_integral
-    R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ j k w true
+    R hp hg hgenus hΓ hfree P F hF P₀ hF₀ j k w true
   have hv : (∫ ξ in F, ∫ η : ℍ, paired (ξ, η) ∂flatArea ∂flatArea) =
       ((Real.pi : ℂ) ^ 2)⁻¹ * ∫ a : ℍ × ℍ, grouped a ∂((flatArea.restrict F).prod flatArea) := by
     simpa only [↓reduceIte] using tendsto_nhds_unique hsource ht.1
   have hi : Integrable grouped ((flatArea.restrict F).prod flatArea) := by
     simpa only [↓reduceIte] using
-      base_sameHalf_grouped_integrable R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ j k w true
+      base_sameHalf_grouped_integrable R hp hg hgenus hΓ hfree P F hF P₀ hF₀ j k w true
   refine ⟨hs.1, hi, ?_⟩
   exact hv.trans (congrArg (fun z : ℂ => ((Real.pi : ℂ) ^ 2)⁻¹ * z) (integral_prod grouped hi))
 

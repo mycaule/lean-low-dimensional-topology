@@ -3,7 +3,7 @@ module
 public import LowDimensionalTopology.Geometry.Quasiconformal.RealHilbertRealInput
 public import LowDimensionalTopology.Geometry.Quasiconformal.RieszComponentNormComparison
 public import LowDimensionalTopology.Geometry.Quasiconformal.RieszComplexificationConstant
-public import LowDimensionalTopology.Statements.Quasiconformal.RealDirectionalHilbert
+public import LowDimensionalTopology.Geometry.Quasiconformal.CircularHilbertExtension
 public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
@@ -146,7 +146,7 @@ theorem realHilbert_complex_memLp_and_norm_le {φ : ℝ → ℂ}
 /-- The unchanged original full specified-family contract, including genuine
 PV convergence, complex smooth compact tests, MemLp, continuity and A2=1. -/
 theorem realHilbertEstimate_rieszBookConstant :
-    LowDimensionalTopology.Unproved.Quasiconformal.RealHilbertEstimate rieszBookConstant := by
+    LowDimensionalTopology.Geometry.Quasiconformal.RealHilbertEstimate rieszBookConstant := by
   refine ⟨rieszBookConstant_continuousOn, rieszBookConstant_two, ?_⟩
   intro p hp φ hφ hc
   have hφ1 : ContDiff ℝ 1 φ := hφ.of_le (by simp)
@@ -155,7 +155,7 @@ theorem realHilbertEstimate_rieszBookConstant :
 
 /-- The real-line Riesz estimate with the explicit continuous family as witness. -/
 theorem rieszRealHilbertEstimate :
-    LowDimensionalTopology.Unproved.Quasiconformal.RieszRealHilbertEstimate :=
+    ∃ A : ℝ → ℝ, RealHilbertEstimate A :=
   ⟨rieszBookConstant, realHilbertEstimate_rieszBookConstant⟩
 
 end LowDimensionalTopology.Geometry.Quasiconformal

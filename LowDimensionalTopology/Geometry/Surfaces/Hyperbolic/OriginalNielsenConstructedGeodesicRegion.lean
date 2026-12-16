@@ -21,7 +21,7 @@ set_option autoImplicit false
 open Set
 
 namespace LowDimensionalTopology.Geometry.Surfaces
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {S : Type} [TopologicalSpace S] {U : TopologicalSpace.Opens S} {A : RiemannAtlas U}
   (input : OriginalBorderedHyperbolicInput U A)

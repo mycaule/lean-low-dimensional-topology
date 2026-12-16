@@ -22,7 +22,6 @@ namespace LowDimensionalTopology.Geometry.Teichmuller.NativeMinimizers
 open Surfaces LiZhongQC Filter
 open scoped ENNReal NNReal
 
-
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 
 local notation "ModularR" =>
@@ -32,7 +31,7 @@ local notation "ModularR" =>
 theorem isElliptic_iff_isOfFinOrder_proved
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (γ : ModularR) :
     IsElliptic R γ ↔ IsOfFinOrder γ :=
-  isElliptic_iff_isOfFinOrder_of_nielsen R (finiteCyclicNielsenRealization_proved R) hg hgenus γ
+  isElliptic_iff_isOfFinOrder_of_nielsen R hg hgenus γ
 
 /-- Existence of an extremal complex structure in the original homotopy problem. -/
 theorem exists_minimalComplexStructure_iff_periodic_or_irreducible_proved
@@ -48,7 +47,7 @@ theorem exists_minimalComplexStructure_iff_periodic_or_irreducible_proved
         ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass h)) ∨
       IsIrreducible f :=
   exists_minimalComplexStructure_iff_periodic_or_irreducible_of_dynamics R hg hgenus
-    (originalReducibleModularDichotomy_proved R g) (finiteCyclicNielsenRealization_proved R) f hf
+    f hf
 
 /-- Exactly one of pseudo-Anosov type or reducibility holds in a nonperiodic class. -/
 theorem original_nonperiodic_pseudoAnosov_or_reducible_exclusive_proved
@@ -68,7 +67,6 @@ theorem original_nonperiodic_pseudoAnosov_or_reducible_exclusive_proved
         ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass h)) ∧
           IsReducible f) :=
   original_nonperiodic_pseudoAnosov_or_reducible_exclusive_of_dynamics R hg hgenus
-    (finiteCyclicNielsenRealization_proved R) (originalReducibleModularDichotomy_proved R g)
-    (originalPseudoAnosovModularCharacterization_proved R g) f hf hperiodic
+    f hf hperiodic
 
 end LowDimensionalTopology.Geometry.Teichmuller.NativeMinimizers

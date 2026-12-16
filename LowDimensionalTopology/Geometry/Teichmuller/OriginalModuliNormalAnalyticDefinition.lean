@@ -43,18 +43,17 @@ local notation "Q" => CompactGenusModuliSpace g
 local notation "hfree" =>
   @LiZhongQC.s27g_actsFreely X inferInstance R.toRiemannAtlas.toChartedSpace Γ p hp
 local notation "Bers" => TeichmullerSpace.bersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
+  hΓ hfree hp
 
 /-- The original projection, written on its actual Bers coordinate range. -/
 def originalModuliBersProjection (z : Set.range Bers) : Q := by
   let mT := TeichmullerSpace.fromQCMetricSpace R hg hgenus
-    (canonicalHandleGroupPresentation g)
   letI : MetricSpace (TeichmullerSpace.{0, 0} R) := mT
   letI : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=
     mT.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
   exact TeichmullerSpace.toCompactGenusModuli R hgenus
     ((TeichmullerSpace.fromQCBersCoordinateHomeomorph R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓ hfree hp).symm z)
+      hΓ hfree hp).symm z)
 
 /-- Extend the projection only to write ambient pullback functions. No
 continuity or analyticity outside the actual Bers range is asserted. -/

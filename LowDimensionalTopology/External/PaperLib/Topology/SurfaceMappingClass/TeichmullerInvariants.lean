@@ -18,8 +18,8 @@ import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.Dis
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.EquivariantNonLinking
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.IdealBoundaryMap
 import Mathlib.Topology.Algebra.Order.Field
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.DiscCoordinate
-import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.FilledHull
+import TauCeti.Analysis.Complex.UpperHalfPlane.DiscCoordinate
+import TauCeti.Analysis.Normed.Module.FilledHull
 
 /-!
 # Conjugacy Invariants, Intersection Angles, Simple Curves, and Collar Bounds on Teichmüller Space

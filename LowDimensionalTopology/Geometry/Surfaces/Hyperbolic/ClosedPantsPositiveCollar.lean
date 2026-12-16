@@ -73,7 +73,7 @@ def quotientPositiveCollarHomeomorph
   exact e₁.trans (e₂.trans e₃)
 
 open Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] {R : RiemannSurface X}
   (M : HyperbolicSurfaceModel R) (L : Set (Set X))

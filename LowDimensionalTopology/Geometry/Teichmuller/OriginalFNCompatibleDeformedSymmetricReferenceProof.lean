@@ -9,7 +9,8 @@ public import LowDimensionalTopology.Geometry.Teichmuller.OriginalDeformedSmooth
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalQuasiconformalSmoothing
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNAnalyticMarkedTransport
 public import LowDimensionalTopology.Geometry.Surfaces.Riemann.AnticonformalConjugation
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNCompatibleDeformedSymmetricReference
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRealization
+public import LowDimensionalTopology.Geometry.Teichmuller.DeformedReferenceChangeDerivative
 
 /-! An actual symmetric marked target is represented by a normalized
 coefficient. The same marked analytic equivalence transports its complete
@@ -64,8 +65,30 @@ theorem originalFNCompatibleDeformedSymmetricReference_of_marked
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
     (D₀ : OriginalFNRealization M inc)
     (hSym : OriginalFNMarkedSymmetricReference R D₀) :
-    Unproved.Teichmuller.OriginalFNCompatibleDeformedSymmetricReference
-      R hp hg hgenus hΓ D₀ := by
+    ∃ ν : Ball Γ,
+      let Yν := deformedNativeSurface R hgenus hΓ hp ν
+      let eν := deformedTargetMarking R hgenus hΓ hp ν
+      ∃ (F : SmoothSurfaceEquiv R.toRiemannSurface Yν.toRiemannSurface)
+        (hF : PreservesComplexOrientation
+          R.toRiemannAtlas Yν.toRiemannAtlas F.toHomeomorph),
+        ContinuousMap.Homotopic (ContinuousMap.ofClass F.toHomeomorph)
+          (ContinuousMap.ofClass eν) ∧
+        let mν : MarkedRiemannSurface.{0, 0} R :=
+          { carrier := (deformedTargetSource R hgenus hΓ hp ν).carrier
+            topology := inferInstance
+            surface := Yν
+            marking := F
+            orientation_preserving := hF }
+        ∃ (N : HyperbolicSurfaceModel Yν.toRiemannSurface)
+          (D' : OriginalFNRealization N inc)
+          (_transport : OriginalFNMarkedTransport D₀ mν D')
+          (J : (deformedTargetSource R hgenus hΓ hp ν).carrier ≃ₜ
+            (deformedTargetSource R hgenus hΓ hp ν).carrier),
+          @LiZhongQC.IsAnticonformalInvolution
+            (deformedTargetSource R hgenus hΓ hp ν).carrier inferInstance
+            Yν.toRiemannAtlas.toChartedSpace J ∧
+          (∀ j, J '' Set.range (D'.cuff j).curve = Set.range (D'.cuff j).curve) ∧
+          (∀ a, J '' (D'.component a).val = (D'.component a).val) := by
   let := R.toRiemannAtlas.toChartedSpace
   obtain ⟨m, N₀, D, t, J, hJ, hJcuff, hJcomponent⟩ := hSym
   have hfree : LiZhongQC.ActsFreely Γ := LiZhongQC.s27g_actsFreely hp
@@ -83,7 +106,7 @@ theorem originalFNCompatibleDeformedSymmetricReference_of_marked
       marking := F
       orientation_preserving := hF }
   have hmν : coefficientProjectionBall R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓ hfree hp ν = mk mν :=
+      hΓ hfree hp ν = mk mν :=
     coefficientProjectionBall_eq_mk_deformed R hp hg hgenus hΓ hfree ν F hF hhom
   obtain ⟨e, he, hmark⟩ := (mk_eq_mk_iff m mν).mp (hν.symm.trans hmν)
   obtain ⟨N, _hN⟩ := exists_hyperbolicSurfaceModel_of_uniformization Y.toRiemannSurface

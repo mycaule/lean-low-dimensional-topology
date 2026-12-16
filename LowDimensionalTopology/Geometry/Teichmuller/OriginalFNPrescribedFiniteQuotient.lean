@@ -83,7 +83,7 @@ theorem exists_prescribed_original_finite_pants_quotient
   classical
   let ℓ (a : Fin (2 * g - 2)) (i : Fin 3) : ℝ := lengths (inc.copy.symm (a, i)).1
   have hex (a : Fin (2 * g - 2)) := exists_prescribed_original_annular_pants
-    annularPairBoundaryRecognition (ℓ a 0) (ℓ a 1) (ℓ a 2)
+    (ℓ a 0) (ℓ a 1) (ℓ a 2)
       (lengths _).property (lengths _).property (lengths _).property
   choose E r x hE hr hin hout q hP _hcompact hq hdistinct hcensus using hex
   let N := fun a => originalFiniteAnnularPantsModel (E a) (r a) (x a) (hE a) (hr a) (hin a) (hout a)

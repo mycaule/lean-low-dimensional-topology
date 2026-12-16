@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Geometry.Quasiconformal.SmoothBeltramiExistence
+public import LowDimensionalTopology.Geometry.Quasiconformal.SmoothLocalBeltramiSolution
 public import LowDimensionalTopology.Geometry.Quasiconformal.BeltramiConformal
 public import LowDimensionalTopology.Geometry.Teichmuller.BeltramiCompactBounds
 public import LowDimensionalTopology.External.LiZhongQC.Ch06.S23_QCOnSurfaces

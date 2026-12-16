@@ -8,8 +8,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Topology.Homeomorph.Quotient
 
-import LowDimensionalTopology.External.TauCeti.Topology.Circle.AddCircle
-import LowDimensionalTopology.External.TauCeti.Topology.Homeomorph.Quotient
+import TauCeti.Topology.Circle.AddCircle
+import TauCeti.Topology.Homeomorph.Quotient
 
 /-!
 # Polygonal Surface Words, Disk Quotients, and Elementary Word Symmetries

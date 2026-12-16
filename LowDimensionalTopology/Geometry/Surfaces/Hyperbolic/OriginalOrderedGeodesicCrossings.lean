@@ -23,7 +23,6 @@ periodic closing axes, have disjoint actual ideal endpoints. -/
 theorem exists_original_ordered_geodesic_crossings
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (M : HyperbolicSurfaceModel R.toRiemannSurface)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ M.halfPlaneCover)
@@ -36,7 +35,7 @@ theorem exists_original_ordered_geodesic_crossings
     (hd : range d.val = range b.curve)
     (hαaxis : range α.curve = LiZhongQC.adjustProjection M.halfPlaneCover Q ''
       (HalfPlaneLine.vertical 0).carrier) :
-    ∃ n : ℕ, n = geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass ∧
+    ∃ n : ℕ, n = geometricIntersectionNumber R hg hR c.freeClass d.freeClass ∧
       Nonempty (NativeCrossingPeriodData (LiZhongQC.adjustProjection M.halfPlaneCover Q)
         (LiZhongQC.conjGroup Γ Q) (range α.curve) b.toLoop b.length.toReal n) := by
   classical
@@ -61,10 +60,10 @@ theorem exists_original_ordered_geodesic_crossings
   obtain ⟨a, haoff, τ, hτ, hcrossings⟩ :=
     exists_ordered_periodic_crossings f (range α.curve) T hT hβperiod hinj hfinite
   let n := (range f ∩ range α.curve).ncard
-  have hn : n = geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass := by
+  have hn : n = geometricIntersectionNumber R hg hR c.freeClass d.freeClass := by
     change (range f ∩ range α.curve).ncard = _
     rw [htrace, inter_comm]
-    exact α.intersection_ncard_eq_geometricIntersectionNumber R hg hR hGeom b hα hb hne c d hc hd
+    exact α.intersection_ncard_eq_geometricIntersectionNumber R hg hR b hα hb hne c d hc hd
   let δ : ℝ → ℍ := fun t => γ (t + a)
   have hδrange : range δ = range γ := by
     ext z

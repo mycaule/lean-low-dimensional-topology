@@ -1,7 +1,10 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalQuasiconformalSmoothing
+public import LowDimensionalTopology.Geometry.Teichmuller.PeterssonIntegralNaturality
 public import LowDimensionalTopology.Geometry.Teichmuller.HarmonicPeterssonCore
-public import LowDimensionalTopology.Statements.Teichmuller.SamePointPeterssonIntegralNaturality
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeNonzeroTangentNaturality
+public import LowDimensionalTopology.Geometry.Teichmuller.HarmonicHermitianCompatibility
 public import LowDimensionalTopology.Geometry.Teichmuller.SourceFuchsianRegions
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeReferenceGammaChange
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -20,16 +23,14 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{u})
 
 local notation "TI" => 𝓘(ℂ, Fin (3*g-3) → ℂ)
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
 local notation "mΓ" => gammaQCMetricSpace R hg hgenus hΓ hfree hp
 local notation "CG" => gammaBersChartedSpace R hg hgenus hΓ hfree hp
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "βB" => coefficientProjectionBall R hg hgenus hP hΓ hfree hp
-local notation "E" => gammaEquiv R hg hgenus hP hΓ hfree hp
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "βB" => coefficientProjectionBall R hg hgenus hΓ hfree hp
+local notation "E" => gammaEquiv R hg hgenus hΓ hfree hp
 local notation "Y" => deformedNativeSurface R hgenus hΓ hp
 local notation "pY" => deformedTargetCover R hgenus hΓ hp
 local notation "hpY" => deformedNativeSurface_uniformization R hgenus hΓ hp
@@ -37,8 +38,7 @@ local notation "TH" => nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree
 
 /-- On every actual marked-surface tangent fibre the source integral gives a
 positive Hermitian form, with the same value for every original coefficient and region. -/
-theorem exists_nativeWeilPeterssonFamily
-    (hnat : Unproved.Teichmuller.SamePointPeterssonIntegralNaturality R hp hg hgenus hΓ hfree) :
+theorem exists_nativeWeilPeterssonFamily :
     letI := C
     ∃ H : ∀ a : TeichmullerSpace.{u,u} R, InnerProductSpace.Core ℂ (TangentSpace TI a),
       ∀ (ν : Ball Γ)
@@ -46,7 +46,7 @@ theorem exists_nativeWeilPeterssonFamily
         (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
         (v w : TangentSpace TI (β ν.val)),
         (H (β ν.val)).inner w v = WeilPetersson.beltramiPairing F
-          (TH ν P F hF hsmooth v).val.val (TH ν P F hF hsmooth w).val.val := by
+          (TH ν P F hF v).val.val (TH ν P F hF w).val.val := by
   let := C
   choose P F hF using (fun ν : Ball Γ => exists_deformedHalfPlaneFundamentalRegion R hgenus hΓ hp ν)
   have hβ : ∀ a : TeichmullerSpace.{u,u} R, ∃ ν : Ball Γ, β ν.val = a := by
@@ -54,9 +54,9 @@ theorem exists_nativeWeilPeterssonFamily
     obtain ⟨ν, hν⟩ := coefficientProjectionBall_surjective R hg hgenus hΓ hfree hp a
     exact ⟨ν, (coefficientProjection_ball R hg hgenus hΓ hfree hp ν).trans hν⟩
   choose s hs using hβ
-  let T (ν : Ball Γ) := TH ν (P ν) (F ν) (hF ν) hsmooth
+  let T (ν : Ball Γ) := TH ν (P ν) (F ν) (hF ν)
   let A (a : TeichmullerSpace.{u,u} R) :=
-    (canonicalTangentEquivOfPointEq R hp hg hgenus hΓ hfree hsmooth (hs a).symm).trans (T (s a))
+    (canonicalTangentEquivOfPointEq R hp hg hgenus hΓ hfree (hs a).symm).trans (T (s a))
   let H (a : TeichmullerSpace.{u,u} R) := pullbackHermitianCore
     (harmonicHermitianCore (Y (s a)) (P (s a)) (pY (s a)) (hpY (s a)) (F (s a)) (hF (s a))) (A a)
   refine ⟨H, ?_⟩
@@ -67,17 +67,18 @@ theorem exists_nativeWeilPeterssonFamily
       ((hs a).symm.trans (coefficientProjection_ball R hg hgenus hΓ hfree hp (s a)))
   let K := nativePointDeformedHarmonicEquiv R hp hg hgenus hΓ hfree ν (s a) hpoint
     P₀ F₀ hF₀ (P (s a)) (F (s a)) (hF (s a))
-  have hv := nonzeroTangentHarmonicEquiv_natural R hp hg hgenus hΓ hfree hsmooth
+  have hv := nonzeroTangentHarmonicEquiv_natural R hp hg hgenus hΓ hfree
     ν (s a) hpoint P₀ F₀ hF₀ (P (s a)) (F (s a)) (hF (s a)) v
-  have hw := nonzeroTangentHarmonicEquiv_natural R hp hg hgenus hΓ hfree hsmooth
+  have hw := nonzeroTangentHarmonicEquiv_natural R hp hg hgenus hΓ hfree
     ν (s a) hpoint P₀ F₀ hF₀ (P (s a)) (F (s a)) (hF (s a)) w
-  change K (TH ν P₀ F₀ hF₀ hsmooth v) = A a v at hv
-  change K (TH ν P₀ F₀ hF₀ hsmooth w) = A a w at hw
+  change K (TH ν P₀ F₀ hF₀ v) = A a v at hv
+  change K (TH ν P₀ F₀ hF₀ w) = A a w at hw
   change (harmonicHermitianCore (Y (s a)) (P (s a)) (pY (s a)) (hpY (s a))
     (F (s a)) (hF (s a))).inner (A a w) (A a v) = _
   rw [harmonicHermitianCore_inner, ← hv, ← hw]
-  exact (hnat ν (s a) hpoint P₀ F₀ hF₀ (P (s a)) (F (s a)) (hF (s a))
-    (TH ν P₀ F₀ hF₀ hsmooth v) (TH ν P₀ F₀ hF₀ hsmooth w)).symm
+  exact ((samePointPeterssonIntegralNaturality R hp hg hgenus hΓ hfree) ν
+    (s a) hpoint P₀ F₀ hF₀ (P (s a)) (F (s a)) (hF (s a))
+    (TH ν P₀ F₀ hF₀ v) (TH ν P₀ F₀ hF₀ w)).symm
 
 /-- The same normalized-lift equivalence is biholomorphic for the actual
 canonical native atlas and the existing original group Bers atlas. -/
@@ -90,10 +91,10 @@ def canonicalGammaDiffeomorph :
   letI := mΓ
   letI := CG
   letI : Nonempty (LiZhongQC.TeichGamma Γ) := ⟨LiZhongQC.TeichGamma.origin Γ⟩
-  let BC := bersCoordinates R hg hgenus hP hΓ hfree hp
+  let BC := bersCoordinates R hg hgenus hΓ hfree hp
   let G := gammaBersCoordinates R hg hgenus hΓ hfree hp
   let e := E
-  have hBC := canonicalBersCoordinates_isOpenEmbedding R hg hgenus hP hΓ hfree hp hsmooth
+  have hBC := canonicalBersCoordinates_isOpenEmbedding R hg hgenus hΓ hfree hp
   have hG := gammaBersCoordinates_isOpenEmbedding R hg hgenus hΓ hfree hp
   have hc : ContMDiff TI TI ω BC := contMDiff_isOpenEmbedding hBC
   have hgC : ContMDiff TI TI ω G := contMDiff_isOpenEmbedding hG
@@ -105,7 +106,7 @@ def canonicalGammaDiffeomorph :
   · have hcomp : ContMDiff TI TI ω (BC ∘ e.symm) := hgC
     exact hcomp.of_comp_isOpenEmbedding hBC
 
-local notation "D" => canonicalGammaDiffeomorph R hp hg hgenus hΓ hfree hsmooth
+local notation "D" => canonicalGammaDiffeomorph R hp hg hgenus hΓ hfree
 
 /-- Its value on each original coefficient is the literal original group class. -/
 theorem canonicalGammaDiffeomorph_projection (ν : Ball Γ) :
@@ -123,8 +124,7 @@ theorem canonicalGammaDiffeomorph_projection (ν : Ball Γ) :
 /-- The original T(Gamma) tangent family has the source integral in every
 coefficient and region. Transport is the actual inverse differential of the
 same normalized-lift biholomorphism, on all original group tangent vectors. -/
-theorem exists_gammaWeilPeterssonFamily
-    (hnat : Unproved.Teichmuller.SamePointPeterssonIntegralNaturality R hp hg hgenus hΓ hfree) :
+theorem exists_gammaWeilPeterssonFamily :
     letI := C
     letI := mΓ
     letI := CG
@@ -133,16 +133,16 @@ theorem exists_gammaWeilPeterssonFamily
         (P : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν).map Hyperbolic.realSLMobius))
         (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
         (v w : TangentSpace TI (D (β ν.val))),
-        let J := canonicalTangentEquivOfPointEq R hp hg hgenus hΓ hfree hsmooth
+        let J := canonicalTangentEquivOfPointEq R hp hg hgenus hΓ hfree
           ((D).symm_apply_apply (β ν.val))
         let L := (D).symm.mfderivToContinuousLinearEquiv (by decide) (D (β ν.val))
         (H (D (β ν.val))).inner w v = WeilPetersson.beltramiPairing F
-          (TH ν P F hF hsmooth (J (L v))).val.val
-          (TH ν P F hF hsmooth (J (L w))).val.val := by
+          (TH ν P F hF (J (L v))).val.val
+          (TH ν P F hF (J (L w))).val.val := by
   let := C
   let := mΓ
   let := CG
-  obtain ⟨N, hN⟩ := exists_nativeWeilPeterssonFamily R hp hg hgenus hΓ hfree hsmooth hnat
+  obtain ⟨N, hN⟩ := exists_nativeWeilPeterssonFamily R hp hg hgenus hΓ hfree
   let H (q : LiZhongQC.TeichGamma Γ) := pullbackHermitianCore (N ((D).symm q))
     ((D).symm.mfderivToContinuousLinearEquiv (by decide) q)
   refine ⟨H, ?_⟩
@@ -150,7 +150,7 @@ theorem exists_gammaWeilPeterssonFamily
   let L := (D).symm.mfderivToContinuousLinearEquiv (by decide) (D (β ν.val))
   change (N ((D).symm (D (β ν.val)))).inner (L w) (L v) =
     WeilPetersson.beltramiPairing F
-      (TH ν P F hF hsmooth (L v)).val.val (TH ν P F hF hsmooth (L w)).val.val
+      (TH ν P F hF (L v)).val.val (TH ν P F hF (L w)).val.val
   rw [(D).symm_apply_apply]
   exact hN ν P F hF _ _
 

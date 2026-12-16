@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalPantsLiftDescent
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRealization
 
 /-!
 # The given reflection acts on the actual intrinsic pants copies

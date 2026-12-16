@@ -21,10 +21,9 @@ open Hyperbolic Teichmuller Mobius
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
 local notation "C₀" => EssentialSimpleCircle X
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hR hGeom
+local notation "ι" => geometricIntersectionNumber R hg hR
 variable (M : HyperbolicSurfaceModel R.toRiemannSurface)
 local notation "G₀" => OriginalClosedGeodesic M
 
@@ -59,7 +58,7 @@ theorem filling_length_le (F : Finset (A₀)) (hfill : ∀ a, ∃ b ∈ F, 0 < �
       apply eq_empty_of_forall_notMem
       intro x hx
       exact hs hx.1 (mem_sUnion.mpr ⟨_, Finset.mem_image_of_mem _ hb, hc b ▸ hx.2⟩)
-    have hu := geometricIntersectionNumber_le R hg hR hGeom _ _ e (c b) rfl (he b)
+    have hu := geometricIntersectionNumber_le R hg hR _ _ e (c b) rfl (he b)
       (hd.symm ▸ finite_empty)
     rw [hd, ncard_empty] at hu
     exact h.not_ge hu
@@ -80,7 +79,7 @@ theorem filling_length_le (F : Finset (A₀)) (hfill : ∀ a, ∃ b ∈ F, 0 < �
     exact F.finite_toSet.biUnion fun b h => (q a).finite_inter_of_trace_ne (q b) (hneq b h)
   have heq (b : A₀) (h : b ∈ F) :
       (range (q a).curve ∩ range (q b).curve).ncard = ι a b := by
-    simpa only [he] using (q a).intersection_ncard_eq_geometricIntersectionNumber R hg hR hGeom
+    simpa only [he] using (q a).intersection_ncard_eq_geometricIntersectionNumber R hg hR
       (q b) (hq a) (hq b) (hneq b h) (c a) (c b) (hc a) (hc b)
   have hcard : (range (q a).curve ∩ T).ncard ≤ ∑ b ∈ F, ι a b :=
     (ncard_inter_finset_union_le_sum _ F (fun b => range (q b).curve)).trans

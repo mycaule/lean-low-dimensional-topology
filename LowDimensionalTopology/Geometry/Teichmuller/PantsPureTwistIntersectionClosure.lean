@@ -37,43 +37,40 @@ theorem pure_twist_spectrum_mem_weightedIntersectionClosure
     {X J : Type} [TopologicalSpace X] [Fintype J] [Nonempty J]
     (R : ClosedRiemannSurface X) {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R (Nat.lt_of_succ_le hg) e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
     {a : J → EssentialSimpleFreeClass X}
-    {H : nativeNonnegativeLengthImage R hg hgenus hA hAlt ≃ₜ
+    {H : nativeNonnegativeLengthImage R hg hgenus hA ≃ₜ
       ((J → Ioi (0 : ℝ)) × (J → ℝ))}
     (Q : PantsSublinearEstimate _ a H)
     (hshift : ∀ k : J → ℤ, ∃ f : X ≃ₜ X, ∀ x b,
       (H.symm (shiftPants k x)).val b = (H.symm x).val (essentialSimpleFreeClassEquiv f b))
     (v : J → ℝ) :
     Q.spectrum (0, v) ∈ closure (range (fun p : Ioi (0 : ℝ) × EssentialSimpleFreeClass X =>
-      (weightedIntersectionSpectrum R hg hgenus hGeom p).val)) := by
+      (weightedIntersectionSpectrum R hg hgenus p).val)) := by
   classical
-  obtain ⟨c, hc⟩ := exists_common_crossing_curve_indexed R hg hgenus hGeom a
-  let f := intersectionSpectrum R hg hgenus hGeom c
-  have hf : projectivizeNonnegativeSpectrum f ∈ originalThurstonBoundary R hg hgenus hGeom :=
+  obtain ⟨c, hc⟩ := exists_common_crossing_curve_indexed R hg hgenus a
+  let f := intersectionSpectrum R hg hgenus c
+  have hf : projectivizeNonnegativeSpectrum f ∈ originalThurstonBoundary R hg hgenus :=
     subset_closure (mem_range_self c)
-  have hrem := originalThurstonBoundary_subset_fricke_remainder R hg hgenus hA hAlt hGeom c hf
+  have hrem := originalThurstonBoundary_subset_fricke_remainder R hg hgenus hA c hf
   have hpositive (j : J) : 0 < (f.val (a j) : ℝ) := by
-    change (0 : ℝ) < geometricIntersectionNumber R hg hgenus hGeom c (a j)
+    change (0 : ℝ) < geometricIntersectionNumber R hg hgenus c (a j)
     exact_mod_cast hc j
-  obtain ⟨x, hx⟩ := Q.scaled_limit_mem_range R hg hgenus hA hAlt c f hrem hpositive
+  obtain ⟨x, hx⟩ := Q.scaled_limit_mem_range R hg hgenus hA c f hrem hpositive
   obtain ⟨k, hk⟩ := exists_scaled_integral_twists_tendsto x v
   choose φ hφ using hshift
   let curve (r : Ioi (0 : ℝ)) := (essentialSimpleFreeClassEquiv (φ (k r))).symm c
   have hprofile (r : Ioi (0 : ℝ)) (b : EssentialSimpleFreeClass X) :
       Q.q b (pantsVector (shiftPants (k r) x)) =
-        (geometricIntersectionNumber R hg hgenus hGeom (curve r) b : ℝ) := by
+        (geometricIntersectionNumber R hg hgenus (curve r) b : ℝ) := by
     rw [Q.q_shift_of_homeomorphic_reindexing (k r) (φ (k r)) (hφ (k r))]
     have hcoord := congrArg (fun u : NonnegativeSpectrum X =>
       (u (essentialSimpleFreeClassEquiv (φ (k r)) b) : ℝ)) hx
     change Q.q (essentialSimpleFreeClassEquiv (φ (k r)) b) (pantsVector x) = _ at hcoord
     rw [hcoord]
-    have he := geometricIntersectionNumber_homeomorph R R hg hgenus hgenus hGeom hGeom
+    have he := geometricIntersectionNumber_homeomorph R R hg hgenus hgenus
       (φ (k r)) (curve r) b
-    change geometricIntersectionNumber R hg hgenus hGeom
+    change geometricIntersectionNumber R hg hgenus
       (essentialSimpleFreeClassEquiv (φ (k r)) ((essentialSimpleFreeClassEquiv (φ (k r))).symm c))
       (essentialSimpleFreeClassEquiv (φ (k r)) b) = _ at he
     rw [Equiv.apply_symm_apply] at he
@@ -85,7 +82,7 @@ theorem pure_twist_spectrum_mem_weightedIntersectionClosure
   refine ⟨(⟨r.val⁻¹, inv_pos.mpr r.property⟩, curve r), ?_⟩
   funext b
   apply Subtype.ext
-  change r.val⁻¹ * (geometricIntersectionNumber R hg hgenus hGeom (curve r) b : ℝ) =
+  change r.val⁻¹ * (geometricIntersectionNumber R hg hgenus (curve r) b : ℝ) =
     Q.q b (r.val⁻¹ • pantsVector (shiftPants (k r) x))
   rw [(Q.cost b).smul _ (inv_pos.mpr r.property).le, hprofile]
 

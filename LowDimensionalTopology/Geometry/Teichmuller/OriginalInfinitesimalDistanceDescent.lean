@@ -2,7 +2,8 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalCoefficientDistanceComparison
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalBersCoefficientSection
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalInfinitesimalDistanceDescent
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalInfinitesimalTeichmullerFunction
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeNonzeroTangentQuotient
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 
@@ -48,28 +49,32 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
 
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "π" => coefficientProjection R hg hgenus hP hΓ hfree hp
+local notation "π" => coefficientProjection R hg hgenus hΓ hfree hp
 
 /-- The original directional full-log function depends only on the same
 actual projected point and the same actual Bers tangent derivative. -/
 theorem originalInfinitesimalDistanceDescent :
-    LowDimensionalTopology.Unproved.Teichmuller.OriginalInfinitesimalDistanceDescent
-      R hg hgenus hΓ hfree hp := by
+    ∀ (ξ ξ' : Ball Γ) (η η' : Space Γ),
+      coefficientProjectionBall R hg hgenus hΓ hfree hp ξ =
+        coefficientProjectionBall R hg hgenus hΓ hfree hp ξ' →
+      nonzeroBersDerivative R hp hg hgenus hΓ ξ η =
+        nonzeroBersDerivative R hp hg hgenus hΓ ξ' η' →
+      coefficientInfinitesimalTeichmullerFunction R hg hgenus hΓ hfree hp ξ η =
+        coefficientInfinitesimalTeichmullerFunction R hg hgenus hΓ hfree hp ξ' η' := by
   intro ξ ξ' η η' hpoint hdir
   let B := BersWeighted.automorphicProjection hΓ
   let S := originalBersCoefficientSection hΓ ξ
   let D := originalBersCoefficientSectionDerivative R hp hg hgenus hΓ ξ
   have hbase : baseBersValue hΓ ξ' = baseBersValue hΓ ξ := by
-    apply (weightedLinearBersCoordinates R hg hgenus hP hΓ hp).injective
+    apply (weightedLinearBersCoordinates R hg hgenus hΓ hp).injective
     calc
-      _ = bersCoordinates R hg hgenus hP hΓ hfree hp
-          (coefficientProjectionBall R hg hgenus hP hΓ hfree hp ξ') :=
-        (coefficientProjectionBall_coordinates R hg hgenus hP hΓ hfree hp ξ').symm
-      _ = bersCoordinates R hg hgenus hP hΓ hfree hp
-          (coefficientProjectionBall R hg hgenus hP hΓ hfree hp ξ) :=
-        congrArg (bersCoordinates R hg hgenus hP hΓ hfree hp) hpoint.symm
-      _ = _ := coefficientProjectionBall_coordinates R hg hgenus hP hΓ hfree hp ξ
+      _ = bersCoordinates R hg hgenus hΓ hfree hp
+          (coefficientProjectionBall R hg hgenus hΓ hfree hp ξ') :=
+        (coefficientProjectionBall_coordinates R hg hgenus hΓ hfree hp ξ').symm
+      _ = bersCoordinates R hg hgenus hΓ hfree hp
+          (coefficientProjectionBall R hg hgenus hΓ hfree hp ξ) :=
+        congrArg (bersCoordinates R hg hgenus hΓ hfree hp) hpoint.symm
+      _ = _ := coefficientProjectionBall_coordinates R hg hgenus hΓ hfree hp ξ
   have hsec : HasFDerivAt S D (B ξ.val) :=
     hasFDerivAt_originalBersCoefficientSection R hp hg hgenus hΓ ξ
   have hsec' : HasFDerivAt S D (B ξ'.val) := by
@@ -117,7 +122,7 @@ theorem originalInfinitesimalDistanceDescent :
     (hline'.eventually (coefficientProjection_originalBersCoefficientSection_eventually
       R hg hgenus hΓ hfree hp ξ ξ' hbase)).filter_mono nhdsWithin_le_nhds
   have hπ (μ : Ball Γ) : π μ.val =
-      coefficientProjectionBall R hg hgenus hP hΓ hfree hp μ := by
+      coefficientProjectionBall R hg hgenus hΓ hfree hp μ := by
     unfold coefficientProjection
     rw [dite_eq_left (Ball.norm_lt_one μ)]
   have hpoint' : π ξ.val = π ξ'.val :=

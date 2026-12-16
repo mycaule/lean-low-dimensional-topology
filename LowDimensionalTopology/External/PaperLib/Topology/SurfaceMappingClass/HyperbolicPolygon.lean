@@ -7,24 +7,24 @@ module
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Metric
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.CommPolygon
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Segment
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Basic
-public import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.DiscCoordinate
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Angle
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Between
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Orientation
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Reflection
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Semicircle
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.VertexAngle
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.HalfPlane
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.CycleOrder
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Elliptic
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Rotation
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Dilation
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Segment
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Basic
+public import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
+import TauCeti.Analysis.Complex.UpperHalfPlane.DiscCoordinate
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Angle
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Between
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Orientation
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Reflection
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Semicircle
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.VertexAngle
+import TauCeti.Analysis.Complex.UpperHalfPlane.HalfPlane
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.CycleOrder
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Elliptic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Rotation
+import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Dilation
 
 /-!
 # Regular Hyperbolic `4g`-gon and Commutator Side Pairing

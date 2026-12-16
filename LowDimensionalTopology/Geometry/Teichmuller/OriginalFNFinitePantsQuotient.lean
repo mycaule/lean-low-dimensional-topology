@@ -10,7 +10,7 @@ contributors; its original notices are retained in the imported module.
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNCompletedCutQuotient
-public import LowDimensionalTopology.External.LeanPool.GraphMinor.Surface.Gluing
+public import LeanPool.GraphMinor.Surface.Gluing
 
 /-! The finite compact pants quotient identifies the two actual labelled
 copies of each cuff, including different cuffs on the same piece. Every

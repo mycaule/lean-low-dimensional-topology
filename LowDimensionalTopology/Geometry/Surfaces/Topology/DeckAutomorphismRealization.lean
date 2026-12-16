@@ -17,7 +17,7 @@ public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.PaperLibHy
 public import LowDimensionalTopology.Geometry.Surfaces.Covering.DeckTransport
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.HalfPlaneUniformization
 public import LowDimensionalTopology.Geometry.Hyperbolic.Covering.UniformCharts
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.UniversalCover.Classification.Pointed
+public import TauCeti.AlgebraicTopology.UniversalCover.Classification.Pointed
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicPants
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HexagonRealization
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.DeckMappingClass

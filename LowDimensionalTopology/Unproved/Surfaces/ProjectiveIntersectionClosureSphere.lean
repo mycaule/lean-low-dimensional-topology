@@ -26,9 +26,9 @@ This proposition is unproved. -/
 def ProjectiveIntersectionClosureSphere
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X) {g : ℕ}
     (hg : 2 ≤ g) (hgenus : R.HasGenus g)
-    (hGeom : ClosedCurveIntersectionGeometry R hg hgenus) : Prop :=
+    : Prop :=
   Nonempty
-    (↥(closure (Set.range (projectiveIntersectionSpectrum R hg hgenus hGeom))) ≃ₜ
+    (↥(closure (Set.range (projectiveIntersectionSpectrum R hg hgenus))) ≃ₜ
       ↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin (6 * g - 6))) 1))
 
 end LowDimensionalTopology.Unproved.Surfaces

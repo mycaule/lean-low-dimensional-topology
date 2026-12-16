@@ -1,6 +1,8 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalTeichmullerReflectionWPIsometry
+public import LowDimensionalTopology.Geometry.Teichmuller.CompactQCMetricTopologyTransport
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMarkedReflectionInvolution
+public import LowDimensionalTopology.Geometry.Teichmuller.GammaWeilPeterssonRealTangentForm
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalReflectionNativeTangentTransport
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalGammaRealWPDerivativePairing
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMirrorNativeHarmonicPairing
@@ -35,17 +37,28 @@ theorem originalTeichmullerReflectionWPIsometry
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (hΓ : IsFuchsian Γ)
     (J : X ≃ₜ X)
-    (hJ : @IsAnticonformalInvolution X inferInstance R.toRiemannAtlas.toChartedSpace J)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0}) :
-    LowDimensionalTopology.Unproved.Teichmuller.OriginalTeichmullerReflectionWPIsometry
-      R hp hg hgenus hΓ J hJ hsmooth := by
+    (hJ : @IsAnticonformalInvolution X inferInstance R.toRiemannAtlas.toChartedSpace J) :
+    letI := R.toRiemannAtlas.toChartedSpace
+    letI : TopologicalSpace (ClosedSpace R) :=
+      GeneralQC.distanceTopology (Surface.ofRiemannSurface R.toRiemannSurface)
+    letI := gammaQCMetricSpace R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
+    letI := gammaBersChartedSpace R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
+    let HR := closedGammaHomeomorph R hg hgenus hΓ hp
+    let rΓ : LiZhongQC.TeichGamma Γ → LiZhongQC.TeichGamma Γ := fun a =>
+      HR (originalTeichmullerReflection R J hJ (HR.symm a))
+    ∀ (a : LiZhongQC.TeichGamma Γ)
+      (v w : TangentSpace 𝓘(ℝ, Fin (3 * g - 3) → ℂ) a),
+      gammaWeilPeterssonRealTangentForm R hp hg hgenus hΓ (rΓ a)
+        (mfderiv 𝓘(ℝ, Fin (3 * g - 3) → ℂ) 𝓘(ℝ, Fin (3 * g - 3) → ℂ) rΓ a v)
+        (mfderiv 𝓘(ℝ, Fin (3 * g - 3) → ℂ) 𝓘(ℝ, Fin (3 * g - 3) → ℂ) rΓ a w) =
+        gammaWeilPeterssonRealTangentForm R hp hg hgenus hΓ a v w := by
   let := R.toRiemannAtlas.toChartedSpace
   let : TopologicalSpace (ClosedSpace R) :=
     distanceTopology (Surface.ofRiemannSurface R.toRiemannSurface)
   let := gammaQCMetricSpace R hg hgenus hΓ (s27g_actsFreely hp) hp
   let := gammaBersChartedSpace R hg hgenus hΓ (s27g_actsFreely hp) hp
-  let := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-    hΓ (s27g_actsFreely hp) hp hsmooth
+  let := canonicalComplexChartedSpace R hg hgenus
+    hΓ (s27g_actsFreely hp) hp
   let HR := closedGammaHomeomorph R hg hgenus hΓ hp
   let rΓ : TeichGamma Γ → TeichGamma Γ := fun a =>
     HR (originalTeichmullerReflection R J hJ (HR.symm a))
@@ -63,14 +76,14 @@ theorem originalTeichmullerReflectionWPIsometry
   obtain ⟨wJ, M, hwJ, hM, htransport⟩ :=
     originalTeichmullerReflection_nativeTangentTransport R hp hg hgenus hΓ J hJ
   change ∀ (a : TeichGamma Γ) (v w : TangentSpace I a),
-    gammaWeilPeterssonRealTangentForm R hp hg hgenus hΓ hsmooth (rΓ a)
+    gammaWeilPeterssonRealTangentForm R hp hg hgenus hΓ (rΓ a)
         (mfderiv I I rΓ a v) (mfderiv I I rΓ a w) =
-      gammaWeilPeterssonRealTangentForm R hp hg hgenus hΓ hsmooth a v w
+      gammaWeilPeterssonRealTangentForm R hp hg hgenus hΓ a v w
   intro a v w
   have hdiag (u : TangentSpace I a) :
-      gammaWeilPeterssonRealTangentForm R hp hg hgenus hΓ hsmooth (rΓ a)
+      gammaWeilPeterssonRealTangentForm R hp hg hgenus hΓ (rΓ a)
           (mfderiv I I rΓ a u) (mfderiv I I rΓ a u) =
-        gammaWeilPeterssonRealTangentForm R hp hg hgenus hΓ hsmooth a u u := by
+        gammaWeilPeterssonRealTangentForm R hp hg hgenus hΓ a u u := by
     obtain ⟨ν, δ, η, hν, hδ, hκ, hη, himage⟩ := htransport a u
     let νσ := fromSourceGamma
       (fixedBersReflectionGamma σ hs.2.2.1 hs.2.2.2.1 (toSourceGamma ν))
@@ -104,9 +117,9 @@ theorem originalTeichmullerReflectionWPIsometry
     have hreference := hpair (S δ) (S δ)
     rw [hηD] at himage
     have hsource := gammaWeilPeterssonRealTangentForm_nonzeroDerivative
-      R hp hg hgenus hΓ hsmooth ν P F hF a u u δ δ hν hδ hδ
+      R hp hg hgenus hΓ ν P F hF a u u δ δ hν hδ hδ
     have htarget := gammaWeilPeterssonRealTangentForm_nonzeroDerivative
-      R hp hg hgenus hΓ hsmooth κ P1 ((fun z : ℍ => α⁻¹ • z) ⁻¹' Fσ) hF1
+      R hp hg hgenus hΓ κ P1 ((fun z : ℍ => α⁻¹ • z) ⁻¹' Fσ) hF1
       (rΓ a) (mfderiv I I rΓ a u) (mfderiv I I rΓ a u)
       (D (S δ)) (D (S δ)) hκ himage himage
     have hreal := congrArg (fun z : ℂ => 2 * z.re) (hreference.trans hmirror)
@@ -116,8 +129,8 @@ theorem originalTeichmullerReflectionWPIsometry
   have hw := hdiag w
   have hsum := hdiag (v + w)
   simp only [map_add, add_apply] at hsum
-  have hsym := gammaWeilPeterssonRealTangentForm_symm R hp hg hgenus hΓ hsmooth a v w
-  have himageSym := gammaWeilPeterssonRealTangentForm_symm R hp hg hgenus hΓ hsmooth
+  have hsym := gammaWeilPeterssonRealTangentForm_symm R hp hg hgenus hΓ a v w
+  have himageSym := gammaWeilPeterssonRealTangentForm_symm R hp hg hgenus hΓ
     (rΓ a) (mfderiv I I rΓ a v) (mfderiv I I rΓ a w)
   linarith only [hsum, hv, hw, hsym, himageSym]
 

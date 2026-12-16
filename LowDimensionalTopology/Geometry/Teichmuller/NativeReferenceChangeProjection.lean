@@ -121,16 +121,16 @@ theorem source_referenceChange_coefficientProjection (μ : Ball Γ) :
     let := R1.toRiemannAtlas.isManifold
     SourceReferenceChange.quotientMap e he
       (toSource R (coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ (LiZhongQC.s27g_actsFreely hp) hp μ)) =
+        hΓ (LiZhongQC.s27g_actsFreely hp) hp μ)) =
       toSource R1 (coefficientProjectionBall R1 hg hgenus1
-        (canonicalHandleGroupPresentation g) hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
+        hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
           (givenReferenceChangedBall hp hp1 hΓ e w hw ν M hM μ)) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R1.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   let := R1.toRiemannAtlas.isManifold
   obtain ⟨m, _, hm, hq⟩ := exists_coefficientProjectionBall_realization R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ (LiZhongQC.s27g_actsFreely hp) hp μ
+    hΓ (LiZhongQC.s27g_actsFreely hp) hp μ
   obtain ⟨F, hF, hpS, hN, _, _⟩ :=
     LiZhongQC.s27u_uniformization_transport hp m.marking m.qc
   obtain ⟨k, hk0, hk1, hmbound⟩ := LiZhongQC.s27v_liftCoeff_bound hp m
@@ -152,7 +152,7 @@ theorem source_referenceChange_coefficientProjection (μ : Ball Γ) :
       ae_restrict_mem LiZhongQC.isOpen_upperHalf.measurableSet] with z hz hzU
     exact (hc hzU).trans hz.symm
   have htarget := coefficientProjectionBall_realization R1 hg hgenus1
-    (canonicalHandleGroupPresentation g) hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
+    hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
       (givenReferenceChangedBall hp hp1 hΓ e w hw ν M hM μ)
       (SourceReferenceChange.marked e he m) hm1
   exact (congrArg (SourceReferenceChange.quotientMap e he) hq).trans
@@ -172,9 +172,9 @@ theorem exists_source_referenceChange_coefficientProjection :
       ∀ μ : Ball Γ,
         SourceReferenceChange.quotientMap e he
           (toSource R (coefficientProjectionBall R hg hgenus
-            (canonicalHandleGroupPresentation g) hΓ (LiZhongQC.s27g_actsFreely hp) hp μ)) =
+            hΓ (LiZhongQC.s27g_actsFreely hp) hp μ)) =
           toSource R1 (coefficientProjectionBall R1 hg hgenus1
-            (canonicalHandleGroupPresentation g) hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
+            hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
               (givenReferenceChangedBall hp hp1 hΓ e w hw ν M hM μ)) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R1.toRiemannAtlas.toChartedSpace

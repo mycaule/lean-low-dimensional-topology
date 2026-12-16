@@ -1,6 +1,7 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalGeodesicIntrinsicLiftDistance
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.TubularGeodesicNeighborhood
+public import LowDimensionalTopology.External.LiZhongQC.Ch11.S36_Hamilton
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.RectifiableLiftBounds
 public import LowDimensionalTopology.Geometry.Auxiliary.Analysis.RectifiableAffineReparam
 
@@ -107,8 +108,11 @@ theorem originalGeodesicIntrinsicLiftDistance
     {X : Type} [TopologicalSpace X] {R : RiemannSurface X}
     {M : HyperbolicSurfaceModel R} (q : OriginalClosedGeodesic M)
     (Q : Matrix.SpecialLinearGroup (Fin 2) ℝ) :
-    LowDimensionalTopology.Unproved.Teichmuller.OriginalGeodesicIntrinsicLiftDistance q Q := by
-  intro z
+    let pQ := LiZhongQC.adjustProjection M.halfPlaneCover Q
+    ∀ z : ℍ, q.distanceToTrace (pQ z) =
+      ⨅ w : {w : ℍ // pQ w ∈ Set.range q.curve},
+        ENNReal.ofReal (dist z w.val) := by
+  intro pQ z
   change q.distanceToTrace (M.halfPlaneCover (Q⁻¹ • z)) =
     ⨅ w : {w : ℍ // M.halfPlaneCover (Q⁻¹ • w) ∈ Set.range q.curve},
       ENNReal.ofReal (dist z w.val)

@@ -13,7 +13,7 @@ set_option autoImplicit false
 open Set
 open scoped Topology
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open LiZhongQC
 
 open scoped Fin.CommRing in
 /-- Literal actual side clocks imply the unchanged corner predicate at

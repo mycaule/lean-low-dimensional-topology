@@ -24,7 +24,7 @@ set_option autoImplicit false
 open Set Topology
 open scoped OnePoint
 namespace LowDimensionalTopology.Geometry.Fuchsian
-open LowDimensionalTopology.Unproved.Surfaces
+open LowDimensionalTopology.Geometry.Surfaces
 open LeanEval.Topology.ClassificationOfSurfaces
 open FiniteCyclicPresentation
 

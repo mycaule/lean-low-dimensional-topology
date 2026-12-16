@@ -61,16 +61,16 @@ variable (P : NormalizedCanonicalFuchsianModel hg e m₀)
 /-- At the reference origin the unchanged original finite Fricke vector
 is real analytic on the actual inverse-reference harmonic family. -/
 theorem finiteFrickeCoordinates_reference_harmonic_contDiffAt_zero
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
     ContDiffAt ℝ ω (fun t : Fin (3 * g - 3) → ℂ =>
       finiteFrickeCoordinates hA
         ((referenceChangeEquiv R m₀.surface hg hgenus hgenus₀ m₀.marking.toHomeomorph he₀).symm
-          (coefficientProjection m₀.surface hg hgenus₀ (canonicalHandleGroupPresentation g)
+          (coefficientProjection m₀.surface hg hgenus₀
             hΓ hfree hp (BersWeighted.ahlforsWeill
               ((weightedLinearBersCoordinates m₀.surface hg hgenus₀
-                (canonicalHandleGroupPresentation g) hΓ hp).symm t))))) 0 := by
+                hΓ hp).symm t))))) 0 := by
   let L := weightedLinearBersCoordinates m₀.surface hg hgenus₀
-    (canonicalHandleGroupPresentation g) hΓ hp
+    hΓ hp
   let f := nativeFiniteHarmonicBoundaryValue m₀.surface hp hg hgenus₀ hΓ
   let E := referenceChangeEquiv R m₀.surface hg hgenus hgenus₀ m₀.marking.toHomeomorph he₀
   apply contDiffAt_of_ambientFirstBookTriple
@@ -116,12 +116,12 @@ theorem finiteFrickeCoordinates_reference_harmonic_contDiffAt_zero
     norm_num
   filter_upwards [hopen.mem_nhds hzero] with t ht
   let ν := nativeWeilPeterssonHarmonicParameter m₀.surface hp hg hgenus₀ hΓ t ht
-  have hproj : coefficientProjection m₀.surface hg hgenus₀ (canonicalHandleGroupPresentation g)
+  have hproj : coefficientProjection m₀.surface hg hgenus₀
       hΓ hfree hp (BersWeighted.ahlforsWeill (L.symm t)) =
-      coefficientProjectionBall m₀.surface hg hgenus₀ (canonicalHandleGroupPresentation g)
+      coefficientProjectionBall m₀.surface hg hgenus₀
         hΓ hfree hp ν := coefficientProjection_ball m₀.surface hg hgenus₀ hΓ hfree hp ν
   change ambientFirstBookTriple (finiteFrickeCoordinates hA
-    (E.symm (coefficientProjection m₀.surface hg hgenus₀ (canonicalHandleGroupPresentation g)
+    (E.symm (coefficientProjection m₀.surface hg hgenus₀
       hΓ hfree hp (BersWeighted.ahlforsWeill (L.symm t))))) i b = _
   rw [hproj, finiteFrickeCoordinates_reference_coefficient_boundary R hg hgenus m₀ hgenus₀ he₀
     P hΓ hfree hp hA ν i b u v huv hu hv]

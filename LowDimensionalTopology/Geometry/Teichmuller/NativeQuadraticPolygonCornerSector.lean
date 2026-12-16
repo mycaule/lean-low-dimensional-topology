@@ -2,7 +2,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticPolygonCornerSector
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticCornerTimes
-public import LowDimensionalTopology.Statements.Teichmuller.QuadraticGeodesicPolygonInputs
+public import LowDimensionalTopology.Geometry.Teichmuller.ActualPolygonCorner
 
 /-!
 # Strict-sector points on the actual non-pausing corner trace
@@ -20,7 +20,7 @@ open Set Filter
 open scoped Topology
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open LiZhongQC
 
 /-- A corner smaller than `θ ≤ π` gives arbitrarily nearby nonzero values
 of the original path in the strict sector of the supplied coordinate.

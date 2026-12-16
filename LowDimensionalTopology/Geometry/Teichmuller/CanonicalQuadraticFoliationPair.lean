@@ -19,7 +19,6 @@ namespace LowDimensionalTopology.Geometry.Teichmuller
 open Surfaces LiZhongQC Filter
 open scoped ENNReal NNReal
 
-
 variable {X : Type} [TopologicalSpace X]
 
 /-- Both measures exist on the original carrier, with no extra existence inputs. -/
@@ -33,8 +32,5 @@ theorem exists_canonicalQuadraticMeasuredFoliation_pair_proved (R : ClosedRieman
               HasCanonicalQuadraticTransverseMeasure R (-q) G.atlas G.transverse ∧
                 G.IsNondegenerate :=
   exists_canonicalQuadraticMeasuredFoliation_pair R q hq
-    (canonicalQuadraticTransverseMeasureExistence_proved R q)
-    (canonicalQuadraticTransverseMeasureExistence_proved R (-q))
-
 
 end LowDimensionalTopology.Geometry.Teichmuller

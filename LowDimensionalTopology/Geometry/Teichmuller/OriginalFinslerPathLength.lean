@@ -1,6 +1,8 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalInfinitesimalDistanceDescent
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalInfinitesimalDistanceDescent
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalInfinitesimalTeichmullerFunction
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeNonzeroTangentQuotient
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeBersProjectionTopology
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeRealTangent
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -9,8 +11,8 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 # Original infinitesimal path length and its path infimum
 
 Choose genuine coefficient presentations using the proved surjectivity of
-the original projection and its actual derivative. The explicit descent
-premise proves agreement with every such presentation. Path velocities are
+the original projection and its actual derivative. The proved descent
+theorem gives agreement with every such presentation. Path velocities are
 the real manifold derivatives in the same original atlas.
 -/
 
@@ -30,7 +32,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
 
 local notation "π" => coefficientProjectionBall R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
+  hΓ hfree hp
 local notation "E" => Fin (3 * g - 3) → ℂ
 
 /-- The actual distance variation evaluated using genuine coefficient
@@ -41,22 +43,21 @@ def originalInfinitesimalFunctionInBersFrame
   let η := (nonzeroBersDerivative_surjective R hp hg hgenus hΓ ξ w).choose
   coefficientInfinitesimalTeichmullerFunction R hg hgenus hΓ hfree hp ξ η
 
-/-- Under the explicit descent premise, every actual coefficient presentation
+/-- By the proved descent theorem, every actual coefficient presentation
 recovers the same value, including its actual nonzero projection derivative. -/
 theorem originalInfinitesimalFunctionInBersFrame_projection
-    (hdesc : Unproved.Teichmuller.OriginalInfinitesimalDistanceDescent
-      R hg hgenus hΓ hfree hp) (ξ : Ball Γ) (η : Space Γ) :
+    (ξ : Ball Γ) (η : Space Γ) :
     originalInfinitesimalFunctionInBersFrame R hg hgenus hΓ hfree hp
       (π ξ) (nonzeroBersDerivative R hp hg hgenus hΓ ξ η) =
         coefficientInfinitesimalTeichmullerFunction R hg hgenus hΓ hfree hp ξ η := by
   have hξ := coefficientProjectionBall_surjective R hg hgenus hΓ hfree hp (π ξ)
   have hη := nonzeroBersDerivative_surjective R hp hg hgenus hΓ hξ.choose
     (nonzeroBersDerivative R hp hg hgenus hΓ ξ η)
-  exact hdesc hξ.choose ξ hη.choose η hξ.choose_spec hη.choose_spec
+  exact (TeichmullerSpace.originalInfinitesimalDistanceDescent
+    R hg hgenus hΓ hfree hp) hξ.choose ξ hη.choose η hξ.choose_spec hη.choose_spec
 
-variable (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 
 /-- The distance variation on the actual original complex tangent fibre,
 using the derivative of its actual Bers chart. -/
@@ -65,19 +66,18 @@ def originalInfinitesimalTangentFunction (a : TeichmullerSpace R) :
     TangentSpace 𝓘(ℂ, E) a → ℝ := by
   let := C
   exact fun v => originalInfinitesimalFunctionInBersFrame R hg hgenus hΓ hfree hp a
-    (canonicalBersTangentEquiv R hg hgenus (canonicalHandleGroupPresentation g)
-      hΓ hfree hp hsmooth a v)
+    (canonicalBersTangentEquiv R hg hgenus
+      hΓ hfree hp a v)
 
 /-- On an actual projection derivative this tangent function is precisely
-the original directional distance formula, under its explicit descent premise. -/
+the original directional distance formula, by the proved descent theorem. -/
 theorem originalInfinitesimalTangentFunction_projection_derivative
-    (hdesc : Unproved.Teichmuller.OriginalInfinitesimalDistanceDescent
-      R hg hgenus hΓ hfree hp) (ξ : Ball Γ) (η : Space Γ) :
+    (ξ : Ball Γ) (η : Space Γ) :
     letI := C
-    originalInfinitesimalTangentFunction R hg hgenus hΓ hfree hp hsmooth
-      (coefficientProjection R hg hgenus (canonicalHandleGroupPresentation g) hΓ hfree hp ξ.val)
+    originalInfinitesimalTangentFunction R hg hgenus hΓ hfree hp
+      (coefficientProjection R hg hgenus hΓ hfree hp ξ.val)
       (mfderiv 𝓘(ℂ, Space Γ) 𝓘(ℂ, E)
-        (coefficientProjection R hg hgenus (canonicalHandleGroupPresentation g) hΓ hfree hp)
+        (coefficientProjection R hg hgenus hΓ hfree hp)
         ξ.val η) =
           coefficientInfinitesimalTeichmullerFunction R hg hgenus hΓ hfree hp ξ η := by
   let := C
@@ -85,15 +85,15 @@ theorem originalInfinitesimalTangentFunction_projection_derivative
   rw [canonicalBersTangentEquiv_mfderiv_coefficientProjection_nonzero,
     coefficientProjection_ball]
   exact originalInfinitesimalFunctionInBersFrame_projection
-    R hg hgenus hΓ hfree hp hdesc ξ η
+    R hg hgenus hΓ hfree hp ξ η
 
 /-- The integral of the actual infinitesimal function on the real velocity
 of a curve in the original Teichmuller space. -/
 def originalFinslerPathLength (c : ℝ → TeichmullerSpace R) : ℝ := by
   let := C
   exact ∫ t in (0 : ℝ)..1,
-    originalInfinitesimalTangentFunction R hg hgenus hΓ hfree hp hsmooth (c t)
-      (nativeRealComplexTangentEquiv R hp hg hgenus hΓ hfree hsmooth (c t)
+    originalInfinitesimalTangentFunction R hg hgenus hΓ hfree hp (c t)
+      (nativeRealComplexTangentEquiv R hp hg hgenus hΓ hfree (c t)
         (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c t 1))
 
 /-- A finite subdivision of the unit interval on each closed subinterval of
@@ -109,8 +109,8 @@ def IsOriginalPiecewiseSmoothPath (c : ℝ → TeichmullerSpace R) : Prop :=
 smooth paths with the specified original marked endpoints. -/
 def originalFinslerPathDistance (a b : TeichmullerSpace R) : ℝ :=
   sInf {L : ℝ | ∃ c : ℝ → TeichmullerSpace R,
-    IsOriginalPiecewiseSmoothPath R hg hgenus hΓ hfree hp hsmooth c ∧
+    IsOriginalPiecewiseSmoothPath R hg hgenus hΓ hfree hp c ∧
     c 0 = a ∧ c 1 = b ∧
-    L = originalFinslerPathLength R hg hgenus hΓ hfree hp hsmooth c}
+    L = originalFinslerPathLength R hg hgenus hΓ hfree hp c}
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

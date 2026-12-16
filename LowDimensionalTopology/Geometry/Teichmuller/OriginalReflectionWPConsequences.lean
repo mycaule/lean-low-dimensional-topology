@@ -27,20 +27,18 @@ theorem originalNativeTeichmullerReflection_antiSymplectic_of_smoothing
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (hΓ : IsFuchsian Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     (J : X ≃ₜ X)
     (hJ : @IsAnticonformalInvolution X inferInstance R.toRiemannAtlas.toChartedSpace J) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := canonicalComplexChartedSpace R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓ (closedUniformization_deckActsFreely R hp)
-      hp hsmooth
+      hΓ (closedUniformization_deckActsFreely R hp)
+      hp
     let RI := 𝓘(ℝ, Fin (3 * g - 3) → ℂ)
     let rN := originalNativeTeichmullerReflection R hg hgenus J hJ
     let omega := nativeWeilPeterssonRealFundamentalForm
-      R hp hg hgenus hΓ (closedUniformization_deckActsFreely R hp) hsmooth
+      R hp hg hgenus hΓ (closedUniformization_deckActsFreely R hp)
     ∀ q : TeichmullerSpace R,
       (omega (rN q)).compContinuousLinearMap (mfderiv RI RI rN q) = -omega q := by
-  exact originalNativeTeichmullerReflection_antiSymplectic R hp hg hgenus hΓ hsmooth J hJ
-    (originalTeichmullerReflectionWPIsometry R hp hg hgenus hΓ J hJ hsmooth)
+  exact originalNativeTeichmullerReflection_antiSymplectic R hp hg hgenus hΓ J hJ
 
 end LowDimensionalTopology.Geometry.Teichmuller.GeneralQC

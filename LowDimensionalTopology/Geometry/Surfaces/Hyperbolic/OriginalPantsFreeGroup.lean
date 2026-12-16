@@ -22,7 +22,7 @@ variable {X : Type*} [TopologicalSpace X] {R : RiemannSurface X}
 /-- Every actual pants in the original definition has free fundamental group of rank two. -/
 def IsHyperbolicPairOfPants.fundamentalGroupEquiv
     (hP : IsHyperbolicPairOfPants M P) (p : P) : FundamentalGroup P p ≃* FreeGroup (Fin 2) :=
-  (TauCeti.FundamentalGroup.homeomorphMulEquiv hP.2.2.1.some p).trans
+  (_root_.FundamentalGroup.homeomorphMulEquiv hP.2.2.1.some p).trans
     (pantsPlanarFundamentalGroupEquivAt (hP.2.2.1.some p))
 
 /-- The exact original component stabilizer is free on two generators.

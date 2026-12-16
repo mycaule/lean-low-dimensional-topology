@@ -6,11 +6,11 @@ See the adjacent LICENSE and source notices for attribution. -/
 module
 
 public import Mathlib.Topology.Subpath
-public import LowDimensionalTopology.External.TauCeti.Topology.JordanCurve.Path
-public import LowDimensionalTopology.External.TauCeti.Topology.Path.Extend.Ioo
-public import LowDimensionalTopology.External.TauCeti.Topology.Path.Map
+public import TauCeti.Topology.JordanCurve.Path
+public import TauCeti.Topology.Path.Extend.Ioo
+public import TauCeti.Topology.Path.Map
 
-import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Path
+import TauCeti.Topology.Homotopy.Path
 
 /-!
 # Simple Arcs, Endpoint Rigidity, and Open-Interval Extensions

@@ -1,8 +1,10 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeFrickeBersRealAnalyticCompatibilityProof
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNNativeFrame
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNAnalyticRealCoordinates
-public import LowDimensionalTopology.Statements.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
+public import LowDimensionalTopology.Geometry.Teichmuller.ComplexCanonicalAtlas
+public import LowDimensionalTopology.Geometry.Teichmuller.NormalizedCanonicalGlobalFricke
 public import LowDimensionalTopology.Geometry.Teichmuller.SmoothFormInterior
 public import Mathlib.Geometry.Manifold.VectorField.Pullback
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
@@ -30,12 +32,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
 
 local notation "T" => TeichmullerSpace R
@@ -44,18 +43,17 @@ local notation "F" => (Fin (3*g-3) → ℝ) × (Fin (3*g-3) → ℝ)
 local notation "RI" => 𝓘(ℝ, E)
 local notation "FI" => 𝓘(ℝ, F)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "c" => nativeWeilPeterssonCoordinateChart
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   (I := RI) (n := ω)
   (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 
 variable
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3*g-3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3*g-3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0,0} R)
@@ -65,16 +63,9 @@ variable
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m,rfl⟩⟩ j = D₁.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
 
-local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
+local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
 local notation "K" => FN ∘ OpenPartialHomeomorph.symm c
-local notation "Compat" => Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-  R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
-
 
 private def fnRealCoordinateRescale (v : F) : F :=
   (v.1, fun j => v.1 j / (2 * Real.pi) * v.2 j)
@@ -89,27 +80,25 @@ private theorem fnRealCoordinateRescale_contDiff :
   have hscale : ContDiff ℝ ω (fun _ : F => (2 * Real.pi)⁻¹) := contDiff_const
   simpa only [div_eq_mul_inv] using (hfirst.mul hscale).mul hsecond
 
-include hU φ hφ hΘ in
+include φ hφ hΘ in
 /-- The literal original length/rescaled-angle map is real analytic in the
 same native Bers atlas under its existing forward analytic compatibility. -/
-theorem sameOriginalFN_native_realAnalytic
-    (hFrickeBers : Unproved.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
-      R hg hgenus hΓ hfree hp hsmooth hA) :
+theorem sameOriginalFN_native_realAnalytic :
     letI := C
     letI : IsManifold RI ω T := realManifold
     ContMDiff RI FI ω FN := by
   let := C
   let : IsManifold RI ω T := realManifold
   change ContMDiff RI FI ω FN
-  let Fraw := originalFNRealCoordinateZeroExtension R hg hgenus hA hAlt D₀ Θ
+  let Fraw := originalFNRealCoordinateZeroExtension R hg hgenus hA D₀ Θ
   have hFraw : AnalyticOnNhd ℝ Fraw (nativeFrickeImage hA) :=
-    (originalFNRealCoordinateMap_analytic_and_coordinates R hg hgenus hA hAlt D₀
-      hU φ Θ hφ hΘ).1
+    (originalFNRealCoordinateMap_analytic_and_coordinates R hg hgenus hA D₀
+      φ Θ hφ hΘ).1
   have hFC : ContMDiff RI 𝓘(ℝ, Fin (6*g-6) → ℝ) ω (finiteFrickeCoordinates hA) :=
-    hFrickeBers
+    (nativeFrickeBersRealAnalyticCompatibility R hg hgenus hΓ hfree hp hA)
   have hvalue (q : T) :
       FN q = fnRealCoordinateRescale (Fraw (finiteFrickeCoordinates hA q)) := by
-    rw [originalFNNativeRescaledCoordinateMap_eq_original R hg hgenus hA hAlt D₀ Θ q]
+    rw [originalFNNativeRescaledCoordinateMap_eq_original R hg hgenus hA D₀ Θ q]
     simp only [Fraw, originalFNRealCoordinateZeroExtension,
       dite_eq_left (show finiteFrickeCoordinates hA q ∈ nativeFrickeImage hA from ⟨q, rfl⟩),
       fnRealCoordinateRescale]
@@ -128,11 +117,10 @@ local notation "b" => (fun a : J => match a with
   | Sum.inl j => (Pi.single j (1 : ℝ), (0 : Fin (3*g-3) → ℝ))
   | Sum.inr j => ((0 : Fin (3*g-3) → ℝ), Pi.single j (1 : ℝ)))
 
+include hφ hΘ in
 /-- The actual same-map pullbacks of every unit FN direction are real-analytic
 native vector fields, using only the existing differential invertibility. -/
-theorem sameOriginalFN_native_analytic_coordinate_fields
-    (hFrickeBers : Unproved.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
-      R hg hgenus hΓ hfree hp hsmooth hA) (hCompat : Compat) :
+theorem sameOriginalFN_native_analytic_coordinate_fields :
     letI := C
     letI : IsManifold RI ω T := realManifold
     ContMDiff RI FI ω FN ∧
@@ -144,10 +132,10 @@ theorem sameOriginalFN_native_analytic_coordinate_fields
   let : IsManifold RI ω T := realManifold
   dsimp only
   have hFN : ContMDiff RI FI ω FN :=
-    sameOriginalFN_native_realAnalytic R hp hg hgenus hΓ hfree hsmooth
-      hA hAlt D₀ hU φ Θ hφ hΘ hFrickeBers
+    sameOriginalFN_native_realAnalytic R hp hg hgenus hΓ hfree
+      hA D₀ φ Θ hφ hΘ
   have hreg := sameOriginalFN_native_regular_and_isInvertible
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ
   refine ⟨hFN, ?_⟩
   intro a
   have hconstant : ContMDiff FI (FI).tangent ω

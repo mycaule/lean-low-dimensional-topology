@@ -19,7 +19,7 @@ open Set Topology
 open scoped UpperHalfPlane MatrixGroups unitInterval
 
 namespace LowDimensionalTopology.Geometry.Surfaces
-open Hyperbolic Fuchsian Teichmuller Teichmuller.AngularTwist
+open Hyperbolic LowDimensionalTopology.Geometry.Fuchsian Teichmuller Teichmuller.AngularTwist
 local notation "Deck" => Matrix.SpecialLinearGroup (Fin 2) ℝ
 
 set_option backward.isDefEq.respectTransparency false in

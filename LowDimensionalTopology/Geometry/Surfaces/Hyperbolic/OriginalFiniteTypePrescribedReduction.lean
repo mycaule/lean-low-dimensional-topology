@@ -5,6 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalPrescribedPantsConstruction
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalClosedHubbardPrescribedDecomposition
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalCompactAutomaticPants
 
@@ -18,7 +19,7 @@ open scoped ENNReal NNReal UpperHalfPlane unitInterval
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Teichmuller Mobius
 
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {S : Type} [TopologicalSpace S] {U : TopologicalSpace.Opens S} {A : RiemannAtlas U}
 variable (G : OriginalCompleteGeodesicBoundaryMetric U A)
@@ -30,21 +31,25 @@ theorem OriginalFiniteCompletedPants.no_residual [T2Space S]
 
 /-- Taking the empty initial family retains finite maximality and the full
 intrinsic completed-pants conclusion, even on a surface with boundary. -/
-theorem exists_finite_type_pants_of_prescribed (h : OriginalFiniteTypePrescribedPants)
+theorem exists_finite_type_pants_of_prescribed
     (hχ : OriginalNegativeEulerBetti S) (hf : OriginalHasNoFunnelEnds G)
     (hS : HasFiniteRetainedConformalPresentation U A) :
     ∃ D : OriginalFiniteCompletedPants G,
       Maximal (IsOriginalInteriorGeodesicMulticurve G) D.curves := by
   have h₀ : IsOriginalInteriorGeodesicMulticurve G ∅ := by
     simp [IsOriginalInteriorGeodesicMulticurve, IsMulticurve]
-  obtain ⟨D, _, hm⟩ := h S _ U A G hχ hf hS ∅ finite_empty h₀
+  obtain ⟨D, _, hm⟩ := originalFiniteTypePrescribedPants S _ U A G hχ hf hS ∅ finite_empty h₀
   exact ⟨D, hm⟩
 
 /-- The prescribed extension is used only on the finite-type side.
 The converse still has to construct the original conformal presentation. -/
-theorem finite_type_pants_equivalence_iff_reverse_of_prescribed
-    (h : OriginalFiniteTypePrescribedPants) :
-    OriginalFiniteTypePantsEquivalence ↔
+theorem finite_type_pants_equivalence_iff_reverse_of_prescribed :
+    (∀ (S : Type) (tS : TopologicalSpace S),
+      letI := tS
+      ∀ (U : TopologicalSpace.Opens S) (A : RiemannAtlas U)
+        (G : OriginalCompleteGeodesicBoundaryMetric U A),
+        OriginalNegativeEulerBetti S → OriginalHasNoFunnelEnds G →
+          (HasFiniteRetainedConformalPresentation U A ↔ HasOriginalFiniteCompletedPants G)) ↔
       ∀ (X : Type) (tX : TopologicalSpace X),
         letI := tX
         ∀ (V : TopologicalSpace.Opens X) (B : RiemannAtlas V)
@@ -56,7 +61,7 @@ theorem finite_type_pants_equivalence_iff_reverse_of_prescribed
     exact (he X tX V B H hχ hf).mpr
   · intro hr X tX V B H hχ hf
     refine ⟨fun hS => ?_, hr X tX V B H hχ hf⟩
-    obtain ⟨D, _⟩ := exists_finite_type_pants_of_prescribed H h hχ hf hS
+    obtain ⟨D, _⟩ := exists_finite_type_pants_of_prescribed H hχ hf hS
     exact ⟨D⟩
 
 end LowDimensionalTopology.Geometry.Surfaces

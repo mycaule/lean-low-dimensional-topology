@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalQuasiconformalSmoothing
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonSourceKernels
 public import Mathlib.Tactic.Ring
 
@@ -156,16 +157,14 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
 local notation "TH" => nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
 variable (ν : Ball Γ)
     (P : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν).map Hyperbolic.realSLMobius))
@@ -178,7 +177,7 @@ theorem nativeWeilPeterssonSourceDirection_finset_ae (u : E) :
       fun z => ∑ j : I, u j * μ ν P F hF (Pi.single j 1) z := by
   classical
   let := C
-  let T₀ := (TH ν P F hF hsmooth).toLinearMap.comp (K (β ν.val)).symm.toLinearMap
+  let T₀ := (TH ν P F hF).toLinearMap.comp (K (β ν.val)).symm.toLinearMap
   let T : E →ₗ[ℂ] GammaMeasurableBeltrami.Ambient :=
     { toFun := fun v => (T₀ v).val.val
       map_add' := by
@@ -224,8 +223,8 @@ theorem nativeWeilPeterssonSourceBilinear_finset
           (μ ν P F hF (Pi.single k 1)) ζ z := by
   classical
   exact (SourceKernel.bilinear_congr_ae
-    (nativeWeilPeterssonSourceDirection_finset_ae R hp hg hgenus hΓ hfree hsmooth ν P F hF u)
-    (nativeWeilPeterssonSourceDirection_finset_ae R hp hg hgenus hΓ hfree hsmooth ν P F hF v)
+    (nativeWeilPeterssonSourceDirection_finset_ae R hp hg hgenus hΓ hfree ν P F hF u)
+    (nativeWeilPeterssonSourceDirection_finset_ae R hp hg hgenus hΓ hfree ν P F hF v)
     ζ z).trans
       (SourceKernel.bilinear_finset Finset.univ Finset.univ u v
         (fun j => μ ν P F hF (Pi.single j 1))

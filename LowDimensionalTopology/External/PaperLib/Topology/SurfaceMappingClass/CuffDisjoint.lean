@@ -13,8 +13,8 @@ import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.Pla
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PlanarBigon
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PlanarSchoenflies
 import Mathlib.Topology.Homotopy.Lifting
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
-import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.FilledHull
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Analysis.Normed.Module.FilledHull
 
 /-!
 # Disjoint-Cuff Straightening and Pointwise-Fixing Equivariant Isotopies

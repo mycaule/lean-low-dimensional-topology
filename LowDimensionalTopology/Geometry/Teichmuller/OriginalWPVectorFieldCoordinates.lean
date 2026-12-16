@@ -26,21 +26,20 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "T" => TeichmullerSpace R
 local notation "E" => Fin (3*g-3) → ℂ
 local notation "RI" => 𝓘(ℝ, E)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "c" => nativeWeilPeterssonCoordinateChart
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   (I := RI) (n := ω)
   (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 
 /-- The actual native vector field has smooth coefficients throughout the
 same full original real Bers chart target. -/
@@ -59,7 +58,7 @@ theorem nativeWP_vectorFieldCoordinates_contDiffOn :
       (mem_baseSet_trivializationAt E (TangentSpace RI) q)] with r hr
     change (D r).toContinuousLinearMap (W r) = (e ⟨r, W r⟩).2
     rw [← nativeWeilPeterssonRealTangentCoordinateEquiv_trivialization
-      R hp hg hgenus hΓ hfree hsmooth q r]
+      R hp hg hgenus hΓ hfree q r]
     exact e.continuousLinearMapAt_apply_of_mem ℝ hr (W r)
   have hinv := contMDiffOn_chart_symm (I := RI) (n := ∞) (x := basePoint R)
   change ContMDiffOn RI RI ∞ (c).symm (c).target at hinv

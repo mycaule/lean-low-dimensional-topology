@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalQuasiconformalSmoothing
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonKernelL2Input
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 public import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
@@ -191,14 +192,13 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "β" => coefficientProjection R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
-local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
+  hΓ hfree hp
+local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
 local notation "TH" => nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree
 
 /-- Every SAME actual native source direction has its true inner principal
@@ -210,9 +210,9 @@ theorem nativeWeilPetersson_inner_principalValueExists
     (v : E) (z ξ : ℍ) :
     SourceKernel.PrincipalValueExists
       (SourceKernel.innerInput
-        (nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth ν P F hF v) z) ξ := by
+        (nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree ν P F hF v) z) ξ := by
   let := C
-  let b := TH ν P F hF hsmooth ((K (β ν.val)).symm v)
+  let b := TH ν P F hF ((K (β ν.val)).symm v)
   rcases (NativePetersson.mem_harmonicSubmodule_iff_exists_quadratic
     (deformedNativeSurface R hgenus hΓ hp ν) P (deformedTargetCover R hgenus hΓ hp ν)
     (deformedNativeSurface_uniformization R hgenus hΓ hp ν) F hF b.val).mp b.property with ⟨q, hq⟩

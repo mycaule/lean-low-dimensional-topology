@@ -12,7 +12,7 @@ set_option autoImplicit false
 open scoped ComplexConjugate
 
 namespace LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCurvatureNotions
-open LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+open LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract
 
 private theorem hermitian_smul_smul {n : ℕ} (H : Coeff n) (x u v : E n) (a b : ℂ) :
     hermitian H x (a • u) (b • v) = a * conj b * hermitian H x u v := by

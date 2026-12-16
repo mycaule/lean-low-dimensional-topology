@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalSmoothMetricAreaMeasure
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalTensorL2Integrability
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalTensorPointwisePositive
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricAreaFullSupport
@@ -104,13 +105,12 @@ private theorem pointwise_smul_left (g : SmoothSurfaceMetric R.toRiemannSurface)
 /-- The same original contraction integral on all smooth symmetric tensors
 is a positive symmetric real bilinear form, with whole-section nondegeneracy. -/
 theorem exists_metricTensorL2BilinForm
-    (g : SmoothSurfaceMetric R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R g) :
+    (g : SmoothSurfaceMetric R.toRiemannSurface) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isRealManifold
     ∃ B : LinearMap.BilinForm ℝ (SmoothSymmetricTwoTensor R),
       (∀ h k : SmoothSymmetricTwoTensor R,
-        B h k = metricTensorL2Pairing R g harea h k) ∧
+        B h k = metricTensorL2Pairing R g h k) ∧
       (∀ h k : SmoothSymmetricTwoTensor R, B h k = B k h) ∧
       (∀ h : SmoothSymmetricTwoTensor R, 0 ≤ B h h) ∧
       (∀ h : SmoothSymmetricTwoTensor R, B h h = 0 ↔ h = 0) := by
@@ -118,13 +118,13 @@ theorem exists_metricTensorL2BilinForm
   let := R.toRiemannAtlas.isRealManifold
   let : MeasurableSpace X := borel X
   let : BorelSpace X := ⟨rfl⟩
-  let μ : Measure X := harea.exists.choose
-  let : Measure.IsOpenPosMeasure μ := originalMetricArea_isOpenPosMeasure R g harea
+  let μ : Measure X := (originalSmoothMetricAreaMeasure R g).exists.choose
+  let : Measure.IsOpenPosMeasure μ := originalMetricArea_isOpenPosMeasure R g
   let F : SmoothSymmetricTwoTensor R → SmoothSymmetricTwoTensor R → ℝ :=
-    metricTensorL2Pairing R g harea
+    metricTensorL2Pairing R g
   have hi (h k : SmoothSymmetricTwoTensor R) :
       Integrable (metricTensorPointwisePairing R g h k) μ :=
-    integrable_metricTensorPointwisePairing R g harea h k
+    integrable_metricTensorPointwisePairing R g h k
   have ha (h k l : SmoothSymmetricTwoTensor R) : F (h + k) l = F h l + F k l := by
     change (∫ x, metricTensorPointwisePairing R g (h + k) l x ∂μ) =
       (∫ x, metricTensorPointwisePairing R g h l x ∂μ) +

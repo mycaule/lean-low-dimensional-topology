@@ -33,9 +33,7 @@ theorem OriginalFNRealization.exists_word_comparisons_on_fixed_realizations
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -55,10 +53,10 @@ theorem OriginalFNRealization.exists_word_comparisons_on_fixed_realizations
         (L : HyperbolicSurfaceModel n.surface.toRiemannSurface)
         (Dfix : OriginalFNRealization N inc) (Efix : OriginalFNRealization L inc)
         (_tDfix : OriginalFNMarkedTransport D₀ m Dfix) (_tEfix : OriginalFNMarkedTransport D₀ n Efix),
-        originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+        originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
           ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
             ⟨TeichmullerSpace.mk m, rfl⟩⟩ =
-        originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+        originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
           ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk n),
             ⟨TeichmullerSpace.mk n, rfl⟩⟩ →
         ∃ (Dold : OriginalFNRealization P.model inc) (Eold : OriginalFNRealization Q.model inc)
@@ -90,7 +88,7 @@ theorem OriginalFNRealization.exists_word_comparisons_on_fixed_realizations
                 ((evalP (joinWords c))⁻¹ • u)))) = Q.model.halfPlaneCover (C c • u) := by
   classical
   obtain ⟨w, v, joinWords, hgeometry, hcompare⟩ :=
-    D₀.exists_fixed_word_actual_pants_comparison_squares R hg hgenus hA hAlt Θ j
+    D₀.exists_fixed_word_actual_pants_comparison_squares R hg hgenus hA Θ j
   refine ⟨w, v, joinWords, hgeometry, ?_⟩
   intro m n P Q N L Dfix Efix tDfix tEfix hcoord
   obtain ⟨Dold, Eold, tDold, tEold, C, F, hmain, hneighbor, hF, hK, hcl, hlabels,
@@ -98,7 +96,7 @@ theorem OriginalFNRealization.exists_word_comparisons_on_fixed_realizations
   have hangle := congrArg (fun z :
       (Fin (3 * g - 3) → Set.Ioi (0 : ℝ)) × (Fin (3 * g - 3) → ℝ) => z.2 j) hcoord
   change Θ _ j = Θ _ j at hangle
-  have heq := D₀.given_fixed_word_comparisons_eq_of_full_angle hgenus hA hAlt φ Θ hφ hΘ
+  have heq := D₀.given_fixed_word_comparisons_eq_of_full_angle hgenus hA φ Θ hφ hΘ
     j w v hgeometry m n P Q C hmain hneighbor hangle
   have htrans (c : Fin 2) := tDold.exists_comparison_on_fixed_realizations tDfix tEold tEfix
     (inc.copy (j, c)).1 (F c) (hF c) (hK c) (hlabels c)

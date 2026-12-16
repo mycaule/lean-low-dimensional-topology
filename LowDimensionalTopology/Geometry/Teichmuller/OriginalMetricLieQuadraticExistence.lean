@@ -33,26 +33,24 @@ abbrev originalNativeMetricLieConformalScalar (g : SmoothSurfaceMetric R.toRiema
     let := R.toRiemannAtlas.toChartedSpace
     let := R.toRiemannAtlas.isRealManifold
     FormInterior.SmoothVectorField 𝓘(ℝ, ℂ) (M := X) → C^∞⟮𝓘(ℝ, ℂ), X; ℝ⟯ :=
-  nativeMetricLieConformalScalar R (originalClosedVectorFieldLocalVariation R) g
+  nativeMetricLieConformalScalar R g
 
 /-- The existing native quadratic part with the variation input supplied. -/
 abbrev originalNativeMetricLieQuadraticPart (g : SmoothSurfaceMetric R.toRiemannSurface) :
     let := R.toRiemannAtlas.toChartedSpace
     let := R.toRiemannAtlas.isRealManifold
     FormInterior.SmoothVectorField 𝓘(ℝ, ℂ) (M := X) → SmoothSymmetricTwoTensor R :=
-  nativeMetricLieQuadraticPart R (originalClosedVectorFieldLocalVariation R) g
+  nativeMetricLieQuadraticPart R g
 
 /-- Proof irrelevance preserves the original selected conformal scalar. -/
 theorem originalNativeMetricLieConformalScalar_eq
-    (hvar : Unproved.Teichmuller.OriginalClosedVectorFieldLocalVariation R)
     (g : SmoothSurfaceMetric R.toRiemannSurface) :
-    originalNativeMetricLieConformalScalar R g = nativeMetricLieConformalScalar R hvar g := rfl
+    originalNativeMetricLieConformalScalar R g = nativeMetricLieConformalScalar R g := rfl
 
 /-- Proof irrelevance preserves the original selected quadratic part. -/
 theorem originalNativeMetricLieQuadraticPart_eq
-    (hvar : Unproved.Teichmuller.OriginalClosedVectorFieldLocalVariation R)
     (g : SmoothSurfaceMetric R.toRiemannSurface) :
-    originalNativeMetricLieQuadraticPart R g = nativeMetricLieQuadraticPart R hvar g := rfl
+    originalNativeMetricLieQuadraticPart R g = nativeMetricLieQuadraticPart R g := rfl
 
 /-- The full tensor differs from this quadratic part by a conformal direction
 for the same original metric. -/
@@ -64,7 +62,7 @@ theorem originalNativeMetricLie_sub_quadraticPart_mem_conformal
       originalNativeMetricLie R g V - originalNativeMetricLieQuadraticPart R g V ∈
         conformalVerticalTensors (R := R) g :=
   nativeMetricLie_sub_quadraticPart_mem_conformal R
-    (originalClosedVectorFieldLocalVariation R) g
+    g
 
 /-- The same quadratic representative has zero full native trace. -/
 theorem originalNativeMetricLieQuadraticPart_trace_zero
@@ -73,7 +71,7 @@ theorem originalNativeMetricLieQuadraticPart_trace_zero
     let := R.toRiemannAtlas.isRealManifold
     ∀ (V : FormInterior.SmoothVectorField 𝓘(ℝ, ℂ) (M := X)) (x : X),
       metricTensorTrace R G.metric (originalNativeMetricLieQuadraticPart R G.metric V) x = 0 :=
-  nativeMetricLieQuadraticPart_trace_zero R (originalClosedVectorFieldLocalVariation R) G
+  nativeMetricLieQuadraticPart_trace_zero R G
 
 open scoped Classical in
 /-- The unchanged quadratic coefficient in every original conformal chart,
@@ -100,7 +98,7 @@ theorem originalNativeMetricLieQuadraticPart_inOriginalChart
       ∀ v w : ℂ,
         (originalNativeMetricLieQuadraticPart R G.metric V).val x (D.symm v) (D.symm w) =
           2 * (B * v * w).re :=
-  nativeMetricLieQuadraticPart_inOriginalChart R (originalClosedVectorFieldLocalVariation R) G
+  nativeMetricLieQuadraticPart_inOriginalChart R G
 
 /-- The existing conformal-plus-Lie span equals the span formed with the
 same native quadratic representatives. -/
@@ -113,7 +111,7 @@ theorem conformal_sup_span_originalNativeMetricLie_eq_quadraticPart
       conformalVerticalTensors (R := R) g ⊔
         Submodule.span ℝ (Set.range (originalNativeMetricLieQuadraticPart R g)) :=
   conformal_sup_span_nativeMetricLie_eq_quadraticPart R
-    (originalClosedVectorFieldLocalVariation R) g
+    g
 
 end SmoothSurfaceMetric
 

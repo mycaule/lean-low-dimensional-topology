@@ -2,7 +2,10 @@
 module
 public import LowDimensionalTopology.Geometry.Polygon.Topology.Word.FiniteCyclicEulerNormalization
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.ClassificationBridge
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.NormalForm
+public import LeanPool.ClassificationOfSurfaces.FiniteCyclicCanonicalRealization
+public import LeanPool.ClassificationOfSurfaces.FiniteCyclicSphereRealization
+public import LeanPool.ClassificationOfSurfaces.FiniteCyclicTerminalNormalization
+public import LeanPool.ClassificationOfSurfaces.NormalForm
 @[expose] public section
 noncomputable section
 set_option autoImplicit false

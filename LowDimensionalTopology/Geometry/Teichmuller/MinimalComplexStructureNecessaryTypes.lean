@@ -1,6 +1,9 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalReducibleModularDichotomy
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalReducibleModularDichotomyProof
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeModularDisplacementTypes
+public import LowDimensionalTopology.Geometry.Surfaces.AdmissibleReduction
+public import Mathlib.GroupTheory.OrderOfElement
 
 /-!
 # A necessary topological alternative for a jointly minimizing structure
@@ -19,7 +22,7 @@ set_option autoImplicit false
 namespace LowDimensionalTopology.Geometry.Teichmuller.NativeMinimizers
 
 open Surfaces
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {X : Type} [TopologicalSpace X]
 
@@ -28,7 +31,7 @@ original complex structure forces periodic homotopy or irreducibility.
 Periodicity concerns an actual positive finite-order homeomorphism. -/
 theorem periodic_or_irreducible_of_minimalComplexStructure_of_reducibleDichotomy
     (R : ClosedRiemannSurface X) {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hD : OriginalReducibleModularDichotomy R g) (f : X ≃ₜ X)
+    (f : X ≃ₜ X)
     (hOri : let := R.toRiemannAtlas.toChartedSpace
       let := R.toRiemannAtlas.isManifold
       LiZhongQC.IsOrientationPreservingRS f)
@@ -52,7 +55,7 @@ theorem periodic_or_irreducible_of_minimalComplexStructure_of_reducibleDichotomy
     obtain ⟨a, ha, hcomparison, _⟩ :=
       originalHomeomorph_minimizer_comparison R hg hgenus f hOri
     obtain ⟨σ, hσ⟩ := hmin
-    have htypes := hD hg hgenus f hOri hred hperiodic a ha
+    have htypes := (originalReducibleModularDichotomy_proved R g) hg hgenus f hOri hred hperiodic a ha
     have hno := (no_minimizingPoint_iff_parabolic_or_pseudoHyperbolic R
       (SourceQCModular.mk a)).mpr htypes
     exact hno ⟨σ.point, (hcomparison σ).mp hσ⟩

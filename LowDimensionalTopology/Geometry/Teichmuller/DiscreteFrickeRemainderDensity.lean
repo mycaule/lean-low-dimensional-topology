@@ -20,39 +20,32 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 local notation "P₀" => ProjectiveNonnegativeSpectrum X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hgenus hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA
+local notation "B₀" => originalThurstonBoundary R hg hgenus
 local notation "V₀" => NonzeroNonnegativeSpectrum X
 local notation "W₀" => Ioi (0 : ℝ)
 local notation "π₀" => projectivizeNonnegativeSpectrum (X := X)
-local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA
 
 local notation "J₀" => Fin (3 * g - 3)
 local notation "L₁" => J₀ → EssentialSimpleCircle X
 
-local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus hGeom
+local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus
 local notation "K₀" => (fun a₀ => C₀ a₀ \ range (I₀ a₀))
 
-
 local notation "N₀" => NonnegativeSpectrum X
-local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA hAlt
-local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA hAlt
+local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA
+local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA
 
 local notation "M₁" => ClosedHyperbolicSurface.model (ClosedRiemannSurface.hyperbolicOfGenusGeTwo R hg hgenus)
 local notation "P₁" => (J₀ → Ioi (0 : ℝ)) × (J₀ → ℝ)
-
 
 set_option quotPrecheck false in
 local notation "T₁" => TeichmullerSpace.{0,0} R
@@ -63,27 +56,27 @@ lattice. The rescaling may of course depend on the representative. -/
 theorem fricke_remainder_eq_closure_quarter_lattice (a₀ : A₀) :
     K₀ a₀ = closure {w | ∃ f : V₀, π₀ f = w ∧ w ∈ K₀ a₀ ∧
       (∀ b, ∃ n : ℤ, (f.val b : ℝ) = (n : ℝ) / 4) ∧
-      (isolatedZeroClasses R hg hgenus hGeom f.val).Finite ∧
-      (isolatedZeroClasses R hg hgenus hGeom f.val).Nonempty} := by
+      (isolatedZeroClasses R hg hgenus f.val).Finite ∧
+      (isolatedZeroClasses R hg hgenus f.val).Nonempty} := by
   let _ : Nonempty J₀ := ⟨⟨0,by omega⟩⟩
   let S : Set P₀ := {w | ∃ f : V₀, π₀ f = w ∧ w ∈ K₀ a₀ ∧
       (∀ b, ∃ n : ℤ, (f.val b : ℝ) = (n : ℝ) / 4) ∧
-      (isolatedZeroClasses R hg hgenus hGeom f.val).Finite ∧
-      (isolatedZeroClasses R hg hgenus hGeom f.val).Nonempty}
+      (isolatedZeroClasses R hg hgenus f.val).Finite ∧
+      (isolatedZeroClasses R hg hgenus f.val).Nonempty}
   refine subset_antisymm ?_ (closure_minimal (fun _ ⟨_,_,h,_⟩ => h)
-    (isCompact_fricke_remainder R hg hgenus hA hAlt a₀).isClosed)
+    (isCompact_fricke_remainder R hg hgenus hA a₀).isClosed)
   intro w hw
   obtain ⟨f,rfl⟩ := Quotient.exists_rep w
   change π₀ f ∈ K₀ a₀ at hw
   have hm := hw.1
   rw [frickeMarkedLengthSpectrumProjectiveClosure_eq] at hm
-  have hgrowth := positiveBoundaryDehnGrowth_of_mem_markedLengthClosure R hg hgenus hGeom a₀ f hm
-  obtain ⟨L,hi,hs,hp⟩ := exists_positive_geodesic_pants_of_dehnGrowth R hg hgenus hGeom f hgrowth
+  have hgrowth := positiveBoundaryDehnGrowth_of_mem_markedLengthClosure R hg hgenus a₀ f hm
+  obtain ⟨L,hi,hs,hp⟩ := exists_positive_geodesic_pants_of_dehnGrowth R hg hgenus f hgrowth
   obtain ⟨inc,D,Θ,H,ht,hlen,htw,hφ⟩ :=
-    exists_givenPants_length_twist_spectral_coordinates R hg hgenus hA hAlt M₁ L hi hs
-  obtain ⟨Q⟩ := original_pants_sublinear_estimate R hg hgenus hA hAlt D L ht Θ H hlen htw hφ
-  let g := fun x : P₁ => (⟨_,Q.spectrum_ne_zero R hg hgenus hA hAlt x⟩ : V₀)
-  have hq := original_pants_integer_quarter_valued R hg hgenus hA hAlt D L ht Θ H hlen htw hφ Q
+    exists_givenPants_length_twist_spectral_coordinates R hg hgenus hA M₁ L hi hs
+  obtain ⟨Q⟩ := original_pants_sublinear_estimate R hg hgenus hA D L ht Θ H hlen htw hφ
+  let g := fun x : P₁ => (⟨_,Q.spectrum_ne_zero R hg hgenus hA x⟩ : V₀)
+  have hq := original_pants_integer_quarter_valued R hg hgenus hA D L ht Θ H hlen htw hφ Q
   have hc : Continuous (π₀ ∘ g) := isQuotientMap_projectivizeNonnegativeSpectrum.continuous.comp
     ((Q.continuous_spectrum.comp continuous_pantsVector).subtype_mk _)
   have hh : {x : P₁ | RationalPantsParameters x} ⊆ (π₀ ∘ g) ⁻¹' S := by
@@ -99,13 +92,13 @@ theorem fricke_remainder_eq_closure_quarter_lattice (a₀ : A₀) :
     have he' : π₀ (g y) = π₀ (g x) := by
       rw [he]
       exact projectivize_nonzeroNonnegativeSpectrumScaleHomeomorph r (g x)
-    have hk := Q.spectrum_mem_remainder R hg hgenus hA hAlt a₀ y (g y) rfl
+    have hk := Q.spectrum_mem_remainder R hg hgenus hA a₀ y (g y) rfl
     have hlat := hq y hr.1 hr.2
-    exact ⟨g y,he',Q.spectrum_mem_remainder R hg hgenus hA hAlt a₀ x (g x) rfl,
-      hlat,isolatedZeroClasses_finite R hg hgenus hGeom _,
-      discrete_remainder_isolatedZeroClasses_nonempty R hg hgenus hA hAlt hGeom a₀ (g y) hk
+    exact ⟨g y,he',Q.spectrum_mem_remainder R hg hgenus hA a₀ x (g x) rfl,
+      hlat,isolatedZeroClasses_finite R hg hgenus _,
+      discrete_remainder_isolatedZeroClasses_nonempty R hg hgenus hA a₀ (g y) hk
         (WDiscretelyValued.of_quarter_values hlat)⟩
-  obtain ⟨x,hx⟩ := Q.scaled_limit_mem_range R hg hgenus hA hAlt a₀ f hw hp
+  obtain ⟨x,hx⟩ := Q.scaled_limit_mem_range R hg hgenus hA a₀ f hw hp
   change π₀ f ∈ closure S
   rw [← (show g x = f from Subtype.ext hx)]
   exact closure_minimal (hh.trans (preimage_mono subset_closure))

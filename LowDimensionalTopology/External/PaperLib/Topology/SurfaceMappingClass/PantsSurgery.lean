@@ -6,14 +6,14 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.GeodesicChord
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicGeodesic
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.HalfPlane
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
+public import TauCeti.Analysis.Complex.UpperHalfPlane.HalfPlane
 
 import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Set.Card
 import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Topology.Algebra.Group.DiscontinuousSubgroup
-import LowDimensionalTopology.External.TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
+import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
 
 /-!
 # Geodesic Intersection Surgery on Closed Hyperbolic Surfaces

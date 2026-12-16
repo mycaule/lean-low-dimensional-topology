@@ -20,12 +20,11 @@ times the full original geodesic length, independently of its clock. -/
 theorem exists_geometricIntersectionNumber_le_geodesic_length
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (M : HyperbolicSurfaceModel R.toRiemannSurface) (b : EssentialSimpleFreeClass X) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ q : OriginalClosedGeodesic M,
       Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X) →
       ∀ c : EssentialSimpleCircle X, range c.val = range q.curve →
-        (geometricIntersectionNumber R hg hR hGeom c.freeClass b : ℝ) ≤ C * q.length.toReal := by
+        (geometricIntersectionNumber R hg hR c.freeClass b : ℝ) ≤ C * q.length.toReal := by
   let := R.compactSpace
   let := R.t2Space
   obtain ⟨b₀, hb₀⟩ := Quotient.exists_rep b
@@ -42,9 +41,9 @@ theorem exists_geometricIntersectionNumber_le_geodesic_length
   by_cases htrace : range q.curve = range r.curve
   · have hclass : c.freeClass = b :=
       (c.freeClass_eq_of_range_eq d (hc.trans (htrace.trans hdtrace.symm))).trans hdclass
-    rw [hclass, geometricIntersectionNumber_self R hg hR hGeom, Nat.cast_zero]
+    rw [hclass, geometricIntersectionNumber_self R hg hR, Nat.cast_zero]
     exact mul_nonneg hC ENNReal.toReal_nonneg
-  · have hcount := q.intersection_ncard_eq_geometricIntersectionNumber R hg hR hGeom
+  · have hcount := q.intersection_ncard_eq_geometricIntersectionNumber R hg hR
       r hq hr htrace c d hc hdtrace
     rw [hdclass] at hcount
     rw [← hcount]

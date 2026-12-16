@@ -28,7 +28,6 @@ of the original smooth metrics, by its original corresponding-metric map. -/
 def TeichmullerSpace.equivRawMetricStrongQuotient (R : ClosedRiemannSurface X) :
     TeichmullerSpace.{0, 0} R ≃ RawMetricStrongQuotient R :=
   TeichmullerSpace.equivRawMetricStrongQuotient_of_regularity R
-    Quasiconformal.smoothCompactBeltramiRegularity
 
 /-- The forward function is the original corresponding-metric class map. -/
 @[simp]
@@ -42,7 +41,6 @@ the original smooth metrics, by its original corresponding-metric map. -/
 def ModuliSpace.equivRawMetricQuotient (R : ClosedRiemannSurface X) :
     ModuliSpace.{0, 0} R ≃ RawMetricQuotient R :=
   ModuliSpace.equivRawMetricQuotient_of_regularity R
-    Quasiconformal.smoothCompactBeltramiRegularity
 
 /-- The forward function is the original corresponding-metric class map. -/
 @[simp]

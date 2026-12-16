@@ -6,7 +6,8 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 
 public import LowDimensionalTopology.Geometry.SeveralComplexVariables.HolomorphicPlaneZeroSetDisk
-public import LowDimensionalTopology.Statements.SeveralComplexVariables.HolomorphicZeroSetDisk
+public import Mathlib.Analysis.Analytic.Constructions
+public import Mathlib.Analysis.Complex.Basic
 
 /-!
 # An actual holomorphic disk in the original scalar zero set
@@ -27,7 +28,15 @@ namespace LowDimensionalTopology.Geometry.SeveralComplexVariables
 /-- A nonempty proper scalar analytic zero set in finite complex dimension
 at least two contains an injective analytic unit disk in the same domain. -/
 theorem holomorphicZeroSetContainsDisk :
-    LowDimensionalTopology.Unproved.SeveralComplexVariables.HolomorphicZeroSetContainsDisk := by
+    ∀ (n : ℕ), 2 ≤ n → ∀ (D : Set (Fin n → ℂ)),
+      IsOpen D → IsPreconnected D → ∀ (g : (Fin n → ℂ) → ℂ),
+        AnalyticOnNhd ℂ g D →
+        (∃ z ∈ D, g z = 0) →
+        (∃ z ∈ D, g z ≠ 0) →
+        ∃ γ : ℂ → (Fin n → ℂ),
+          AnalyticOnNhd ℂ γ (Metric.ball (0 : ℂ) 1) ∧
+          Set.InjOn γ (Metric.ball (0 : ℂ) 1) ∧
+          Set.MapsTo γ (Metric.ball (0 : ℂ) 1) {z | z ∈ D ∧ g z = 0} := by
   classical
   intro n hn D hD _hDc g hg hzero _hproper
   obtain ⟨p, hp, hgp⟩ := hzero

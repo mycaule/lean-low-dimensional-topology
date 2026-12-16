@@ -8,7 +8,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.UniformizationExactModel
 public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalDynamicTransport
-public import LowDimensionalTopology.Statements.Teichmuller.CanonicalNormalizedModelsAvailable
+public import LowDimensionalTopology.Geometry.Teichmuller.NormalizedCanonicalFuchsianModel
 
 /-!
 # Transport of a given normalized reference model
@@ -105,7 +105,7 @@ theorem NormalizedCanonicalFuchsianModel.nonempty_at_marked_target
 of one normalized model at the reference, for the same ordered marking. -/
 theorem canonicalNormalizedModelsAvailable_iff_reference
     (R : ClosedRiemannSurface X) (hg : 1 < g) (e : X ≃ₜ PolygonQuotient g) :
-    Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e ↔
+    (∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) ↔
       Nonempty (NormalizedCanonicalFuchsianModel hg e (MarkedRiemannSurface.refl R)) := by
   constructor
   · intro h

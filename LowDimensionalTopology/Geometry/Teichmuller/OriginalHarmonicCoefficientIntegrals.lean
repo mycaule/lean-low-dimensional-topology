@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalHarmonicEichlerJets
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHarmonicPulledQuadraticRiesz
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalNormalizedFundamentalRegion
 public import Mathlib.MeasureTheory.Function.Jacobian
@@ -74,7 +75,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (hΓ : IsFuchsian Γ)
-    (hfree : ActsFreely Γ) (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
+    (hfree : ActsFreely Γ)
 
 local notation "I" => Fin (3 * g - 3)
 local notation "q" => nativeWeilPeterssonHarmonicFrame R hp hg hgenus hΓ
@@ -87,12 +88,11 @@ local notation "hpY" => deformedNativeSurface_uniformization
 local notation "μ" => fun i : I => NativeHarmonicBeltrami.ofQuadratic R p hp (q i)
 local notation "ψ" => nativeWeilPeterssonPulledQuadratic R hp hg hgenus hΓ
 local notation "h" => nativeWeilPeterssonLocalCoefficient
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 
 /-- Both literal WP coefficient integrals hold on every original genuine
 region, with absolute convergence and the actual transported density. -/
 theorem nativeWeilPeterssonLocalCoefficient_axis_integral_representations
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0})
     (P : Fuchsian.HalfPlaneFuchsianGroup (Γ.map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F) (j k l : I) :
     ∀ᶠ s : ℂ in 𝓝 0,
@@ -108,12 +108,12 @@ theorem nativeWeilPeterssonLocalCoefficient_axis_integral_representations
           (((1 - ‖s * harmonicPlane R p (q l) z‖ ^ 2) ^ 2 : ℝ) : ℂ) /
             (coordinateDensity R p q (Pi.single l s) z : ℂ) ∂flatArea := by
   classical
-  obtain ⟨_, _, _, _, _, _, _, ⟨ε, hε, hC1⟩, _⟩ := hjets X R Γ p hp (q l)
+  obtain ⟨_, _, _, _, _, _, _, ⟨ε, hε, hC1⟩, _⟩ := HarmonicFirstVariation.canonicalHarmonicEichlerJets X R Γ p hp (q l)
   have hspatial : ∀ᶠ s : ℂ in 𝓝 0, ‖s‖ < ε :=
     (isOpen_lt continuous_norm continuous_const).mem_nhds (by simpa using hε)
   filter_upwards [nativeWeilPeterssonPulledQuadratic_axis_eq_riesz
-    R hp hg hgenus hΓ hjets j l,
-    nativeWeilPeterssonPulledQuadratic_axis_eq_riesz R hp hg hgenus hΓ hjets k l,
+    R hp hg hgenus hΓ j l,
+    nativeWeilPeterssonPulledQuadratic_axis_eq_riesz R hp hg hgenus hΓ k l,
     hspatial] with s hj hk hsε
   obtain ⟨ht, hψj⟩ := hj
   obtain ⟨ht', hψk⟩ := hk
@@ -157,7 +157,7 @@ theorem nativeWeilPeterssonLocalCoefficient_axis_integral_representations
     simpa only [map_mul, map_pow, Complex.conj_ofReal, Complex.conj_conj, hμz] using hc
   have hcoef : h j k (Pi.single l s) =
       NativePetersson.pairing (Y ν) Pt (pY ν) (hpY ν) Ft hFt κj Qk :=
-    (nativeWeilPeterssonLocalCoefficient_harmonicFamily R hp hg hgenus hΓ hfree hsmooth
+    (nativeWeilPeterssonLocalCoefficient_harmonicFamily R hp hg hgenus hΓ hfree
       (Pi.single l s) ht Pt Ft hFt j k).2
   let G₁ : ℂ → ℂ := fun w => planeRepresentative κj.val w * φk w
   have hi₁ : IntegrableOn G₁ (UpperHalfPlane.coe '' Ft) := by

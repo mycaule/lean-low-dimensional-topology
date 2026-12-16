@@ -5,9 +5,11 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNThreeBlockExistence
 public import LowDimensionalTopology.Geometry.Surfaces.PositiveSpectrumProjectiveEmbedding
-public import LowDimensionalTopology.Geometry.Teichmuller.FrickeMarkedLengthSpectrumEmbedding
-public import LowDimensionalTopology.Statements.Teichmuller.NativeProjectiveMarkedLengthEmbedding
+public import LowDimensionalTopology.Geometry.Teichmuller.FrickeMarkedLengthSpectrumContinuity
+public import LowDimensionalTopology.Geometry.Teichmuller.MarkedLengthSpectrum
+public import LowDimensionalTopology.Geometry.Surfaces.ProjectiveSpectra
 
 /-! The exact original projective marked-length embedding follows from
 the registered finite actual-length embedding and actual four-class trace
@@ -27,17 +29,16 @@ marked-length spectrum, retaining its original native Fricke domain. -/
 theorem nativeProjectiveMarkedLengthEmbedding_of_coshRecurrences
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X) {g : ℕ}
     (hg : 2 ≤ g) (hgenus : R.HasGenus g) {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R (Nat.lt_of_succ_le hg) e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-    (hFinite : Unproved.Teichmuller.NativeFiniteLengthEmbedding R hg hgenus hA hAlt)
-    (hrec : PositiveSpectrumCoshRecurrences (frickeMarkedLengthSpectrum R hg hgenus hA hAlt)) :
-    Unproved.Teichmuller.NativeProjectiveMarkedLengthEmbedding R hg hgenus hA hAlt := by
-  obtain ⟨C, hCE, hCP⟩ := hFinite
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
+    (hrec : PositiveSpectrumCoshRecurrences (frickeMarkedLengthSpectrum R hg hgenus hA)) :
+    Topology.IsEmbedding
+      (fun t : nativeFrickeImage hA =>
+        projectivizePositiveSpectrum (frickeMarkedLengthSpectrum R hg hgenus hA t)) := by
+  obtain ⟨C, hCE, hCP⟩ := (nativeFiniteLengthEmbedding_proved R hg hgenus hA)
   let j : Fin (9 * g - 9) := ⟨0, by omega⟩
   have hE := (frickeMarkedLengthSpectrum_properEmbedding_of_finiteEvaluation R
-    (Nat.lt_of_succ_le hg) hgenus hA hAlt C hCE hCP).1
+    (Nat.lt_of_succ_le hg) hgenus hA C hCE hCP).1
   exact isEmbedding_projectivizePositiveSpectrum_of_coshRecurrences (C j)
-    (frickeMarkedLengthSpectrum R hg hgenus hA hAlt) hE hrec
+    (frickeMarkedLengthSpectrum R hg hgenus hA) hE hrec
 
 end LowDimensionalTopology.Geometry.Teichmuller

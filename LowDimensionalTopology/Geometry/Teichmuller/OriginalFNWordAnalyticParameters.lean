@@ -5,6 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalLastPairAxisAlternationProof
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNCuffAnalyticParameter
 public import LowDimensionalTopology.Geometry.Teichmuller.HyperbolicCommonFootParameter
 
@@ -39,7 +40,6 @@ canonical matrix evaluation at every nearby actual model. -/
 theorem exists_canonicalLocal_analytic_all_word_parameters
     {m : MarkedRiemannSurface.{0, 0} R}
     (P : NormalizedCanonicalFuchsianModel hg e m)
-    (hP : Unproved.Teichmuller.CanonicalLastPairAxisAlternation P)
     (w : FreeGroup (StandardLabels g))
     (ht : 4 < (Matrix.trace
       (FreeGroup.lift (fun s => P.matrices ((edgeLabelEquiv g).symm s)) w).val) ^ 2) :
@@ -62,12 +62,11 @@ theorem exists_canonicalLocal_analytic_all_word_parameters
         (E x)⁻¹.val * (ε • W x w) * (E x).val =
           !![rawHyperbolicEigenPlus (ε • W x w), 0; 0, rawHyperbolicEigenMinus (ε • W x w)] ∧
         ∀ (n : MarkedRiemannSurface.{0, 0} R) (Q : NormalizedCanonicalFuchsianModel hg e n),
-          Unproved.Teichmuller.CanonicalLastPairAxisAlternation Q →
           flattenFirstBookData Q.firstBookCoordinates = x →
           ∀ u : FreeGroup (StandardLabels g),
           ∃ q : ℝ, q ≠ 0 ∧ W x u = q •
             (FreeGroup.lift (fun s => Q.matrices ((edgeLabelEquiv g).symm s)) u).val := by
-  obtain ⟨B, hB, hnear⟩ := exists_canonicalLocalRawGenerators P hP
+  obtain ⟨B, hB, hnear⟩ := exists_canonicalLocalRawGenerators P
   let v := flattenFirstBookData P.firstBookCoordinates
   let W : (Fin (6 * g - 6) → ℝ) → FreeGroup (StandardLabels g) → FrickeRawWordMatrix :=
     fun x u => frickeRawWordEval u (fun s => B x ((edgeLabelEquiv g).symm s))
@@ -76,20 +75,20 @@ theorem exists_canonicalLocal_analytic_all_word_parameters
     exact frickeRawWordEval_entry_analyticAt u _ v (fun s i j => hB _ i j)
   have hmatch : ∀ᶠ x in 𝓝 v,
       ∀ (n : MarkedRiemannSurface.{0, 0} R) (Q : NormalizedCanonicalFuchsianModel hg e n),
-        Unproved.Teichmuller.CanonicalLastPairAxisAlternation Q →
         flattenFirstBookData Q.firstBookCoordinates = x →
         ∀ u : FreeGroup (StandardLabels g),
         ∃ q : ℝ, q ≠ 0 ∧ W x u = q •
           (FreeGroup.lift (fun s => Q.matrices ((edgeLabelEquiv g).symm s)) u).val := by
-    filter_upwards [hnear] with x hx n Q hQ hcoord u
-    have hs := hx n Q hQ hcoord
+    filter_upwards [hnear] with x hx n Q hcoord u
+    have hs := hx n Q hcoord
     choose c hc hBc using hs
     exact frickeRawWordEval_eq_smul_lift u _
       (fun s => Q.matrices ((edgeLabelEquiv g).symm s))
       (fun s => c ((edgeLabelEquiv g).symm s))
       (fun s => hc ((edgeLabelEquiv g).symm s))
       (fun s => hBc ((edgeLabelEquiv g).symm s))
-  obtain ⟨q₀, hq₀, hW₀⟩ := hmatch.self_of_nhds m P hP rfl w
+  obtain ⟨q₀, hq₀, hW₀⟩ :=
+    hmatch.self_of_nhds m P rfl w
   have hspec : 0 < (W v w).det ∧ 0 < rawHyperbolicDiscriminant (W v w) := by
     rw [hW₀]
     exact rawHyperbolic_smul_SL_spec _ q₀ hq₀ ht

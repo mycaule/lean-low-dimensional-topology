@@ -38,17 +38,16 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3 * g - 3)
 local notation "L" => weightedLinearBersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hp
+  hΓ hp
 local notation "q" => nativeWeilPeterssonHarmonicFrame (Γ := Γ) R hp hg hgenus hΓ
 local notation "μ" => fun j : I => NativeHarmonicBeltrami.ofQuadratic (Γ := Γ) R p hp (q j)
 local notation "N" => nativeWeilPeterssonHarmonicParameter
   (Γ := Γ) (p := p) (g := g) R hp hg hgenus hΓ
 local notation "a" => nativeWeilPeterssonHalfPlaneHarmonicFrame R hp hg hgenus hΓ
-local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree hsmooth
+local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree
 
 /-- The same original closed cover supplies one compact domain for the
 actual local coefficient identity and the uniform finite-complexification
@@ -76,7 +75,7 @@ theorem exists_nativeWeilPeterssonFiniteCompactKernel :
   · intro t ht j k
     obtain ⟨Pt, Ut, hUt⟩ := exists_deformedHalfPlaneFundamentalRegion R hgenus hΓ hp (N t ht)
     have hcoeff := nativeWeilPeterssonLocalCoefficient_harmonicFamily_eq_gGamma
-      R hp hg hgenus hΓ hfree hsmooth t ht Pt Ut hUt j k
+      R hp hg hgenus hΓ hfree t ht Pt Ut hUt j k
     have hrep := hkernel (N t ht) (nativeCayleyCoefficient (N t ht))
       EventuallyEq.rfl (μ j) (μ k)
     have hf := nativeWeilPeterssonHarmonicParameter_normalizedMap R hp hg hgenus hΓ t ht

@@ -106,7 +106,7 @@ theorem exists_smooth_teichmullerMap_approximation
     (fun n => ExtremalRegularization.nativeBall_plane_ae R p hp q hf.k_nonneg hf.k_lt_one (hδ n))
     hB _ hε
   exact TeichmullerSpace.coefficientProjectionBall_realization R hg hR
-    (canonicalHandleGroupPresentation g) hΓ hfree hp μ
+    hΓ hfree hp μ
     ({ X := S.toSourceClosedRS, marking := f, qc := hf.qc } : MarkedRS X) hμplane.symm
 
 end LowDimensionalTopology.Geometry.Teichmuller

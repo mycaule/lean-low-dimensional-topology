@@ -37,7 +37,6 @@ theorem exists_marked_simple_geodesic_on_original_target
           (circleRepresentativeLoop (c.mapHomeomorph m.marking.toHomeomorph).val) r.toLoop →
         Set.range r.curve = Set.range q.curve :=
   exists_marked_simple_geodesic R hg hgenus m c
-    (simpleClosedGeodesicRepresentatives m.surface g (m.geodesicLengthModel R hg hgenus))
 
 end LowDimensionalTopology.Geometry.Teichmuller
 
@@ -50,10 +49,6 @@ theorem irreducible_maximalDilatation_rpow_lower_of_straightening
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
     (M : HyperbolicSurfaceModel R.toRiemannSurface)
-    (hCard : LowDimensionalTopology.Unproved.Surfaces.ClosedDecomposingSystemCardinalities
-      R hg hgenus M)
-    (hStraight : LowDimensionalTopology.Unproved.Surfaces.SimultaneousAdmissibleCurveStraightening
-      R g)
     (f : X ≃ₜ X)
     (hf : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsQCRS f)
     (hirred : IsIrreducible f) (q : OriginalClosedGeodesic M)
@@ -62,6 +57,6 @@ theorem irreducible_maximalDilatation_rpow_lower_of_straightening
     (shortClosedGeodesicCutoff / q.length.toReal) ^ (1 / ((3 * g - 3 : ℕ) : ℝ)) ≤
       (LiZhongQC.maxDilatationRS f).toReal :=
   irreducible_maximalDilatation_rpow_lower R hg hgenus M
-    (simpleClosedGeodesicRepresentatives R g M) hCard hStraight f hf hirred q hq
+    f hf hirred q hq
 
 end LowDimensionalTopology.Geometry.Surfaces

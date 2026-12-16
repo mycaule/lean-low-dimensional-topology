@@ -33,7 +33,7 @@ open Surfaces LiZhongQC TeichmullerSpace
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-variable (hPresentation : Unproved.HandleGroupPresentation g)
+
 variable {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)}
 variable (hΓ : IsFuchsian Γ) (hfree : ActsFreely Γ)
 variable {p : ℍ → X}
@@ -48,7 +48,7 @@ include hA0 hcov hs hproj in
 private theorem coefficientProjectionBall_length_eq_symmetric_log
     (ν : GammaMeasurableBeltrami.Ball Γ) :
     markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus α
-      (coefficientProjectionBall R hg hgenus hPresentation hΓ hfree hp ν) =
+      (coefficientProjectionBall R hg hgenus hΓ hfree hp ν) =
     Real.log ((s27u_fSym (GammaMeasurableBeltrami.planeRepresentative ν.val.val)
       (Real.exp (2 * s) : ℂ)).re) := by
   classical
@@ -93,15 +93,15 @@ private theorem coefficientProjectionBall_length_eq_symmetric_log
     linear_combination (A0 0 0) * he + lam * hd
   have hdiag0 : A0 0 1 = 0 ∧ A0 1 0 = 0 ∧ 1 < A0 0 0 ^ 2 :=
     ⟨hb0, hc0, by rwa [hsq0]⟩
-  let P := coefficientProjectionBall R hg hgenus hPresentation hΓ hfree hp ν
+  let P := coefficientProjectionBall R hg hgenus hΓ hfree hp ν
   let m : MarkedRiemannSurface.{0, 0} R := Quotient.out P
   have hm : TeichmullerSpace.mk m = P := Quotient.out_eq P
-  have hclass : sourceGammaEquiv R hg hgenus hPresentation hΓ hfree hp
+  have hclass : sourceGammaEquiv R hg hgenus hΓ hfree hp
       (Quotient.mk _ (GammaMeasurableBeltrami.toSourceGamma ν)) = Quot.mk _ m.toSource := by
     rw [← toSource_mk R m, hm]
-    exact (toSource_coefficientProjectionBall R hg hgenus hPresentation hΓ hfree hp ν).symm
+    exact (toSource_coefficientProjectionBall R hg hgenus hΓ hfree hp ν).symm
   have he := Classical.choose_spec (teichGamma_equiv_teichSpace hg
-    (R.sourceHasGenus hgenus hPresentation) hΓ hfree hp)
+    (R.sourceHasGenus hgenus) hΓ hfree hp)
   obtain ⟨Δ', q', F', G', hq', hN', hG'⟩ :=
     (he (GammaMeasurableBeltrami.toSourceGamma ν) m.toSource).mp hclass
   let := m.surface.toRiemannAtlas.toChartedSpace
@@ -114,7 +114,7 @@ private theorem coefficientProjectionBall_length_eq_symmetric_log
   have hMB := adjustProjection_isUniformization hM B
   have hboundary (x : ℝ) : G ((x : ℂ) : ExtPlane) =
       ((s27u_fSym (GammaMeasurableBeltrami.planeRepresentative ν.val.val) x : ℂ) : ExtPlane) := by
-    have hh := (thm27_1 hg (R.sourceHasGenus hgenus hPresentation) hp m.toSource m.toSource
+    have hh := (thm27_1 hg (R.sourceHasGenus hgenus) hp m.toSource m.toSource
       hMB hq' hN hN').mp (markedRS_equiv_equivalence.refl m.toSource)
     simpa only [s33v_fSym_eq, GammaMeasurableBeltrami.toSourceGamma] using
       (hh x).trans (hG' x)
@@ -200,7 +200,7 @@ theorem marked_length_coefficient_curve_eventually_eq_symmetric_log
     (μ : GammaMeasurableBeltrami.Space Γ) :
     (fun t : ℝ =>
       markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus α
-        (coefficientProjection R hg hgenus hPresentation hΓ hfree hp ((t : ℂ) • μ)))
+        (coefficientProjection R hg hgenus hΓ hfree hp ((t : ℂ) • μ)))
       =ᶠ[𝓝 0]
     (fun t : ℝ => Real.log ((s27u_fSym
       (GammaMeasurableBeltrami.planeRepresentative ((t : ℂ) • μ).val)
@@ -216,7 +216,7 @@ theorem marked_length_coefficient_curve_eventually_eq_symmetric_log
   let ν : GammaMeasurableBeltrami.Ball Γ :=
     ⟨(t : ℂ) • μ, by simpa only [Metric.mem_ball, dist_zero_right] using ht⟩
   have h := coefficientProjectionBall_length_eq_symmetric_log
-    (R := R) (hg := hg) (hgenus := hgenus) (hPresentation := hPresentation)
+    (R := R) (hg := hg) (hgenus := hgenus)
     (hΓ := hΓ) (hfree := hfree) (hp := hp) (α := α)
     (A0 := A0) (hA0 := hA0) (hcov := hcov) (s := s) (hs := hs) (hproj := hproj) ν
   simpa only [coefficientProjection, dite_eq_left ht, ν] using h

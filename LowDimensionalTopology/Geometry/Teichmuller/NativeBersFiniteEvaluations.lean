@@ -149,7 +149,7 @@ theorem inverseBersGerm_curve_differentiableOn_of_uniformization
     (hq : DifferentiableOn ℂ q P) (hbound : ∀ t ∈ P, ‖q t‖ < inverseSectionRadius ν) :
     DifferentiableOn ℂ (fun t => inverseBersGerm hΓ ν (q t)) P := by
   let e := TeichmullerSpace.weightedLinearBersEquiv R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hp
+    hΓ hp
   let : FiniteDimensional ℂ (BersWeighted.Automorphic Γ) :=
     FiniteDimensional.of_injective e.toLinearMap e.injective
   exact inverseBersGerm_curve_differentiableOn hΓ ν hP q hq hbound

@@ -98,7 +98,7 @@ theorem exists_native_quadratic_axis_segment (hq : q ≠ 0) :
     (Auxiliary.Topology.covering_deck_fixedPoint_eq_one hp.1 A z he.symm)
   obtain ⟨σ, hs, hm⟩ := exists_native_lifted_finite_minimum R q hq hp z (A • z)
   obtain ⟨γ, hsm, hgeo, hmin, _⟩ :=
-    native_finite_minimum_smooth_normalization R q hq hp σ hd hs hm
+    normalize_native_finite_minimum R q hq hp σ hd hs hm
   have hlen : phiLengthPath Q γ = D z (A • z) :=
     le_antisymm (le_iInf hmin) (s25s_dist_le_length γ)
   exact ⟨z, γ, hsm, hgeo, (hpos _ _ hd).trans_eq hlen.symm,

@@ -6,7 +6,9 @@ public import LowDimensionalTopology.Geometry.Teichmuller.GenusOnePeriodContinuo
 public import LowDimensionalTopology.Geometry.Teichmuller.GenusOnePlaneLiftQC
 public import LowDimensionalTopology.Geometry.Teichmuller.GenusOneLiftedBeltrami
 public import LowDimensionalTopology.Geometry.Teichmuller.GenusOneNormalizedSolutionContinuity
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalGenusOnePeriodCoordinates
+public import LowDimensionalTopology.Geometry.Teichmuller.GenusOneSmoothPeriodMarking
+public import LowDimensionalTopology.Geometry.Teichmuller.RealizedBeltrami
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 public import Mathlib.Topology.Sequences
 
 /-!
@@ -194,7 +196,9 @@ theorem continuous_normalizedPeriodInverse (τ₀ : ℍ) :
 /-- The actual normalized family is a homeomorphism for the original
 smooth-marked quotient and its unchanged coefficient quotient topology. -/
 theorem originalGenusOnePeriodCoordinates (τ₀ : ℍ) :
-    LowDimensionalTopology.Unproved.Teichmuller.OriginalGenusOnePeriodCoordinates τ₀ := by
+    ∃ E : @Homeomorph ℍ (TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀))
+        inferInstance (TeichmullerSpace.beltramiTopology (normalizedClosedTorus τ₀)),
+      ∀ σ : ℍ, E σ = normalizedFamilyPoint τ₀ σ := by
   refine ⟨⟨normalizedPeriodEquiv τ₀, continuous_normalizedFamilyPoint τ₀,
     continuous_normalizedPeriodInverse τ₀⟩, ?_⟩
   intro σ

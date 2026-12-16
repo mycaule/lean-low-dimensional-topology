@@ -7,11 +7,11 @@ module
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.BigonElimination
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.BrickGraph
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicGeodesic
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.HalfPlane
+public import TauCeti.Analysis.Complex.UpperHalfPlane.HalfPlane
 
 import Mathlib.Topology.Algebra.Group.DiscontinuousSubgroup
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
-import LowDimensionalTopology.External.TauCeti.Topology.Circle.Degree
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
+import TauCeti.Topology.Circle.Degree
 
 /-!
 # Hyperbolic Geodesic Lift Geometry, Transverse Crossings, and Annular-Cover Charts

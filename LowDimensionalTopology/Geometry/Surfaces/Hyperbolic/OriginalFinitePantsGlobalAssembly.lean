@@ -15,7 +15,7 @@ noncomputable section
 set_option autoImplicit false
 open Set Topology Filter
 namespace LowDimensionalTopology.Geometry.Surfaces
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 variable {S Y : Type} [TopologicalSpace S] [TopologicalSpace Y]
   {U : TopologicalSpace.Opens S} {A : RiemannAtlas U}
   {G : OriginalCompleteGeodesicBoundaryMetric U A} {C : Set (EssentialSimpleCircle S)}

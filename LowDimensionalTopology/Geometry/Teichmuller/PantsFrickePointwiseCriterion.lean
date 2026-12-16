@@ -23,45 +23,38 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 local notation "P₀" => ProjectiveNonnegativeSpectrum X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hgenus hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA
+local notation "B₀" => originalThurstonBoundary R hg hgenus
 local notation "V₀" => NonzeroNonnegativeSpectrum X
 local notation "W₀" => Ioi (0 : ℝ)
 local notation "π₀" => projectivizeNonnegativeSpectrum (X := X)
-local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA
 
 local notation "J₀" => Fin (3 * g - 3)
 local notation "L₁" => J₀ → EssentialSimpleCircle X
 
-local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus hGeom
+local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus
 local notation "K₀" => (fun a₀ => C₀ a₀ \ range (I₀ a₀))
 
-
 local notation "N₀" => NonnegativeSpectrum X
-local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA hAlt
-local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA hAlt
+local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA
+local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA
 
 local notation "M₁" => ClosedHyperbolicSurface.model (ClosedRiemannSurface.hyperbolicOfGenusGeTwo R hg hgenus)
 local notation "P₁" => (J₀ → Ioi (0 : ℝ)) × (J₀ → ℝ)
-
 
 theorem pantsAnalytic_marked_length (b : A₀) :
     PantsAnalytic (fun t => (((Y₀) t).val b : ℝ)) := by
   classical
   obtain ⟨c,rfl⟩ := Quotient.exists_rep b
-  refine ⟨_,frickeGeodesicLength_zeroExtension_analyticOnNhd R hg hgenus hA hAlt
+  refine ⟨_,frickeGeodesicLength_zeroExtension_analyticOnNhd R hg hgenus hA
     (circleRepresentativeLoop c.1) (essentialSimpleCircle_loop_not_null c),fun t => ?_⟩
   dsimp only
   rw [dite_eq_left t.property]
@@ -85,21 +78,21 @@ theorem fricke_period_model_of_pointwise
   classical
   let φ : C(nativeFrickeImage hA, J₀ → Circle) :=
     ⟨fun t j => Circle.exp (Θ t j), by fun_prop⟩
-  have ha := originalFNRealBranch_analyticOnNhd R hg hgenus hA hAlt D
-    (originalFNTwistPhaseAnalytic_proved D hg hgenus hA hAlt) φ Θ hphase (fun j => rfl)
+  have ha := originalFNRealBranch_analyticOnNhd R hg hgenus hA D
+    φ Θ hphase (fun j => rfl)
   have hθ (j : J₀) : PantsAnalytic (fun t => Θ t j) := by
     exact ⟨_,ha j,fun t => dite_eq_left t.property⟩
-  obtain ⟨ho,hc,_⟩ := nativeFrickeImage_domain R hg hgenus hA hAlt
+  obtain ⟨ho,hc,_⟩ := nativeFrickeImage_domain R hg hgenus hA
   apply hasPantsPeriodModel_of_pointwise ho hc (F := fun t => H ((Y₀) t))
     (H.surjective.comp (Y₀).surjective)
   · intro j
     simp only [hlen]
-    exact pantsAnalytic_marked_length R hg hgenus hA hAlt _
+    exact pantsAnalytic_marked_length R hg hgenus hA _
   · intro j
     simp only [htw,Homeomorph.symm_apply_apply]
-    exact ((pantsAnalytic_marked_length R hg hgenus hA hAlt (L j).freeClass).div
+    exact ((pantsAnalytic_marked_length R hg hgenus hA (L j).freeClass).div
       (PantsAnalytic.const (2 * Real.pi)) (fun _ => by positivity)).mul (hθ j)
-  · simpa only [Homeomorph.symm_apply_apply] using pantsAnalytic_marked_length R hg hgenus hA hAlt b
+  · simpa only [Homeomorph.symm_apply_apply] using pantsAnalytic_marked_length R hg hgenus hA b
   · intro t
     exact ((H.symm (H ((Y₀) t))).val b).property
   · simpa only [Homeomorph.symm_apply_apply] using hp

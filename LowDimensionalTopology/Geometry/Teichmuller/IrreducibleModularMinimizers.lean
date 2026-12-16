@@ -19,7 +19,7 @@ open scoped Manifold ContDiff
 
 namespace LowDimensionalTopology.Geometry.Teichmuller.NativeMinimizers
 open Surfaces LiZhongQC
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 
@@ -35,7 +35,7 @@ theorem exists_native_minimizingPoint_of_irreducible_proved
     ∃ p : TeichmullerSpace.{0, 0} R,
       IsMinimizingPoint R (SourceQCModular.mk a) (TeichmullerSpace.toSource R p) :=
   exists_native_minimizingPoint_of_irreducible_of_mumford_proved_geometry R hg hgenus
-    (nativeMumfordSequentialCompactness_proved R hg hgenus) a hirred
+    a hirred
 
 /-- Every positive irreducible original homeomorphism has elliptic or hyperbolic class. -/
 theorem elliptic_or_hyperbolic_of_irreducible_originalHomeomorph_proved
@@ -50,13 +50,11 @@ theorem elliptic_or_hyperbolic_of_irreducible_originalHomeomorph_proved
       ContinuousMap.Homotopic (ContinuousMap.ofClass f) (SourceQCModular.continuousMap q) →
         IsElliptic R (SourceQCModular.mk q) ∨ IsHyperbolic R (SourceQCModular.mk q) :=
   elliptic_or_hyperbolic_of_irreducible_originalHomeomorph_proved_geometry R hg hgenus
-    (nativeMumfordSequentialCompactness_proved R hg hgenus) f hf hirred
+    f hf hirred
 
 /-- The remaining inputs are the reducible dichotomy and cyclic realization. -/
 theorem exists_minimalComplexStructure_iff_periodic_or_irreducible_of_dynamics
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hD : OriginalReducibleModularDichotomy R g)
-    (hNielsen : FiniteCyclicNielsenRealization R)
     (f : X ≃ₜ X)
     (hf : let := R.toRiemannAtlas.toChartedSpace
       let := R.toRiemannAtlas.isManifold
@@ -68,14 +66,11 @@ theorem exists_minimalComplexStructure_iff_periodic_or_irreducible_of_dynamics
         ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass h)) ∨
       IsIrreducible f :=
   exists_minimalComplexStructure_iff_periodic_or_irreducible_proved_geometry R hg hgenus
-    hD hNielsen (nativeMumfordSequentialCompactness_proved R hg hgenus) f hf
+    f hf
 
 /-- Exclusive classification assuming the two dynamical statements and cyclic realization. -/
 theorem original_nonperiodic_pseudoAnosov_or_reducible_exclusive_of_dynamics
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hNielsen : FiniteCyclicNielsenRealization R)
-    (hReducible : OriginalReducibleModularDichotomy R g)
-    (hPA : OriginalPseudoAnosovModularCharacterization R g)
     (f : X ≃ₜ X)
     (hf : let := R.toRiemannAtlas.toChartedSpace
       let := R.toRiemannAtlas.isManifold
@@ -91,6 +86,6 @@ theorem original_nonperiodic_pseudoAnosov_or_reducible_exclusive_of_dynamics
         ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass h)) ∧
           IsReducible f) :=
   original_nonperiodic_pseudoAnosov_or_reducible_exclusive_proved_geometry R hg hgenus
-    (nativeMumfordSequentialCompactness_proved R hg hgenus) hNielsen hReducible hPA f hf hperiodic
+    f hf hperiodic
 
 end LowDimensionalTopology.Geometry.Teichmuller.NativeMinimizers

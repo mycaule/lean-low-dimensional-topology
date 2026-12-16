@@ -42,11 +42,11 @@ theorem exists_rawMetric_isothermal_realization (R : RiemannSurface X)
       ∀ (e : OriginalComplexChart R) (x : X) (hx : x ∈ e.val.source),
         metricBeltramiInOriginalChart g e x hx = f.rawBeltramiCoefficient e (e.val x) := by
   let hreg := Quasiconformal.smoothCompactBeltramiRegularity
-  refine ⟨rawMetricIsothermalSurface R hreg g, rawMetricIsothermalMarking R hreg g,
-    rawMetricIsothermalTargetMetric R hreg g,
-    rawMetricIsothermalMarking_toHomeomorph R hreg g,
-    rawMetricIsothermalMarking_preservesComplexOrientation R hreg g, ?_, ?_⟩
-  · exact fun x v t => rawMetricIsothermalTargetMetric_pullback_inner R hreg g x v t
-  · exact fun e x hx => rawMetricIsothermalMarking_metricBeltrami R hreg g e x hx
+  refine ⟨rawMetricIsothermalSurface R g, rawMetricIsothermalMarking R g,
+    rawMetricIsothermalTargetMetric R g,
+    rawMetricIsothermalMarking_toHomeomorph R g,
+    rawMetricIsothermalMarking_preservesComplexOrientation R g, ?_, ?_⟩
+  · exact fun x v t => rawMetricIsothermalTargetMetric_pullback_inner R g x v t
+  · exact fun e x hx => rawMetricIsothermalMarking_metricBeltrami R g e x hx
 
 end LowDimensionalTopology.Geometry.Teichmuller

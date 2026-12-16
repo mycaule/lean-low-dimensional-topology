@@ -7,7 +7,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.SimpleCircleLiftIntersectionCount
 public import LowDimensionalTopology.Geometry.DiscreteGroups.Action.EquivariantPath
-public import LowDimensionalTopology.External.TauCeti.Topology.Circle.Degree
+public import TauCeti.Topology.Circle.Degree
 
 /-! Extending the given unit-interval lift of a circle without changing its clock. -/
 

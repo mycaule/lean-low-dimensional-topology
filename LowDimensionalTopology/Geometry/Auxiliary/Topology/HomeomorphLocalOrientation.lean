@@ -5,7 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.LocalHomology.Degree
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Degree
 
 /-! A degree-one homeomorphism preserves the actual local orientation at
 every point. This is expressed by the genuine excision pullback of local

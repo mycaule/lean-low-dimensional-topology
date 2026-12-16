@@ -18,7 +18,6 @@ open scoped UpperHalfPlane Manifold ContDiff
 namespace LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace
 open Surfaces Surfaces.HandlePresentation GammaMeasurableBeltrami
 
-
 section Rescaling
 
 variable {n : ℕ}
@@ -57,9 +56,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3*g-3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3*g-3) → ℝ))
@@ -75,18 +72,16 @@ local notation "T" => TeichmullerSpace R
 local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
 local notation "F" => (I → ℝ) × (I → ℝ)
-local notation "hsmooth" => (quasiconformalSmoothing_proved)
 local notation "c" => nativeWeilPeterssonCoordinateChart
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
-local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
+  R hp hg hgenus hΓ hfree (basePoint R)
+local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
 local notation "K" => FN ∘ OpenPartialHomeomorph.symm c
-
 
 /-- The original full FN angle map in the prescribed native Bers chart. -/
 def originalFNBersAngleMap (z : E) : F :=
   ((K z).1, Θ (Set.rangeFactorization (finiteFrickeCoordinates hA) ((c).symm z)))
 
-local notation "L" => originalFNBersAngleMap R hp hg hgenus hΓ hfree hA hAlt D₀ Θ
+local notation "L" => originalFNBersAngleMap R hp hg hgenus hΓ hfree hA D₀ Θ
 
 theorem originalFNBersAngleMap_scale (z : E) :
     fnScaleAngles (L z) = K z := by
@@ -105,13 +100,13 @@ theorem exists_originalFNBersAngleMap_analytic_inverse :
       MapsTo g {v : F | ∀ j, 0 < v.1 j} (c).target ∧
       LeftInvOn g (L) (c).target ∧ RightInvOn g (L) {v : F | ∀ j, 0 < v.1 j} := by
   obtain ⟨f, hu, hv, hf, ha, hi⟩ := originalFNNativeRescaledCoordinateMap_global_analytic
-    R hp hg hgenus hΓ hfree hA hAlt D₀ φ Θ hφ hΘ
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ
   rw [hu, hf] at ha
   rw [hv] at hi
   have hpos (x : E) (hx : x ∈ (c).target) : ∀ j, 0 < (K x).1 j := by
     have h := f.map_source (show x ∈ f.source by rwa [hu])
     rwa [hv, hf] at h
-  have hscale := originalFNBersAngleMap_scale R hp hg hgenus hΓ hfree hA hAlt D₀ Θ
+  have hscale := originalFNBersAngleMap_scale R hp hg hgenus hΓ hfree hA D₀ Θ
   have hrecover (x : E) (hx : x ∈ (c).target) : L x = fnUnscaleAngles (K x) := by
     rw [← hscale x]
     refine Prod.ext rfl ?_

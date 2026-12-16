@@ -23,12 +23,7 @@ This topological result does not assert a smooth classification theorem.
 
 The exact added dependency closure and annotation paths are recorded in
 [UPSTREAM.CELLULAR_CLASSIFICATION.json](UPSTREAM.CELLULAR_CLASSIFICATION.json).
-Already imported PaperLib and Tau Ceti dependencies retain their existing
-revision notices; this addition does not silently replace them.
-
-Local adaptations relocate `PaperLib` and `TauCeti` imports beneath
-`LowDimensionalTopology.External`, retaining original mathematical namespaces,
-declarations, import visibility and `autoImplicit = false`. Any further
-compatibility edits are recorded in the manifest and the containing Git commit.
-
-These copies use Lean and Mathlib v4.36.0.
+The manifest documents the original selection. PaperLib import paths use
+`LowDimensionalTopology.External.PaperLib`. The current sources import `TauCeti.*`
+directly from the package pinned in [lakefile.toml](../../../lakefile.toml).
+Original mathematical namespaces, declarations and author attributions are retained.

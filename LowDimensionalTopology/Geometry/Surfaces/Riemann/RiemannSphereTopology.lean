@@ -11,7 +11,7 @@ Local additions prove compactness consequences and genus-zero conformal classifi
 -/
 module
 public import LowDimensionalTopology.Geometry.Surfaces.Riemann.RiemannManifold
-public import LowDimensionalTopology.External.LeanPool.JacobianDiffgeo.Path.Perturb
+public import LeanPool.JacobianDiffgeo.Path.Perturb
 public import LowDimensionalTopology.Geometry.Surfaces.Uniformization.Uniformization
 public import Mathlib.Topology.Compactification.OnePoint.Sphere
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional

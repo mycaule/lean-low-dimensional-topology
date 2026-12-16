@@ -26,7 +26,7 @@ to its genuine conformal presentation. -/
 theorem intrinsicQuadrilateral_iff_presented_unconditional
     {D : Set ℂ} {v : Fin 4 → LiZhongQC.ExtPlane} (hb : Bornology.IsBounded D) :
     IsIntrinsicQuadrilateral D v ↔ LiZhongQC.IsTopQuad D v :=
-  intrinsicQuadrilateral_iff_presented jordanBoundaryOrderComparison hb
+  intrinsicQuadrilateral_iff_presented hb
 
 /-- Every actual intrinsic quadrilateral admits a conformal rectangle model
 with its specified four boundary vertices. -/
@@ -37,18 +37,18 @@ theorem intrinsic_quadrilateral_rectangular_model_unconditional
         LiZhongQC.IsConformalOnto f Q.dom (LiZhongQC.rectangle a b) ∧
           LiZhongQC.IsHomeoExtension f Q.dom (LiZhongQC.rectangle a b) F ∧
             ∀ i, F (Q.vert i) = LiZhongQC.rectVert a b i :=
-  intrinsic_quadrilateral_rectangular_model jordanBoundaryOrderComparison Q
+  intrinsic_quadrilateral_rectangular_model Q
 
 /-- The actual intrinsic quadrilateral has positive conformal modulus. -/
 theorem intrinsicQuadrilateralModulus_pos_unconditional
     (Q : IntrinsicQuadrilateral) : 0 < intrinsicQuadrilateralModulus Q :=
-  intrinsicQuadrilateralModulus_pos jordanBoundaryOrderComparison Q
+  intrinsicQuadrilateralModulus_pos Q
 
 /-- The intrinsic geometric and analytic quasiconformal conditions agree
 with the same distortion constant and original domains. -/
 theorem intrinsic_geometric_iff_analytic_unconditional
     {f : ℂ → ℂ} {D : Set ℂ} {K : ℝ} :
     IsIntrinsicallyKQuasiconformal f D K ↔ IsAnalyticallyKQuasiconformal f D K :=
-  intrinsic_geometric_iff_analytic jordanBoundaryOrderComparison
+  intrinsic_geometric_iff_analytic
 
 end LowDimensionalTopology.Geometry.Quasiconformal

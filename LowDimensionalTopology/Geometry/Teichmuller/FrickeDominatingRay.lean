@@ -21,39 +21,32 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 local notation "P₀" => ProjectiveNonnegativeSpectrum X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hgenus hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA
+local notation "B₀" => originalThurstonBoundary R hg hgenus
 local notation "V₀" => NonzeroNonnegativeSpectrum X
 local notation "W₀" => Ioi (0 : ℝ)
 local notation "π₀" => projectivizeNonnegativeSpectrum (X := X)
-local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA
 
 local notation "J₀" => Fin (3 * g - 3)
 local notation "L₁" => J₀ → EssentialSimpleCircle X
 
-local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus hGeom
+local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus
 local notation "K₀" => (fun a₀ => C₀ a₀ \ range (I₀ a₀))
 
-
 local notation "N₀" => NonnegativeSpectrum X
-local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA hAlt
-local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA hAlt
+local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA
+local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA
 
 local notation "M₁" => ClosedHyperbolicSurface.model (ClosedRiemannSurface.hyperbolicOfGenusGeTwo R hg hgenus)
 local notation "P₁" => (J₀ → Ioi (0 : ℝ)) × (J₀ → ℝ)
-
 
 set_option quotPrecheck false in
 local notation "T₁" => TeichmullerSpace.{0,0} R
@@ -71,14 +64,14 @@ theorem exists_fricke_dominating_ray (a₀ : A₀) (f : V₀) (hf : π₀ f ∈ 
   let hGeom' := closedCurveIntersectionGeometry R hg hgenus
   have hw := hf.1
   rw [frickeMarkedLengthSpectrumProjectiveClosure_eq] at hw
-  have hgrowth := positiveBoundaryDehnGrowth_of_mem_markedLengthClosure R hg hgenus hGeom' a₀ f hw
-  obtain ⟨L,hi,hs,hp⟩ := exists_positive_geodesic_pants_of_dehnGrowth R hg hgenus hGeom' f hgrowth
+  have hgrowth := positiveBoundaryDehnGrowth_of_mem_markedLengthClosure R hg hgenus a₀ f hw
+  obtain ⟨L,hi,hs,hp⟩ := exists_positive_geodesic_pants_of_dehnGrowth R hg hgenus f hgrowth
   obtain ⟨inc,D,Θ,H,ht,hlen,htw,hφ⟩ :=
-    exists_givenPants_length_twist_spectral_coordinates R hg hgenus hA hAlt M₁ L hi hs
-  obtain ⟨Q⟩ := original_pants_sublinear_estimate R hg hgenus hA hAlt D L ht Θ H hlen htw hφ
-  obtain ⟨x,hx⟩ := Q.scaled_limit_mem_range R hg hgenus hA hAlt a₀ f hf hp
+    exists_givenPants_length_twist_spectral_coordinates R hg hgenus hA M₁ L hi hs
+  obtain ⟨Q⟩ := original_pants_sublinear_estimate R hg hgenus hA D L ht Θ H hlen htw hφ
+  obtain ⟨x,hx⟩ := Q.scaled_limit_mem_range R hg hgenus hA a₀ f hf hp
   let d := fun r => H.symm (scalePants r x)
-  let t := fun r => (nativeFrickeHomeomorph hA hAlt).symm ((Y₀).symm (d r))
+  let t := fun r => (nativeFrickeHomeomorph hA).symm ((Y₀).symm (d r))
   choose C hC using Q.bound 1 zero_lt_one
   refine ⟨t,C,?_⟩
   filter_upwards [PantsSublinearEstimate.eventually_scale_thick x] with r hr
@@ -97,14 +90,14 @@ theorem exists_discrete_thin_ray (a₀ : A₀) (f : V₀) (hf : π₀ f ∈ K₀
     ∃ t : W₀ → T₁, (∀ b, (f.val b : ℝ) = 0 → ∃ B : ℝ,
       ∀ᶠ r in atTop, (ℓ (t r) b : ℝ) ≤ B) ∧
       ∀ δ : ℝ, 0 < δ → ∀ᶠ r in atTop, ∃ b, (ℓ (t r) b : ℝ) ≤ δ ∧ (f.val b : ℝ) = 0 := by
-  obtain ⟨t,C,ht⟩ := exists_fricke_dominating_ray R hg hgenus hA hAlt a₀ f hf
+  obtain ⟨t,C,ht⟩ := exists_fricke_dominating_ray R hg hgenus hA a₀ f hf
   refine ⟨t,?_,?_⟩
   · intro b hb
     refine ⟨C b,?_⟩
     filter_upwards [ht] with r hr
     simpa only [hb,mul_zero,zero_add] using (hr b).2
   · intro δ hδ
-    filter_upwards [discrete_dominating_metric_thin R hg hgenus hA hAlt a₀ f hf hd δ hδ,ht]
+    filter_upwards [discrete_dominating_metric_thin R hg hgenus hA a₀ f hf hd δ hδ,ht]
       with r hr h
     obtain ⟨⟨b,hb⟩,hzero⟩ := hr (t r) (fun b => (h b).1)
     exact ⟨b,hb,hzero b hb⟩

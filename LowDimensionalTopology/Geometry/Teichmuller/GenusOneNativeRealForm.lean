@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.GenusOnePeriodInverse
 public import LowDimensionalTopology.Geometry.Teichmuller.GenusOneNativeHermitianCore
 public import LowDimensionalTopology.Geometry.Teichmuller.GenusOneLengthTwistForm
 public import Mathlib.Topology.Algebra.Module.Alternating.Basic
@@ -20,31 +21,33 @@ open scoped UpperHalfPlane Manifold ContDiff ComplexConjugate
 
 namespace LowDimensionalTopology.Geometry.Teichmuller.GenusOne
 open Surfaces
-variable (τ₀ : ℍ) (hperiod : Unproved.Teichmuller.OriginalGenusOnePeriodCoordinates τ₀)
+variable (τ₀ : ℍ)
 
 /-- The real parameter tensor pulled back by the actual original real period differential. -/
 def nativePeriodRealTensor (q : TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀)) :
-    letI := nativePeriodChartedSpace τ₀ hperiod
+    letI := nativePeriodChartedSpace τ₀
     TangentSpace 𝓘(ℝ, ℂ) q →L[ℝ] TangentSpace 𝓘(ℝ, ℂ) q →L[ℝ] ℝ := by
-  letI := nativePeriodChartedSpace τ₀ hperiod
-  let E : ℍ ≃ₜ TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀) := Classical.choose hperiod
+  letI := nativePeriodChartedSpace τ₀
+  let E : ℍ ≃ₜ TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀) :=
+    Classical.choose (GenusOne.originalGenusOnePeriodCoordinates τ₀)
   letI : IsManifold 𝓘(ℝ, ℂ) ω
       (TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀)) :=
-    (nativePeriodChart τ₀ hperiod).isManifold_singleton (nativePeriodChart_source τ₀ hperiod)
+    (nativePeriodChart τ₀).isManifold_singleton (nativePeriodChart_source τ₀)
   let K := ((mdifferentiable_chart (I := 𝓘(ℝ, ℂ)) q).mfderiv
     (mem_chart_source ℂ q)).trans
-      (NormedSpace.fromTangentSpace (𝕜 := ℝ) (nativePeriodChart τ₀ hperiod q))
+      (NormedSpace.fromTangentSpace (𝕜 := ℝ) (nativePeriodChart τ₀ q))
   letI : IsNormableSpace ℝ (TangentSpace 𝓘(ℝ, ℂ) q) := K.isNormableSpace
   exact (parameterTensor (E.symm q)).bilinearComp K.toContinuousLinearMap K.toContinuousLinearMap
 
 /-- The continuous alternating pullback of the actual twist and length differentials. -/
 def nativePeriodFundamentalForm (q : TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀)) :
-    letI := nativePeriodChartedSpace τ₀ hperiod
+    letI := nativePeriodChartedSpace τ₀
     TangentSpace 𝓘(ℝ, ℂ) q [⋀^Fin 2]→L[ℝ] ℝ := by
-  letI := nativePeriodChartedSpace τ₀ hperiod
-  let E : ℍ ≃ₜ TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀) := Classical.choose hperiod
-  let D := (NormedSpace.fromTangentSpace (𝕜 := ℝ) (nativePeriodChart τ₀ hperiod q)).toContinuousLinearMap.comp
-    (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (nativePeriodChart τ₀ hperiod) q)
+  letI := nativePeriodChartedSpace τ₀
+  let E : ℍ ≃ₜ TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀) :=
+    Classical.choose (GenusOne.originalGenusOnePeriodCoordinates τ₀)
+  let D := (NormedSpace.fromTangentSpace (𝕜 := ℝ) (nativePeriodChart τ₀ q)).toContinuousLinearMap.comp
+    (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (nativePeriodChart τ₀) q)
   let α := (fderiv ℝ parameterTwist (E.symm q : ℂ)).comp D
   let β := (fderiv ℝ parameterLength (E.symm q : ℂ)).comp D
   let A : TangentSpace 𝓘(ℝ, ℂ) q [⋀^Fin 2]→ₗ[ℝ] ℝ :=
@@ -66,37 +69,38 @@ def nativePeriodFundamentalForm (q : TeichmullerSpace.{0, 0} (normalizedClosedTo
 /-- The same actual native real differential gives twice the Hermitian real part,
 the English line element, and the positively oriented length–twist form. -/
 theorem nativePeriodRealTensor_form_at_period (τ : ℍ) :
-    letI := nativePeriodChartedSpace τ₀ hperiod
+    letI := nativePeriodChartedSpace τ₀
     let q₀ := normalizedFamilyPoint τ₀ (nearbyPeriod τ (0 : ℂ))
     let dτ : TangentSpace 𝓘(ℝ, ℂ) q₀ → ℂ := fun v =>
-      (NormedSpace.fromTangentSpace (𝕜 := ℝ) (nativePeriodChart τ₀ hperiod q₀))
-        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (nativePeriodChart τ₀ hperiod) q₀ v)
+      (NormedSpace.fromTangentSpace (𝕜 := ℝ) (nativePeriodChart τ₀ q₀))
+        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (nativePeriodChart τ₀) q₀ v)
     ∀ v w : TangentSpace 𝓘(ℝ, ℂ) q₀,
-      nativePeriodRealTensor τ₀ hperiod q₀ v w =
-        2 * ((nativePeriodHermitianCore τ₀ hperiod q₀).inner
-          ((nativePeriodTangentCoordinateEquiv τ₀ hperiod q₀).symm (dτ w))
-          ((nativePeriodTangentCoordinateEquiv τ₀ hperiod q₀).symm (dτ v))).re ∧
-      nativePeriodRealTensor τ₀ hperiod q₀ v v = ‖dτ v‖ ^ 2 / (2 * τ.im ^ 2) ∧
-      nativePeriodFundamentalForm τ₀ hperiod q₀ ![v, w] =
+      nativePeriodRealTensor τ₀ q₀ v w =
+        2 * ((nativePeriodHermitianCore τ₀ q₀).inner
+          ((nativePeriodTangentCoordinateEquiv τ₀ q₀).symm (dτ w))
+          ((nativePeriodTangentCoordinateEquiv τ₀ q₀).symm (dτ v))).re ∧
+      nativePeriodRealTensor τ₀ q₀ v v = ‖dτ v‖ ^ 2 / (2 * τ.im ^ 2) ∧
+      nativePeriodFundamentalForm τ₀ q₀ ![v, w] =
         parameterTensor τ (Complex.I * dτ v) (dτ w) ∧
-      nativePeriodFundamentalForm τ₀ hperiod q₀ ![v, w] =
+      nativePeriodFundamentalForm τ₀ q₀ ![v, w] =
         fderiv ℝ parameterTwist (τ : ℂ) (dτ v) * fderiv ℝ parameterLength (τ : ℂ) (dτ w) -
         fderiv ℝ parameterTwist (τ : ℂ) (dτ w) * fderiv ℝ parameterLength (τ : ℂ) (dτ v) := by
-  let := nativePeriodChartedSpace τ₀ hperiod
+  let := nativePeriodChartedSpace τ₀
   let q₀ := normalizedFamilyPoint τ₀ (nearbyPeriod τ (0 : ℂ))
-  let E : ℍ ≃ₜ TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀) := Classical.choose hperiod
-  let D := (NormedSpace.fromTangentSpace (𝕜 := ℝ) (nativePeriodChart τ₀ hperiod q₀)).toContinuousLinearMap.comp
-    (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (nativePeriodChart τ₀ hperiod) q₀)
+  let E : ℍ ≃ₜ TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀) :=
+    Classical.choose (GenusOne.originalGenusOnePeriodCoordinates τ₀)
+  let D := (NormedSpace.fromTangentSpace (𝕜 := ℝ) (nativePeriodChart τ₀ q₀)).toContinuousLinearMap.comp
+    (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (nativePeriodChart τ₀) q₀)
   have h0 : nearbyPeriod τ (0 : ℂ) = τ := by simp [nearbyPeriod, τ.im_pos]
   have hE : E.symm q₀ = τ := by
     change E.symm (normalizedFamilyPoint τ₀ (nearbyPeriod τ (0 : ℂ))) = τ
-    rw [h0, ← (Classical.choose_spec hperiod) τ, E.symm_apply_apply]
+    rw [h0, ← (Classical.choose_spec (GenusOne.originalGenusOnePeriodCoordinates τ₀)) τ, E.symm_apply_apply]
   have hg (v w : TangentSpace 𝓘(ℝ, ℂ) q₀) :
-      nativePeriodRealTensor τ₀ hperiod q₀ v w = parameterTensor τ (D v) (D w) := by
+      nativePeriodRealTensor τ₀ q₀ v w = parameterTensor τ (D v) (D w) := by
     change parameterTensor (E.symm q₀) (D v) (D w) = _
     rw [hE]
   have hω (v w : TangentSpace 𝓘(ℝ, ℂ) q₀) :
-      nativePeriodFundamentalForm τ₀ hperiod q₀ ![v, w] =
+      nativePeriodFundamentalForm τ₀ q₀ ![v, w] =
         fderiv ℝ parameterTwist (τ : ℂ) (D v) * fderiv ℝ parameterLength (τ : ℂ) (D w) -
         fderiv ℝ parameterTwist (τ : ℂ) (D w) * fderiv ℝ parameterLength (τ : ℂ) (D v) := by
     change fderiv ℝ parameterTwist (E.symm q₀ : ℂ) (D v) *

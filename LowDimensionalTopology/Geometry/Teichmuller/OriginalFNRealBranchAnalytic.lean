@@ -5,6 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNTwistPhaseAnalytic
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNContinuousRealBranch
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import Mathlib.Tactic.Ring
@@ -34,16 +35,14 @@ variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
 variable {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
 
+include hgenus in
 open Classical in
 /-- Every chosen continuous real lift of the prescribed original circle
 phases is real analytic on the entire original Fricke image. The actual
 target-value equation and exact covering equation are retained. -/
 theorem originalFNRealBranch_analyticOnNhd
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -58,17 +57,17 @@ theorem originalFNRealBranch_analyticOnNhd
         if hx : x ∈ nativeFrickeImage hA then Θ ⟨x, hx⟩ j else 0)
       (nativeFrickeImage hA) := by
   classical
-  rcases hU with ⟨A, hrep, _hchoices, hreg⟩
+  rcases (originalFNTwistPhaseAnalytic_proved D₀ hg hgenus hA) with ⟨A, hrep, _hchoices, hreg⟩
   have hφA (t : nativeFrickeImage hA) (j : Fin (3 * g - 3)) :
-      φ t j = originalFNFamilyPhase hA hAlt D₀ A t j := by
+      φ t j = originalFNFamilyPhase hA D₀ A t j := by
     obtain ⟨p, hp⟩ := (mem_nativeFrickeImage_iff hA t.val).mp t.property
     obtain ⟨m, rfl⟩ := Quotient.exists_rep p
     have ht : t = ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ := Subtype.ext hp.symm
     rw [ht]
     exact (hφ m (chosenCanonicalModel hA m).model (A m).1 (A m).2 j).trans
-      (originalFNFamilyPhase_coordinates hA hAlt D₀ A hrep m j).symm
-  have hopen := (nativeFrickeImage_domain R hg hgenus hA hAlt).1
+      (originalFNFamilyPhase_coordinates hA D₀ A hrep m j).symm
+  have hopen := (nativeFrickeImage_domain R hg hgenus hA).1
   intro j x₀ hx₀
   let t₀ : nativeFrickeImage hA := ⟨x₀, hx₀⟩
   let F : (Fin (6 * g - 6) → ℝ) → ℂ := fun x =>

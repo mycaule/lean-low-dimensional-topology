@@ -1,5 +1,6 @@
 /- Released under Apache 2.0 license as described in the file LICENSE. -/
 module
+public import LeanPool.ClassificationOfSurfaces.FiniteCyclicP2Realization
 public import LowDimensionalTopology.Geometry.Polygon.Topology.Word.FiniteCyclicEulerIsomorphism
 @[expose] public section
 noncomputable section

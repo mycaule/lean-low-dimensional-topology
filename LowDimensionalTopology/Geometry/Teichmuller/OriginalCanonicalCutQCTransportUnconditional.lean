@@ -27,7 +27,7 @@ def mapQuasiconformal (S : ClosedRiemannSurface Y) (f : X ≃ₜ Y)
       letI := S.toRiemannAtlas.toChartedSpace
       LiZhongQC.IsQCRS f) :
     OriginalOrientedCanonicalCut S g (lt_trans Nat.zero_lt_one hg) (f p) :=
-  D.mapQC (hg := hg) (originalCanonicalCutQCPositiveTransport R hg p D) S f hf
+  D.mapQC (hg := hg) S f hf
 
 /-- Every transported ordered side class is induced by the same map. -/
 theorem mapQuasiconformal_family (S : ClosedRiemannSurface Y) (f : X ≃ₜ Y)
@@ -36,7 +36,7 @@ theorem mapQuasiconformal_family (S : ClosedRiemannSurface Y) (f : X ≃ₜ Y)
       LiZhongQC.IsQCRS f) (i : Fin g × Fin 2) :
     (D.mapQuasiconformal (hg := hg) S f hf).family i =
       FundamentalGroup.map (⟨f, f.continuous⟩ : C(X, Y)) p (D.family i) :=
-  D.mapQC_family (hg := hg) (originalCanonicalCutQCPositiveTransport R hg p D) S f hf i
+  D.mapQC_family (hg := hg) S f hf i
 
 end LowDimensionalTopology.Geometry.Surfaces.OriginalOrientedCanonicalCut
 
@@ -61,7 +61,7 @@ theorem originalCanonicalFamily_of_isQCRS
         FundamentalGroup.map (⟨f, f.continuous⟩ : C(B.carrier, Y))
           B.point (B.classes i)) :=
   originalCanonicalFamily_of_qcCutPositiveTransport hg B D hD
-    (originalCanonicalCutQCPositiveTransport B.surface hg B.point D) S f hf
+    S f hf
 
 /-- Compact positive smooth markings transport the prescribed canonical
 family, using their existing quasiconformal bound. -/
@@ -70,8 +70,10 @@ theorem originalCanonicalFamilyMarkingTransport
     (D : OriginalOrientedCanonicalCut B.surface g
       (lt_trans Nat.zero_lt_one hg) B.point)
     (hD : D.family = B.classes) :
-    Unproved.Teichmuller.OriginalCanonicalFamilyMarkingTransport hg B :=
+    ∀ m : MarkedRiemannSurface.{0, 0} B.surface,
+      IsOriginalCanonicalFamily m.surface g (m.markingMap B.point)
+        (fun d : Fin g × Fin 2 =>
+          FundamentalGroup.map m.markingMap B.point (B.classes d)) :=
   originalCanonicalFamilyMarkingTransport_of_qcCutPositiveTransport hg B D hD
-    (originalCanonicalCutQCPositiveTransport B.surface hg B.point D)
 
 end LowDimensionalTopology.Geometry.Teichmuller

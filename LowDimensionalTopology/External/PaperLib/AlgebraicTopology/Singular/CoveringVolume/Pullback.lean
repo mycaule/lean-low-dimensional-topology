@@ -6,7 +6,7 @@ See the adjacent LICENSE and source notices for attribution. -/
 module
 
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.LocalHomology.LocalIndex
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.LocalIndex
 
 /-!
 # Pullback and Open-Cover Gluing of Homological Orientations

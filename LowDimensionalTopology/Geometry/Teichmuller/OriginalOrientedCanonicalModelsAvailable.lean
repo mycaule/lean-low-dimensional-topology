@@ -27,7 +27,7 @@ model contract at every marked target, with every ordered slot unchanged. -/
 theorem canonicalNormalizedModelsAvailable_of_originalOrientedCut
     (hg : 1 < g) {p : X}
     (D : OriginalOrientedCanonicalCut R g (lt_trans Nat.zero_lt_one hg) p) :
-    Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg D.polygon := by
+    ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg D.polygon m) := by
   obtain ⟨P⟩ := nonempty_signedCanonicalFuchsianModel R hg D.polygon (MarkedRiemannSurface.refl R)
   have hp : P.sign = 1 := signedCanonicalModel_sign_eq_one_of_originalOrientedCut hg D P
   let N := P.toNormalized hp

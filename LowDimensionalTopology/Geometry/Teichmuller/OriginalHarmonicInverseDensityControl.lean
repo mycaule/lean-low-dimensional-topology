@@ -2,7 +2,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHarmonicFirstSpatialParameters
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHarmonicCompactImages
-public import LowDimensionalTopology.Geometry.Teichmuller.HarmonicHyperbolicDensityVariation
+public import LowDimensionalTopology.Geometry.Teichmuller.TransportedHyperbolicDensity
 public import Mathlib.Analysis.Complex.Liouville
 public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.Linarith

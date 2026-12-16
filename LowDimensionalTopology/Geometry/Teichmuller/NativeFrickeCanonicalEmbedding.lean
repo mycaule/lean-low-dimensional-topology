@@ -30,20 +30,19 @@ variable {g : ℕ} (hg : 1 < g) {e : X ≃ₜ PolygonQuotient g}
 quotient, using the supplied canonical models and their proved alternation. -/
 theorem finiteFrickeCoordinates_canonical_isOpenEmbedding
     (hgenus : R.HasGenus g)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
     Topology.IsOpenEmbedding (finiteFrickeCoordinates hA) := by
   change @Topology.IsOpenEmbedding (TeichmullerSpace.{0, 0} R) _
     (TeichmullerSpace.beltramiTopology R) _ (finiteFrickeCoordinates hA)
   rw [TeichmullerSpace.beltramiTopology_eq_fromQC R hg hgenus
-    (canonicalHandleGroupPresentation g)]
+   ]
   exact finiteFrickeCoordinates_qc_isOpenEmbedding R hg hgenus hA
-    (fun m => (chosenCanonicalModel hA m).canonicalLastPairAxisAlternation)
 
 /-- The coordinate-induced Fricke topology equals the unchanged original
 coefficient quotient topology. -/
 theorem nativeFrickeTopology_eq_canonical
     (hgenus : R.HasGenus g)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
     nativeFrickeTopology hA = TeichmullerSpace.beltramiTopology R :=
   (finiteFrickeCoordinates_canonical_isOpenEmbedding R hg hgenus hA).isEmbedding.isInducing.eq_induced.symm
 

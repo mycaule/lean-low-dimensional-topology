@@ -9,7 +9,7 @@ public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalMetric
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalClosedFiniteCompletedPants
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalClosedHubbardPrescribedDecomposition
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.ClosedHyperbolicExistence
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFiniteTypePantsEquivalence
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.InteriorGeodesicMulticurve
 
 /-! The exact prescribed completed-pants conclusion on every compact
 boundaryless original metric. Every input circle is retained literally. -/

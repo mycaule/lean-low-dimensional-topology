@@ -21,10 +21,9 @@ open Hyperbolic Teichmuller Mobius
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
 local notation "C₀" => EssentialSimpleCircle X
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hR hGeom
+local notation "ι" => geometricIntersectionNumber R hg hR
 variable (M : HyperbolicSurfaceModel R.toRiemannSurface)
 local notation "G₀" => OriginalClosedGeodesic M
 

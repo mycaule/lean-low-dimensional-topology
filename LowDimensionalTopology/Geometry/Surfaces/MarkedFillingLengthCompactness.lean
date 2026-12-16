@@ -23,33 +23,30 @@ theorem isCompact_fricke_filling_length_sublevel
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R (Nat.lt_of_succ_le hg) e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
+    (hA : ∀ m, Nonempty (Geometry.Teichmuller.NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
     (F : Finset (EssentialSimpleFreeClass X))
-    (hfill : ∀ a, ∃ b ∈ F, 0 < geometricIntersectionNumber R hg hR hGeom a b)
+    (hfill : ∀ a, ∃ b ∈ F, 0 < geometricIntersectionNumber R hg hR a b)
     (B : ℝ) :
     IsCompact {x : nativeFrickeImage hA |
-      ∑ a ∈ F, (frickeMarkedLengthSpectrum R hg hR hA hAlt x a : ℝ) ≤ B} := by
+      ∑ a ∈ F, (frickeMarkedLengthSpectrum R hg hR hA x a : ℝ) ≤ B} := by
   let := nativeFrickeTopology hA
-  let L := frickeMarkedLengthSpectrum R hg hR hA hAlt
+  let L := frickeMarkedLengthSpectrum R hg hR hA
   have hproper : IsProperMap L :=
-    (frickeMarkedLengthSpectrum_properEmbedding_proved R hg hR hA hAlt).2
+    (frickeMarkedLengthSpectrum_properEmbedding_proved R hg hR hA).2
   apply isCompact_filling_positive_spectrum_sublevel L hproper F _ _ B
   · intro a
-    refine ⟨2 * ((∑ b ∈ F, (geometricIntersectionNumber R hg hR hGeom a b : ℝ)) + 1),
+    refine ⟨2 * ((∑ b ∈ F, (geometricIntersectionNumber R hg hR a b : ℝ)) + 1),
       by positivity, ?_⟩
     intro x
-    change (markedLengthSpectrum R hg hR ((nativeFrickeHomeomorph hA hAlt).symm x) a : ℝ) ≤ _
+    change (markedLengthSpectrum R hg hR ((nativeFrickeHomeomorph hA).symm x) a : ℝ) ≤ _
     exact markedLengthSpectrum_le_filling_sum_of_geometric_bound R hg hR
-      (fillingLengthBoundInGenus_proved g hg) hGeom F hfill a
-      ((nativeFrickeHomeomorph hA hAlt).symm x)
+      F hfill a
+      ((nativeFrickeHomeomorph hA).symm x)
   · intro a
     obtain ⟨b, hb, hpos⟩ := hfill a
     refine ⟨b, hb, ?_⟩
     intro x
-    exact markedLengthSpectrum_collar_product R hg hR hGeom a b hpos
-      ((nativeFrickeHomeomorph hA hAlt).symm x)
+    exact markedLengthSpectrum_collar_product R hg hR a b hpos
+      ((nativeFrickeHomeomorph hA).symm x)
 
 end LowDimensionalTopology.Geometry.Teichmuller

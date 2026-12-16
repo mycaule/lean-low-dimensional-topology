@@ -8,7 +8,7 @@ module
 public import LowDimensionalTopology.Geometry.Hyperbolic.Models.HalfPlane.LocalTangentLength
 public import LowDimensionalTopology.Geometry.Hyperbolic.Models.HalfPlane.LocalIsometryClassification
 public import LowDimensionalTopology.Geometry.Hyperbolic.Models.HalfPlane.AnalyticOrientation
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Action
+public import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Action
 
 /-! Local weighted tangent preservation gives an actual hyperbolic
 isometry germ. Two genuine convex balls compare forward and inverse

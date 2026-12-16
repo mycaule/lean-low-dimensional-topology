@@ -7,9 +7,9 @@ module
 public import LowDimensionalTopology.External.PaperLib.Topology.JordanCurve.Enclosure
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Topology.Homotopy.Path
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Conformal.Jordan.Schoenflies
-public import LowDimensionalTopology.External.TauCeti.Topology.Circle.Degree
-public import LowDimensionalTopology.External.TauCeti.Topology.JordanCurve.Path
+public import TauCeti.Analysis.Complex.Conformal.Jordan.Schoenflies
+public import TauCeti.Topology.Circle.Degree
+public import TauCeti.Topology.JordanCurve.Path
 
 import Mathlib.Analysis.Convex.Segment
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds

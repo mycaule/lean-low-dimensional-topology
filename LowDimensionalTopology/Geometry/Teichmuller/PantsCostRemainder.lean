@@ -20,42 +20,36 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 local notation "P₀" => ProjectiveNonnegativeSpectrum X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hgenus hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA
+local notation "B₀" => originalThurstonBoundary R hg hgenus
 local notation "V₀" => NonzeroNonnegativeSpectrum X
 local notation "W₀" => Ioi (0 : ℝ)
 local notation "π₀" => projectivizeNonnegativeSpectrum (X := X)
-local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA
 
 local notation "J₀" => Fin (3 * g - 3)
 local notation "L₁" => J₀ → EssentialSimpleCircle X
 
-local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus hGeom
+local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus
 local notation "K₀" => (fun a₀ => C₀ a₀ \ range (I₀ a₀))
 
-
 local notation "N₀" => NonnegativeSpectrum X
-local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA hAlt
-local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA hAlt
+local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA
+local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA
 variable {J : Type} [Fintype J]
 local notation "P₁" => (J → Ioi (0 : ℝ)) × (J → ℝ)
 
 namespace PantsSublinearEstimate
 
 variable {a : J → EssentialSimpleFreeClass X}
-    {H : ↥(nativeNonnegativeLengthImage R hg hgenus hA hAlt) ≃ₜ
+    {H : ↥(nativeNonnegativeLengthImage R hg hgenus hA) ≃ₜ
       ((J → Ioi (0 : ℝ)) × (J → ℝ))}
     (Q : PantsSublinearEstimate _ a H)
 
@@ -66,7 +60,7 @@ theorem spectrum_mem_remainder [Nonempty J] (a₀ : A₀)
   let := nativeFrickeTopology hA
   let y := fun r : W₀ => (Y₀).symm (H.symm (scalePants r x))
   let g := fun r : W₀ => nonzeroMarkedLengthSpectrum R hg hgenus a₀
-    ((nativeFrickeHomeomorph hA hAlt).symm (y r))
+    ((nativeFrickeHomeomorph hA).symm (y r))
   let c := fun r : W₀ => (⟨r.val⁻¹, inv_pos.mpr r.property⟩ : W₀)
   let v := fun r : W₀ => scaleNonzeroNonnegativeSpectrumPositive (c r) (g r)
   have he (r : W₀) : Y₀ (y r) = H.symm (scalePants r x) := (Y₀).apply_symm_apply _
@@ -86,7 +80,7 @@ theorem spectrum_mem_remainder [Nonempty J] (a₀ : A₀)
   rintro ⟨z, hz⟩
   rw [← hz] at hI
   have hy : Tendsto y atTop (𝓝 z) :=
-    (isEmbedding_frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt a₀).tendsto_nhds_iff.mpr hI
+    (isEmbedding_frickeProjectiveMarkedLengthSpectrum R hg hgenus hA a₀).tendsto_nhds_iff.mpr hI
   let j := Classical.arbitrary J
   let w (t : nativeFrickeImage hA) : ℝ := ((H (Y₀ t)).1 j).val
   have hw : Continuous w := by unfold w; fun_prop
@@ -111,11 +105,11 @@ theorem range_eq_positive_remainder [Nonempty J] (a₀ : A₀) :
   ext u
   constructor
   · rintro ⟨x, rfl⟩
-    let f := (⟨_, Q.spectrum_ne_zero R hg hgenus hA hAlt x⟩ : V₀)
-    exact ⟨⟨f, rfl, Q.spectrum_mem_remainder R hg hgenus hA hAlt a₀ x f rfl⟩,
+    let f := (⟨_, Q.spectrum_ne_zero R hg hgenus hA x⟩ : V₀)
+    exact ⟨⟨f, rfl, Q.spectrum_mem_remainder R hg hgenus hA a₀ x f rfl⟩,
       fun j => by rw [Q.spectrum_cuff]; exact (x.1 j).property⟩
   · rintro ⟨⟨f, rfl, hf⟩, hp⟩
-    exact Q.scaled_limit_mem_range R hg hgenus hA hAlt a₀ f hf hp
+    exact Q.scaled_limit_mem_range R hg hgenus hA a₀ f hf hp
 
 end PantsSublinearEstimate
 

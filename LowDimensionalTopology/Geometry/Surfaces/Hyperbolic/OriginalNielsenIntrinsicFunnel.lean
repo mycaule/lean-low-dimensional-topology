@@ -25,7 +25,7 @@ open Set Topology UniformSpace
 open scoped UpperHalfPlane Pointwise ENNReal
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Fuchsian Mobius DiscreteGroups.Action
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] {R : RiemannSurface X}
   (M : HyperbolicSurfaceModel R) (hNE : DiscreteGroups.IsNonElementary M.group)

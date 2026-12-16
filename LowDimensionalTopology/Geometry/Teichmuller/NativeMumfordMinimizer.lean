@@ -1,9 +1,13 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeMumfordSequentialCompactnessProof
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeQCModularComparison
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeModularProperAction
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeModularDisplacementTypes
-public import LowDimensionalTopology.Statements.Teichmuller.NativeMumfordSequentialCompactness
+public import LowDimensionalTopology.Geometry.Teichmuller.MarkedLengthSpectrum
+public import LowDimensionalTopology.Geometry.Teichmuller.MappingClassGroup
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeTeichmullerMetric
+public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandleGenusBridge
 public import Mathlib.Data.Fintype.Pigeonhole
 public import Mathlib.Order.Filter.AtTopBot.Tendsto
 public import Mathlib.Order.Interval.Finset.Basic
@@ -13,7 +17,7 @@ public import Mathlib.Order.Monotone.Basic
 # The Mumford and finite-ball endgame for an actual minimizing sequence
 
 Uniform thickness is tested on every actual essential simple free class.
-The explicit existing Mumford input gives convergence after actual native
+The proved Mumford compactness theorem gives convergence after actual native
 mapping classes. The full-QC finite-ball theorem gives a constant conjugate
 subsequence; continuity then gives an actual minimizing point after applying
 the inverse of one of the original native mapping classes.
@@ -104,11 +108,9 @@ private theorem exists_strictMono_constant_conjugates_of_tendsto
   exact (congrArg Subtype.val (hρc n)).trans (congrArg Subtype.val (hρc 0)).symm
 
 /-- A uniformly thick actual native minimizing sequence attains its original
-full-QC displacement infimum, conditional on the explicit existing Mumford input. -/
+full-QC displacement infimum, using the proved Mumford compactness theorem. -/
 theorem exists_native_minimizingPoint_of_mumford_and_thick_minimizing_sequence
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hMumford : LowDimensionalTopology.Unproved.Teichmuller.NativeMumfordSequentialCompactness
-      R hg hgenus)
     (γ : ModularR) (points : ℕ → TeichmullerSpace.{0, 0} R)
     (hthick : ∃ δ : ℝ, 0 < δ ∧ ∀ (n : ℕ) (c : EssentialSimpleFreeClass X),
       δ < (markedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus (points n) c : ℝ)) :
@@ -127,12 +129,11 @@ theorem exists_native_minimizingPoint_of_mumford_and_thick_minimizing_sequence
   let hR := R.hasSourceGenus hgenus
   let := QCBookMetric.metricSpace hg hR
   let mNative := TeichmullerSpace.fromQCMetricSpace R hg hgenus
-    (canonicalHandleGroupPresentation g)
   let : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=
     mNative.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
   let : MetricSpace (TeichmullerSpace.{0, 0} R) := mNative
   intro hlim
-  obtain ⟨σ, hσ, χ, q, hq⟩ := hMumford points hthick
+  obtain ⟨σ, hσ, χ, q, hq⟩ := (nativeMumfordSequentialCompactness_proved R hg hgenus) points hthick
   have htoSource : Isometry (TeichmullerSpace.toSource R) := by
     apply Isometry.of_dist_eq
     intro p q

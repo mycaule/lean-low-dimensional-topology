@@ -13,8 +13,8 @@ public import Mathlib.Data.Fintype.Card
 The ranges of the actual members of an admissible family are the connected
 components of its geometric union. The existing connected-component image
 theorem therefore turns preservation of that union into a permutation of
-all its members. Only removing their circle parameterizations uses the
-explicit independent circle-homotopy input. The reverse implication reuses
+all its members. Removing their circle parameterizations uses the
+proved circle-homotopy dichotomy. The reverse implication reuses
 the separately proved simultaneous-straightening consumer.
 -/
 
@@ -120,7 +120,6 @@ theorem exists_range_permutation_of_isReducedBy (C : AdmissibleMulticurve X)
 
 /-- Union preservation induces class-set invariance after parameterizations are removed. -/
 theorem preserves_freeClasses_of_isReducedBy
-    (hCircle : LowDimensionalTopology.Unproved.Topology.CircleHomeomorphHomotopyDichotomy)
     (C : AdmissibleMulticurve X) (k : X ≃ₜ X) (hk : IsReducedBy k C) :
     essentialSimpleFreeClassEquiv k '' C.freeClasses = C.freeClasses := by
   obtain ⟨e, he⟩ := C.exists_range_permutation_of_isReducedBy k hk
@@ -131,7 +130,7 @@ theorem preserves_freeClasses_of_isReducedBy
       rw [Set.range_comp]
       exact he c
     exact EssentialSimpleCircle.freeClass_eq_of_range_eq_of_circleHomeomorphHomotopyDichotomy
-      hCircle (c.val.mapHomeomorph k) (e c).val hr
+      (c.val.mapHomeomorph k) (e c).val hr
   ext a
   constructor
   · rintro ⟨b, ⟨c, rfl⟩, rfl⟩
@@ -144,29 +143,41 @@ end AdmissibleMulticurve
 
 /-- The original reducibility witness yields an invariant actual admissible class set. -/
 theorem exists_preserved_admissibleFreeClasses_of_isReducible [T2Space X]
-    (hCircle : LowDimensionalTopology.Unproved.Topology.CircleHomeomorphHomotopyDichotomy)
     (f : X ≃ₜ X) (hf : IsReducible f) :
     ∃ C : AdmissibleMulticurve X,
       essentialSimpleFreeClassEquiv f '' C.freeClasses = C.freeClasses := by
   obtain ⟨k, hfk, C, hk⟩ := hf
   refine ⟨C, ?_⟩
   rw [essentialSimpleFreeClassEquiv_eq_of_homotopic f k hfk]
-  exact AdmissibleMulticurve.preserves_freeClasses_of_isReducedBy hCircle C k hk
+  exact AdmissibleMulticurve.preserves_freeClasses_of_isReducedBy C k hk
 
-/-- The complete geometric-union/free-class criterion, with its two independent
-classical prerequisites kept explicit. -/
+/-- The complete geometric-union/free-class criterion follows from the proved
+circle-homotopy dichotomy and simultaneous straightening. -/
 theorem isReducible_iff_preserves_admissibleFreeClasses_of_straightening
     (R : ClosedRiemannSurface X) {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hCircle : LowDimensionalTopology.Unproved.Topology.CircleHomeomorphHomotopyDichotomy)
-    (hStraight : LowDimensionalTopology.Unproved.Surfaces.SimultaneousAdmissibleCurveStraightening R g)
     (f : X ≃ₜ X) :
     IsReducible f ↔ ∃ C : AdmissibleMulticurve X,
       essentialSimpleFreeClassEquiv f '' C.freeClasses = C.freeClasses := by
   let : T2Space X := R.t2Space
   constructor
-  · exact exists_preserved_admissibleFreeClasses_of_isReducible hCircle f
+  · exact exists_preserved_admissibleFreeClasses_of_isReducible f
   · rintro ⟨C, hC⟩
     exact isReducible_of_preserves_admissibleFreeClasses_of_straightening
-      R hg hgenus hStraight f C hC
+      R hg hgenus f C hC
 
 end LowDimensionalTopology.Geometry.Surfaces
+
+namespace LowDimensionalTopology.Geometry.Teichmuller
+open Surfaces
+/-- The original closed-surface reducibility criterion now uses the
+proved simultaneous straightening and the proved circle-parameter
+homotopy dichotomy, with neither classical prerequisite left as input. -/
+theorem original_isReducible_iff_preserves_admissibleFreeClasses
+    {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
+    {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (f : X ≃ₜ X) :
+    IsReducible f ↔ ∃ C : AdmissibleMulticurve X,
+      essentialSimpleFreeClassEquiv f '' C.freeClasses = C.freeClasses :=
+  isReducible_iff_preserves_admissibleFreeClasses_of_straightening R hg hgenus
+    f
+
+end LowDimensionalTopology.Geometry.Teichmuller

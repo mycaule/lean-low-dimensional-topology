@@ -6,13 +6,13 @@ See the adjacent LICENSE and source notices for attribution. -/
 module
 
 public import Mathlib.Topology.Algebra.PontryaginDual
-public import LowDimensionalTopology.External.TauCeti.Topology.Circle.Degree
-public import LowDimensionalTopology.External.TauCeti.Topology.Circle.Loop
+public import TauCeti.Topology.Circle.Degree
+public import TauCeti.Topology.Circle.Loop
 
 import Mathlib.Algebra.AddConstMap.Basic
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Algebra.Module.LocallyConvex
-import LowDimensionalTopology.External.TauCeti.Topology.Covering.Quotient
+import TauCeti.Topology.Covering.Quotient
 
 /-!
 # Mapping Degree, Pontryagin Characters, and Homotopy Classification of Circle Self-Maps

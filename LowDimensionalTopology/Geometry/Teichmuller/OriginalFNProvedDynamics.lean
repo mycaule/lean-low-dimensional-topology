@@ -32,12 +32,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3*g-3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3*g-3) → ℝ))
@@ -56,26 +53,19 @@ local notation "F" => (I → ℝ) × (I → ℝ)
 local notation "RI" => 𝓘(ℝ, E)
 local notation "FI" => 𝓘(ℝ, F)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   («I» := RI) (n := ω) (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 local notation "c" => nativeWeilPeterssonCoordinateChart
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
-local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
-local notation "hU" => originalFNTwistPhaseAnalytic_proved D₀ hg hgenus hA hAlt
-local notation "hRigid" => originalFNMarkedCoordinateRigidity_proved R hg hgenus hA hAlt D₀ φ Θ
-local notation "hRealize" => originalFNMarkedGluingRealization_proved R hg hgenus hA hAlt D₀ φ Θ
-local notation "hCompat" => originalFNNativeSmoothInverse_proved R hp hg hgenus hΓ hfree hsmooth
-  hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
-local notation "hWP" => nativeWeilPeterssonLocalCoefficientSmoothness
-  R hp hg hgenus hΓ hfree hsmooth
-local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
-local notation "sigma" => sameOriginalFNUnitCurve R hg hgenus hA hAlt D₀
-  hU φ Θ hφ hΘ hRigid hRealize
-local notation "W" => sameOriginalFNSignedTwistField R hp hg hgenus hΓ hfree hsmooth
-  hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat
-local notation "omega" => nativeWeilPeterssonRealFundamentalForm R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree (basePoint R)
+local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv R hp hg hgenus hΓ hfree
+local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
+local notation "sigma" => sameOriginalFNUnitCurve R hg hgenus hA D₀
+  φ Θ hφ hΘ
+local notation "W" => sameOriginalFNSignedTwistField R hp hg hgenus hΓ hfree
+  hA D₀ φ Θ hφ hΘ
+local notation "omega" => nativeWeilPeterssonRealFundamentalForm R hp hg hgenus hΓ hfree
 local notation "unitTwist" => (fun j : I =>
   ((0 : I → ℝ), Pi.single (M := fun _ => ℝ) j (1 : ℝ)))
 local notation "J" => I ⊕ I
@@ -101,8 +91,8 @@ theorem sameOriginalFN_signed_unit_field_realAnalytic_and_velocity_proved
         (D a (originalFNUnitSideSign side • VectorField.mpullback RI FI FN
           (fun y : F => (NormedSpace.fromTangentSpace (𝕜 := ℝ) y).symm (unitTwist j)) a)) 0 :=
   sameOriginalFN_signed_unit_field_realAnalytic_and_velocity
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
-    (nativeFrickeBersRealAnalyticCompatibility R hg hgenus hΓ hfree hp hsmooth hA) hCompat j side
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ
+    j side
 
 /-- For the actual geometric book order the same physical curve has
 positive unit book speed, with its literal native derivative. -/
@@ -114,15 +104,15 @@ theorem sameOriginalFN_unitCurve_book_coordinates_and_twistDerivative_proved
     ∀ (a : T) (j : I),
       sigma a j (left j) 0 = a ∧
       (∀ t : ℝ,
-        originalFNBookNativeCoordinateMap R hg hgenus hA hAlt D₀ Θ left (sigma a j (left j) t) =
-          originalFNBookNativeCoordinateMap R hg hgenus hA hAlt D₀ Θ left a + t • unitTwist j) ∧
+        originalFNBookNativeCoordinateMap R hg hgenus hA D₀ Θ left (sigma a j (left j) t) =
+          originalFNBookNativeCoordinateMap R hg hgenus hA D₀ Θ left a + t • unitTwist j) ∧
       ContMDiffAt 𝓘(ℝ) RI ∞ (sigma a j (left j)) 0 ∧
       HasDerivAt (fun t : ℝ => (c) (sigma a j (left j) t))
         (D a (VectorField.mpullback RI FI
-          (originalFNBookNativeCoordinateMap R hg hgenus hA hAlt D₀ Θ left)
+          (originalFNBookNativeCoordinateMap R hg hgenus hA D₀ Θ left)
           (fun y : F => (NormedSpace.fromTangentSpace (𝕜 := ℝ) y).symm (unitTwist j)) a)) 0 :=
   ⟨hl, sameOriginalFN_unitCurve_book_coordinates_and_twistDerivative
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat left⟩
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left⟩
 
 /-- The actual signed unit curve's pullback-time derivative is the
 field-defined Lie derivative of the original WP form. -/
@@ -131,19 +121,14 @@ theorem sameOriginalFN_unitCurve_wpLieDerivative_eq_field_proved
     let := C
     let : IsManifold RI ω T := realManifold
     ∀ q : T,
-      sameOriginalFNUnitWPLieDerivative R hp hg hgenus hΓ hfree hsmooth
-        hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k side q =
-      nativeWeilPeterssonFormLieDerivative R hp hg hgenus hΓ hfree hsmooth hWP (W k side) q := by
+      sameOriginalFNUnitWPLieDerivative R hp hg hgenus hΓ hfree
+        hA D₀ φ Θ hφ hΘ k side q =
+      nativeWeilPeterssonFormLieDerivative R hp hg hgenus hΓ hfree (W k side) q := by
   let := C
   let : IsManifold RI ω T := realManifold
   dsimp only
-  have hflow := sameOriginalFN_unitCurve_localFlowData R hp hg hgenus hΓ hfree hsmooth
-    hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k side
-  exact sameOriginalFN_unitCurve_wpLieDerivative_eq_field R hp hg hgenus hΓ hfree hsmooth
-    hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hWP hCompat k side
-    (originalWeilPeterssonFormCartanAlong R hp hg hgenus hΓ hfree hsmooth hWP
-      ⊤ 1 (by norm_num) (fun t a => sigma a k side t) (W k side) 0 0
-      hflow.1 hflow.2.1 hflow.2.2.1 hflow.2.2.2)
+  exact sameOriginalFN_unitCurve_wpLieDerivative_eq_field R hp hg hgenus hΓ hfree
+    hA D₀ φ Θ hφ hΘ k side
 
 /-- Every original FN coefficient is invariant along the actual physical
 book-side twist direction and remains constant for all real twist times. -/
@@ -165,21 +150,9 @@ theorem sameOriginalFN_wpCoefficients_invariant_proved
   let : IsManifold RI ω T := realManifold
   dsimp only
   have hRebase := originalFNSameCurveDeformedReferenceMarking_proved
-    R hp hg hgenus hΓ hfree hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left hl
-  have hflow := sameOriginalFN_unitCurve_localFlowData R hp hg hgenus hΓ hfree hsmooth
-    hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k (left k)
-  have hjets := HarmonicFirstVariation.canonicalHarmonicEichlerJets.{0}
-  have hvariation (ν : Ball Γ) := nativeWeilPeterssonHarmonicIntegralFirstVariation
-    (deformedNativeSurface R hgenus hΓ hp ν)
-    (deformedNativeSurface_uniformization R hgenus hΓ hp ν) hg
-    (deformedNativeSurface_hasGenus R hgenus hΓ hp ν)
-    (deformedGroup_spec hΓ ν).1 (deformedNativeSurface_actsFreely R hgenus hΓ hp ν) hsmooth hjets
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left hl
   exact sameOriginalFN_wpCoefficients_invariant_of_geometric_family
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hWP
-    (nativeFrickeBersRealAnalyticCompatibility R hg hgenus hΓ hfree hp hsmooth hA)
-    hvariation hjets hCompat left hRebase k
-    (fun Y Z => originalWeilPeterssonFormCartanAlong R hp hg hgenus hΓ hfree hsmooth hWP
-      ⊤ 1 (by norm_num) (fun t a => sigma a k (left k) t) (W k (left k)) Y Z
-      hflow.1 hflow.2.1 hflow.2.2.1 hflow.2.2.2)
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ
+    left hRebase k
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

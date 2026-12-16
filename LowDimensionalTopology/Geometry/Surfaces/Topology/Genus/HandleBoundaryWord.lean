@@ -1,7 +1,7 @@
 /- Released under Apache 2.0 license as described in the file LICENSE. -/
 module
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandleBoundaryWedge
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Path
+public import TauCeti.Topology.Homotopy.Path
 public import Mathlib.Data.List.OfFn
 public import Mathlib.Topology.Subpath
 @[expose] public section
@@ -256,7 +256,7 @@ theorem boundaryFundamentalGroupMulEquiv_sideLoop (g : ℕ) (hg : 0 < g) (d : Ed
     boundaryFundamentalGroupMulEquiv g hg (pathClass (sideLoop (HandleCW.edgeSide d))) =
       FreeGroup.of d := by
   let e := bouquetHomeomorphBoundary g hg
-  let E := TauCeti.FundamentalGroup.homeomorphMulEquivOfEq e
+  let E := _root_.FundamentalGroup.homeomorphMulEquivOfEq e
     (bouquetHomeomorphBoundary_base g hg)
   let p := pathClass Circle.expLoop
   let q := FundamentalGroup.mapOfEq (TauCeti.WedgeSum.incl (fun _ : Edge g => (1 : Circle)) d)
@@ -267,13 +267,13 @@ theorem boundaryFundamentalGroupMulEquiv_sideLoop (g : ℕ) (hg : 0 < g) (d : Ed
   have hEq : E q = pathClass (sideLoop (HandleCW.edgeSide d)) := by
     rw [sideLoop_positive_class]
     dsimp only [E]
-    rw [TauCeti.FundamentalGroup.homeomorphMulEquivOfEq_apply]
+    rw [_root_.FundamentalGroup.homeomorphMulEquivOfEq_apply]
     change FundamentalGroup.mapOfEq ⟨e, e.continuous⟩
       (bouquetHomeomorphBoundary_base g hg)
       (FundamentalGroup.mapOfEq (TauCeti.WedgeSum.incl (fun _ : Edge g => (1 : Circle)) d)
         (TauCeti.WedgeSum.incl_apply_self d) p) = _
-    rw [TauCeti.FundamentalGroup.mapOfEq_comp]
-    exact TauCeti.FundamentalGroup.mapOfEq_congr hm _ _ p
+    rw [_root_.FundamentalGroup.mapOfEq_comp]
+    exact _root_.FundamentalGroup.mapOfEq_congr hm _ _ p
   change TauCeti.WedgeSum.circleFundamentalGroupMulEquiv (Edge g)
     (E.symm (pathClass (sideLoop (HandleCW.edgeSide d)))) = FreeGroup.of d
   rw [← hEq, E.symm_apply_apply]

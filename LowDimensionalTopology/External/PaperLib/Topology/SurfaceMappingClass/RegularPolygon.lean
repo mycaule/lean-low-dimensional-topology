@@ -5,13 +5,13 @@ Local adaptation: project-local import paths; original mathematical declarations
 See the adjacent LICENSE and source notices for attribution. -/
 module
 
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
-public import LowDimensionalTopology.External.TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Basic
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+public import TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Basic
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Orientation
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Reflection
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Triangle.Basic
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Triangle
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Orientation
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Reflection
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Triangle.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Triangle
 
 /-!
 # Regular Hyperbolic `n`-Gons with Angle Sum `2π`

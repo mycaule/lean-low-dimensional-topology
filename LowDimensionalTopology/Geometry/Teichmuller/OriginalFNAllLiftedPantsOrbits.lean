@@ -9,7 +9,7 @@ public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNWholeDeckEqu
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.ClosedPantsCutFiber
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.PantsNielsenExtension
 import all LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.PantsNielsenExtension
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRealization
 
 /-! Every actual universal-cover chamber is a deck translate of exactly
 one of the original indexed pants lifts. No finite-orbit census or chamber

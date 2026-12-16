@@ -32,6 +32,6 @@ theorem original_exists_nielsen_extension_with_unique_core_comparison_proved
               J '' originalModelConvexCore M D.non_elementary =
                 originalModelConvexCore N E.non_elementary :=
   original_exists_nielsen_extension_with_unique_core_comparison
-    originalBorderedNielsenExtensionExistence originalFiniteAreaGeodesicRegionCore input
+    input
 
 end LowDimensionalTopology.Geometry.Surfaces

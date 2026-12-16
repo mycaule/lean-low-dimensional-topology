@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.QuadraticHorizontalCycleCarrier
+public import LowDimensionalTopology.Geometry.Teichmuller.ActualHorizontalLeafLoop
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeHorizontalSideSegment
 public import Mathlib.Topology.Algebra.Group.ContinuousDiv
 public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
@@ -25,7 +25,7 @@ open Set Filter
 open scoped Topology
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open Surfaces LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open Surfaces LiZhongQC
 
 private theorem leaf_image_eq_segment_of_im_const
     {f : unitInterval → ℂ} {a b : unitInterval} (hab : a ≤ b)

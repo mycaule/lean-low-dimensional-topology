@@ -6,12 +6,12 @@ See the adjacent LICENSE and source notices for attribution. -/
 module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.SeamCollar
-public import LowDimensionalTopology.External.TauCeti.Topology.FilledHull
+public import TauCeti.Topology.FilledHull
 
 import Mathlib.Analysis.LocallyConvex.Separation
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PlanarBigon
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.WeakBigon
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
 
 /-!
 # Weak Seam Bigons and Minimal Bigon Existence

@@ -2,7 +2,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.ActualRegularClosedChain
-public import LowDimensionalTopology.Statements.Teichmuller.QuadraticGeodesicPolygonInputs
+public import LowDimensionalTopology.Geometry.Teichmuller.ActualPolygonCorner
 
 /-! Exact original corner traces from two actual increasing side clocks.
 A fixed half-side is used on each side; the original path and its actual
@@ -15,7 +15,7 @@ open Set
 open scoped Topology
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open LiZhongQC
 
 /-- An actual side clock identifies every closed partial side trace. -/
 theorem actual_clock_partial_trace

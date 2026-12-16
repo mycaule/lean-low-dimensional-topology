@@ -10,7 +10,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeWeilPeterssonFiniteCompactKernel
 public import LowDimensionalTopology.External.TakhtajanTeo.Ch1.FiniteHarmonicKernelAnalytic
-public import LowDimensionalTopology.Geometry.Teichmuller.OriginalWPDeformedReferenceCoefficients
+public import LowDimensionalTopology.Geometry.Teichmuller.WPReferenceCoefficientFormula
 
 /-! # Smoothness of the original Weil–Petersson coefficients
 
@@ -38,16 +38,14 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "L" => weightedLinearBersCoordinates R hg hgenus hP hΓ hp
-local notation "BC" => bersCoordinates R hg hgenus hP hΓ hfree hp
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
-local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree hsmooth
+local notation "L" => weightedLinearBersCoordinates R hg hgenus hΓ hp
+local notation "BC" => bersCoordinates R hg hgenus hΓ hfree hp
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
+local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree
 local notation "U" => PartialEquiv.target (PartialHomeomorph.toPartialEquiv
   (OpenPartialHomeomorph.toPartialHomeomorph (chart (basePoint R))))
 
@@ -63,7 +61,7 @@ private theorem nativeWeilPeterssonLocalCoefficient_contDiffAt_zero (j k : I) :
   have ha : ∀ i, IsHarmonicU (a i) (φ i) :=
     nativeWeilPeterssonHalfPlaneHarmonicFrame_isHarmonicU R hp hg hgenus hΓ
   obtain ⟨F, hFD, hF, hkernel, _hbound⟩ :=
-    exists_nativeWeilPeterssonFiniteCompactKernel R hp hg hgenus hΓ hfree hsmooth
+    exists_nativeWeilPeterssonFiniteCompactKernel R hp hg hgenus hΓ hfree
   obtain ⟨r, hr, hanalytic⟩ := finiteHarmonicKernelIntegral_analytic a φ ha F hF hFD.1
   let K : E × E → ℂ := fun Q =>
     let W := normalizedSolution (finiteHarmonicComplexCoefficient a Q)
@@ -100,10 +98,12 @@ private theorem nativeWeilPeterssonLocalCoefficient_contDiffAt_zero (j k : I) :
   exact hkernel t ht j k
 
 /-- The original integral-defined native WP form is real C∞ in every actual
-canonical Bers chart. Only the original smoothing premise is retained. -/
+canonical Bers chart, by the analytic kernel and proved reference pullback. -/
 theorem nativeWeilPeterssonLocalCoefficientSmoothness :
-    Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth := by
+    ∀ (a : Geometry.Teichmuller.TeichmullerSpace.{0,0} R) (j k : Fin (3*g-3)),
+      ContDiffOn ℝ ∞
+        (nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree a j k)
+        (nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree a).target := by
   classical
   intro a j k
   change ContDiffOn ℝ ∞ (coeff (basePoint R) j k) U
@@ -120,7 +120,7 @@ theorem nativeWeilPeterssonLocalCoefficientSmoothness :
   let hY := deformedNativeSurface_hasGenus R hgenus hΓ hp ν
   let hΔ := (deformedGroup_spec hΓ ν).1
   let hfY := deformedNativeSurface_actsFreely R hgenus hΓ hp ν
-  let coeffY := nativeWeilPeterssonLocalCoefficient Y hpY hg hY hΔ hfY hsmooth (basePoint Y)
+  let coeffY := nativeWeilPeterssonLocalCoefficient Y hpY hg hY hΔ hfY (basePoint Y)
   let f := deformedReferenceWeilPeterssonCoordinateMap R hp hg hgenus hΓ ν
   have hcenter : f t = 0 := by
     rw [← hb, ← hpoint]
@@ -128,7 +128,7 @@ theorem nativeWeilPeterssonLocalCoefficientSmoothness :
       R hp hg hgenus hΓ hfree ν
   have hf : ContDiffAt ℝ ∞ f t :=
     ((deformedReferenceWeilPeterssonCoordinateMap_analytic
-      R hp hg hgenus hΓ hfree hsmooth ν).1 t ht).restrictScalars.contDiffAt
+      R hp hg hgenus hΓ hfree ν).1 t ht).restrictScalars.contDiffAt
   have hdf : ContDiffAt ℝ ∞ (fderiv ℝ f) t := hf.fderiv_right (by simp)
   have hentry (c d : I) :
       ContDiffAt ℝ ∞ (fun x => (fderiv ℝ f x (Pi.single c 1)) d) t := by
@@ -138,7 +138,7 @@ theorem nativeWeilPeterssonLocalCoefficientSmoothness :
   have hc (c d : I) : ContDiffAt ℝ ∞ (fun x => coeffY c d (f x)) t := by
     have h0 : ContDiffAt ℝ ∞ (coeffY c d) (f t) := by
       rw [hcenter]
-      exact nativeWeilPeterssonLocalCoefficient_contDiffAt_zero Y hpY hg hY hΔ hfY hsmooth c d
+      exact nativeWeilPeterssonLocalCoefficient_contDiffAt_zero Y hpY hg hY hΔ hfY c d
     exact h0.comp t hf
   have hsum : ContDiffAt ℝ ∞
       (fun x => ∑ c, ∑ d, (fderiv ℝ f x (Pi.single j 1)) c *
@@ -148,7 +148,7 @@ theorem nativeWeilPeterssonLocalCoefficientSmoothness :
   apply hsum.congr_of_eventuallyEq
   filter_upwards [(chart (basePoint R)).open_target.mem_nhds ht] with x hx
   simpa [Pi.single_apply] using
-    reference_hermitian_pullback R hp hg hgenus hΓ hfree hsmooth ν x hx
+    reference_hermitian_pullback R hp hg hgenus hΓ hfree ν x hx
       (Pi.single j 1) (Pi.single k 1)
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

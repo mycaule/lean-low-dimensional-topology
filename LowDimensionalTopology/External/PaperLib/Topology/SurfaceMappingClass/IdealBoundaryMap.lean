@@ -10,8 +10,8 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Compactification.OnePoint.Basic
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
+import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
+import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
 
 /-!
 # Ideal-Boundary Extension of Quasi-Isometries and Hyperbolic Dynamics

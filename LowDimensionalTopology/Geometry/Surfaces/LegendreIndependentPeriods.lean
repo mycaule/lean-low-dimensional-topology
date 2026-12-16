@@ -88,15 +88,14 @@ theorem legendre_generating_periods_linearIndependent {l : LegendreParameter}
 /-- The original elliptic integral admits two generating cycles with
 real linearly independent periods and the exact integer-combination law. -/
 theorem exists_originalLegendre_independent_generating_periods (l : LegendreParameter) :
-    let h := originalLegendreAlgebraicRealization_proved
     ∃ a b : Path (∞ : LegendreCompactCurve l) ∞,
       Subgroup.closure ({FundamentalGroup.fromPath ⟦a⟧, FundamentalGroup.fromPath ⟦b⟧} :
         Set (FundamentalGroup (LegendreCompactCurve l) ∞)) = ⊤ ∧
-      LinearIndependent ℝ ![originalEllipticIntegral h l a, originalEllipticIntegral h l b] ∧
-      ∀ z : ℂ, z ∈ originalEllipticPeriods h l ↔
-        ∃ m n : ℤ, m • originalEllipticIntegral h l a + n • originalEllipticIntegral h l b = z := by
+      LinearIndependent ℝ ![originalEllipticIntegral l a, originalEllipticIntegral l b] ∧
+      ∀ z : ℂ, z ∈ originalEllipticPeriods l ↔
+        ∃ m n : ℤ, m • originalEllipticIntegral l a + n • originalEllipticIntegral l b = z := by
   obtain ⟨a, b, hgen, hspan⟩ := exists_originalLegendre_generating_periods l
   exact ⟨a, b, hgen, legendre_generating_periods_linearIndependent
-    (originalLegendreRealization originalLegendreAlgebraicRealization_proved l) a b hgen, hspan⟩
+    (originalLegendreRealization l) a b hgen, hspan⟩
 
 end LowDimensionalTopology.Geometry.Surfaces

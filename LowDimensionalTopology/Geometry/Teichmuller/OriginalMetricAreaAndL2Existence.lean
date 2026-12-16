@@ -38,20 +38,19 @@ theorem originalMetricAreaMeasure_finite (g : SmoothSurfaceMetric R.toRiemannSur
 theorem originalMetricAreaMeasure_isOpenPosMeasure (g : SmoothSurfaceMetric R.toRiemannSurface) :
     letI : MeasurableSpace X := borel X
     Measure.IsOpenPosMeasure (originalMetricAreaMeasure R g) :=
-  originalMetricArea_isOpenPosMeasure R g (originalSmoothMetricAreaMeasure R g)
+  originalMetricArea_isOpenPosMeasure R g
 
 /-- Doubling the same original metric doubles its actual original area. -/
 theorem originalMetricAreaMeasure_scaleTwo (g : SmoothSurfaceMetric R.toRiemannSurface) :
     letI : MeasurableSpace X := borel X
     originalMetricAreaMeasure R (scaleTwoOriginalMetric R g) =
       (2 : ℝ≥0∞) • originalMetricAreaMeasure R g :=
-  originalMetricArea_scaleTwo R g (originalSmoothMetricAreaMeasure R g)
-    (originalSmoothMetricAreaMeasure R (scaleTwoOriginalMetric R g))
+  originalMetricArea_scaleTwo R g
 
 /-- The original tensor contraction integrated against its proved metric area. -/
 def originalMetricTensorL2Pairing (g : SmoothSurfaceMetric R.toRiemannSurface)
     (h k : SmoothSymmetricTwoTensor R) : ℝ :=
-  metricTensorL2Pairing R g (originalSmoothMetricAreaMeasure R g) h k
+  metricTensorL2Pairing R g h k
 
 /-- The native tensor integral is a positive symmetric bilinear form with
 whole-section nondegeneracy, without an area existence premise. -/
@@ -63,15 +62,15 @@ theorem exists_originalMetricTensorL2BilinForm (g : SmoothSurfaceMetric R.toRiem
       (∀ h k : SmoothSymmetricTwoTensor R, B h k = B k h) ∧
       (∀ h : SmoothSymmetricTwoTensor R, 0 ≤ B h h) ∧
       (∀ h : SmoothSymmetricTwoTensor R, B h h = 0 ↔ h = 0) :=
-  exists_metricTensorL2BilinForm R g (originalSmoothMetricAreaMeasure R g)
+  exists_metricTensorL2BilinForm R g
 
 /-- Fixed original tensors have half their old integral under metric doubling. -/
 theorem originalMetricTensorL2Pairing_scaleTwo (g : SmoothSurfaceMetric R.toRiemannSurface)
     (h k : SmoothSymmetricTwoTensor R) :
     originalMetricTensorL2Pairing R (scaleTwoOriginalMetric R g) h k =
       (1 / 2 : ℝ) * originalMetricTensorL2Pairing R g h k :=
-  metricTensorL2Pairing_scaleTwo R g (originalSmoothMetricAreaMeasure R g)
-    (originalSmoothMetricAreaMeasure R (scaleTwoOriginalMetric R g)) h k
+  metricTensorL2Pairing_scaleTwo R g
+    h k
 
 /-- The native scalar action of the original symmetric-tensor submodule. -/
 local instance originalAreaL2TensorSMul : SMul ℝ (SmoothSymmetricTwoTensor R) := by
@@ -87,7 +86,7 @@ theorem originalMetricTensorL2Pairing_scaleTwo_pullback (g : SmoothSurfaceMetric
     originalMetricTensorL2Pairing R (scaleTwoOriginalMetric R g)
         ((2 : ℝ) • h : SmoothSymmetricTwoTensor R) ((2 : ℝ) • k : SmoothSymmetricTwoTensor R) =
       2 * originalMetricTensorL2Pairing R g h k :=
-  metricTensorL2Pairing_scaleTwo_pullback R g (originalSmoothMetricAreaMeasure R g)
-    (originalSmoothMetricAreaMeasure R (scaleTwoOriginalMetric R g)) h k
+  metricTensorL2Pairing_scaleTwo_pullback R g
+    h k
 
 end LowDimensionalTopology.Geometry.Teichmuller

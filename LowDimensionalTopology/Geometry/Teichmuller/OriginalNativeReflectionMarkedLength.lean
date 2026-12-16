@@ -7,7 +7,8 @@ public import LowDimensionalTopology.Geometry.Teichmuller.MarkedLengthSpectrum
 public import LowDimensionalTopology.Geometry.Surfaces.EssentialSimpleCircleRangeClassUnconditional
 public import LowDimensionalTopology.Geometry.Surfaces.EssentialSimpleClassHomeomorph
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalSimpleGeodesicCircle
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNMarkedReflectionPhaseGeometry
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNFamilyPhaseCoordinates
+public import LowDimensionalTopology.Geometry.Teichmuller.MarkedGeodesicLength
 public import Mathlib.Analysis.Calculus.Deriv.Star
 
 /-!
@@ -285,20 +286,30 @@ theorem originalNativeReflection_closedGeodesic_length
   (originalNativeReflection_markedGeodesicLength R hg hgenus J hJ c.toLoop t).trans
     (markedGeodesicLength_map_of_fixed_simple_trace R hg hgenus c hc J htrace t)
 
-/-- In the original registered conjunction, only the literal squared BV phase
-law remains. This does not assert that phase law or alter the registered Prop. -/
+/-- Invariance of the cuff lengths reduces the conjunction to the squared BV phase
+law. -/
 theorem originalFNMarkedReflectionPhaseGeometry_iff_phase
     {e : X ≃ₜ Surfaces.HandlePresentation.PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc) (J : X ≃ₜ X)
     (hJ : @IsAnticonformalInvolution X inferInstance R.toRiemannAtlas.toChartedSpace J)
-    (hJcuffs : ∀ j, J '' range (D₀.cuff j).curve = range (D₀.cuff j).curve)
-    (hJpants : ∀ a, J '' (D₀.component a).val = (D₀.component a).val) :
-    Unproved.Teichmuller.OriginalFNMarkedReflectionPhaseGeometry
-      R hg hgenus hA hAlt D₀ J hJ hJcuffs hJpants ↔
+    (hJcuffs : ∀ j, J '' range (D₀.cuff j).curve = range (D₀.cuff j).curve) :
+    (∀ A : OriginalFNGeometricFamily hA D₀,
+      (∀ m n : MarkedRiemannSurface.{0,0} R, MarkedRiemannSurface.Equivalent m n →
+        ∀ j, (A m).1.phase j = (A n).1.phase j) →
+      (∀ (m : MarkedRiemannSurface.{0,0} R)
+        (N : HyperbolicSurfaceModel m.surface.toRiemannSurface)
+        (D : OriginalFNRealization N inc) (_transport : OriginalFNMarkedTransport D₀ m D),
+        ∀ j, (A m).1.phase j = D.phase j) →
+      let rN := originalNativeTeichmullerReflection R hg hgenus J hJ
+      ∀ (q : TeichmullerSpace.{0,0} R) (j : Fin (3 * g - 3)),
+        markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus (D₀.cuff j).toLoop (rN q) =
+          markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus (D₀.cuff j).toLoop q ∧
+        (originalFNFamilyPhase hA D₀ A
+          ⟨finiteFrickeCoordinates hA (rN q), ⟨rN q, rfl⟩⟩ j) ^ 2 =
+          ((originalFNFamilyPhase hA D₀ A
+            ⟨finiteFrickeCoordinates hA q, ⟨q, rfl⟩⟩ j) ^ 2)⁻¹) ↔
     ∀ A : OriginalFNGeometricFamily hA D₀,
       (∀ m n : MarkedRiemannSurface.{0,0} R, MarkedRiemannSurface.Equivalent m n →
         ∀ j, (A m).1.phase j = (A n).1.phase j) →
@@ -307,10 +318,10 @@ theorem originalFNMarkedReflectionPhaseGeometry_iff_phase
         (D : OriginalFNRealization N inc) (_transport : OriginalFNMarkedTransport D₀ m D),
         ∀ j, (A m).1.phase j = D.phase j) →
       ∀ (q : TeichmullerSpace.{0,0} R) (j : Fin (3 * g - 3)),
-        (originalFNFamilyPhase hA hAlt D₀ A
+        (originalFNFamilyPhase hA D₀ A
           ⟨finiteFrickeCoordinates hA (originalNativeTeichmullerReflection R hg hgenus J hJ q),
             ⟨originalNativeTeichmullerReflection R hg hgenus J hJ q, rfl⟩⟩ j) ^ 2 =
-        ((originalFNFamilyPhase hA hAlt D₀ A
+        ((originalFNFamilyPhase hA D₀ A
           ⟨finiteFrickeCoordinates hA q, ⟨q, rfl⟩⟩ j) ^ 2)⁻¹ := by
   constructor
   · intro h A hrep hchoices q j

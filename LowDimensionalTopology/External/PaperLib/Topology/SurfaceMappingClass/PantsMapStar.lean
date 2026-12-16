@@ -7,9 +7,9 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PantsCollarTwist
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Between
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Segment
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Between
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Segment
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
 
 /-!
 # Pants Decomposition Pushforwards and Cuff-Side Star Dichotomy

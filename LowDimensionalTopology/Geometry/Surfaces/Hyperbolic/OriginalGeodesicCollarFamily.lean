@@ -1,6 +1,7 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalGeodesicCollarFamily
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.EmbeddedDeltaCollar
+public import LowDimensionalTopology.Geometry.Hyperbolic.Isometry.CanonicalRegion.CollarWidth
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalGeodesicCyclicAnnulus
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalGeodesicCyclicTube
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalGeodesicCollarDisjoint
@@ -56,7 +57,11 @@ models and disjointness of every prescribed open intrinsic tube. -/
 theorem originalGeodesicCollarFamily
     {X : Type*} [TopologicalSpace X] (R : RiemannSurface X)
     (M : HyperbolicSurfaceModel R) :
-    LowDimensionalTopology.Unproved.Teichmuller.OriginalGeodesicCollarFamily R M := by
+    ∀ Γ : Set (OriginalClosedGeodesic M),
+      (∀ q ∈ Γ, Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X)) →
+      Γ.PairwiseDisjoint (fun q => Set.range q.curve) →
+      (∀ q ∈ Γ, q.AdmitsEmbeddedDeltaCollar (collarHalfWidth q.length.toReal)) ∧
+        Γ.PairwiseDisjoint (fun q => q.tubularNeighborhood (collarHalfWidth q.length.toReal)) := by
   intro S hsimple hdisj
   exact ⟨fun q hq => q.admitsEmbeddedCollar_collarHalfWidth (hsimple q hq),
     OriginalClosedGeodesic.pairwiseDisjoint_tubularNeighborhood_collarHalfWidth

@@ -42,20 +42,19 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0}) (ν : Ball Γ)
+    (ν : Ball Γ)
 
 local notation "E" => Fin (3 * g - 3) → ℂ
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "BC" => bersCoordinates R hg hgenus hP hΓ hfree hp
-local notation "μR" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "BC" => bersCoordinates R hg hgenus hΓ hfree hp
+local notation "μR" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 local notation "Y" => deformedNativeSurface R hgenus hΓ hp ν
 local notation "hY" => deformedNativeSurface_hasGenus R hgenus hΓ hp ν
 local notation "hpY" => deformedNativeSurface_uniformization R hgenus hΓ hp ν
 local notation "Δ" => deformedGroup hΓ ν
 local notation "hΔ" => And.left (deformedGroup_spec hΓ ν)
 local notation "hfY" => deformedNativeSurface_actsFreely R hgenus hΓ hp ν
-local notation "μY" => nativeWeilPeterssonSourceDirection Y hpY hg hY hΔ hfY hsmooth
+local notation "μY" => nativeWeilPeterssonSourceDirection Y hpY hg hY hΔ hfY
 local notation "ν₀" => zeroCoefficient Δ
 local notation "f" => deformedReferenceWeilPeterssonCoordinateMap R hp hg hgenus hΓ ν
 local notation "J" => fderiv ℝ f (BC (β ν.val))
@@ -77,7 +76,7 @@ theorem nativeWeilPeterssonSourceFour_integral_deformedReference_center
         SourceKernel.four (μR ν P F hF u) (μR ν P F hF v)
           (μR ν P F hF w) (μR ν P F hF s) ζ z ∂flatArea ∂flatArea := by
   have h := nativeWeilPeterssonSourceFour_integral_deformedReference
-    R hp hg hgenus hΓ hfree hsmooth ν ν P F hF
+    R hp hg hgenus hΓ hfree ν ν P F hF
   rw [translatedBall_self_eq_zeroCoefficient hΓ ν] at h
   exact h P₀ F₀ hF₀ u v w s
 

@@ -16,16 +16,14 @@ open Surfaces Surfaces.HandlePresentation
 variable {X J : Type} [TopologicalSpace X] [Fintype J]
     (R : ClosedRiemannSurface X) {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R (Nat.lt_of_succ_le hg) e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
     {a : J → EssentialSimpleFreeClass X}
-    {H : nativeNonnegativeLengthImage R hg hgenus hA hAlt ≃ₜ
+    {H : nativeNonnegativeLengthImage R hg hgenus hA ≃ₜ
       ((J → Ioi (0 : ℝ)) × (J → ℝ))} (Q : PantsSublinearEstimate _ a H)
 
 theorem pure_twist_spectrum_ne_zero_of_ne_zero (v : J → ℝ) (hv : v ≠ 0) :
     Q.spectrum (0, v) ≠ 0 := by
-  obtain ⟨F, hF⟩ := compact_sublevels_of_native_length_image R hg hgenus hA hAlt
+  obtain ⟨F, hF⟩ := compact_sublevels_of_native_length_image R hg hgenus hA
   have hp := Q.pure_twist_pos F hF v hv
   intro he
   have hz (b : EssentialSimpleFreeClass X) : Q.q b (0, v) = 0 :=
@@ -36,12 +34,11 @@ theorem pure_twist_spectrum_ne_zero_of_ne_zero (v : J → ℝ) (hv : v ≠ 0) :
   exact (ne_of_gt hp) hcost
 
 theorem pure_twist_spectrum_mem_nonzeroWeightedIntersectionClosure [Nonempty J]
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
     (hshift : ∀ k : J → ℤ, ∃ e : X ≃ₜ X, ∀ x b,
       (H.symm (shiftPants k x)).val b = (H.symm x).val (essentialSimpleFreeClassEquiv e b))
     (v : J → ℝ) (hv : v ≠ 0) :
-    Q.spectrum (0, v) ∈ nonzeroWeightedIntersectionSpectrumClosure R hg hgenus hGeom := by
-  refine ⟨Q.pure_twist_spectrum_mem_weightedIntersectionClosure R hg hgenus hA hAlt hGeom hshift v, ?_⟩
-  simpa only [mem_singleton_iff] using Q.pure_twist_spectrum_ne_zero_of_ne_zero R hg hgenus hA hAlt v hv
+    Q.spectrum (0, v) ∈ nonzeroWeightedIntersectionSpectrumClosure R hg hgenus := by
+  refine ⟨Q.pure_twist_spectrum_mem_weightedIntersectionClosure R hg hgenus hA hshift v, ?_⟩
+  simpa only [mem_singleton_iff] using Q.pure_twist_spectrum_ne_zero_of_ne_zero R hg hgenus hA v hv
 
 end LowDimensionalTopology.Geometry.Teichmuller.PantsSublinearEstimate

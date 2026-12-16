@@ -1,0 +1,449 @@
+\documentclass[12pt]{amsart}
+
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{linkblue}{RGB}{32,75,135}
+\definecolor{citegreen}{RGB}{20,105,75}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=citegreen,
+  urlcolor=linkblue
+}
+
+\newtheorem{alphthm}{Theorem}
+\renewcommand{\thealphthm}{\Alph{alphthm}}
+\newtheorem{lem}{Lemma}[section]
+
+\DeclareMathOperator{\Scal}{Scal}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\tr}{tr}
+
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title{Geodesic mappings of K\"ahler manifolds}
+% \author{TBD}
+% \address{TBD}
+% \email{TBD}
+\subjclass[2020]{53B10, 32G15, 30F60}
+\keywords{Geodesic mapping, K\"ahler manifold, projectively equivalent
+  metrics, Weil--Petersson metric, Teichm\"uller space}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let \(M\) be a connected K\"ahler manifold of real dimension greater
+than two with strictly negative sectional curvature, and let \(N\) be
+any Riemannian manifold. We prove that every diffeomorphism
+\(F\colon M\to N\) preserving unparameterized geodesics is a homothety.
+As an application, we consider the Teichm\"uller spaces of connected
+oriented surfaces of finite type without boundary. If both surfaces
+have complexity at least two and a diffeomorphism between their
+Teichm\"uller spaces preserves unparameterized Weil--Petersson
+geodesics, then the diffeomorphism is an isometry and the surfaces
+are homeomorphic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+Two Riemannian metrics on the same manifold are \emph{projectively
+equivalent} if they have the same unparameterized geodesics. Every
+positive constant multiple of a metric is projectively equivalent to
+it. When are these the only possibilities? We show that this is the
+case for strictly negatively curved K\"ahler metrics on connected
+manifolds of complex dimension at least two.
+
+Let \((M_1,g_1)\) and \((M_2,g_2)\) be smooth Riemannian manifolds.
+We call a diffeomorphism \(F\colon M_1\to M_2\) a \emph{geodesic
+mapping} if, for every nonconstant \(g_1\)-geodesic \(\gamma\), the
+curve \(F\circ\gamma\) is locally a reparameterization of a
+\(g_2\)-geodesic. We call \(F\) a \emph{homothety} if
+\(F^*g_2=cg_1\) for some constant \(c>0\). In this case \(F\) multiplies
+distances by \(\sqrt c\).
+
+\begin{alphthm}\label{thm:projective-rigidity}
+Let \((M_1,g_1,J)\) be a connected K\"ahler manifold of strictly
+negative sectional curvature, and let \((M_2,g_2)\) be a Riemannian
+manifold of the same real dimension \(N>2\). Then every geodesic
+mapping \(F\colon M_1\to M_2\) is a homothety.
+\end{alphthm}
+
+We use a result of Mike\v{s} \cite[Corollary~1]{Mikes80} to show that
+\(g_1\) and \(F^*g_2\) have the same Levi--Civita connection. Strictly
+negative sectional curvature then forces the two metrics to be
+proportional. Neither step requires completeness.
+
+Theorem~\ref{thm:projective-rigidity} therefore applies to the
+incomplete Weil--Petersson metric on Teichm\"uller space. In complex
+dimension at least two, the Weil--Petersson geodesics also determine
+the scale of the metric and the topological type of the surface.
+
+Let \(S_{g,n}\) be a closed connected oriented surface of genus \(g\)
+with \(n\) distinct points removed, where \(2g-2+n>0\). We label the
+punctures individually. The Teichm\"uller space \(T_{g,n}=T(S_{g,n})\)
+is a connected complex manifold of dimension
+\[
+ \xi(S_{g,n})=3g-3+n,
+\]
+called the \emph{complexity} of the surface
+\cite[Sections~2(A,C,E) and~6(B,F)]{Bers81}. We write \(G_{g,n}\) for the
+Weil--Petersson metric given by the hyperbolic \(L^2\) pairing
+\eqref{eq:wp-pairing}, without division by the area of the surface.
+
+\begin{alphthm}\label{thm:main}
+Suppose that \(\xi(S_{g_i,n_i})\ge 2\) for \(i=1,2\). If
+\[
+ F\colon (T_{g_1,n_1},G_{g_1,n_1})\longrightarrow
+          (T_{g_2,n_2},G_{g_2,n_2})
+\]
+is a geodesic mapping, then
+\[
+ (g_1,n_1)=(g_2,n_2)
+ \qquad\text{and}\qquad
+ F^*G_{g_2,n_2}=G_{g_1,n_1}.
+\]
+\end{alphthm}
+
+The complexity bound is sharp. For the once-punctured torus and the
+four-punctured sphere, the covering construction of Brock and Margalit
+\cite[Section~3.2, concluding Remark]{BrockMargalitPants} gives a
+biholomorphism
+\[
+ F_0\colon T_{1,1}\longrightarrow T_{0,4},
+ \qquad F_0^*G_{0,4}=2G_{1,1}.
+\]
+Thus \(F_0\) preserves geodesics and multiplies distances by \(\sqrt{2}\).
+
+The same two surfaces are central to the proof of Theorem~\ref{thm:main}.
+Every real two-dimensional stratum of the Weil--Petersson completion
+is isometric to \(T_{1,1}\) or \(T_{0,4}\). On both spaces the
+supremum of scalar curvature is strictly negative. The factor of two
+in the metric makes this supremum larger on \(T_{0,4}\). When the
+complexity is at least two, every maximally noded surface lies in
+the closure of a stratum of this type. The larger supremum therefore
+fixes the scale. To recover the genus, we count the strata of type
+\(T_{1,1}\) whose closures contain a given maximally noded surface.
+The maximum of this count is the genus.
+
+\section{Rigidity of negatively curved K\"ahler metrics}
+\label{sec:projective}
+
+A diffeomorphism between Riemannian manifolds is \emph{affine} if it
+preserves their Levi--Civita connections. We recall a result of
+Mike\v{s} \cite[Corollary~1]{Mikes80} in the form used by Mike\v{s},
+Pokorn\'a, and Starko \cite[Section~2, p.~45]{MPS02}.
+
+Let \((M,g,J)\) be a connected K\"ahler manifold of real dimension
+greater than two and nonconstant sectional curvature. If \(M\) admits
+a non-affine geodesic mapping to a Riemannian manifold, then on some
+open subset of \(M\) there is a vector field \(V\not\equiv 0\)
+satisfying
+\begin{equation}\label{eq:convergent}
+ \nabla_X V=\mu X
+\end{equation}
+for every vector field \(X\), where \(\mu\) is a constant. Here
+\(V\) is the metric dual of the one-form \(\lambda\) in
+\cite[equation~(1)]{Mikes80}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:projective-rigidity}]
+Set \(g=g_1\) and \(h=F^*g_2\) on \(M_1\). Write \(\nabla\) for
+the Levi--Civita connection of \(g\) and use the convention
+\[
+ R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z.
+\]
+Thus \(\sec_g(x,y)=g(R(x,y)y,x)\) for orthonormal vectors \(x,y\).
+
+First, \(g\) cannot have constant sectional curvature. Indeed, choose
+a unit vector \(x\) and a unit vector \(y\) orthogonal to \(x\) and
+\(Jx\). Such a \(y\) exists since \(N>2\). If the sectional curvature
+were constant and equal to \(k\), the curvature tensor of a space
+form would give
+\[
+ R(x,y)Jx=0,\qquad R(x,y)x=-k y.
+\]
+Since \(\nabla J=0\), the endomorphism \(R(x,y)\) commutes with \(J\).
+It follows that \(k=0\), contrary to strict negativity.
+
+If \(F\) were not affine, we could now apply \eqref{eq:convergent}.
+Since \(\mu\) is constant and \(\nabla\) is torsion-free, we would have
+\[
+ R(X,Y)V=\mu\bigl(\nabla_XY-\nabla_YX-[X,Y]\bigr)=0.
+\]
+At a point where \(V\ne 0\), every plane containing \(V\) would then
+have zero sectional curvature. Thus \(F\) is affine, and in particular
+\(\nabla h=0\).
+
+It remains to compare the two parallel metrics. Define the positive
+\(g\)-self-adjoint endomorphism \(B\) of \(TM_1\) by
+\[
+ h(X,Y)=g(BX,Y).
+\]
+Since \(\nabla g=\nabla h=0\), we have \(\nabla B=0\). In particular,
+\(B\) commutes with every curvature endomorphism. At any point, let
+\(x,y\) be orthonormal eigenvectors of \(B\) with eigenvalues
+\(\alpha,\beta\), respectively. Then
+\[
+ \alpha\,g(R(x,y)y,x)
+ =g(BR(x,y)y,x)
+ =g(R(x,y)By,x)
+ =\beta\,g(R(x,y)y,x).
+\]
+Strict negativity of \(\sec_g(x,y)\) forces \(\alpha=\beta\).
+Thus \(B=c\,\Id\), where \(c=\tr(B)/N>0\). Parallelism of \(B\)
+gives \(dc=0\), and connectedness of \(M_1\) makes \(c\) constant.
+Therefore \(F^*g_2=cg_1\).
+\end{proof}
+
+\section{Application to the Weil--Petersson metric}\label{sec:wp}
+
+\subsection{Normalization and scalar curvature}
+
+At \(X\in T_{g,n}\), represent tangent vectors by harmonic Beltrami
+differentials \(\mu,\nu\). We use the normalization
+\begin{equation}\label{eq:wp-pairing}
+ G_{g,n}(\mu,\nu)=\operatorname{Re}\int_X\mu\,\overline{\nu}\dd A_X,
+\end{equation}
+where \(\mathrm{d}A_X\) is the area element of the complete hyperbolic
+metric of curvature \(-1\) on \(X\). For \(3g-3+n>0\), \(G_{g,n}\)
+is an incomplete K\"ahler metric of strictly negative sectional
+curvature \cite[Section~2, after Definition~1]{Wolpert08}.
+
+For a Riemannian manifold \((U,g_U)\), set
+\[
+ \sigma(U)=\sup_{x\in U}\Scal_{g_U}(x).
+\]
+If \(F\colon U\to V\) is a homothety with \(F^*g_V=cg_U\), then
+\[
+ \Scal_{g_V}\circ F=\Scal_{F^*g_V}=\Scal_{cg_U}=c^{-1}\Scal_{g_U}.
+\]
+Since \(F\) is onto, we have
+\begin{equation}\label{eq:scalar-scale}
+ \sigma(V)=c^{-1}\sigma(U).
+\end{equation}
+
+For each surface of positive complexity,
+\begin{equation}\label{eq:scalar-negative}
+ -\infty<\sigma(T_{g,n})<0.
+\end{equation}
+For closed surfaces this follows from Wolpert's upper bound for
+scalar curvature \cite[Lemma~4.6(ii)]{Wolpert86}. For punctured
+surfaces, Weng
+\cite[Appendix, Proposition, p.~280]{Weng} gives a strictly negative
+upper bound for holomorphic sectional curvature, depending only on
+\(g\) and \(n\). Choose a real orthonormal frame with \(e_2=Je_1\).
+Since all sectional curvatures are negative,
+\[
+ \Scal=2\sum_{i<j}\sec(e_i,e_j)\le 2\sec(e_1,Je_1).
+\]
+This gives \eqref{eq:scalar-negative} in the punctured case as well.
+
+If the two surfaces have the same type, a change of marking identifies
+their Weil--Petersson metrics. Their scalar curvatures therefore have
+the same supremum, so \eqref{eq:scalar-scale} and
+\eqref{eq:scalar-negative} give \(c=1\). This proves
+Theorem~\ref{thm:main} when both surfaces are closed, since the real
+dimension \(6g-6\) determines the genus. Once we allow punctures,
+the dimension determines only \(3g-3+n\). We will instead compare
+scalar curvatures on strata whose metrics are independent of the
+ambient surface.
+
+\subsection{The two surfaces of complexity one}
+
+The once-punctured torus and the four-punctured sphere cover the same
+hyperbolic orbifold \(\mathcal O\), a sphere with one cusp and three
+cone points of order two. The respective covering degrees are two and
+four. As observed in \cite[Section~3.2, concluding Remark]{BrockMargalitPants},
+pullback of marked complex structures identifies \(T(\mathcal O)\)
+with each of \(T_{1,1}\) and \(T_{0,4}\). Both identifications are
+biholomorphic.
+
+Under these identifications, \eqref{eq:wp-pairing} gives
+\(2G_{\mathcal O}\) and \(4G_{\mathcal O}\), respectively, since
+integration of a pulled-back density multiplies its integral by the
+covering degree. Here \(G_{\mathcal O}\) denotes the Weil--Petersson
+metric on \(T(\mathcal O)\). The induced biholomorphism
+\(F_0\colon T_{1,1}\to T_{0,4}\) therefore satisfies
+\(F_0^*G_{0,4}=2G_{1,1}\). By \eqref{eq:scalar-scale} and
+\eqref{eq:scalar-negative},
+\begin{equation}\label{eq:two-models}
+ \sigma(T_{1,1})<\sigma(T_{0,4})=\tfrac12\sigma(T_{1,1})<0.
+\end{equation}
+
+\subsection{Recovering the scale and the genus}
+
+The metric completion of \(T_{g,n}\) is the augmented Teichm\"uller
+space. Its strata are indexed by the multicurves pinched to nodes
+\cite[Section~2]{WolpertCompletion}. The zero-dimensional strata are
+the maximally noded surfaces \(p_P\), one for each pants decomposition
+\(P\) of \(S_{g,n}\).
+
+Let \(\mathcal U(P)\) be the set of real two-dimensional strata
+whose closures contain \(p_P\). Each is obtained by pinching all but
+one curve of \(P\). The remaining component of positive complexity
+is a once-punctured torus or a four-punctured sphere. Accordingly, each
+\(U\in\mathcal U(P)\) is isometric to \(T_{1,1}\) or \(T_{0,4}\) with
+its Weil--Petersson metric. The intrinsic distance on \(U\) agrees
+with the restriction of the completion distance
+\cite[Theorem~2.2 and Section~3]{BrockMargalitPants}.
+
+\begin{lem}\label{lem:genus}
+Suppose that \(3g-3+n\ge 2\). For each pants decomposition \(P\), put
+\[
+ \begin{aligned}
+ m(P)&=\max_{U\in\mathcal U(P)}\sigma(U),\\
+ \ell(P)&=\#\{U\in\mathcal U(P):\sigma(U)<m(P)\}.
+ \end{aligned}
+\]
+Then \(m(P)=\sigma(T_{0,4})\) for every \(P\), and
+\(\max_P\ell(P)=g\).
+\end{lem}
+
+\begin{proof}
+The dual graph of \(P\) has one vertex for each pair of pants and
+one edge for each curve of \(P\). If the two sides of a curve belong
+to the same pair of pants, the edge is a loop. Leaving that curve
+unpinched gives a stratum isometric to \(T_{1,1}\). If the sides
+belong to distinct pairs of pants, the stratum is isometric to
+\(T_{0,4}\).
+
+The graph is connected and has \(2g-2+n\ge 2\) vertices. Hence some
+edge joins distinct vertices. By \eqref{eq:two-models}, this gives
+\(m(P)=\sigma(T_{0,4})\), and \(\ell(P)\) counts the loops.
+The loops are independent cycles, so their number is at most the
+first Betti number of the graph, namely
+\[
+ (3g-3+n)-(2g-2+n)+1=g.
+\]
+
+To realize \(g\) loops when \(g+n\ge 3\), take a sphere with \(n\)
+punctures and \(g\) boundary circles. Attach a one-holed torus to
+each boundary circle. Decompose the sphere into pairs of pants and
+cut each torus along a nonseparating curve. Each such curve gives
+a loop. In the remaining case \((g,n)=(2,0)\), glue two one-holed
+tori along their boundaries and cut each in the same way.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Write \(T_i=T_{g_i,n_i}\) and \(G_i=G_{g_i,n_i}\). Since \(F\) is
+a diffeomorphism,
+\[
+ 3g_1-3+n_1=3g_2-3+n_2\ge 2.
+\]
+The common real dimension is at least four, so
+Theorem~\ref{thm:projective-rigidity} gives \(F^*G_2=cG_1\) with
+\(c>0\).
+
+The map \(F\) extends uniquely to a bijection \(\overline F\) of the
+metric completions that multiplies distances by \(\sqrt c\).
+Wolpert \cite[Theorem~13]{WolpertCompletion} characterizes the
+stratum through a point by the open minimizing segments containing
+that point. Since \(\overline F\) and its inverse preserve these
+segments, \(\overline F\) maps strata onto strata and preserves their
+dimensions and closure relations.
+
+If \(\overline F(p_P)=p_{P'}\), then \(\overline F\) induces a
+bijection from \(\mathcal U(P)\) to \(\mathcal U(P')\). For each
+\(U\in\mathcal U(P)\), put \(U'=\overline F(U)\) and denote the
+intrinsic metrics by \(g_U\) and \(g_{U'}\). Since the intrinsic
+distances agree with the ambient distances, the restriction
+\[
+ \overline F|_U\colon (U,c\,g_U)\longrightarrow (U',g_{U'})
+\]
+is a distance-preserving bijection. By the Myers--Steenrod theorem
+\cite[Theorem~2.2]{MatveevTroyanov}, it is a Riemannian isometry.
+Thus \eqref{eq:scalar-scale} gives \(\sigma(U')=\sigma(U)/c\).
+
+Taking maxima and applying Lemma~\ref{lem:genus}, we obtain
+\[
+ \sigma(T_{0,4})=m(P')=c^{-1}m(P)=c^{-1}\sigma(T_{0,4}).
+\]
+Since \(\sigma(T_{0,4})<0\), we have \(c=1\). Thus \(F\) is an
+isometry. Moreover, \(\ell(P')=\ell(P)\). As \(p_P\) ranges over
+all maximally noded surfaces in the first completion, \(p_{P'}\)
+ranges over all such surfaces in the second. Taking the maximum of
+\(\ell\) on each side gives \(g_1=g_2\) by Lemma~\ref{lem:genus}.
+Equality of the complexities now gives \(n_1=n_2\).
+\end{proof}
+
+\section*{Acknowledgments}
+
+The main result was obtained with the assistance of
+Danus \cite{Danus}, an automated system for proof search and
+verification.
+
+\begin{thebibliography}{99}
+
+\bibitem[Ber81]{Bers81}
+Lipman Bers,
+\emph{Finite dimensional Teichm\"uller spaces and generalizations},
+Bull. Amer. Math. Soc. (N.S.) 5 (1981), 131--172,
+\href{https://doi.org/10.1090/S0273-0979-1981-14933-8}{doi:10.1090/S0273-0979-1981-14933-8}.
+
+\bibitem[BM07]{BrockMargalitPants}
+Jeffrey Brock and Dan Margalit,
+\emph{Weil--Petersson isometries via the pants complex},
+Proc. Amer. Math. Soc. 135 (2007), no.~3, 795--803,
+\href{https://doi.org/10.1090/S0002-9939-06-08577-7}{doi:10.1090/S0002-9939-06-08577-7};
+arXiv:math/0412499.
+
+\bibitem[LGS\({}^+\)26]{Danus}
+Jihao Liu, Guoxiong Gao, Zeming Sun, Bin Wu, Shurui Liu, Jiedong Jiang,
+Haocheng Ju, Leheng Chen, Ronnie Cheng, Xiping Zhang, and Bin Dong,
+\emph{Danus: Orchestrating Mathematical Reasoning Agents with
+Fact-Graph Memory},
+\href{https://arxiv.org/abs/2607.06447}{arXiv:2607.06447} (2026).
+
+\bibitem[MT17]{MatveevTroyanov}
+Vladimir S. Matveev and Marc Troyanov,
+\emph{The Myers--Steenrod theorem for Finsler manifolds of low regularity},
+Proc. Amer. Math. Soc. 145 (2017), no.~6, 2699--2712,
+\href{https://doi.org/10.1090/proc/13407}{doi:10.1090/proc/13407}.
+
+\bibitem[Mik80]{Mikes80}
+Josef Mike\v{s} (published as J.~Mikesh),
+\emph{Geodesic Ricci mappings of two-symmetric Riemann spaces},
+Math. Notes Acad. Sci. USSR 28 (1980), no.~2, 622--624,
+\href{https://doi.org/10.1007/BF01157926}{doi:10.1007/BF01157926}.
+
+\bibitem[MPS02]{MPS02}
+Josef Mike\v{s}, Olga Pokorn\'a, and Galina Starko,
+\emph{Geodesic mappings between K\"ahlerian spaces},
+Filomat 16 (2002), 43--50,
+\href{https://doi.org/10.2298/FIL0216043M}{doi:10.2298/FIL0216043M}.
+
+\bibitem[Wen01]{Weng}
+Lin Weng,
+\emph{\(\Omega\)-admissible theory. II. Deligne pairings over moduli
+spaces of punctured Riemann surfaces},
+Math. Ann. 320 (2001), 239--283.
+
+\bibitem[Wol86]{Wolpert86}
+Scott A. Wolpert,
+\emph{Chern forms and the Riemann tensor for the moduli space of curves},
+Invent. Math. 85 (1986), no.~1, 119--145,
+\href{https://doi.org/10.1007/BF01388794}{doi:10.1007/BF01388794}.
+
+\bibitem[Wol03]{WolpertCompletion}
+Scott A. Wolpert,
+\emph{Geometry of the Weil--Petersson completion of Teichm\"uller space},
+Surveys in Differential Geometry VIII, International Press,
+Somerville, MA, 2003, 357--393,
+\href{https://doi.org/10.4310/SDG.2003.v8.n1.a13}{doi:10.4310/SDG.2003.v8.n1.a13};
+arXiv:math/0502528.
+
+\bibitem[Wol11]{Wolpert08}
+Scott A. Wolpert,
+\emph{Understanding Weil--Petersson curvature},
+in \emph{Geometry and Analysis, No.~1}, Adv. Lect. Math. 17,
+International Press, Somerville, MA, 2011, 495--515;
+arXiv:0809.3699.
+
+\end{thebibliography}
+
+\end{document}

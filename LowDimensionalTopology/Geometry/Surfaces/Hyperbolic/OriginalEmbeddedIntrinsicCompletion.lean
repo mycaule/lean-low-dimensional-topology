@@ -17,7 +17,7 @@ open Set Topology UniformSpace
 open scoped UpperHalfPlane ENNReal
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Pull an actual convex Hubbard cut back through the original closed

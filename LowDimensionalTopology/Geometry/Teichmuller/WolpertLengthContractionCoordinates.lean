@@ -28,26 +28,25 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "T" => TeichmullerSpace R
 local notation "E" => Fin (3*g-3) → ℂ
 local notation "RI" => 𝓘(ℝ, E)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "c" => nativeWeilPeterssonCoordinateChart
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "Ω" => nativeWeilPeterssonFundamentalRealCoordinateForm
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "ωWP" => nativeWeilPeterssonRealFundamentalForm
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "lengthOf" => markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   (I := RI) (n := ω)
   (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 
 /-- Native length duality becomes the derivative of the same actual marked
 length in the original real Bers chart, with its full coefficient one. -/
@@ -55,7 +54,7 @@ theorem nativeWP_contraction_coordinates_eq_lengthDeriv
     (α : LiZhongQC.Loop X) (q : T) (v : letI := C; TangentSpace RI q)
     (hLength : letI := C; MDifferentiableAt RI 𝓘(ℝ) (lengthOf α) q)
     (hDual : WolpertLengthDualityAt
-      R hp hg hgenus hΓ hfree hsmooth q α v) :
+      R hp hg hgenus hΓ hfree q α v) :
     letI := C
     letI : IsManifold RI ω T := realManifold
     ∀ w : E, (Ω (c q)).curryLeft (D q v) ![w] =
@@ -67,7 +66,7 @@ theorem nativeWP_contraction_coordinates_eq_lengthDeriv
   have hleft : (c).symm (c q) = q := (c).left_inv hsource
   have hDsymm : (D q).symm.toContinuousLinearMap = mfderiv RI RI (c).symm (c q) := by
     rw [← nativeWeilPeterssonRealTangentCoordinateEquiv_symmL
-      R hp hg hgenus hΓ hfree hsmooth (basePoint R) q]
+      R hp hg hgenus hΓ hfree (basePoint R) q]
     have h := TangentBundle.symmL_trivializationAt (I := RI)
       (x₀ := basePoint R) (x := q) hsource
     simpa only [nativeWeilPeterssonCoordinateChart, extChartAt_coe_symm, extChartAt_coe,

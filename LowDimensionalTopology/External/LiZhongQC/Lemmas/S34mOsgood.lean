@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import LowDimensionalTopology.External.AnalysisImports
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

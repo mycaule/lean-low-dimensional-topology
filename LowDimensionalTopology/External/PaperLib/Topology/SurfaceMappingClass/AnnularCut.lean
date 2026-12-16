@@ -8,17 +8,17 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Connected.PathConnected
 public import LowDimensionalTopology.External.PaperLib.Topology.JordanCurve.Enclosure
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.BrickGraph
-public import LowDimensionalTopology.External.TauCeti.Topology.JordanCurve.Basic
+public import TauCeti.Topology.JordanCurve.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Topology.Subpath
 import LowDimensionalTopology.External.PaperLib.Topology.JordanCurve.ThetaCurve.Basic
 import LowDimensionalTopology.External.PaperLib.Topology.JordanCurve.ThetaCurve.Crosscut
 import LowDimensionalTopology.External.PaperLib.Topology.Path.Arc
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Conformal.Jordan.Schoenflies
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Basic
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.JordanCurve
-import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.Ball.Radial.Cone
-import LowDimensionalTopology.External.TauCeti.Topology.JordanCurve.Path
+import TauCeti.Analysis.Complex.Conformal.Jordan.Schoenflies
+import TauCeti.Analysis.Complex.PlaneSeparation.Basic
+import TauCeti.Analysis.Complex.PlaneSeparation.JordanCurve
+import TauCeti.Analysis.Normed.Module.Ball.Radial.Cone
+import TauCeti.Topology.JordanCurve.Path
 
 /-!
 # Injective Paths, Annular Crosscut Decomposition, and Half-Annulus Models

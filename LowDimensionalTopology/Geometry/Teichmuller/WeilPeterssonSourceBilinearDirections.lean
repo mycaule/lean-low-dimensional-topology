@@ -26,11 +26,10 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
 /-- The actual source A kernel is the double coordinate sum of its original
 basis values, with all singular limits supplied by the actual PV producers. -/
@@ -45,10 +44,10 @@ theorem nativeWeilPeterssonSourceBilinear_coordinate_expansion
         SourceKernel.bilinear (μ ν P F hF (Pi.single j 1))
           (μ ν P F hF (Pi.single k 1)) ζ z := by
   exact nativeWeilPeterssonSourceBilinear_finset
-    R hp hg hgenus hΓ hfree hsmooth ν P F hF u v ζ z
+    R hp hg hgenus hΓ hfree ν P F hF u v ζ z
     (fun k ξ => nativeWeilPetersson_inner_principalValueExists
-      R hp hg hgenus hΓ hfree hsmooth ν P F hF (Pi.single k 1) z ξ)
+      R hp hg hgenus hΓ hfree ν P F hF (Pi.single k 1) z ξ)
     (fun j k => nativeWeilPetersson_outer_principalValueExists
-      R hp hg hgenus hΓ hfree hsmooth ν P F hF (Pi.single j 1) (Pi.single k 1) z ζ)
+      R hp hg hgenus hΓ hfree ν P F hF (Pi.single j 1) (Pi.single k 1) z ζ)
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

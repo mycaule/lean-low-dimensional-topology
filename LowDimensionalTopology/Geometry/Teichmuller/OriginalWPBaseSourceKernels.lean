@@ -29,14 +29,13 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3 * g - 3)
 local notation "q" => nativeWeilPeterssonHarmonicFrame R hp hg hgenus hΓ
 local notation "ω" => (fun (j : I) (z : ℍ) => HarmonicFirstVariation.harmonicPlane R p (q j) z)
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
-include hfree hsmooth
+include hfree
 
 /-- The original zero-coefficient bilinear kernel is the actual ordered
 principal-value kernel of the literal harmonic frame. -/
@@ -52,9 +51,9 @@ theorem nativeWeilPeterssonSourceBilinear_zeroCoefficient_frame
       SourceKernel.bilinear (ω j) (ω k) ζ z := by
   exact SourceKernel.bilinear_eq_of_aeEq
     (nativeWeilPeterssonSourceDirection_zeroCoefficient_frame_ae
-      R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ j)
+      R hp hg hgenus hΓ hfree P F hF P₀ hF₀ j)
     (nativeWeilPeterssonSourceDirection_zeroCoefficient_frame_ae
-      R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ k) ζ z
+      R hp hg hgenus hΓ hfree P F hF P₀ hF₀ k) ζ z
 
 /-- The corrected mixed kernel has the same literal original frame inputs. -/
 theorem nativeWeilPeterssonSourceSesquilinear_zeroCoefficient_frame
@@ -69,9 +68,9 @@ theorem nativeWeilPeterssonSourceSesquilinear_zeroCoefficient_frame
       SourceKernel.sesquilinear (ω j) (ω k) ζ z := by
   exact SourceKernel.sesquilinear_eq_of_aeEq
     (nativeWeilPeterssonSourceDirection_zeroCoefficient_frame_ae
-      R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ j)
+      R hp hg hgenus hΓ hfree P F hF P₀ hF₀ j)
     (nativeWeilPeterssonSourceDirection_zeroCoefficient_frame_ae
-      R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ k) ζ z
+      R hp hg hgenus hΓ hfree P F hF P₀ hF₀ k) ζ z
 
 /-- The full native source kernel at the base point uses precisely the
 original four harmonic coefficient functions. -/
@@ -89,9 +88,9 @@ theorem nativeWeilPeterssonSourceFour_zeroCoefficient_frame
       SourceKernel.four (ω j) (ω k) (ω l) (ω m) ζ z := by
   simp only [SourceKernel.four,
     nativeWeilPeterssonSourceBilinear_zeroCoefficient_frame
-      R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀,
+      R hp hg hgenus hΓ hfree P F hF P₀ hF₀,
     nativeWeilPeterssonSourceSesquilinear_zeroCoefficient_frame
-      R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀]
+      R hp hg hgenus hΓ hfree P F hF P₀ hF₀]
 
 /-- Both original full-four integrals converge for the literal harmonic
 coordinate frame on every genuine original region. -/
@@ -111,9 +110,9 @@ theorem nativeWeilPeterssonBaseFrame_four_integrable
         SourceKernel.four (ω j) (ω k) (ω l) (ω m) := by
     funext ζ z
     exact nativeWeilPeterssonSourceFour_zeroCoefficient_frame
-      R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ j k l m ζ z
+      R hp hg hgenus hΓ hfree P F hF P₀ hF₀ j k l m ζ z
   simpa only [hkernel] using nativeWeilPetersson_four_integrable
-    R hp hg hgenus hΓ hfree hsmooth (zeroCoefficient Γ) P₀ F hF₀
+    R hp hg hgenus hΓ hfree (zeroCoefficient Γ) P₀ F hF₀
     (Pi.single j 1) (Pi.single k 1) (Pi.single l 1) (Pi.single m 1)
 
 /-- The literal original three-group integral has the original factor
@@ -137,13 +136,13 @@ theorem nativeWeilPeterssonBaseFrame_three_groups_integral_eq_half_four
         (12 / (Real.pi : ℂ) ^ 5) * (∫ ζ in F, ∫ z : ℍ,
           SourceKernel.four (ω j) (ω k) (ω l) (ω m) ζ z ∂flatArea ∂flatArea) := by
   simpa only [nativeWeilPeterssonSourceBilinear_zeroCoefficient_frame
-      R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀,
+      R hp hg hgenus hΓ hfree P F hF P₀ hF₀,
     nativeWeilPeterssonSourceSesquilinear_zeroCoefficient_frame
-      R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀,
+      R hp hg hgenus hΓ hfree P F hF P₀ hF₀,
     nativeWeilPeterssonSourceFour_zeroCoefficient_frame
-      R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀] using
+      R hp hg hgenus hΓ hfree P F hF P₀ hF₀] using
     nativeWeilPetersson_three_groups_integral_eq_half_four
-      R hp hg hgenus hΓ hfree hsmooth (zeroCoefficient Γ) P₀ F hF₀
+      R hp hg hgenus hΓ hfree (zeroCoefficient Γ) P₀ F hF₀
       (Pi.single j 1) (Pi.single k 1) (Pi.single l 1) (Pi.single m 1)
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

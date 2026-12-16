@@ -28,11 +28,10 @@ theorem existsUnique_originalNormalizedCanonicalSystem_of_reference
     (hD : D.family = B.classes)
     (P : NormalizedCanonicalFuchsianModel hg D.polygon
       (MarkedRiemannSurface.refl B.surface))
-    (hRealize : Unproved.Teichmuller.OriginalGeneratorPrescribedPositiveSmoothRealization hg B)
     (N : OriginalGeneratorMarkedSurface g) :
     ∃! s : OriginalCanonicalSystemData g, IsOriginalNormalizedCanonicalSystem hg N s := by
   exact existsUnique_originalNormalizedCanonicalSystem hg B D hD
     ((canonicalNormalizedModelsAvailable_iff_reference B.surface hg D.polygon).mpr ⟨P⟩)
-    hRealize N
+    N
 
 end LowDimensionalTopology.Geometry.Teichmuller

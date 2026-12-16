@@ -32,7 +32,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : letI := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0}) (ν : Ball Γ)
+    (ν : Ball Γ)
 
 local notation "Y" => deformedNativeSurface R hgenus hΓ hp ν
 local notation "hY" => deformedNativeSurface_hasGenus R hgenus hΓ hp ν
@@ -42,11 +42,10 @@ local notation "hΔ" => And.left (deformedGroup_spec hΓ ν)
 local notation "hfY" => deformedNativeSurface_actsFreely R hgenus hΓ hp ν
 local notation "hpY" => deformedNativeSurface_uniformization R hgenus hΓ hp ν
 local notation "Aν" => deformedReferenceChangeEquiv R hp hg hgenus hΓ ν
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "T" => TeichmullerSpace R
 local notation "T₁" => TeichmullerSpace Y
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "C₁" => canonicalComplexChartedSpace Y hg hY hP hΔ hfY hpY hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "C₁" => canonicalComplexChartedSpace Y hg hY hΔ hfY hpY
 
 variable
     (F : SmoothSurfaceEquiv R.toRiemannSurface
@@ -63,7 +62,6 @@ local notation "mν" =>
     (marking := F)
     (orientation_preserving := hF) : MarkedRiemannSurface R)
 
-
 variable {e : X ≃ₜ PolygonQuotient g}
     {e₁ : (deformedTargetSource R hgenus hΓ hp ν).carrier ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
@@ -77,9 +75,8 @@ variable {e : X ≃ₜ PolygonQuotient g}
         (surface := deformedNativeSurface R hgenus hΓ hp ν)
         (marking := F) (orientation_preserving := hF) : MarkedRiemannSurface R)
       (N := N) D₁)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hA₁ : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable
-      (deformedNativeSurface R hgenus hΓ hp ν) hg e₁)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
+    (hA₁ : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := (deformedNativeSurface R hgenus hΓ hp ν)) hg e₁ m))
     (A₁ : OriginalFNGeometricFamily hA₁ D₁)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (φ₁ : C(nativeFrickeImage hA₁, Fin (3 * g - 3) → Circle))
@@ -100,8 +97,7 @@ variable {e : X ≃ₜ PolygonQuotient g}
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
     (hΘ₁ : ∀ j, Circle.exp ∘ (fun t => Θ₁ t j) = fun t => φ₁ t j)
 
-
-include hfree hsmooth hmark t₀₁ A₁ hφ hφ₁ hΘ hΘ₁ in
+include hfree hmark t₀₁ A₁ hφ hφ₁ hΘ hΘ₁ in
 /-- For every admissible pair of continuous full real branches, the SAME
 actual reference change has one global integer angular shift on each cuff. -/
 theorem originalFN_deformed_reference_real_branch_shift :
@@ -114,23 +110,23 @@ theorem originalFN_deformed_reference_real_branch_shift :
   let := C
   let := C₁
   let : PathConnectedSpace T := canonical_pathConnected_of_smoothing
-    R hg hgenus hP hΓ hfree hp hsmooth
+    R hg hgenus hΓ hfree hp
   let t : T → nativeFrickeImage hA := fun q => ⟨finiteFrickeCoordinates hA q, ⟨q, rfl⟩⟩
   let t₁ : T₁ → nativeFrickeImage hA₁ := fun q =>
     ⟨finiteFrickeCoordinates hA₁ q, ⟨q, rfl⟩⟩
   have hc : Continuous (finiteFrickeCoordinates hA) := by
     change @Continuous T _ (beltramiTopology R) _ (finiteFrickeCoordinates hA)
-    rw [beltramiTopology_eq_fromQC_of_smoothing R hg hgenus hP hsmooth]
+    rw [beltramiTopology_eq_fromQC_of_smoothing R hg hgenus]
     exact nativeFrickeCoordinateContinuity R hg hgenus e hA
   have hc₁ : Continuous (finiteFrickeCoordinates hA₁) := by
     change @Continuous T₁ _ (beltramiTopology Y) _ (finiteFrickeCoordinates hA₁)
-    rw [beltramiTopology_eq_fromQC_of_smoothing Y hg hY hP hsmooth]
+    rw [beltramiTopology_eq_fromQC_of_smoothing Y hg hY]
     exact nativeFrickeCoordinateContinuity Y hg hY e₁ hA₁
   have ht : Continuous t := hc.subtype_mk (fun q => mem_range_self q)
   have ht₁ : Continuous t₁ := hc₁.subtype_mk (fun q => mem_range_self q)
   have hAcont : Continuous Aν :=
     (deformedReferenceChangeEquiv_canonical_contMDiff
-      R hp hg hgenus hΓ hfree ν hsmooth).continuous
+      R hp hg hgenus hΓ hfree ν).continuous
   have hphase (q : T) (j : Fin (3 * g - 3)) : φ (t q) j = φ₁ (t₁ (Aν q)) j :=
     originalFN_circlePhase_referenceChange R hg hgenus mν hY eν
       (deformedTargetMarking_nativeQC R hp hgenus hΓ ν) hmark

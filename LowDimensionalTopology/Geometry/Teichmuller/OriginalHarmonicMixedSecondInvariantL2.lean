@@ -39,7 +39,6 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 
 include hp in
 private theorem mixed_actual_shell_error_square_bound
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     (φ : HolomorphicQuadraticDifferential R.toRiemannAtlas) :
     let J₂ := fun (η : ℍ) => SourceKernel.upperExtension (fun ρ : ℍ => harmonicPlane R p φ ρ *
       conj (hilbertHSmooth (canonicalPassiveWeightedKernelInput R p φ ρ 0) η))
@@ -218,7 +217,7 @@ private theorem mixed_actual_shell_error_square_bound
   have hshape (η : ℍ) : shape η = (1 / (Real.pi : ℂ)) * E η := by
     have hpv : SourceKernel.PrincipalValueExists (J₂ η) ξ :=
       (canonicalBiparameterKernel_mixed_ordered_principal_values_of_commutator
-        R p hcomm hp φ η).2.2.1 ξ
+        R p hp φ η).2.2.1 ξ
     have heq :
         (-(1 / (Real.pi : ℂ)) * ∫ ρ : ℂ in {ρ : ℂ | rm < ‖ρ - ξ‖},
           J₂ η ρ / (ρ - ξ) ^ 2) -
@@ -265,7 +264,6 @@ L2 scalar function of the original inner evaluation point. Its square
 integral is bounded by a surface-dependent constant times the exclusion
 parameter squared divided by the outer height squared. -/
 theorem canonicalMixedSecondInput_invariant_error_square_bound
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     (φ : HolomorphicQuadraticDifferential R.toRiemannAtlas) :
     let J₂ := fun (η : ℍ) => SourceKernel.upperExtension (fun ρ : ℍ => harmonicPlane R p φ ρ *
       conj (hilbertHSmooth (canonicalPassiveWeightedKernelInput R p φ ρ 0) η))
@@ -278,8 +276,8 @@ theorem canonicalMixedSecondInput_invariant_error_square_bound
         (∫ η : ℍ, ‖error η‖ ^ 2 ∂flatArea) ≤ C * e ^ 2 * (ξ.im ^ 2)⁻¹ := by
   let J₂ := fun (η : ℍ) => SourceKernel.upperExtension (fun ρ : ℍ => harmonicPlane R p φ ρ *
     conj (hilbertHSmooth (canonicalPassiveWeightedKernelInput R p φ ρ 0) η))
-  obtain ⟨Cₛ, hCₛ, hshell⟩ := mixed_actual_shell_error_square_bound R p hp hcomm φ
-  obtain ⟨Cᵣ, hCᵣ, hradial⟩ := canonicalMixedSecondInput_radial_error_square_bound R p hp hcomm φ
+  obtain ⟨Cₛ, hCₛ, hshell⟩ := mixed_actual_shell_error_square_bound R p hp φ
+  obtain ⟨Cᵣ, hCᵣ, hradial⟩ := canonicalMixedSecondInput_radial_error_square_bound R p hp φ
   refine ⟨2 * Cₛ + 8 * Cᵣ, by positivity, ?_⟩
   intro ξ e he he16
   let rm : ℝ := 2 * e * ξ.im / (1 + e)

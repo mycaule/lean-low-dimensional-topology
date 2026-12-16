@@ -7,9 +7,9 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.Defs
 
-import LowDimensionalTopology.External.TauCeti.Topology.Circle.Degree
-import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.AddCircle
-import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.AmbientIsotopyConj
+import TauCeti.Topology.Circle.Degree
+import TauCeti.Topology.Homotopy.AddCircle
+import TauCeti.Topology.Homotopy.AmbientIsotopyConj
 
 /-!
 # Essential Simple Closed Curves, Geometric Intersection Numbers, and the Curve Graph

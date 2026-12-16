@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRealization
 
 /-!
 # The actual projected seam foot under the same marked transport

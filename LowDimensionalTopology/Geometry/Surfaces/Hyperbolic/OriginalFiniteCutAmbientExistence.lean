@@ -18,7 +18,7 @@ open Set Topology Filter
 open scoped ENNReal
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- The complete actual ambient is a conclusion of the original finite-type
 hypotheses. Neither model, area, boundary geodesics nor complement maximality

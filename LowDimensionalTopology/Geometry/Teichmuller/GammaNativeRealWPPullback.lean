@@ -24,26 +24,24 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (hΓ : LiZhongQC.IsFuchsian Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "RI" => 𝓘(ℝ, E)
 local notation "T" => TeichmullerSpace R
 local notation "TG" => LiZhongQC.TeichGamma Γ
 local notation "hfree" => closedUniformization_deckActsFreely R hp
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
 local notation "mΓ" => gammaQCMetricSpace R hg hgenus hΓ hfree hp
 local notation "CG" => gammaBersChartedSpace R hg hgenus hΓ hfree hp
 local notation "G" => gammaBersCoordinates R hg hgenus hΓ hfree hp
-local notation "BC" => bersCoordinates R hg hgenus hP hΓ hfree hp
-local notation "D" => canonicalGammaDiffeomorph R hp hg hgenus hΓ hfree hsmooth
+local notation "BC" => bersCoordinates R hg hgenus hΓ hfree hp
+local notation "D" => canonicalGammaDiffeomorph R hp hg hgenus hΓ hfree
 local notation "gcoord" => gammaWeilPeterssonRealTangentCoordinateEquiv R hp hg hgenus hΓ
 local notation "ncoord" => nativeWeilPeterssonRealTangentCoordinateEquiv
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "nativeForm" => nativeWeilPeterssonRealFundamentalForm
-  R hp hg hgenus hΓ hfree hsmooth
-local notation "groupForm" => gammaWeilPeterssonRealFundamentalForm R hp hg hgenus hΓ hsmooth
+  R hp hg hgenus hΓ hfree
+local notation "groupForm" => gammaWeilPeterssonRealFundamentalForm R hp hg hgenus hΓ
 local instance : Nonempty TG := ⟨LiZhongQC.TeichGamma.origin Γ⟩
 
 /-- The same normalized-lift map is smooth in both actual real Bers charts. -/
@@ -51,7 +49,7 @@ theorem canonicalGammaDiffeomorph_real_contMDiff_bothDirections :
     letI := C; letI := mΓ; letI := CG
     ContMDiff RI RI ω D ∧ ContMDiff RI RI ω (D).symm := by
   let := C; let := mΓ; let := CG
-  have hBC := canonicalBersCoordinates_isOpenEmbedding R hg hgenus hP hΓ hfree hp hsmooth
+  have hBC := canonicalBersCoordinates_isOpenEmbedding R hg hgenus hΓ hfree hp
   have hG := gammaBersCoordinates_isOpenEmbedding R hg hgenus hΓ hfree hp
   have hc : ContMDiff RI RI ω BC := contMDiff_isOpenEmbedding hBC
   have hgc : ContMDiff RI RI ω G := contMDiff_isOpenEmbedding hG
@@ -71,15 +69,15 @@ theorem gammaWeilPeterssonRealTangentCoordinateEquiv_comp_inverseDifferential (a
   let := C; let := mΓ; let := CG
   have hc : MDifferentiableAt RI RI BC ((D).symm a) :=
     ContMDiff.mdifferentiableAt (contMDiff_isOpenEmbedding (I := RI) (n := ω)
-      (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hP hΓ hfree hp hsmooth))
+      (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hΓ hfree hp))
       (by decide)
   have hd : MDifferentiableAt RI RI (D).symm a :=
     (canonicalGammaDiffeomorph_real_contMDiff_bothDirections
-      R hp hg hgenus hΓ hsmooth).2.mdifferentiableAt (by decide)
+      R hp hg hgenus hΓ).2.mdifferentiableAt (by decide)
   apply ContinuousLinearMap.ext
   intro v
   have hn := nativeWeilPeterssonRealTangentCoordinateEquiv_apply
-    R hp hg hgenus hΓ hfree hsmooth ((D).symm a) (mfderiv RI RI (D).symm a v)
+    R hp hg hgenus hΓ hfree ((D).symm a) (mfderiv RI RI (D).symm a v)
   have hgroup := gammaWeilPeterssonRealTangentCoordinateEquiv_apply R hp hg hgenus hΓ a v
   have hcomp := mfderiv_comp_apply a hc hd v
   exact hn.trans ((congrArg (NormedSpace.fromTangentSpace (𝕜 := ℝ) (G a))
@@ -92,7 +90,7 @@ theorem gammaWeilPeterssonRealFundamentalForm_eq_native_pullback (a : TG) :
       groupForm a := by
   let := C; let := mΓ; let := CG
   have hc := gammaWeilPeterssonRealTangentCoordinateEquiv_comp_inverseDifferential
-    R hp hg hgenus hΓ hsmooth a
+    R hp hg hgenus hΓ a
   have hmap (v : TangentSpace RI a) :
       mfderiv RI RI (D).symm a v = (ncoord ((D).symm a)).symm (gcoord a v) := by
     apply (ncoord ((D).symm a)).injective

@@ -5,11 +5,11 @@ Local adaptation: project-local import paths; original mathematical declarations
 See the adjacent LICENSE and source notices for attribution. -/
 module
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.SimplicialSet.Homology.L1Norm
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Reduced
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Transfer.Basic
+public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.L1Norm
+public import TauCeti.AlgebraicTopology.Singular.Reduced
+public import TauCeti.AlgebraicTopology.Singular.Transfer.Basic
 
-import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Transfer.Degree
+import TauCeti.AlgebraicTopology.Singular.Transfer.Degree
 
 /-!
 # Singular Homology $\ell^1$-Seminorm, Degree-Zero Evaluation, and Covering Transfer

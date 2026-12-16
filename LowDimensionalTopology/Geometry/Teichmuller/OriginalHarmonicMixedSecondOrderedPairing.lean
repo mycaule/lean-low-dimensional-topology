@@ -88,7 +88,6 @@ outer lower cut, then converges to this completed pairing as the outer cut
 is removed. Its integrability follows from a finite integral and a proved
 integrable difference, independently of the three-term sum. -/
 theorem canonicalMixedSecondInput_original_conjugate_pairing_ordered_integral
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     (φ qj qk : HolomorphicQuadraticDifferential R.toRiemannAtlas)
     (P : Fuchsian.HalfPlaneFuchsianGroup (Γ.map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F) :
@@ -124,7 +123,7 @@ theorem canonicalMixedSecondInput_original_conjugate_pairing_ordered_integral
     unfold canonicalMixedSecondFinitePairingDensity canonicalMixedSecondInnerCutValue
     exact canonicalMixedSecondInput_finite_original_raw_pairing R p hp φ qj qk P F hF e t he ht
   obtain ⟨_, _, _, _, hDifference⟩ :=
-    canonicalMixedSecondPairingDifference_l1_bound R p hp hcomm φ qj qk P F hF
+    canonicalMixedSecondPairingDifference_l1_bound R p hp φ qj qk P F hF
   have hRef : (0 : ℝ) < 1 / 32 := by norm_num
   have hRef16 : (1 / 32 : ℝ) < 1 / 16 := by norm_num
   have hCompleted : Integrable paired ν := by
@@ -138,7 +137,7 @@ theorem canonicalMixedSecondInput_original_conjugate_pairing_ordered_integral
   obtain ⟨_, _, hInner⟩ :=
     canonicalMixedSecondInput_fixed_outer_inner_cut_error_tendsto R p hp φ qj qk P F hF
   obtain ⟨_, _, hOuter, hOuterLimit⟩ :=
-    canonicalMixedSecondInput_original_conjugate_pairing_error_tendsto R p hp hcomm φ qj qk P F hF
+    canonicalMixedSecondInput_original_conjugate_pairing_error_tendsto R p hp φ qj qk P F hF
   have hOuterI (e : ℝ) (he : 0 < e) (he16 : e < 1 / 16) : Integrable (outer e) ν := by
     dsimp only [outer]
     unfold canonicalMixedSecondPairingOuterError canonicalMixedSecondOuterInput
@@ -163,7 +162,7 @@ theorem canonicalMixedSecondInput_original_conjugate_pairing_ordered_integral
     have hv := hInvariant e he he16
     have hPoint (v : ℍ × ℍ) : finite e t v = inner e t v + invariant e v := by
       have h := canonicalMixedSecondPairingDifference_eq_errors
-        R p hp hcomm φ qj qk e t he he16 v (hSections v)
+        R p hp φ qj qk e t he he16 v (hSections v)
       rw [← mixed_second_finite_sub_completed R p φ qj qk e t v,
         ← mixed_second_invariant_sub_completed R p φ qj qk e v] at h
       linear_combination h

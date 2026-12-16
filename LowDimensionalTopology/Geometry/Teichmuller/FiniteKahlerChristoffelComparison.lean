@@ -20,7 +20,7 @@ set_option autoImplicit false
 open Set Filter Topology
 open scoped ComplexConjugate ComplexOrder ContDiff Matrix Matrix.Norms.Elementwise
 
-namespace LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+namespace LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract
 open Geometry.Teichmuller.HolomorphicNormalCoordinates
 
 theorem hermitian_eq_pairing {n : ℕ} (H : Coeff n) (x u v : E n) :
@@ -167,4 +167,4 @@ theorem koszul_eq_gamma_sum {n : ℕ} (domain : Set (E n)) (H : Coeff n)
   rw [koszul_eq_connectionBilinear domain H hopen hH hpos hclosed x hx]
   exact connectionBilinear_apply (gamma H x) u v j
 
-end LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+end LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract

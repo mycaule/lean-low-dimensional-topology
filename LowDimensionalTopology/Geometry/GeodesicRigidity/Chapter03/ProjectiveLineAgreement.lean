@@ -3,7 +3,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import LowDimensionalTopology.External.TauCeti.Topology.Compactification.OnePoint.PGLTriples
+public import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
+public import TauCeti.Topology.Compactification.OnePoint.MultipleTransitivity
 public import Mathlib.Data.Set.Card
 public import Mathlib.Data.Set.Countable
 public import Mathlib.Order.SuccPred.ENat

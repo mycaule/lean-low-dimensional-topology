@@ -7,18 +7,18 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicRealization
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.IdealBoundaryMap
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Fuchsian.ProperAction
-public import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
+public import TauCeti.Analysis.Complex.Fuchsian.ProperAction
+public import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
 
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Nat.Nth
 import Mathlib.Topology.Compactification.OnePoint.Basic
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Affine
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.FixedPoints
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
+import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Affine
+import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
+import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.FixedPoints
+import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 
 /-!
 # Hyperbolic Axes, Translation Length, and Discrete Fixed-Point Sharing

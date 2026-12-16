@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRealization
 public import LowDimensionalTopology.Geometry.Teichmuller.MappingClass
 
 /-!
@@ -88,8 +88,8 @@ variable {g : ℕ} {hg : 1 < g} {e : X ≃ₜ PolygonQuotient g}
     {N : HyperbolicSurfaceModel m.surface.toRiemannSurface}
     (D₁ : OriginalFNRealization N inc) (t₀₁ : OriginalFNMarkedTransport D₀ m D₁)
     {e₁ : m.carrier ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hA₁ : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable m.surface hg e₁)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
+    (hA₁ : ∀ n, Nonempty (NormalizedCanonicalFuchsianModel (R := m.surface) hg e₁ n))
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (φ₁ : C(nativeFrickeImage hA₁, Fin (3 * g - 3) → Circle))
     (hφ : ∀ (k : MarkedRiemannSurface.{0, 0} R)

@@ -1,8 +1,8 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricDivergenceMetric
-public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricGreenFlux
-public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricLieExistence
+public import LowDimensionalTopology.Geometry.Teichmuller.MetricCoordinateFlux
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeMetricLie
 
 /-!
 # Intrinsic scalar flux and local divergence contractions

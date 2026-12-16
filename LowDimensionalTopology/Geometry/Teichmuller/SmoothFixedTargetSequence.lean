@@ -41,15 +41,15 @@ theorem referenceChangeEquiv_isometry_fromQC
     (e : X ≃ₜ Y)
     (he : letI := R.toRiemannAtlas.toChartedSpace
       letI := S.toRiemannAtlas.toChartedSpace; IsQCRS e) :
-    letI := fromQCMetricSpace R hg hR (canonicalHandleGroupPresentation g)
-    letI := fromQCMetricSpace S hg hS (canonicalHandleGroupPresentation g)
+    letI := fromQCMetricSpace R hg hR
+    letI := fromQCMetricSpace S hg hS
     Isometry (referenceChangeEquiv R S hg hR hS e he) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := S.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   let := S.toRiemannAtlas.isManifold
-  let := fromQCMetricSpace R hg hR (canonicalHandleGroupPresentation g)
-  let := fromQCMetricSpace S hg hS (canonicalHandleGroupPresentation g)
+  let := fromQCMetricSpace R hg hR
+  let := fromQCMetricSpace S hg hS
   apply isometry_iff_dist_eq.mpr
   intro a b
   change QCBookMetric.bookDistance
@@ -70,9 +70,9 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 theorem weightedBersEmbedding_injective :
     Function.Injective (weightedBersEmbedding R hg hR hΓ hfree hp) := by
   intro a b hab
-  apply bersCoordinates_injective R hg hR (canonicalHandleGroupPresentation g) hΓ hfree hp
+  apply bersCoordinates_injective R hg hR hΓ hfree hp
   exact (weightedLinearBersCoordinates R hg hR
-    (canonicalHandleGroupPresentation g) hΓ hp).symm.injective hab
+    hΓ hp).symm.injective hab
 
 /-- Actual weighted Bers convergence gives convergence in the original QC metric. -/
 theorem tendsto_fromQC_of_weightedBers
@@ -80,20 +80,20 @@ theorem tendsto_fromQC_of_weightedBers
     {b : TeichmullerSpace.{u,u} R}
     (hab : Tendsto (fun i => weightedBersEmbedding R hg hR hΓ hfree hp (a i)) l
       (𝓝 (weightedBersEmbedding R hg hR hΓ hfree hp b))) :
-    letI mR := fromQCMetricSpace R hg hR (canonicalHandleGroupPresentation g)
+    letI mR := fromQCMetricSpace R hg hR
     letI : TopologicalSpace (TeichmullerSpace.{u,u} R) :=
       mR.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
     Tendsto a l (𝓝 b) := by
-  let mR := fromQCMetricSpace R hg hR (canonicalHandleGroupPresentation g)
+  let mR := fromQCMetricSpace R hg hR
   let : TopologicalSpace (TeichmullerSpace.{u,u} R) :=
     mR.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
   let H := fromQCBersCoordinateHomeomorph R hg hR
-    (canonicalHandleGroupPresentation g) hΓ hfree hp
+    hΓ hfree hp
   have hcoords : Tendsto
-      (fun i => bersCoordinates R hg hR (canonicalHandleGroupPresentation g) hΓ hfree hp (a i))
-      l (𝓝 (bersCoordinates R hg hR (canonicalHandleGroupPresentation g) hΓ hfree hp b)) := by
+      (fun i => bersCoordinates R hg hR hΓ hfree hp (a i))
+      l (𝓝 (bersCoordinates R hg hR hΓ hfree hp b)) := by
     have ht := (weightedLinearBersCoordinates R hg hR
-      (canonicalHandleGroupPresentation g) hΓ hp).continuous.continuousAt.tendsto.comp hab
+      hΓ hp).continuous.continuousAt.tendsto.comp hab
     simpa only [Function.comp_def, weightedBersEmbedding,
       ContinuousLinearEquiv.apply_symm_apply] using ht
   have hsub : Tendsto (fun i => H (a i)) l (𝓝 (H b)) :=
@@ -105,7 +105,7 @@ theorem tendsto_fromQC_of_weightedBers
 theorem coefficientProjectionBall_ahlforsWeill_weightedBers
     (a : TeichmullerSpace.{u,u} R)
     (ha : ‖weightedBersEmbedding R hg hR hΓ hfree hp a‖ < 1 / 2) :
-    coefficientProjectionBall R hg hR (canonicalHandleGroupPresentation g) hΓ hfree hp
+    coefficientProjectionBall R hg hR hΓ hfree hp
       (ahlforsWeillBall (weightedBersEmbedding R hg hR hΓ hfree hp a) ha) = a := by
   apply weightedBersEmbedding_injective R hg hR hΓ hfree hp
   rw [weightedBersEmbedding_coefficientProjectionBall]
@@ -132,7 +132,7 @@ theorem exists_smooth_fixedTarget_of_coefficient_sequence
       atTop (𝓝 (BersWeighted.automorphicProjection hΓ μ.val)))
     (hlimit : letI := R.toRiemannAtlas.toChartedSpace
       letI := S.toRiemannAtlas.toChartedSpace
-      toSource R (coefficientProjectionBall R hg hR (canonicalHandleGroupPresentation g)
+      toSource R (coefficientProjectionBall R hg hR
         hΓ hfree hp μ) = Quot.mk _ ({ X := S.toSourceClosedRS, marking := e, qc := he } : MarkedRS X))
     {ε : ℝ} (hε : 0 < ε) :
     letI := R.compactSpace
@@ -145,13 +145,13 @@ theorem exists_smooth_fixedTarget_of_coefficient_sequence
   let := R.toRiemannAtlas.isManifold
   let := S.toRiemannAtlas.isManifold
   let := R.compactSpace
-  let mR := fromQCMetricSpace R hg hR (canonicalHandleGroupPresentation g)
-  let mS := fromQCMetricSpace S hg hS (canonicalHandleGroupPresentation g)
+  let mR := fromQCMetricSpace R hg hR
+  let mS := fromQCMetricSpace S hg hS
   let : TopologicalSpace (TeichmullerSpace.{u,u} R) :=
     mR.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
   let : TopologicalSpace (TeichmullerSpace.{u,u} S) :=
     mS.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
-  let β := coefficientProjectionBall R hg hR (canonicalHandleGroupPresentation g) hΓ hfree hp
+  let β := coefficientProjectionBall R hg hR hΓ hfree hp
   let E := referenceChangeEquiv R S hg hR hS e he
   let φ : ℕ → BersWeighted.Automorphic Δ := fun n =>
     weightedBersEmbedding S hg hS hΔ hfreeΔ hpS (E (β (μn n)))
@@ -176,10 +176,10 @@ theorem exists_smooth_fixedTarget_of_coefficient_sequence
     exact (referenceChangeEquiv_isometry_fromQC R S hg hR hS e he).continuous.continuousAt.tendsto.comp hβ
   have hφ0 : Tendsto φ atTop (𝓝 0) := by
     have hLzero : (weightedLinearBersCoordinates S hg hS
-        (canonicalHandleGroupPresentation g) hΔ hpS).symm
+        hΔ hpS).symm
         (0 : Fin (3 * g - 3) → ℂ) = (0 : BersWeighted.Automorphic Δ) :=
       map_zero (weightedLinearBersCoordinates S hg hS
-        (canonicalHandleGroupPresentation g) hΔ hpS).symm
+        hΔ hpS).symm
     have hbasevalue : weightedBersEmbedding S hg hS hΔ hfreeΔ hpS (basePoint S) = 0 := by
       unfold weightedBersEmbedding
       rw [bersCoordinates_basePoint]
@@ -197,11 +197,11 @@ theorem exists_smooth_fixedTarget_of_coefficient_sequence
     linarith
   obtain ⟨m, M, hM, hMpos, hMqc, _, hMclass⟩ :=
     exists_smooth_coefficientProjectionBall_realization R hg hR
-      (canonicalHandleGroupPresentation g) hΓ hfree hp (μn n)
+      hΓ hfree hp (μn n)
       hk0 hk1 (hsmooth n) (hσbound n) (hrep n)
   obtain ⟨a, A, hA, hApos, hAqc, _, hAclass⟩ :=
     exists_smooth_ahlforsWeill_realization S hg hS
-      (canonicalHandleGroupPresentation g) hΔ hfreeΔ hpS (φ n) hnHalf
+      hΔ hfreeΔ hpS (φ n) hnHalf
   have hclass : SourceReferenceChange.quotientMap e he (Quot.mk _ m) = Quot.mk _ a := by
     rw [← hMclass, ← toSource_referenceChangeEquiv, ← hAclass,
       coefficientProjectionBall_ahlforsWeill_weightedBers S hg hS hΔ hfreeΔ hpS]

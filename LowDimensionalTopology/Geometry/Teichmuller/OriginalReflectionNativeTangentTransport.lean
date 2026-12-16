@@ -38,8 +38,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 local notation "Z" => Fin (3 * g - 3) → ℂ
 local notation "RI" => 𝓘(ℝ, Z)
 local notation "TG" => TeichGamma Γ
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "W" => weightedLinearBersCoordinates R hg hgenus hP hΓ hp
+local notation "W" => weightedLinearBersCoordinates R hg hgenus hΓ hp
 local notation "mΓ" => gammaQCMetricSpace R hg hgenus hΓ (s27g_actsFreely hp) hp
 local notation "CG" => gammaBersChartedSpace R hg hgenus hΓ (s27g_actsFreely hp) hp
 local notation "coord" => gammaWeilPeterssonRealTangentCoordinateEquiv R hp hg hgenus hΓ
@@ -100,7 +99,7 @@ theorem originalTeichmullerReflection_nativeTangentTransport :
   let K := automorphicFixedBersReflection σ hs.2.2.1 hs.2.2.2.1 hs.2.2.2.2
   let rho : BeltramiGamma Γ → BeltramiGamma Γσ :=
     fixedBersReflectionGamma σ hs.2.2.1 hs.2.2.2.1
-  let WStar := weightedLinearBersCoordinates RStar hg hgenusStar hP hs.1 hpSigma
+  let WStar := weightedLinearBersCoordinates RStar hg hgenusStar hs.1 hpSigma
   let G := gammaBersCoordinates R hg hgenus hΓ (s27g_actsFreely hp) hp
   let GStar := gammaBersCoordinates RStar hg hgenusStar hs.1 hs.2.1 hpSigma
   let hGStar := gammaBersCoordinates_isOpenEmbedding RStar hg hgenusStar hs.1 hs.2.1 hpSigma
@@ -160,7 +159,7 @@ theorem originalTeichmullerReflection_nativeTangentTransport :
     rw [hν] at h
     exact (congrArg GStar hb).trans h
   have hGb : GStar b = WStar (baseBersValue hs.1 νσ) :=
-    coefficientProjectionBall_coordinates RStar hg hgenusStar hP hs.1 hs.2.1 hpSigma νσ
+    coefficientProjectionBall_coordinates RStar hg hgenusStar hs.1 hs.2.1 hpSigma νσ
   have hCbase : WStar.symm (C (G a)) = baseBersValue hs.1 νσ := by
     rw [← hCpoint, hGb, WStar.symm_apply_apply]
   have hnative : K (nonzeroBersDerivative R hp hg hgenus hΓ ν δ) =

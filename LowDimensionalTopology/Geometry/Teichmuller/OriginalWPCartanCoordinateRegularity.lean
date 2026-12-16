@@ -25,29 +25,26 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "T" => TeichmullerSpace R
 local notation "E" => Fin (3*g-3) → ℂ
 local notation "RI" => 𝓘(ℝ, E)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "c" => nativeWeilPeterssonCoordinateChart
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "Ω" => nativeWeilPeterssonFundamentalRealCoordinateForm
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   (I := RI) (n := ω)
   (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 
 /-- The actual coordinate exterior derivatives and contraction form a smooth
 whole two-form expression for every native smooth vector field. -/
-theorem nativeWP_cartanCoordinateRHS_contDiffOn
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth) :
+theorem nativeWP_cartanCoordinateRHS_contDiffOn :
     letI := C
     letI : IsManifold RI ω T := realManifold
     ∀ W : FormInterior.SmoothVectorField RI (M := T),
@@ -64,9 +61,9 @@ theorem nativeWP_cartanCoordinateRHS_contDiffOn
   let ξ : E → E := fun z => D ((c).symm z) (W ((c).symm z))
   let η : E → E [⋀^Fin 1]→L[ℝ] ℝ := fun z => (Ω z).curryLeft (ξ z)
   have hξ : ContDiffOn ℝ ∞ ξ (c).target :=
-    nativeWP_vectorFieldCoordinates_contDiffOn R hp hg hgenus hΓ hfree hsmooth W
+    nativeWP_vectorFieldCoordinates_contDiffOn R hp hg hgenus hΓ hfree W
   have hΩ := contDiffOn_nativeWeilPeterssonFundamentalRealCoordinateForm_of_localSmoothness
-    R hp hg hgenus hΓ hfree hsmooth hWP (basePoint R)
+    R hp hg hgenus hΓ hfree (basePoint R)
   let curry₁ : (E [⋀^Fin 2]→L[ℝ] ℝ) →L[ℝ] E →L[ℝ] E [⋀^Fin 1]→L[ℝ] ℝ :=
     (ContinuousAlternatingMap.curryLeftLI (𝕜 := ℝ) (n := 1)).toContinuousLinearMap
   have hη : ContDiffOn ℝ ∞ η (c).target := by

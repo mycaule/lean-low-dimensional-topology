@@ -22,7 +22,7 @@ open Set Topology
 open scoped UpperHalfPlane
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Fuchsian Mobius Teichmuller
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 private theorem cutExtension_frontier_projection_subset
     {X : Type} [TopologicalSpace X] {R : RiemannSurface X}

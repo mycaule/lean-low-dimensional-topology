@@ -44,21 +44,19 @@ has dimension 6g-7, with no supplied FN branch, reference or phase input. -/
 theorem givenPants_minimumOneSlice_homeomorphic_euclidean
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g) {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R (Nat.lt_of_succ_le hg) e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (Geometry.Teichmuller.NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
     (M : HyperbolicSurfaceModel R.toRiemannSurface)
     (L : Fin (3 * g - 3) → EssentialSimpleCircle X)
     (hinj : Function.Injective (fun j => range (L j).val))
     (hsys : IsGeodesicDecomposingSystem M (range (fun j => range (L j).val))) :
     letI : Nonempty (Fin (3 * g - 3)) := ⟨⟨0, by omega⟩⟩
-    Nonempty ({x : nativeNonnegativeLengthImage R hg hR hA hAlt //
+    Nonempty ({x : nativeNonnegativeLengthImage R hg hR hA //
       testMin Finset.univ Finset.univ_nonempty (fun j => (L j).freeClass) x.val = 1} ≃ₜ
         (Fin (6 * g - 7) → ℝ)) := by
   let : Nonempty (Fin (3 * g - 3)) := ⟨⟨0, by omega⟩⟩
   obtain ⟨inc, D₀, Θ, H, _htrace, hlen, _htwist, _hphase⟩ :=
-    exists_givenPants_length_twist_spectral_coordinates R hg hR hA hAlt M L hinj hsys
-  have hiff (x : nativeNonnegativeLengthImage R hg hR hA hAlt) :
+    exists_givenPants_length_twist_spectral_coordinates R hg hR hA M L hinj hsys
+  have hiff (x : nativeNonnegativeLengthImage R hg hR hA) :
       testMin Finset.univ Finset.univ_nonempty (fun j => (L j).freeClass) x.val = 1 ↔
         HasMinimumOneLength (H x).1 := by
     dsimp only [testMin, HasMinimumOneLength]

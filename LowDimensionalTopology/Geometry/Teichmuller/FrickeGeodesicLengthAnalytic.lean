@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalLastPairAxisAlternationProof
 public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalWordDeck
 public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalLocalRawGenerators
 public import LowDimensionalTopology.Geometry.Teichmuller.FixedSourceLoopWordCovers
@@ -17,9 +18,7 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
 
 /-- Each actual Fricke point has an ambient analytic extension of the full original marked length. -/
 theorem frickeGeodesicLength_exists_analytic_germ
@@ -29,7 +28,7 @@ theorem frickeGeodesicLength_exists_analytic_germ
         AnalyticAt ℝ F (v : Fin (6 * g - 6) → ℝ) ∧
         ∃ W ∈ 𝓝 (v : Fin (6 * g - 6) → ℝ),
           ∀ t : nativeFrickeImage hA, (t : Fin (6 * g - 6) → ℝ) ∈ W →
-            F t = frickeGeodesicLength R hg hgenus hA hAlt α t := by
+            F t = frickeGeodesicLength R hg hgenus hA α t := by
   classical
   obtain ⟨β, w, _, hw⟩ := fixedSourceLoop_word_covers_freeClass R hg e α
   intro v
@@ -40,7 +39,7 @@ theorem frickeGeodesicLength_exists_analytic_germ
   subst v
   let P := chosenCanonicalModel hA m
   let v0 := flattenFirstBookData P.firstBookCoordinates
-  obtain ⟨B, hB, hnear⟩ := exists_canonicalLocalRawGenerators P (hAlt m)
+  obtain ⟨B, hB, hnear⟩ := exists_canonicalLocalRawGenerators P
   let A : (Fin (6 * g - 6) → ℝ) → StandardLabels g → FrickeRawWordMatrix :=
     fun t s => B t ((edgeLabelEquiv g).symm s)
   let T : (Fin (6 * g - 6) → ℝ) → ℝ :=
@@ -48,11 +47,10 @@ theorem frickeGeodesicLength_exists_analytic_germ
   let U : Set (Fin (6 * g - 6) → ℝ) := {t |
     ∀ (n : MarkedRiemannSurface.{0, 0} R)
       (Q : NormalizedCanonicalFuchsianModel hg e n),
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation Q →
       flattenFirstBookData Q.firstBookCoordinates = t →
       ∀ d, ∃ c : ℝ, c ≠ 0 ∧ B t d = c • (Q.matrices d).val}
   have hU : U ∈ 𝓝 v0 := hnear
-  have hbase := hnear.self_of_nhds m P (hAlt m) rfl
+  have hbase := hnear.self_of_nhds m P rfl
   choose c hc hBc using hbase
   have hcmp := frickeRawWordTraceInvariant_eq_trace_sq w (A v0)
     (fun s => P.matrices ((edgeLabelEquiv g).symm s))
@@ -76,7 +74,8 @@ theorem frickeGeodesicLength_exists_analytic_germ
         (Matrix.trace ((FreeGroup.lift (fun s =>
           (chosenCanonicalModel hA n).matrices ((edgeLabelEquiv g).symm s)) w).val)) ^ 2 := by
     let Q := chosenCanonicalModel hA n
-    have hs := hn n Q (hAlt n) rfl
+    have hs :=
+      hn n Q rfl
     choose d hd hBd using hs
     exact (frickeRawWordTraceInvariant_eq_trace_sq w
       (A (finiteFrickeCoordinates hA (TeichmullerSpace.mk n)))
@@ -85,7 +84,7 @@ theorem frickeGeodesicLength_exists_analytic_germ
       (fun s => hd ((edgeLabelEquiv g).symm s))
       (fun s => hBd ((edgeLabelEquiv g).symm s))).2
   apply exists_local_analytic_frickeLength_extension_of_word_covers
-    R hg hgenus hA hAlt α hα w
+    R hg hgenus hA α hα w
     ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m), ⟨TeichmullerSpace.mk m, rfl⟩⟩
     U hU T hT ht hmatch
   intro n _
@@ -101,14 +100,14 @@ theorem frickeGeodesicLength_zeroExtension_analyticOnNhd
       (fun x : Fin (6 * g - 6) → ℝ => show ℝ from by
         classical
         exact if hx : x ∈ nativeFrickeImage hA then
-          frickeGeodesicLength R hg hgenus hA hAlt α ⟨x, hx⟩ else 0)
+          frickeGeodesicLength R hg hgenus hA α ⟨x, hx⟩ else 0)
       (nativeFrickeImage hA) := by
   classical
   intro x hx
   obtain ⟨F, hF, W, hW, hEq⟩ :=
-    frickeGeodesicLength_exists_analytic_germ R hg hgenus hA hAlt α hα ⟨x, hx⟩
+    frickeGeodesicLength_exists_analytic_germ R hg hgenus hA α hα ⟨x, hx⟩
   apply hF.congr
-  filter_upwards [(nativeFrickeImage_domain R hg hgenus hA hAlt).1.mem_nhds hx, hW]
+  filter_upwards [(nativeFrickeImage_domain R hg hgenus hA).1.mem_nhds hx, hW]
     with y hy hWy
   simpa only [dite_eq_left hy] using hEq ⟨y, hy⟩ hWy
 

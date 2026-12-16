@@ -2,7 +2,8 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticZeroFreeSmooth
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticMinimumZeroSubdivision
-public import LowDimensionalTopology.Statements.Teichmuller.QuadraticGeodesicSourceSmoothTrace
+public import LowDimensionalTopology.Geometry.Teichmuller.NativePathIntervalFibers
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticLocalGeodesic
 
 /-!
 # The original source-smooth normalization of a finite quadratic minimum
@@ -18,7 +19,7 @@ its actual clock with the first clock proves the original registered statement.
 noncomputable section
 set_option autoImplicit false
 open Set
-open scoped Topology ENNReal
+open scoped UpperHalfPlane Topology ENNReal
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
 open Surfaces LiZhongQC
@@ -29,8 +30,22 @@ theorem quadraticGeodesicSourceSmoothTrace
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
-    LowDimensionalTopology.Unproved.Teichmuller.QuadraticGeodesicSourceSmoothTrace
-      R q hq (Γ := Γ) (p := p) := by
+    letI := R.toRiemannAtlas.toChartedSpace
+    letI := R.toRiemannAtlas.isManifold
+    ∀ hp : IsUniformization Γ p,
+      let qH := upperHalfNativeQuadratic (utm_liftQD (q : X → ℂ → ℂ) p)
+        (utm_liftQD_differentiableOn q.property hp)
+      letI := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
+      ∀ {a b : ℍ} (γ : Path a b), a ≠ b →
+        phiLengthPath (qH : ℍ → ℂ → ℂ) γ < ⊤ →
+        (∀ η : Path a b, phiLengthPath (qH : ℍ → ℂ → ℂ) γ ≤
+          phiLengthPath (qH : ℍ → ℂ → ℂ) η) →
+        ∃ δ : Path a b,
+          HasPiecewiseSmoothChartSubdivision upperHalfNativeSurface δ ∧
+          NativePathHasNoPause δ ∧
+          ∃ (σ : unitInterval → unitInterval) (hσ : Continuous σ)
+            (hσ0 : σ 0 = 0) (hσ1 : σ 1 = 1),
+            Monotone σ ∧ γ = δ.reparam σ hσ hσ0 hσ1 := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   intro hp

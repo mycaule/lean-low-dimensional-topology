@@ -12,11 +12,12 @@ This discharges the original bigon input with unchanged quantifiers. -/
 @[expose] public section
 noncomputable section
 set_option autoImplicit false
+open scoped UpperHalfPlane
 open Set
 open scoped Topology Real ENNReal Manifold
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open Surfaces LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open Surfaces LiZhongQC
 open LowDimensionalTopology.Geometry.Auxiliary.Topology
 
 private theorem actual_subpath_injective
@@ -142,7 +143,29 @@ theorem quadraticGeodesicBigonExtraction_proved
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
-    QuadraticGeodesicBigonExtraction R q hq (Γ := Γ) (p := p) := by
+    letI := R.toRiemannAtlas.toChartedSpace
+    letI := R.toRiemannAtlas.isManifold
+    ∀ hp : IsUniformization Γ p,
+      let ψ : ℂ → ℂ := utm_liftQD (q : X → ℂ → ℂ) p
+      let qH := upperHalfNativeQuadratic ψ (utm_liftQD_differentiableOn q.property hp)
+      letI := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
+      ∀ {a b : ℍ} (α β : Path a b), a ≠ b →
+        IsNativeQuadraticLocalGeodesic (qH : ℍ → ℂ → ℂ) α →
+        IsNativeQuadraticLocalGeodesic (qH : ℍ → ℂ → ℂ) β →
+        Set.range α ≠ Set.range β →
+        ∃ (c : ℂ) (r : ℝ), 0 < r ∧
+          MapsTo (fun w : ℂ => c + (r : ℂ) * w) unitDisc upperHalf ∧
+          ∃ (n : ℕ) (hn : NeZero n),
+            letI := hn
+            ∃ (P : PhiPolygon (fun w => (r : ℂ) ^ 2 * ψ (c + (r : ℂ) * w)) n)
+              (E : Finset (Fin n)),
+              (fun w : ℂ => c + (r : ℂ) * w) '' frontier P.dom ⊆
+                Set.range (fun u : unitInterval => (α u : ℂ)) ∪
+                  Set.range (fun u : unitInterval => (β u : ℂ)) ∧
+              E.card ≤ 2 ∧
+              ∀ j ∉ E,
+                FollowsActualPolygonCorner α 0 1 c r P j ∨
+                  FollowsActualPolygonCorner β 0 1 c r P j := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   intro hp

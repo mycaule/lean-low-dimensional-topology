@@ -71,7 +71,6 @@ lifted coefficient, and the sharp bound from its own native coefficient norm. -/
 theorem exists_smooth_coefficientProjectionBall_realization
     {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hPresentation : Unproved.HandleGroupPresentation g)
     {Γ : Subgroup Deck} (hΓ : IsFuchsian Γ) (hfree : ActsFreely Γ)
     {p : UpperHalfPlane → X}
     (hp : letI := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
@@ -87,11 +86,11 @@ theorem exists_smooth_coefficientProjectionBall_realization
       IsKQCRS m.marking ((1 + ‖μ.val.val‖) / (1 - ‖μ.val.val‖)) ∧
       (s27u_liftCoeff p m.marking =ᵐ[volume.restrict upperHalf]
         planeRepresentative μ.val.val) ∧
-      toSource R (coefficientProjectionBall R hg hgenus hPresentation hΓ hfree hp μ) =
+      toSource R (coefficientProjectionBall R hg hgenus hΓ hfree hp μ) =
         Quot.mk _ m := by
   let := R.toRiemannAtlas.toChartedSpace
   obtain ⟨m, hK, hm, hclass⟩ :=
-    exists_coefficientProjectionBall_realization R hg hgenus hPresentation hΓ hfree hp μ
+    exists_coefficientProjectionBall_realization R hg hgenus hΓ hfree hp μ
   obtain ⟨F, hF, hpositive⟩ := sourceMarking_smooth_of_lifted_coefficient R hp m
     hk0 hk1 hσ hbound (Filter.EventuallyEq.trans hm hrep)
   exact ⟨m, F, hF, hpositive, hK, hm, hclass⟩

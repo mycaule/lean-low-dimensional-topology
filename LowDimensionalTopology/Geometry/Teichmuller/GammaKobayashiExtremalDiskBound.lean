@@ -23,8 +23,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
 
 local notation "hfree" => s27g_actsFreely hp
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "E" => sourceGammaEquiv R hg hR hP hΓ hfree hp
+local notation "E" => sourceGammaEquiv R hg hR hΓ hfree hp
 local notation "Δ" => extendedUnitDisc
 local notation "o" => TeichGamma.origin Γ
 
@@ -58,7 +57,7 @@ theorem gamma_kobayashiEDist_origin_le_teichDistance :
     exact bot_le
   let m₀ := (MarkedRiemannSurface.refl R).toSource
   obtain ⟨n, hn⟩ := Quot.exists_rep (E b)
-  have hm₀ : E o = (Quot.mk _ m₀ : TeichSpace X) := sourceGammaEquiv_origin R hg hR hP hΓ hfree hp
+  have hm₀ : E o = (Quot.mk _ m₀ : TeichSpace X) := sourceGammaEquiv_origin R hg hR hΓ hfree hp
   have hne : (Quot.mk _ m₀ : TeichSpace X) ≠ Quot.mk _ n := by
     intro he
     apply hob
@@ -94,7 +93,7 @@ theorem gamma_kobayashiEDist_origin_le_teichDistance :
     exact hz.symm.trans (planeRepresentative_coe μ.val.val z).symm
   let mF : MarkedRS X := ⟨n.X, f, hF.qc⟩
   have hμclass : E (Quotient.mk _ (toSourceGamma μ)) = (Quot.mk _ n : TeichSpace X) := by
-    have hreal := coefficientProjectionBall_realization R hg hR hP hΓ hfree hp μ mF hμplane
+    have hreal := coefficientProjectionBall_realization R hg hR hΓ hfree hp μ mF hμplane
     rw [toSource_coefficientProjectionBall] at hreal
     have hmn : (Quot.mk _ mF : TeichSpace X) = Quot.mk _ n := by
       apply Quot.sound
@@ -103,16 +102,16 @@ theorem gamma_kobayashiEDist_origin_le_teichDistance :
   have hμb : (Quotient.mk _ (toSourceGamma μ) : TeichGamma Γ) = b :=
     (E).injective (hμclass.trans hn)
   let zeroB : Ball Γ := ⟨0, by simp⟩
-  have hzeroB : coefficientProjectionBall R hg hR hP hΓ hfree hp zeroB = basePoint R := by
-    have hz := coefficientProjection_zero R hg hR hP hΓ hfree hp
+  have hzeroB : coefficientProjectionBall R hg hR hΓ hfree hp zeroB = basePoint R := by
+    have hz := coefficientProjection_zero R hg hR hΓ hfree hp
     simpa only [coefficientProjection, norm_zero, zero_lt_one, ↓reduceDIte] using hz
   have hzeroClass : (Quotient.mk _ (toSourceGamma zeroB) : TeichGamma Γ) = o := by
     calc
-      _ = (gammaEquiv R hg hR hP hΓ hfree hp)
-          (coefficientProjectionBall R hg hR hP hΓ hfree hp zeroB) :=
-        ((gammaEquiv R hg hR hP hΓ hfree hp).apply_symm_apply _).symm
-      _ = _ := (congrArg (gammaEquiv R hg hR hP hΓ hfree hp) hzeroB).trans
-        (gammaEquiv_basePoint R hg hR hP hΓ hfree hp)
+      _ = (gammaEquiv R hg hR hΓ hfree hp)
+          (coefficientProjectionBall R hg hR hΓ hfree hp zeroB) :=
+        ((gammaEquiv R hg hR hΓ hfree hp).apply_symm_apply _).symm
+      _ = _ := (congrArg (gammaEquiv R hg hR hΓ hfree hp) hzeroB).trans
+        (gammaEquiv_basePoint R hg hR hΓ hfree hp)
   let a₀ : Δ := discFiniteHomeomorph.symm 0
   let kD : 𝔻 := ⟨(F.parameter : ℂ), by
     simpa only [Subsemigroup.mem_unitBall, Complex.norm_real, Real.norm_eq_abs,
@@ -139,7 +138,7 @@ theorem gamma_kobayashiEDist_origin_le_teichDistance :
   have hdist : 2 * teichDistanceGamma o b = Real.log ((1 + F.parameter) / (1 - F.parameter)) := by
     calc
       _ = 2 * teichDistance (E o) (E b) := congrArg (fun r : ℝ => 2 * r)
-        (sourceGammaEquiv_distance R hg hR hP hΓ hfree hp o b)
+        (sourceGammaEquiv_distance R hg hR hΓ hfree hp o b)
       _ = QCBookMetric.bookDistance (E o) (E b) :=
         (QCBookMetric.bookDistance_eq_two_mul (E o) (E b)).symm
       _ = QCBookMetric.bookDistance (Quot.mk _ m₀ : TeichSpace X) (Quot.mk _ n) := by

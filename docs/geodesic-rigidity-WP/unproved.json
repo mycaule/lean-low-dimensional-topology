@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "statements": [
+    {
+      "file": "LowDimensionalTopology/Unproved/GeodesicRigidityWP/FiniteType.lean",
+      "name": "LowDimensionalTopology.Unproved.GeodesicRigidityWP.BersFiniteType",
+      "source": "Bers (1981), sections 2 and 6",
+      "summary": "带标号穿孔的 Teichmüller 空间连通，实维数为 6g−6+2n。"
+    },
+    {
+      "file": "LowDimensionalTopology/Unproved/GeodesicRigidityWP/Completion.lean",
+      "name": "LowDimensionalTopology.Unproved.GeodesicRigidityWP.WolpertBrockMargalitStrata",
+      "source": "Wolpert (2003), section 2 and theorem 13. Brock–Margalit (2007), sections 2–3 on edge strata. Topological gluing of pants, cf. Fuladi–de Mesmay–Parlier (2023).",
+      "summary": "WP 完备化中单点层的局部结构，包括裤分解对偶图的拓扑实现、未夹断曲线子集给出的闭包次序、环与非环对应的两种开层及其限制距离。"
+    },
+    {
+      "file": "LowDimensionalTopology/Unproved/GeodesicRigidityWP/FiniteType.lean",
+      "name": "LowDimensionalTopology.Unproved.GeodesicRigidityWP.BrockMargalitFarey",
+      "source": "Brock–Margalit (2007), sections 3.1–3.2 on Farey lengths",
+      "summary": "一次穿孔环面的 WP 补点按 Farey 斜率编号，相邻点等距，非相邻的不同点距离严格更大。"
+    },
+    {
+      "file": "LowDimensionalTopology/Unproved/GeodesicRigidityWP/Orbifold.lean",
+      "name": "LowDimensionalTopology.Unproved.GeodesicRigidityWP.BrockMargalitOrbifoldPullback",
+      "source": "Brock–Margalit (2007), concluding remark of section 3.2, with the local pullback of harmonic Beltrami coefficients",
+      "summary": "公共轨形参数化及二重与四重覆盖的分片面积、Beltrami 系数拉回数据。张量倍数不在前提中。"
+    },
+    {
+      "file": "LowDimensionalTopology/Unproved/GeodesicRigidityWP/Curvature.lean",
+      "name": "LowDimensionalTopology.Unproved.GeodesicRigidityWP.WolpertCurvature",
+      "source": "Wolpert (2011), section 2, after definition 1",
+      "summary": "有限型曲面 WP 度量是 Kähler 度量，所有实截面曲率严格为负。"
+    },
+    {
+      "file": "LowDimensionalTopology/Unproved/GeodesicRigidityWP/Curvature.lean",
+      "name": "LowDimensionalTopology.Unproved.GeodesicRigidityWP.WengTorusBound",
+      "source": "Weng (2001), Appendix, p. 280, complex dimension one",
+      "summary": "一次穿孔环面的全纯截面曲率有严格负的统一上界。仅用于论文的标量曲率比较。"
+    }
+  ]
+}

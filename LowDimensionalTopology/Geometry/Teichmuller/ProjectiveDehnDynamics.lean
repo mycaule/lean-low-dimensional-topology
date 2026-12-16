@@ -20,29 +20,24 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 local notation "P₀" => ProjectiveNonnegativeSpectrum X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hgenus hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA
+local notation "B₀" => originalThurstonBoundary R hg hgenus
 local notation "V₀" => NonzeroNonnegativeSpectrum X
 local notation "W₀" => Ioi (0 : ℝ)
 local notation "π₀" => projectivizeNonnegativeSpectrum (X := X)
-local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA
 
 local notation "J₀" => Fin (3 * g - 3)
 local notation "L₁" => J₀ → EssentialSimpleCircle X
 
-local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus hGeom
+local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus
 
 /-- Dividing by the twist exponent eliminates a bounded additive error,
 even at coordinates where the limiting intersection number is zero. -/
@@ -71,7 +66,7 @@ theorem tendsto_projectiveSpectrumHomeomorph_of_bounded_error
   let c (k : ℕ) : W₀ := ⟨(max (k : ℝ) 1)⁻¹, inv_pos.mpr (lt_max_of_lt_right zero_lt_one)⟩
   let v (k : ℕ) := scaleNonzeroNonnegativeSpectrumPositive (c k) (u k)
   let r : W₀ := ⟨f.val a, ha⟩
-  have hv : Tendsto v atTop (𝓝 (weightedIntersectionSpectrum R hg hgenus hGeom (r, a))) := by
+  have hv : Tendsto v atTop (𝓝 (weightedIntersectionSpectrum R hg hgenus (r, a))) := by
     refine tendsto_subtype_rng.mpr (tendsto_pi_nhds.mpr ?_)
     intro b
     apply tendsto_subtype_rng.mpr
@@ -82,7 +77,7 @@ theorem tendsto_projectiveSpectrumHomeomorph_of_bounded_error
     filter_upwards [eventually_ge_atTop (1 : ℕ)] with k hk
     change _ / (k : ℝ) = (max (k : ℝ) 1)⁻¹ * ((u k).val b : ℝ)
     rw [max_eq_left (by exact_mod_cast hk), div_eq_inv_mul]
-  rw [← projectivize_weightedIntersectionSpectrum R hg hgenus hGeom r a]
+  rw [← projectivize_weightedIntersectionSpectrum R hg hgenus r a]
   refine (isQuotientMap_projectivizeNonnegativeSpectrum.continuous.continuousAt.tendsto.comp
     hv).congr' (Eventually.of_forall fun k => ?_)
   exact (projectivizeNonnegativeSpectrum_eq_iff (v k) (u k)).mpr
@@ -99,7 +94,7 @@ theorem projectiveSpectrumHomeomorph_image_originalThurstonBoundary (e : X ≃�
     funext b
     apply Subtype.ext
     change (ι a (E.symm b) : ℝ) = (ι (E a) b : ℝ)
-    have hh := geometricIntersectionNumber_homeomorph R R hg hgenus hgenus hGeom hGeom
+    have hh := geometricIntersectionNumber_homeomorph R R hg hgenus hgenus
       e a (E.symm b)
     change ι (E a) (E (E.symm b)) = _ at hh
     rw [E.apply_symm_apply] at hh

@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonHarmonicNormalCoefficients
-public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonSmoothForm
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonRealCoordinates
 public import LowDimensionalTopology.Geometry.Teichmuller.SourceCompactFundamentalDomain
 public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Pi
@@ -63,27 +63,26 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3*g-3)
 local notation "E" => I → ℂ
 local notation "TI" => 𝓘(ℂ, E)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
-local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
+  hΓ hfree hp
+local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
 local notation "Ω" => nativeWeilPeterssonFundamentalRealCoordinateForm
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "h" => nativeWeilPeterssonLocalCoefficient
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 
 /-- The actual coordinate form evaluates the original complex tangent form
 on the actual inverse complex Bers frame. -/
 theorem nativeWeilPeterssonCoordinateForm_complexFrame (a : TeichmullerSpace.{0,0} R)
     (t v w : E) :
     nativeWeilPeterssonFundamentalRealCoordinateForm
-        R hp hg hgenus hΓ hfree hsmooth a t ![v, w] =
-      nativeWeilPeterssonFundamentalForm R hp hg hgenus hΓ hfree hsmooth
+        R hp hg hgenus hΓ hfree a t ![v, w] =
+      nativeWeilPeterssonFundamentalForm R hp hg hgenus hΓ hfree
         ((chart a).symm t) ![(K ((chart a).symm t)).symm v,
           (K ((chart a).symm t)).symm w] := by
   rw [nativeWeilPeterssonFundamentalRealCoordinateForm_apply,
@@ -98,7 +97,7 @@ theorem nativeWeilPeterssonLocalCoefficient_from_coordinateForm (j k : I) (t : E
   let := C
   let a := (chart (basePoint R)).symm t
   let : InnerProductSpace.Core ℂ (TangentSpace TI a) :=
-    nativeWeilPeterssonCore R hp hg hgenus hΓ hfree hsmooth a
+    nativeWeilPeterssonCore R hp hg hgenus hΓ hfree a
   rw [nativeWeilPeterssonCoordinateForm_complexFrame,
     nativeWeilPeterssonCoordinateForm_complexFrame,
     nativeWeilPeterssonFundamentalForm_apply,
@@ -119,23 +118,20 @@ theorem differentiableAt_nativeWeilPeterssonBaseCoefficient_of_coordinateForm
     (hΩ.continuousAlternatingMap_apply_const ![Pi.single j 1, Pi.single k 1])
   apply ((h₁.const_mul (-1 / 2 : ℂ)).sub (h₂.const_mul (Complex.I / 2))).congr_of_eventuallyEq
   exact Eventually.of_forall fun t =>
-    nativeWeilPeterssonLocalCoefficient_from_coordinateForm R hp hg hgenus hΓ hfree hsmooth j k t
+    nativeWeilPeterssonLocalCoefficient_from_coordinateForm R hp hg hgenus hΓ hfree j k t
 
 /-- Source axis cancellation and actual full differentiability imply a zero
 real Frechet derivative of every original Hermitian coefficient. -/
 theorem hasFDerivAt_nativeWeilPeterssonBaseCoefficient_zero
-    (hvariation : Unproved.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0})
     (hΩ : DifferentiableAt ℝ Ω 0) (j k : I) :
     HasFDerivAt (h j k) (0 : E →L[ℝ] ℂ) 0 := by
   obtain ⟨F, hF, hcompact⟩ := exists_sourceCompactHalfPlaneFundamentalRegion R hΓ hp
   apply wp_hasFDerivAt_zero_of_axes
     (differentiableAt_nativeWeilPeterssonBaseCoefficient_of_coordinateForm
-      R hp hg hgenus hΓ hfree hsmooth hΩ j k)
+      R hp hg hgenus hΓ hfree hΩ j k)
   intro l
   exact hasFDerivAt_nativeWeilPeterssonAxisCoefficient_zero_of_integralVariation
-    R hp hg hgenus hΓ hfree hsmooth hvariation hjets
+    R hp hg hgenus hΓ hfree
     (sourceHalfPlaneFuchsianGroup hΓ) F hF hcompact j k l
 
 /-- The actual form is the finite first-linear coefficient expression; this
@@ -146,23 +142,20 @@ theorem nativeWeilPeterssonCoordinateForm_eq_finiteRealPairing (v w t : E) :
   let := C
   rw [nativeWeilPeterssonCoordinateForm_complexFrame,
     nativeWeilPeterssonFundamentalForm_eq_realBilinForm]
-  change 2 * ((nativeWeilPeterssonCore R hp hg hgenus hΓ hfree hsmooth _).inner
+  change 2 * ((nativeWeilPeterssonCore R hp hg hgenus hΓ hfree _).inner
     ((K _).symm w) (Complex.I • (K _).symm v)).re = _
   rw [← map_smul]
-  exact nativeWeilPeterssonRealCoordinatePairing_eq_sum R hp hg hgenus hΓ hfree hsmooth
+  exact nativeWeilPeterssonRealCoordinatePairing_eq_sum R hp hg hgenus hΓ hfree
     (basePoint R) (Complex.I • v) w t
 
 /-- The whole existing coordinate form has zero derivative, rather than
 only its restrictions to the source's complex axes. -/
 theorem hasFDerivAt_nativeWeilPeterssonBaseCoordinateForm_zero
-    (hvariation : Unproved.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0})
     (hΩ : DifferentiableAt ℝ Ω 0) :
     HasFDerivAt Ω (0 : E →L[ℝ] (E [⋀^Fin 2]→L[ℝ] ℝ)) 0 := by
   classical
   have hc := hasFDerivAt_nativeWeilPeterssonBaseCoefficient_zero
-    R hp hg hgenus hΓ hfree hsmooth hvariation hjets hΩ
+    R hp hg hgenus hΓ hfree hΩ
   have heval (v w : E) : HasFDerivAt (fun t => Ω t ![v, w]) (0 : E →L[ℝ] ℝ) 0 := by
     have hsum : HasFDerivAt
         (fun t => ∑ j, ∑ k, (Complex.I • v) j * conj (w k) * h j k t)
@@ -184,7 +177,7 @@ theorem hasFDerivAt_nativeWeilPeterssonBaseCoordinateForm_zero
     apply hr'.congr_of_eventuallyEq
     exact Eventually.of_forall fun t =>
       nativeWeilPeterssonCoordinateForm_eq_finiteRealPairing
-        R hp hg hgenus hΓ hfree hsmooth v w t
+        R hp hg hgenus hΓ hfree v w t
   have hd : fderiv ℝ Ω 0 = 0 := by
     apply ContinuousLinearMap.ext
     intro a
@@ -199,12 +192,9 @@ theorem hasFDerivAt_nativeWeilPeterssonBaseCoordinateForm_zero
 /-- The actual base coordinate form is closed at the origin under the exact
 integral variation and Eichler inputs, plus independently supplied differentiability. -/
 theorem extDeriv_nativeWeilPeterssonBaseCoordinateForm_zero
-    (hvariation : Unproved.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0})
     (hΩ : DifferentiableAt ℝ Ω 0) : extDeriv Ω 0 = 0 := by
   have hd := (hasFDerivAt_nativeWeilPeterssonBaseCoordinateForm_zero
-    R hp hg hgenus hΓ hfree hsmooth hvariation hjets hΩ).fderiv
+    R hp hg hgenus hΓ hfree hΩ).fderiv
   rw [extDeriv, hd]
   exact map_zero (ContinuousAlternatingMap.alternatizeUncurryFinCLM ℝ E ℝ)
 

@@ -9,7 +9,7 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PlanarPolygonal
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PlanarSchoenflies
-import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.AmbientIsotopyConj
+import TauCeti.Topology.Homotopy.AmbientIsotopyConj
 
 /-!
 # Annulus Crosscut Isotopy and Polygonal Seam Approximation

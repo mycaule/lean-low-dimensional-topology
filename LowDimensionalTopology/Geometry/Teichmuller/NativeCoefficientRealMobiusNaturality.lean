@@ -93,9 +93,9 @@ theorem coefficientProjectionBall_realMobius_conjugate (Q : Deck) (μ : Ball Γ)
     let ΓQ := LiZhongQC.conjGroup Γ Q
     let pQ := LiZhongQC.adjustProjection p Q
     let hpQ : LiZhongQC.IsUniformization ΓQ pQ := LiZhongQC.adjustProjection_isUniformization hp Q
-    coefficientProjectionBall R hg hgenus (canonicalHandleGroupPresentation g)
+    coefficientProjectionBall R hg hgenus
       hΓ (LiZhongQC.s27g_actsFreely hp) hp μ =
-      coefficientProjectionBall R hg hgenus (canonicalHandleGroupPresentation g)
+      coefficientProjectionBall R hg hgenus
         (BersWeighted.isFuchsian_realConjugate hΓ Q) (LiZhongQC.s27g_actsFreely hpQ) hpQ
         ((coefficientRealMobiusBallEquiv Γ Q).symm μ) := by
   let := R.toRiemannAtlas.toChartedSpace
@@ -142,9 +142,9 @@ theorem coefficientProjection_realScalar_realMobius_germ (Q : Deck) (μ : Space 
     let pQ := LiZhongQC.adjustProjection p Q
     let hpQ : LiZhongQC.IsUniformization ΓQ pQ := LiZhongQC.adjustProjection_isUniformization hp Q
     let μQ := (coefficientRealMobiusIsometry Γ Q).symm μ
-    (fun t : ℝ => coefficientProjection R hg hgenus (canonicalHandleGroupPresentation g)
+    (fun t : ℝ => coefficientProjection R hg hgenus
       hΓ (LiZhongQC.s27g_actsFreely hp) hp ((t : ℂ) • μ)) =ᶠ[𝓝 0]
-      (fun t : ℝ => coefficientProjection R hg hgenus (canonicalHandleGroupPresentation g)
+      (fun t : ℝ => coefficientProjection R hg hgenus
         (BersWeighted.isFuchsian_realConjugate hΓ Q) (LiZhongQC.s27g_actsFreely hpQ) hpQ
         ((t : ℂ) • μQ)) := by
   let := R.toRiemannAtlas.toChartedSpace

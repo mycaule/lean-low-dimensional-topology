@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalGeneratorPrescribedRealization
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalCanonicalFrickeImage
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalCanonicalModelCutChange
 
@@ -37,7 +38,7 @@ private theorem nativeVector_eq_of_originalRealization
     (D : OriginalOrientedCanonicalCut B.surface g
       (lt_trans Nat.zero_lt_one hg) B.point)
     (hD : D.family = B.classes)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable B.surface hg D.polygon)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := B.surface) hg D.polygon m))
     (N : OriginalGeneratorMarkedSurface g) (v : Fin (6 * g - 6) → ℝ)
     (hv : IsOriginalCanonicalFrickeVector hg N v)
     (F : SmoothSurfaceEquiv B.surface.toRiemannSurface N.surface.toRiemannSurface)
@@ -75,7 +76,6 @@ private theorem nativeVector_eq_of_originalRealization
 
 private theorem comparison_mk_eq_of_originalRealization
     {g : ℕ} (hg : 1 < g) (B : OriginalGeneratorMarkedSurface g)
-    (hTransport : Unproved.Teichmuller.OriginalCanonicalFamilyMarkingTransport hg B)
     (N : OriginalGeneratorMarkedSurface g)
     (F : SmoothSurfaceEquiv B.surface.toRiemannSurface N.surface.toRiemannSurface)
     (hF : PreservesComplexOrientation B.surface.toRiemannAtlas
@@ -86,11 +86,11 @@ private theorem comparison_mk_eq_of_originalRealization
         (FundamentalGroup.map
           (⟨F.toHomeomorph, F.toHomeomorph.continuous⟩ : C(B.carrier, N.carrier))
           B.point (B.classes i)) = N.classes i) :
-    originalGeneratorComparison hg B hTransport
+    originalGeneratorComparison hg B
       (TeichmullerSpace.mk (nativeOfOriginalRealization B N F hF)) =
         OriginalGeneratorTeichmullerSpace.mk N := by
   change OriginalGeneratorTeichmullerSpace.mk
-      (originalGeneratorMarkedTarget hg B hTransport (nativeOfOriginalRealization B N F hF)) =
+      (originalGeneratorMarkedTarget hg B (nativeOfOriginalRealization B N F hF)) =
     OriginalGeneratorTeichmullerSpace.mk N
   apply Quotient.sound
   apply OriginalGeneratorMarkedSurface.equivalent_symm
@@ -115,8 +115,7 @@ theorem existsUnique_originalCanonicalFrickeVector
     (D : OriginalOrientedCanonicalCut B.surface g
       (lt_trans Nat.zero_lt_one hg) B.point)
     (hD : D.family = B.classes)
-    (hRealize : Unproved.Teichmuller.OriginalGeneratorPrescribedPositiveSmoothRealization hg B)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable B.surface hg D.polygon)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := B.surface) hg D.polygon m))
     (N : OriginalGeneratorMarkedSurface g) :
     ∃! v : Fin (6 * g - 6) → ℝ, IsOriginalCanonicalFrickeVector hg N v := by
   obtain ⟨E, hE⟩ : HasOriginalCanonicalCut N.surface g
@@ -124,7 +123,7 @@ theorem existsUnique_originalCanonicalFrickeVector
     cases g with
     | zero => omega
     | succ n => exact N.canonical
-  obtain ⟨F, hF, c, hc⟩ := hRealize N
+  obtain ⟨F, hF, c, hc⟩ := (originalGeneratorPrescribedPositiveSmoothRealization_proved hg B) N
   let P₀ := chosenCanonicalModel hA (nativeOfOriginalRealization B N F hF)
   obtain ⟨_L, P, _hL, _hL₀, _hL₁, _hModel, _hMatrices⟩ :=
     NormalizedCanonicalFuchsianModel.exists_transportOriginalCanonicalPath
@@ -156,23 +155,20 @@ theorem originalCanonicalFrickeVector_eq_of_equivalent
     (D : OriginalOrientedCanonicalCut B.surface g
       (lt_trans Nat.zero_lt_one hg) B.point)
     (hD : D.family = B.classes)
-    (hGeom : Unproved.Teichmuller.OriginalCanonicalCutQCPositiveTransport
-      B.surface hg B.point D)
-    (hRealize : Unproved.Teichmuller.OriginalGeneratorPrescribedPositiveSmoothRealization hg B)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable B.surface hg D.polygon)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := B.surface) hg D.polygon m))
     {M N : OriginalGeneratorMarkedSurface g} (hMN : M.Equivalent N)
     {v w : Fin (6 * g - 6) → ℝ}
     (hv : IsOriginalCanonicalFrickeVector hg M v)
     (hw : IsOriginalCanonicalFrickeVector hg N w) : v = w := by
   let hTransport := originalCanonicalFamilyMarkingTransport_of_qcCutPositiveTransport
-    hg B D hD hGeom
-  obtain ⟨F, hF, c, hc⟩ := hRealize M
-  obtain ⟨G, hG, d, hd⟩ := hRealize N
-  have hM := comparison_mk_eq_of_originalRealization hg B hTransport M F hF c hc
-  have hN := comparison_mk_eq_of_originalRealization hg B hTransport N G hG d hd
+    hg B D hD
+  obtain ⟨F, hF, c, hc⟩ := (originalGeneratorPrescribedPositiveSmoothRealization_proved hg B) M
+  obtain ⟨G, hG, d, hd⟩ := (originalGeneratorPrescribedPositiveSmoothRealization_proved hg B) N
+  have hM := comparison_mk_eq_of_originalRealization hg B M F hF c hc
+  have hN := comparison_mk_eq_of_originalRealization hg B N G hG d hd
   have hclasses : TeichmullerSpace.mk (nativeOfOriginalRealization B M F hF) =
       TeichmullerSpace.mk (nativeOfOriginalRealization B N G hG) := by
-    apply (originalGeneratorComparison_bijective hg B hTransport hRealize).1
+    apply (originalGeneratorComparison_bijective hg B).1
     exact hM.trans ((Quotient.sound hMN).trans hN.symm)
   have hMv := nativeVector_eq_of_originalRealization hg B D hD hA M v hv F hF c hc
   have hNw := nativeVector_eq_of_originalRealization hg B D hD hA N w hw G hG d hd

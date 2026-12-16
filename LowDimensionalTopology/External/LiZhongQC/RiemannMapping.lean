@@ -47,7 +47,7 @@ Rouché's theorem; `montel` extracts a subsequence converging on a countable den
 * `-- NUMERIC`   — pure real-arithmetic side goal.
 -/
 
-public import Mathlib
+public import LowDimensionalTopology.External.AnalysisImports
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,7 +1,9 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.DeformedReferenceHarmonicNaturality
-public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonRealForm
+public import LowDimensionalTopology.Geometry.Teichmuller.DeformedReferenceHarmonicNaturalityProof
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalQuasiconformalSmoothing
+public import LowDimensionalTopology.Geometry.Teichmuller.DeformedReferenceChangeDerivative
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonBilinearForm
 public import LowDimensionalTopology.Geometry.Teichmuller.BeltramiHermitianRealMobius
 
 /-!
@@ -28,13 +30,11 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "TI" => 𝓘(ℂ, Fin (3*g-3) → ℂ)
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "H" => nativeWeilPeterssonCore R hp hg hgenus hΓ hfree hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "H" => nativeWeilPeterssonCore R hp hg hgenus hΓ hfree
 local notation "TH" => nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree
 
 private theorem nativeReferenceCore_pointEq :
@@ -55,16 +55,14 @@ local notation "hpY" => deformedNativeSurface_uniformization R hgenus hΓ hp ν
 local notation "Δ" => deformedGroup hΓ ν
 local notation "hΔ" => And.left (deformedGroup_spec hΓ ν)
 local notation "hfY" => deformedNativeSurface_actsFreely R hgenus hΓ hp ν
-local notation "CY" => canonicalComplexChartedSpace Y hg hY hP hΔ hfY hpY hsmooth
-local notation "βY" => coefficientProjection Y hg hY hP hΔ hfY hpY
-local notation "HY" => nativeWeilPeterssonCore Y hpY hg hY hΔ hfY hsmooth
+local notation "CY" => canonicalComplexChartedSpace Y hg hY hΔ hfY hpY
+local notation "βY" => coefficientProjection Y hg hY hΔ hfY hpY
+local notation "HY" => nativeWeilPeterssonCore Y hpY hg hY hΔ hfY
 local notation "A" => deformedReferenceChangeEquiv R hp hg hgenus hΓ ν
 
 /-- Near each actual original centre, the differential of the genuine
 reference change preserves the unchanged selected integral WP tensor. -/
-theorem nativeWeilPeterssonCore_deformedReference_local_pullback
-    (hnat : Unproved.Teichmuller.DeformedReferenceHarmonicNaturality
-      R hp hg hgenus hΓ hfree hsmooth) :
+theorem nativeWeilPeterssonCore_deformedReference_local_pullback :
     letI := C
     letI := CY
     ∃ V : Set (TeichmullerSpace.{0,0} R), IsOpen V ∧ β ν.val ∈ V ∧
@@ -73,7 +71,7 @@ theorem nativeWeilPeterssonCore_deformedReference_local_pullback
           (H a).inner w v := by
   let := C
   let := CY
-  obtain ⟨V, hVo, hν, hV⟩ := hnat ν
+  obtain ⟨V, hVo, hν, hV⟩ := (TeichmullerSpace.deformedReferenceHarmonicNaturality R hp hg hgenus hΓ hfree) ν
   refine ⟨V, hVo, hν, ?_⟩
   intro a ha
   obtain ⟨μ, hμ⟩ := coefficientProjectionBall_surjective R hg hgenus hΓ hfree hp a
@@ -91,33 +89,31 @@ theorem nativeWeilPeterssonCore_deformedReference_local_pullback
         (HY (βY κ.val)).inner
           (J (mfderiv TI TI A (β μ.val) w))
           (J (mfderiv TI TI A (β μ.val) v)) :=
-      (nativeReferenceCore_pointEq Y hpY hg hY hΔ hfY hsmooth hpoint _ _).symm
+      (nativeReferenceCore_pointEq Y hpY hg hY hΔ hfY hpoint _ _).symm
     _ = WeilPetersson.beltramiPairing ((fun z : ℍ => M • z) ⁻¹' F)
-        (pullback M (TH μ P F hF hsmooth v).val.val)
-        (pullback M (TH μ P F hF hsmooth w).val.val) := by
-      rw [nativeWeilPeterssonCore_integral Y hpY hg hY hΔ hfY hsmooth κ P' _ hF', ht v, ht w]
+        (pullback M (TH μ P F hF v).val.val)
+        (pullback M (TH μ P F hF w).val.val) := by
+      rw [nativeWeilPeterssonCore_integral Y hpY hg hY hΔ hfY κ P' _ hF', ht v, ht w]
     _ = WeilPetersson.beltramiPairing F
-        (TH μ P F hF hsmooth v).val.val (TH μ P F hF hsmooth w).val.val :=
+        (TH μ P F hF v).val.val (TH μ P F hF w).val.val :=
       WeilPetersson.beltramiPairing_realMobiusPullback M F hF.1.measurableSet _ _
     _ = (H (β μ.val)).inner w v :=
-      (nativeWeilPeterssonCore_integral R hp hg hgenus hΓ hfree hsmooth μ P F hF v w).symm
+      (nativeWeilPeterssonCore_integral R hp hg hgenus hΓ hfree μ P F hF v w).symm
 
 /-- The same actual local tensor law gives the English-normalized fundamental
 form pullback by the real restriction of the genuine complex differential. -/
-theorem nativeWeilPeterssonFundamentalForm_deformedReference_local_pullback
-    (hnat : Unproved.Teichmuller.DeformedReferenceHarmonicNaturality
-      R hp hg hgenus hΓ hfree hsmooth) :
+theorem nativeWeilPeterssonFundamentalForm_deformedReference_local_pullback :
     letI := C
     letI := CY
     ∃ V : Set (TeichmullerSpace.{0,0} R), IsOpen V ∧ β ν.val ∈ V ∧
       ∀ (a : TeichmullerSpace.{0,0} R), a ∈ V →
-        (nativeWeilPeterssonFundamentalForm Y hpY hg hY hΔ hfY hsmooth (A a)).compContinuousLinearMap
+        (nativeWeilPeterssonFundamentalForm Y hpY hg hY hΔ hfY (A a)).compContinuousLinearMap
             ((mfderiv TI TI A a).restrictScalars ℝ) =
-          nativeWeilPeterssonFundamentalForm R hp hg hgenus hΓ hfree hsmooth a := by
+          nativeWeilPeterssonFundamentalForm R hp hg hgenus hΓ hfree a := by
   let := C
   let := CY
   obtain ⟨V, hVo, hν, hV⟩ := nativeWeilPeterssonCore_deformedReference_local_pullback
-    R hp hg hgenus hΓ hfree hsmooth ν hnat
+    R hp hg hgenus hΓ hfree ν
   refine ⟨V, hVo, hν, ?_⟩
   intro a ha
   apply ContinuousAlternatingMap.ext

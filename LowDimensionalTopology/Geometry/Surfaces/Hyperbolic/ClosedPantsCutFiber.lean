@@ -27,7 +27,7 @@ open Set Topology
 namespace LowDimensionalTopology.Geometry.Surfaces
 
 open Hyperbolic Mobius DiscreteGroups DiscreteGroups.Action
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] {R : RiemannSurface X} (M : HyperbolicSurfaceModel R)
 

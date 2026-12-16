@@ -39,26 +39,26 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 /-- The original projection coordinates retain the actual weighted Bers base point. -/
 theorem baseBersValue_eq_of_sameNativePoint (ν ν' : Ball Γ)
     (hpoint : TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν =
+        hΓ hfree hp ν =
       TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν') :
+        hΓ hfree hp ν') :
     baseBersValue hΓ ν = baseBersValue hΓ ν' := by
   apply (TeichmullerSpace.weightedLinearBersCoordinates R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hp).injective
+    hΓ hp).injective
   have he := congrArg (TeichmullerSpace.bersCoordinates R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp) hpoint
+    hΓ hfree hp) hpoint
   rw [TeichmullerSpace.coefficientProjectionBall_coordinates R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓ hfree hp ν,
+      hΓ hfree hp ν,
     TeichmullerSpace.coefficientProjectionBall_coordinates R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓ hfree hp ν'] at he
+      hΓ hfree hp ν'] at he
   exact he
 
 /-- The genuine inverse-coordinate derivatives are natural under the actual identity isometry. -/
 theorem nativePointDeformedBersEquiv_comp_inverseBersDerivativeEquiv_symm (ν ν' : Ball Γ)
     (hpoint : TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν =
+        hΓ hfree hp ν =
       TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν') :
+        hΓ hfree hp ν') :
     (nativePointDeformedBersEquiv R hp hg hgenus hΓ hfree ν ν' hpoint).toContinuousLinearMap.comp
         (inverseBersDerivativeEquiv R hp hg hgenus hΓ ν).symm.toContinuousLinearMap =
       (inverseBersDerivativeEquiv R hp hg hgenus hΓ ν').symm.toContinuousLinearMap := by
@@ -85,9 +85,9 @@ theorem nativePointDeformedBersEquiv_comp_inverseBersDerivativeEquiv_symm (ν ν
 /-- Actual derivatives of the whole coordinate maps agree at the same original point. -/
 theorem nativePointDeformedBersEquiv_comp_fderiv_bersTranslation (ν ν' : Ball Γ)
     (hpoint : TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν =
+        hΓ hfree hp ν =
       TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν') :
+        hΓ hfree hp ν') :
     (nativePointDeformedBersEquiv R hp hg hgenus hΓ hfree ν ν' hpoint).toContinuousLinearMap.comp
         (fderiv ℂ (bersTranslation hΓ ν) (baseBersValue hΓ ν)) =
       fderiv ℂ (bersTranslation hΓ ν') (baseBersValue hΓ ν') := by

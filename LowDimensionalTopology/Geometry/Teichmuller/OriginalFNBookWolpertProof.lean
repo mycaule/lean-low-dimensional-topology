@@ -27,13 +27,10 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : letI := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
     (D₀ : OriginalFNRealization M inc)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -50,15 +47,14 @@ local notation "V" => (I → ℝ) × (I → ℝ)
 local notation "RI" => 𝓘(ℝ, E)
 local notation "FI" => 𝓘(ℝ, V)
 local notation "T" => TeichmullerSpace R
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   («I» := RI) (n := ω)
-  (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hP hΓ hfree hp hsmooth)
+  (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hΓ hfree hp)
 local notation "left" => Classical.choose (originalFNBookLeftCopyTransport_proved D₀)
-local notation "Nbook" => originalFNBookNativeCoordinateMap R hg hgenus hA hAlt D₀ Θ left
+local notation "Nbook" => originalFNBookNativeCoordinateMap R hg hgenus hA D₀ Θ left
 local notation "omega" => nativeWeilPeterssonRealFundamentalForm
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "unitLength" => (fun j : I => (Pi.single (M := fun _ => ℝ) j (1 : ℝ), (0 : I → ℝ)))
 local notation "L" => (fun (j : I) (q : T) => VectorField.mpullback RI FI Nbook
   (fun y : V => (ContinuousLinearEquiv.symm (NormedSpace.fromTangentSpace (𝕜 := ℝ) y)) (unitLength j)) q)
@@ -79,8 +75,6 @@ theorem originalFN_book_Wolpert_and_length_contraction_proved :
       omega q ![L j q, z] =
         -mfderiv RI 𝓘(ℝ) (fun a : T => (Nbook a).2 j) q z := by
   exact originalFN_book_formula_of_compatible_symmetric_reference
-    R hp hg hgenus hΓ hfree hsmooth D₀ hA hAlt φ Θ hφ hΘ
-    (originalFNBookLeftCopyTransport_proved D₀)
-    (originalFNCompatibleDeformedSymmetricReference_proved R hp hg hgenus hΓ D₀)
+    R hp hg hgenus hΓ hfree D₀ hA φ Θ hφ hΘ
 
 end LowDimensionalTopology.Geometry.Teichmuller

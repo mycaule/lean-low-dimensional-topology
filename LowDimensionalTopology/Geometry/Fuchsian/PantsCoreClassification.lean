@@ -19,7 +19,7 @@ set_option autoImplicit false
 open Set
 
 namespace LowDimensionalTopology.Geometry.Fuchsian
-open LowDimensionalTopology.Unproved.Surfaces
+open LowDimensionalTopology.Geometry.Surfaces
 
 /-- The original open Nielsen core of the actual three-boundary signature has
 the literal pants type. -/

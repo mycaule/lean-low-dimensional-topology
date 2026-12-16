@@ -26,24 +26,22 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (hΓ : LiZhongQC.IsFuchsian Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "RI" => 𝓘(ℝ, E)
 local notation "TI" => 𝓘(ℂ, E)
 local notation "TG" => LiZhongQC.TeichGamma Γ
 local notation "hfree" => closedUniformization_deckActsFreely R hp
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
 local notation "mΓ" => gammaQCMetricSpace R hg hgenus hΓ hfree hp
 local notation "CG" => gammaBersChartedSpace R hg hgenus hΓ hfree hp
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "D" => canonicalGammaDiffeomorph R hp hg hgenus hΓ hfree hsmooth
-local notation "W" => weightedLinearBersCoordinates R hg hgenus hP hΓ hp
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "D" => canonicalGammaDiffeomorph R hp hg hgenus hΓ hfree
+local notation "W" => weightedLinearBersCoordinates R hg hgenus hΓ hp
 local notation "coord" => gammaWeilPeterssonRealTangentCoordinateEquiv R hp hg hgenus hΓ
 local notation "complexCoord" => gammaWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ
 local notation "realify" => gammaRealComplexTangentEquiv R hp hg hgenus hΓ
-local notation "T" => gammaWeilPeterssonTangentHarmonicEquiv R hp hg hgenus hΓ hsmooth
+local notation "T" => gammaWeilPeterssonTangentHarmonicEquiv R hp hg hgenus hΓ
 
 /-- The original real tangent form has its literal native integral whenever
 the two actual tangent coordinates are the displayed genuine derivatives. -/
@@ -56,7 +54,7 @@ theorem gammaWeilPeterssonRealTangentForm_nonzeroDerivative
       Quotient.mk _ (toSourceGamma ν) = a →
       coord a v = W (nonzeroBersDerivative R hp hg hgenus hΓ ν δ) →
       coord a w = W (nonzeroBersDerivative R hp hg hgenus hΓ ν η) →
-      gammaWeilPeterssonRealTangentForm R hp hg hgenus hΓ hsmooth a v w =
+      gammaWeilPeterssonRealTangentForm R hp hg hgenus hΓ a v w =
         2 * (WeilPetersson.beltramiPairing F
           (NativePetersson.harmonicProjection (deformedNativeSurface R hgenus hΓ hp ν) P
             (deformedTargetCover R hgenus hΓ hp ν)
@@ -69,7 +67,7 @@ theorem gammaWeilPeterssonRealTangentForm_nonzeroDerivative
   let := C; let := mΓ; let := CG
   intro a v w δ η hpoint hv hw
   have ha : D (β ν.val) = a :=
-    (canonicalGammaDiffeomorph_projection R hp hg hgenus hΓ hfree hsmooth ν).trans hpoint
+    (canonicalGammaDiffeomorph_projection R hp hg hgenus hΓ hfree ν).trans hpoint
   cases ha
   have hT (u : TangentSpace RI (D (β ν.val))) (ξ : GammaMeasurableBeltrami.Space Γ)
       (hu : coord (D (β ν.val)) u = W (nonzeroBersDerivative R hp hg hgenus hΓ ν ξ)) :
@@ -97,7 +95,7 @@ theorem gammaWeilPeterssonRealTangentForm_nonzeroDerivative
         (deformedNativeSurface_uniformization R hgenus hΓ hp ν) F hF
         (deformedGroup_spec hΓ ν).1 (gammaDerivative hΓ ν ξ)).symm
   rw [gammaWeilPeterssonRealTangentForm_apply,
-    gammaWeilPeterssonCore_integral R hp hg hgenus hΓ hsmooth ν P F hF,
+    gammaWeilPeterssonCore_integral R hp hg hgenus hΓ ν P F hF,
     hT v δ hv, hT w η hw]
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

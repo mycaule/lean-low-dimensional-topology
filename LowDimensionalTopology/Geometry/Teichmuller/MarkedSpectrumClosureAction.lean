@@ -1,9 +1,10 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalQuasiconformalSmoothing
 public import LowDimensionalTopology.Geometry.Teichmuller.MarkedSpectrumReindexing
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandleGenusBridge
 public import LowDimensionalTopology.External.LiZhongQC.Ch06.S24_QuasiFuchsian
-public import LowDimensionalTopology.Statements.Teichmuller.QuasiconformalSmoothing
+public import LowDimensionalTopology.Geometry.Teichmuller.SourceMarking
 public import Mathlib.Topology.Homeomorph.Lemmas
 
 /-!
@@ -11,8 +12,8 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 
 The ambient action is the actual reindexing of original classes.
 Marked-image invariance is derived from the existing positive smooth
-action. The existing quasiconformal representative theorem and the old
-explicit quantitative smoothing premise supply the positive smooth
+action. The proved quasiconformal representative and quantitative smoothing
+theorems supply the positive smooth
 representative for a given orientation-preserving homeomorphism.
 Continuity and the actual inverse then restrict to the literal closure.
 
@@ -39,21 +40,20 @@ variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 
 /-- Ordinary existence of a positive smooth representative of the given
 original homeomorphism. This is not an additional Unproved obligation: the
-next theorem derives it from the existing quantitative smoothing premise
+next theorem derives it from the proved quantitative smoothing theorem
 for each genuinely orientation-preserving original homeomorphism. -/
 def HasPositiveSmoothRepresentative (h : X ≃ₜ X) : Prop :=
   ∃ F : OrientedSurfaceAut R,
     ContinuousMap.Homotopic F.continuousMap (ContinuousMap.ofClass h)
 
-/-- Reuse the proved quasiconformal representative theorem and the old
-quantitative quasiconformal-smoothing premise. No topological smoothing or
+/-- Reuse the proved quasiconformal representative and quantitative
+quasiconformal-smoothing theorems. No topological smoothing or
 surface-classification theorem is reconstructed. The quasiconformal
 representative theorem is from the credited Li-Zhong-QC implementation. -/
 theorem hasPositiveSmoothRepresentative_of_orientationPreserving
     (hgenus : R.HasGenus g) (h : X ≃ₜ X)
     (hOri : let := R.toRiemannAtlas.toChartedSpace
-      LiZhongQC.IsOrientationPreservingRS h)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0}) :
+      LiZhongQC.IsOrientationPreservingRS h) :
     HasPositiveSmoothRepresentative R h := by
   let := R.t2Space
   let := R.compactSpace
@@ -63,7 +63,7 @@ theorem hasPositiveSmoothRepresentative_of_orientationPreserving
   obtain ⟨q, hQC, hq⟩ := LiZhongQC.exists_qc_in_homotopy_class
     (R.hasSourceGenus hgenus) (R.hasSourceGenus hgenus) h hOri
   obtain ⟨K, hK⟩ := hQC
-  obtain ⟨F, hF, hFq, _hNorm⟩ := hsmooth R R q K hK.1 hK 1 zero_lt_one
+  obtain ⟨F, hF, hFq, _hNorm⟩ := quasiconformalSmoothing_proved R R q K hK.1 hK 1 zero_lt_one
   exact ⟨⟨F, hF⟩, hFq.trans hq.symm⟩
 
 /-- The literal closure of all original projective marked-length spectra in

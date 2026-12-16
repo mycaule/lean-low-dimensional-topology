@@ -65,7 +65,6 @@ private theorem mixed_actual_second_invariant_jointly_measurable
 
 include hp in
 private theorem mixed_actual_second_outer_jointly_measurable
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     (φ : HolomorphicQuadraticDifferential R.toRiemannAtlas) :
     let J₂ := fun (η : ℍ) => SourceKernel.upperExtension (fun ρ : ℍ => harmonicPlane R p φ ρ *
       conj (hilbertHSmooth (canonicalPassiveWeightedKernelInput R p φ ρ 0) η))
@@ -75,7 +74,7 @@ private theorem mixed_actual_second_outer_jointly_measurable
     (hJ.comp ((measurable_snd.comp measurable_fst).prodMk measurable_snd))
     (UpperHalfPlane.measurable_coe.comp measurable_fst)
     (fun v => (canonicalBiparameterKernel_mixed_ordered_principal_values_of_commutator
-      R p hcomm hp φ v.2).2.2.1 v.1)
+      R p hp φ v.2).2.2.1 v.1)
 
 private theorem mixed_original_pairing_anchor_swap (ξ η : ℍ) :
     cauchySquare ξ (conj (η : ℂ)) = cauchySquare (conj (η : ℂ)) ξ := by
@@ -89,7 +88,6 @@ the original outer fundamental region. Its L1 mass is bounded by a constant
 times the invariant exclusion parameter, retaining its original coefficient,
 cross kernel, pi-squared factor and fixed inner reflected radial value. -/
 theorem canonicalMixedSecondInput_original_conjugate_pairing_error_l1_bound
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     (φ qj qk : HolomorphicQuadraticDifferential R.toRiemannAtlas)
     (P : Fuchsian.HalfPlaneFuchsianGroup (Γ.map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F) :
@@ -136,7 +134,7 @@ theorem canonicalMixedSecondInput_original_conjugate_pairing_error_l1_bound
   have hμk (ξ : ℍ) : ‖harmonicPlane R p qk ξ‖ ≤ Mk := by
     rw [harmonicPlane_eq_coefficient, NativeHarmonicBeltrami.norm_coefficient]
     exact hMkb (ξ : ℂ) ξ.im_pos
-  obtain ⟨C₀, hC₀, herror⟩ := canonicalMixedSecondInput_invariant_error_square_bound R p hp hcomm φ
+  obtain ⟨C₀, hC₀, herror⟩ := canonicalMixedSecondInput_invariant_error_square_bound R p hp φ
   let D : ℝ := Mj ^ 2 * Real.pi / 4
   let B : ℝ := Real.pi ^ 2 * Mk * ((D + C₀) / 2)
   have hD : 0 ≤ D := by dsimp only [D]; positivity
@@ -168,7 +166,7 @@ theorem canonicalMixedSecondInput_original_conjugate_pairing_error_l1_bound
       _ = _ := by dsimp only [D]; ring
   have hdm (e : ℝ) : Measurable (density e) := by
     have he : Measurable (error e) := (mixed_actual_second_invariant_jointly_measurable R p hp φ e).sub
-      (mixed_actual_second_outer_jointly_measurable R p hp hcomm φ)
+      (mixed_actual_second_outer_jointly_measurable R p hp φ)
     have hk : Measurable (fun v : ℍ × ℍ =>
         (Real.pi : ℂ) ^ 2 * cauchySquare v.1 (conj (v.2 : ℂ))) := measurable_const.fun_mul hK
     exact ((Complex.continuous_conj.measurable.comp (hμkm.comp measurable_fst)).fun_mul
@@ -257,7 +255,6 @@ include hp in
 on the original fundamental-region cylinder. Its original ordered spatial
 integral has the same linear bound as the L1 mass of the difference. -/
 theorem canonicalMixedSecondInput_original_conjugate_pairing_error_tendsto
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     (φ qj qk : HolomorphicQuadraticDifferential R.toRiemannAtlas)
     (P : Fuchsian.HalfPlaneFuchsianGroup (Γ.map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F) :
@@ -287,7 +284,7 @@ theorem canonicalMixedSecondInput_original_conjugate_pairing_error_tendsto
     conj (harmonicPlane R p qk v.1) * harmonicPlane R p qj v.2 *
       conj ((Real.pi : ℂ) ^ 2 * cauchySquare v.1 (conj (v.2 : ℂ)) * error e v)
   obtain ⟨C, hC, hL1⟩ :=
-    canonicalMixedSecondInput_original_conjugate_pairing_error_l1_bound R p hp hcomm φ qj qk P F hF
+    canonicalMixedSecondInput_original_conjugate_pairing_error_l1_bound R p hp φ qj qk P F hF
   have htotal (e : ℝ) (he : 0 < e) (he16 : e < 1 / 16) :
       Integrable (density e) ((flatArea.restrict F).prod flatArea) ∧
         ‖∫ ξ : ℍ in F, ∫ η : ℍ, density e (ξ, η) ∂flatArea ∂flatArea‖ ≤ C * e := by

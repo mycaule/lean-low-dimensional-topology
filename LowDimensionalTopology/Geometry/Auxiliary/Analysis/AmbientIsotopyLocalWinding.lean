@@ -6,7 +6,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 
 public import LowDimensionalTopology.Geometry.Auxiliary.Analysis.SensePreservingLocalWinding
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Isotopy.Basic
+public import TauCeti.Topology.Homotopy.Isotopy.Basic
 
 /-! Ambient isotopies preserve positive local winding. The proof uses the
 credited LiZhongQC log-lift homotopy theorem and TauCeti ambient isotopies.

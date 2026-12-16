@@ -22,7 +22,7 @@ set_option autoImplicit false
 namespace LowDimensionalTopology.Geometry.Surfaces
 
 open Set MeasureTheory Fuchsian
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 open scoped Topology ENNReal
 
 /-- An independent finite-area convex region with its actual geodesic frontier. -/

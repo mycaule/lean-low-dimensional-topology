@@ -22,35 +22,29 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 local notation "P₀" => ProjectiveNonnegativeSpectrum X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hgenus hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA
+local notation "B₀" => originalThurstonBoundary R hg hgenus
 local notation "V₀" => NonzeroNonnegativeSpectrum X
 local notation "W₀" => Ioi (0 : ℝ)
 local notation "π₀" => projectivizeNonnegativeSpectrum (X := X)
-local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA
 
 local notation "J₀" => Fin (3 * g - 3)
 local notation "L₁" => J₀ → EssentialSimpleCircle X
 
-local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus hGeom
+local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus
 local notation "K₀" => (fun a₀ => C₀ a₀ \ range (I₀ a₀))
 
-
 local notation "N₀" => NonnegativeSpectrum X
-local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA hAlt
-local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA hAlt
+local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA
+local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA
 
 local notation "M₁" => ClosedHyperbolicSurface.model (ClosedRiemannSurface.hyperbolicOfGenusGeTwo R hg hgenus)
 local notation "P₁" => (J₀ → Ioi (0 : ℝ)) × (J₀ → ℝ)
@@ -77,7 +71,7 @@ theorem exists_pants_costs_for_given_coordinates
   · intro x j
     rw [← hlen, H.apply_symm_apply]
   · intro k b
-    obtain ⟨perm, hperm⟩ := givenPants_integral_spectral_reindexing R hg hgenus hA hAlt
+    obtain ⟨perm, hperm⟩ := givenPants_integral_spectral_reindexing R hg hgenus hA
       D L htrace Θ H hlen htwist hphase k
     exact ⟨perm b, fun x => hperm x.1 x.2 b⟩
 
@@ -100,13 +94,13 @@ theorem nativePantsIntersectionChart_of_period_models
           ⟨TeichmullerSpace.mk m, rfl⟩⟩ j) = D'.phase j) →
       ∀ b ∉ range (fun j => (L j).freeClass),
         HasPantsPeriodModel (fun x => ((H.symm x).val b : ℝ))) :
-    Unproved.Teichmuller.NativePantsIntersectionChart R hg hgenus hA hAlt hGeom := by
+    Unproved.Teichmuller.NativePantsIntersectionChart R hg hgenus hA := by
   have : Nonempty J₀ := ⟨⟨0, by omega⟩⟩
   intro L hi hs
   obtain ⟨inc, D, Θ, H, ht, hlen, htw, hφ⟩ :=
-    exists_givenPants_length_twist_spectral_coordinates R hg hgenus hA hAlt M₁ L hi hs
-  obtain ⟨Q⟩ := exists_pants_costs_for_given_coordinates R hg hgenus hA hAlt
+    exists_givenPants_length_twist_spectral_coordinates R hg hgenus hA M₁ L hi hs
+  obtain ⟨Q⟩ := exists_pants_costs_for_given_coordinates R hg hgenus hA
     D L ht Θ H hlen htw hφ (hp L hi hs inc D Θ H ht hlen htw hφ)
-  exact Q.intersection_chart R hg hgenus hA hAlt hGeom a₀ he
+  exact Q.intersection_chart R hg hgenus hA a₀ he
 
 end LowDimensionalTopology.Geometry.Teichmuller

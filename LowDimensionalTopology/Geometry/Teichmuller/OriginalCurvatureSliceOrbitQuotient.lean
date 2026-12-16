@@ -1,6 +1,11 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalHyperbolicMetricConformalNormalization
+public import LowDimensionalTopology.Geometry.Quasiconformal.SmoothCompactBeltramiRegularity
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHyperbolicMetricConformalNormalization
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalSmoothMetricGaussianCurvature
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricGaussianCurvature
+public import LowDimensionalTopology.Geometry.Teichmuller.RawMetricEquivalence
+public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.Closed
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalCurvatureSliceScaleTwo
 public import LowDimensionalTopology.Geometry.Teichmuller.RawMetricStrongQuotientRealization
 
@@ -24,12 +29,8 @@ universe u v
 variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 
 private theorem curvatureMinusOne_strong_iff_pullback_orbit
-    (hreg : Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
-    (hcurv : Unproved.Teichmuller.OriginalSmoothMetricGaussianCurvature.{u})
-    (hcov : Unproved.Teichmuller.OriginalMetricGaussianCurvatureCovariance.{u})
-    (hnorm : Unproved.Teichmuller.OriginalHyperbolicMetricConformalNormalization.{u})
     {genus : ℕ} (hgenus : R.HasGenus genus) (hg : 1 < genus)
-    (g h : ↥(curvatureMinusOneMetrics R hreg hcurv)) :
+    (g h : ↥(curvatureMinusOneMetrics R)) :
     RawMetricStronglyEquivalent R g.val h.val ↔
       ∃ f : OrientedSurfaceAut.homotopyIdentitySubgroup R,
         SmoothSurfaceMetric.pullback f.val.smooth h.val = g.val := by
@@ -37,17 +38,17 @@ private theorem curvatureMinusOne_strong_iff_pullback_orbit
   let := R.toRiemannAtlas.isRealManifold
   have haction : ∀ (f : OrientedSurfaceAut.homotopyIdentitySubgroup R)
       (m : SmoothSurfaceMetric R.toRiemannSurface),
-      m ∈ curvatureMinusOneMetrics R hreg hcurv →
+      m ∈ curvatureMinusOneMetrics R →
         SmoothSurfaceMetric.pullback f.val.smooth m ∈
-          curvatureMinusOneMetrics R hreg hcurv := by
+          curvatureMinusOneMetrics R := by
     obtain ⟨_, _, _, _, _, hrestriction, _⟩ :=
-      exists_original_curvature_slice_scaleTwo_equiv R hreg hcurv hcov
+      exists_original_curvature_slice_scaleTwo_equiv R
     exact hrestriction
   constructor
   · rintro ⟨f, hf, hconf⟩
     obtain ⟨φ, hφ, hscale⟩ := hconf
     let pulled := SmoothSurfaceMetric.pullback f.smooth h.val
-    have hpulled : pulled ∈ curvatureMinusOneMetrics R hreg hcurv :=
+    have hpulled : pulled ∈ curvatureMinusOneMetrics R :=
       haction ⟨f, hf⟩ h.val h.property
     have hidentity : IsRawMetricConformal g.val pulled
         (SmoothSurfaceEquiv.refl R.toRiemannSurface) := by
@@ -55,7 +56,7 @@ private theorem curvatureMinusOne_strong_iff_pullback_orbit
       intro x a b
       rw [surfaceDifferential_refl_apply, surfaceDifferential_refl_apply]
       exact hscale x a b
-    obtain ⟨m, _, hunique⟩ := hnorm X R hreg hcurv genus hgenus hg g.val
+    obtain ⟨m, _, hunique⟩ := originalHyperbolicMetricConformalNormalization X R genus hgenus hg g.val
     have hg_eq : g.val = m :=
       hunique g.val ⟨g.property, IsRawMetricConformal.refl g.val⟩
     have hp_eq : pulled = m := hunique pulled ⟨hpulled, hidentity⟩
@@ -71,29 +72,25 @@ private theorem curvatureMinusOne_strong_iff_pullback_orbit
 /-- The literal curvature-minus-one pullback orbit quotient is equivalent to
 the original Teichmuller space, with its already accepted metric-class map. -/
 theorem exists_original_curvatureMinusOne_orbit_equiv
-    (hreg : Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
-    (hcurv : Unproved.Teichmuller.OriginalSmoothMetricGaussianCurvature.{u})
-    (hcov : Unproved.Teichmuller.OriginalMetricGaussianCurvatureCovariance.{u})
-    (hnorm : Unproved.Teichmuller.OriginalHyperbolicMetricConformalNormalization.{u})
     {genus : ℕ} (hgenus : R.HasGenus genus) (hg : 1 < genus) :
-    let S : Type u := ↥(curvatureMinusOneMetrics R hreg hcurv)
+    let S : Type u := ↥(curvatureMinusOneMetrics R)
     ∃ O : Setoid S,
       (∀ g h : S,
         O.r g h ↔ ∃ f : OrientedSurfaceAut.homotopyIdentitySubgroup R,
           SmoothSurfaceMetric.pullback f.val.smooth h.val = g.val) ∧
       ∃ E : TeichmullerSpace.{u, v} R ≃ Quotient O,
         ∀ g : S,
-          TeichmullerSpace.equivRawMetricStrongQuotient_of_regularity R hreg
+          TeichmullerSpace.equivRawMetricStrongQuotient_of_regularity R
               (E.symm (Quotient.mk O g)) =
             RawMetricStrongQuotient.mk g.val := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
-  let S : Type u := ↥(curvatureMinusOneMetrics R hreg hcurv)
+  let S : Type u := ↥(curvatureMinusOneMetrics R)
   let orbit : S → S → Prop := fun g h =>
     ∃ f : OrientedSurfaceAut.homotopyIdentitySubgroup R,
       SmoothSurfaceMetric.pullback f.val.smooth h.val = g.val
   have horbit (g h : S) : RawMetricStronglyEquivalent R g.val h.val ↔ orbit g h :=
-    curvatureMinusOne_strong_iff_pullback_orbit R hreg hcurv hcov hnorm hgenus hg g h
+    curvatureMinusOne_strong_iff_pullback_orbit R hgenus hg g h
   let O : Setoid S :=
     { r := orbit
       iseqv := ⟨fun g => (horbit g g).mp (RawMetricStronglyEquivalent.refl R g.val),
@@ -119,7 +116,8 @@ theorem exists_original_curvatureMinusOne_orbit_equiv
     intro q
     refine Quotient.inductionOn q ?_
     intro g
-    obtain ⟨h, hh, _⟩ := hnorm X R hreg hcurv genus hgenus hg g
+    obtain ⟨h, hh, _⟩ := originalHyperbolicMetricConformalNormalization X
+      R genus hgenus hg g
     let s : S := ⟨h, hh.1⟩
     refine ⟨Quotient.mk O s, ?_⟩
     apply (RawMetricStrongQuotient.mk_eq_mk_iff h g).mpr
@@ -128,7 +126,7 @@ theorem exists_original_curvatureMinusOne_orbit_equiv
     exact hh.2
   let I : Quotient O ≃ RawMetricStrongQuotient R := Equiv.ofBijective inclusion ⟨hinj, hsurj⟩
   let T : TeichmullerSpace.{u, v} R ≃ RawMetricStrongQuotient R :=
-    TeichmullerSpace.equivRawMetricStrongQuotient_of_regularity R hreg
+    TeichmullerSpace.equivRawMetricStrongQuotient_of_regularity R
   let E : TeichmullerSpace.{u, v} R ≃ Quotient O := T.trans I.symm
   refine ⟨O, ?_, E, ?_⟩
   · intro g h

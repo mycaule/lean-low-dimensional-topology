@@ -54,14 +54,13 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "β" => coefficientProjection R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
-local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree hsmooth
-local notation "μD" => nativeWeilPeterssonDiscSourceDirection R hp hg hgenus hΓ hfree hsmooth
-local notation "Q" => nativeWeilPeterssonSourceQuadratic R hp hg hgenus hΓ hfree hsmooth
+  hΓ hfree hp
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
+local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree
+local notation "μD" => nativeWeilPeterssonDiscSourceDirection R hp hg hgenus hΓ hfree
+local notation "Q" => nativeWeilPeterssonSourceQuadratic R hp hg hgenus hΓ hfree
 local notation "Y" => deformedNativeSurface R hgenus hΓ hp
 local notation "pY" => deformedTargetCover R hgenus hΓ hp
 local notation "hpY" => deformedNativeSurface_uniformization R hgenus hΓ hp
@@ -77,7 +76,7 @@ theorem nativeWeilPeterssonLocalCoefficient_eq_gGamma_zero
       TakhtajanTeo.gGamma (DiskPoincare.liftedDiscGroup (deformedGroup hΓ ν))
         (μD ν P F hF (Pi.single j 1)) (μD ν P F hF (Pi.single k 1)) 0 := by
   rw [nativeWeilPeterssonLocalCoefficient_eq_innerGamma
-    R hp hg hgenus hΓ hfree hsmooth a ν P F hF j k]
+    R hp hg hgenus hΓ hfree a ν P F hF j k]
   symm
   apply TakhtajanTeo.gGamma_zero_eq_innerGamma
   · intro z hz

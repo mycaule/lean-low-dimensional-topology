@@ -6,9 +6,9 @@ See the adjacent LICENSE and source notices for attribution. -/
 module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicCollar
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Fuchsian.ProperAction
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.AmbientIsotopyConj
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Isotopy.Basic
+public import TauCeti.Analysis.Complex.Fuchsian.ProperAction
+public import TauCeti.Topology.Homotopy.AmbientIsotopyConj
+public import TauCeti.Topology.Homotopy.Isotopy.Basic
 
 /-!
 # Equivariant Ambient Isotopy Engine on the Hyperbolic Plane

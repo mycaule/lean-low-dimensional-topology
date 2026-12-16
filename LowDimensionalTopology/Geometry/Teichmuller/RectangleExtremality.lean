@@ -1,14 +1,15 @@
 module
 
-public import LowDimensionalTopology.Statements.Quasiconformal.RectangleExtremalBeltrami
+public import LowDimensionalTopology.Geometry.Teichmuller.RectangleExtremalBeltramiProof
+public import LowDimensionalTopology.External.LiZhongQC.Ch07.S26_TeichmullerUniqueness
 
 /-!
 # Affine extremality on a closed rectangle
 
 The lower bound and affine attainment reuse the existing general
-quasiconformal rectangle APIs. Unique extremality is conditional on the
-explicit almost-everywhere equality step in
-`Unproved.Quasiconformal.RectangleExtremalBeltrami`.
+quasiconformal rectangle results. The equality case uses
+`rectangleExtremalBeltrami` to identify the Beltrami coefficient almost
+everywhere.
 
 The equality statement uses the literal maximal dilatation. A supplied
 quasiconformal upper bound need not be optimal, even for the affine map.
@@ -194,11 +195,9 @@ private theorem rectangle_maxDilatation_congr {r : ℝ} {h g : ℂ → ℂ}
     heq).fderiv_eq (𝕜 := ℝ)
   simp only [dz, dzbar, hder]
 
-/-- The full source extremal property, with unique extremality conditional
-only on the named a.e. Beltrami equality step. Equality of the actual
-maximal dilatation is equivalent to equality of the actual closed maps. -/
+/-- The minimum maximal dilatation is attained exactly when the map agrees
+with the affine stretch on the closed rectangle. -/
 theorem rectangle_unique_extremal
-    (hEquality : Unproved.Quasiconformal.RectangleExtremalBeltrami)
     {r s : ℝ} (hr : 0 < r) (hrs : r ≤ s) {h : ℂ → ℂ}
     (hqc : IsQuasiconformal h (rectangle r 1))
     (himg : h '' rectangle r 1 = rectangle s 1) {H : ExtPlane → ExtPlane}
@@ -217,7 +216,7 @@ theorem rectangle_unique_extremal
     have hreal : (maxDilatation h (rectangle r 1)).toReal = s / r := by
       rw [hmax, ENNReal.toReal_ofReal (div_nonneg hs.le hr.le)]
     rw [hreal] at hsharp
-    have hμ := hEquality r s hr hrs h H hsharp himg hH hv
+    have hμ := rectangleExtremalBeltrami r s hr hrs h H hsharp himg hH hv
     have heq := rectangle_eq_affine_of_beltrami hr hrs ⟨K, hK⟩ himg hH hv hμ
     have hext : EqOn H (OnePoint.map (affineStretch r s)) (toExt (rectangle r 1)) := by
       rintro _ ⟨z, hz, rfl⟩

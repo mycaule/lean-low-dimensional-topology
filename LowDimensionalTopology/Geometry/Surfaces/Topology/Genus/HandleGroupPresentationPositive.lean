@@ -4,7 +4,7 @@ public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandleBoun
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandlePunctureBoundary
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.VanKampenDisc
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.CanonicalHandleBasePoint
-public import LowDimensionalTopology.Statements.Surfaces.HandleGroupPresentation
+public import LowDimensionalTopology.External.LiZhongQC.Ch06.S22_RiemannSurfaces
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 @[expose] public section
 noncomputable section
@@ -41,9 +41,9 @@ def polygonFundamentalGroupMulEquivSurfaceGroup (g : ℕ) (hg : 0 < g) :
         (HandlePunctureBoundary.overlapToPunctured g) (y := a)
         (rfl : HandlePunctureBoundary.overlapToPunctured g xAB = a) c =
           FundamentalGroup.map (HandlePunctureBoundary.overlapToPunctured g) xAB c :=
-      DFunLike.congr_fun (TauCeti.FundamentalGroup.mapOfEq_rfl (x := xAB)
+      DFunLike.congr_fun (_root_.FundamentalGroup.mapOfEq_rfl (x := xAB)
         (HandlePunctureBoundary.overlapToPunctured g)) c
-    have hc := TauCeti.FundamentalGroup.mapOfEq_comp
+    have hc := _root_.FundamentalGroup.mapOfEq_comp
       (x := xAB) (y := a) (z := boundaryBase g)
       (HandlePunctured.retractionMap g) (HandlePunctureBoundary.overlapToPunctured g)
       (rfl : HandlePunctureBoundary.overlapToPunctured g xAB = a) hr c
@@ -114,7 +114,8 @@ def canonicalHandleGroupMulEquivPositive (g : ℕ) (hg : 0 < g) :
 
 /-- The previously tracked presentation obligation is discharged for every positive genus. -/
 theorem handleGroupPresentation_positive (g : ℕ) (hg : 0 < g) :
-    LowDimensionalTopology.Unproved.HandleGroupPresentation g :=
+    Nonempty (FundamentalGroup (CanonicalHandleSurface g) (canonicalHandleBasePoint g) ≃*
+      LiZhongQC.surfaceGroup g) :=
   ⟨canonicalHandleGroupMulEquivPositive g hg⟩
 
 end LowDimensionalTopology.Geometry.Surfaces

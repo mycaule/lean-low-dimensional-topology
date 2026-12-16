@@ -22,7 +22,7 @@ open scoped ENNReal NNReal
 
 open Metric Auxiliary.RegularArc
 
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {a : ℍ} (C : Path a a)
 
@@ -195,6 +195,5 @@ theorem loop_arc_smooth {l : ℝ} (hl : 0 < l)
   obtain ⟨_, _, _, _, ha, hb, hm, hn, hr, hs, hf, hg⟩ :=
     loop_arc_regular_image C R q hq hp hC s t hst hreg x hx
   exact (smooth_of_variation hBV hl hlen ha hb hf hr hs hg x hm).mono_of_mem_nhdsWithin hn
-
 
 end LowDimensionalTopology.Geometry.Teichmuller.QuadraticArc

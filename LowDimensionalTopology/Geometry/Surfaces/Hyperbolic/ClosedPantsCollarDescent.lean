@@ -209,7 +209,7 @@ def quotientCollarHomotopyEquiv
 end QuotientCollar
 
 open Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] {R : RiemannSurface X}
   (M : HyperbolicSurfaceModel R) (L : Set (Set X))

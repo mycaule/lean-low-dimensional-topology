@@ -1,6 +1,8 @@
 module
 
-public import LowDimensionalTopology.Statements.Surfaces.OriginalLegendreAlgebraicRealization
+public import LowDimensionalTopology.Geometry.Surfaces.LegendreCompactRealization
+public import LowDimensionalTopology.Geometry.Surfaces.LegendreReciprocal
+public import LowDimensionalTopology.Geometry.Surfaces.OriginalLegendreIntegralData
 public import LowDimensionalTopology.External.Jacobians.Monodromy.HolomorphicPrimitives
 public import LowDimensionalTopology.External.LiZhongQC.Ch06.S22_RiemannSurfaces
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
@@ -28,11 +30,21 @@ open scoped OnePoint Manifold ContDiff
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 
+open Legendre in
+/-- All four ramification points, including the original point at infinity,
+are regular for the holomorphic differential extending dz/w. -/
+theorem originalLegendreAlgebraicRealization_proved :
+    ∀ l : LegendreParameter, Nonempty (OriginalLegendreRealization l) := by
+  intro l
+  refine realization_of_reciprocal ⟨reciprocal l, reciprocal_involutive l, ?_,
+    reciprocal_coe_of_fst_ne_zero l⟩
+  intro a ha
+  rw [eq_zeroPoint_of_projection_zero l a ha, reciprocal_zeroPoint]
+
 /-- Choose the specified analytic realization on the same concrete carrier. -/
 def originalLegendreRealization
-    (hReal : Unproved.Surfaces.OriginalLegendreAlgebraicRealization)
     (l : LegendreParameter) : OriginalLegendreRealization l :=
-  Classical.choice (hReal l)
+  Classical.choice (originalLegendreAlgebraicRealization_proved l)
 
 /-- The actual primitive integral of the globally regular dz/w form. -/
 def legendrePathIntegral {l : LegendreParameter} (D : OriginalLegendreRealization l)
@@ -102,16 +114,14 @@ def legendrePeriods {l : LegendreParameter} (D : OriginalLegendreRealization l) 
 
 /-- The original selected-path elliptic integral from the actual point at infinity. -/
 def originalEllipticIntegral
-    (hReal : Unproved.Surfaces.OriginalLegendreAlgebraicRealization)
     (l : LegendreParameter) {p : LegendreCompactCurve l}
     (γ : Path (∞ : LegendreCompactCurve l) p) : ℂ :=
-  legendrePathIntegral (originalLegendreRealization hReal l) γ
+  legendrePathIntegral (originalLegendreRealization l) γ
 
 /-- The period subgroup of that same original elliptic integral. -/
 def originalEllipticPeriods
-    (hReal : Unproved.Surfaces.OriginalLegendreAlgebraicRealization)
     (l : LegendreParameter) : AddSubgroup ℂ :=
-  legendrePeriods (originalLegendreRealization hReal l)
+  legendrePeriods (originalLegendreRealization l)
 
 /-- Two actual generating loops give precisely the integer span of their integrals. -/
 theorem legendrePeriods_eq_two_generator_span {l : LegendreParameter}
@@ -214,41 +224,38 @@ theorem legendrePathValues_eq_period_coset {l : LegendreParameter}
 
 /-- The original two-cycle period description, with its sole realization input explicit. -/
 theorem originalEllipticPeriods_eq_two_generator_span
-    (hReal : Unproved.Surfaces.OriginalLegendreAlgebraicRealization)
     (l : LegendreParameter) (a b : Path (∞ : LegendreCompactCurve l) ∞)
     (hgen : Subgroup.closure
       ({FundamentalGroup.fromPath ⟦a⟧, FundamentalGroup.fromPath ⟦b⟧} :
         Set (FundamentalGroup (LegendreCompactCurve l) ∞)) = ⊤) :
-    originalEllipticPeriods hReal l = AddSubgroup.zmultiples (originalEllipticIntegral hReal l a) ⊔
-      AddSubgroup.zmultiples (originalEllipticIntegral hReal l b) := by
-  exact legendrePeriods_eq_two_generator_span (originalLegendreRealization hReal l) a b hgen
+    originalEllipticPeriods l = AddSubgroup.zmultiples (originalEllipticIntegral l a) ⊔
+      AddSubgroup.zmultiples (originalEllipticIntegral l b) := by
+  exact legendrePeriods_eq_two_generator_span (originalLegendreRealization l) a b hgen
 
 /-- A period is exactly an integer combination of the two actual cycle integrals. -/
 theorem mem_originalEllipticPeriods_iff_integer_combination
-    (hReal : Unproved.Surfaces.OriginalLegendreAlgebraicRealization)
     (l : LegendreParameter) (a b : Path (∞ : LegendreCompactCurve l) ∞)
     (hgen : Subgroup.closure
       ({FundamentalGroup.fromPath ⟦a⟧, FundamentalGroup.fromPath ⟦b⟧} :
         Set (FundamentalGroup (LegendreCompactCurve l) ∞)) = ⊤) (z : ℂ) :
-    z ∈ originalEllipticPeriods hReal l ↔
-      ∃ m n : ℤ, m • originalEllipticIntegral hReal l a +
-        n • originalEllipticIntegral hReal l b = z := by
-  rw [originalEllipticPeriods_eq_two_generator_span hReal l a b hgen, AddSubgroup.mem_sup]
+    z ∈ originalEllipticPeriods l ↔
+      ∃ m n : ℤ, m • originalEllipticIntegral l a +
+        n • originalEllipticIntegral l b = z := by
+  rw [originalEllipticPeriods_eq_two_generator_span l a b hgen, AddSubgroup.mem_sup]
   constructor
   · rintro ⟨u, ⟨m, rfl⟩, v, ⟨n, rfl⟩, h⟩
     exact ⟨m, n, h⟩
   · rintro ⟨m, n, h⟩
-    exact ⟨m • originalEllipticIntegral hReal l a, ⟨m, rfl⟩,
-      n • originalEllipticIntegral hReal l b, ⟨n, rfl⟩, h⟩
+    exact ⟨m • originalEllipticIntegral l a, ⟨m, rfl⟩,
+      n • originalEllipticIntegral l b, ⟨n, rfl⟩, h⟩
 
 /-- The full original value coset, retaining every actual continuous path. -/
 theorem originalEllipticIntegral_values_eq_period_coset
-    (hReal : Unproved.Surfaces.OriginalLegendreAlgebraicRealization)
     (l : LegendreParameter) {p : LegendreCompactCurve l}
     (γ₀ : Path (∞ : LegendreCompactCurve l) p) :
-    Set.range (fun γ : Path (∞ : LegendreCompactCurve l) p => originalEllipticIntegral hReal l γ) =
-      (fun z : ℂ => originalEllipticIntegral hReal l γ₀ + z) ''
-        (originalEllipticPeriods hReal l : Set ℂ) := by
-  exact legendrePathValues_eq_period_coset (originalLegendreRealization hReal l) γ₀
+    Set.range (fun γ : Path (∞ : LegendreCompactCurve l) p => originalEllipticIntegral l γ) =
+      (fun z : ℂ => originalEllipticIntegral l γ₀ + z) ''
+        (originalEllipticPeriods l : Set ℂ) := by
+  exact legendrePathValues_eq_period_coset (originalLegendreRealization l) γ₀
 
 end LowDimensionalTopology.Geometry.Surfaces

@@ -1,7 +1,9 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalTeichmullerStraightLineGeometryProof
 public import LowDimensionalTopology.Geometry.Teichmuller.EllipticFiniteOrder
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalTeichmullerStraightLineGeometry
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeComplexMinimizers
+public import Mathlib.Topology.MetricSpace.Isometry
 public import Mathlib.Analysis.Normed.Affine.MazurUlam
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
@@ -10,8 +12,8 @@ public import Mathlib.Tactic.Ring
 # The midpoint and iterate proof for an invariant straight line
 
 The original full QC modular group acts on the original marked quotient with
-its genuine full-log metric. The sole unproved input is the concrete
-straight-line geometry. Infinite order excludes fixed points by the proved
+its genuine full-log metric. The theorem `originalTeichmullerStraightLineGeometry_proved`
+supplies the straight-line geometry. Infinite order excludes fixed points by the
 finiteness of point stabilizers.
 -/
 
@@ -22,7 +24,7 @@ set_option autoImplicit false
 namespace LowDimensionalTopology.Geometry.Teichmuller.NativeMinimizers
 
 open Set Surfaces LiZhongQC
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 universe u
 variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
@@ -34,7 +36,6 @@ local notation "ModularR" =>
 /-- A positive attained displacement gives an invariant line through the original point. -/
 theorem exists_invariantLine_of_minimizingPoint_of_pos
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hgeometry : OriginalTeichmullerStraightLineGeometry R hg hgenus)
     (γ : ModularR) (p : QCPointR) (hp : IsMinimizingPoint R γ p)
     (hpos : 0 < displacement R γ p) :
     letI := R.toRiemannAtlas.toChartedSpace
@@ -52,7 +53,7 @@ theorem exists_invariantLine_of_minimizingPoint_of_pos
   let := R.connectedSpace
   let := R.compactSpace
   let := QCBookMetric.metricSpace hg (R.hasSourceGenus hgenus)
-  obtain ⟨hline, hunique, hbetween⟩ := hgeometry
+  obtain ⟨hline, hunique, hbetween⟩ := (originalTeichmullerStraightLineGeometry_proved R hg hgenus)
   have hiso (δ : ModularR) : Isometry (fun q : QCPointR => δ • q) :=
     SourceQCModular.bookMetric_isometry hg (R.hasSourceGenus hgenus) δ
   have hmin : ∀ q : QCPointR, dist p (γ • p) ≤ dist q (γ • q) :=
@@ -228,7 +229,6 @@ theorem invariantLine_reflection_or_orbit_minimum
 /-- The minimizing-point equivalence, with the precise missing straight-line bridge explicit. -/
 theorem isMinimizingPoint_iff_exists_invariantLine_of_straightLineGeometry
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hgeometry : OriginalTeichmullerStraightLineGeometry R hg hgenus)
     (γ : ModularR) (hγ : ¬ IsOfFinOrder γ) (p : QCPointR) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
@@ -256,7 +256,7 @@ theorem isMinimizingPoint_iff_exists_invariantLine_of_straightLineGeometry
   constructor
   · intro hp
     exact exists_invariantLine_of_minimizingPoint_of_pos
-      R hg hgenus hgeometry γ p hp (dist_pos.mpr (hnofix p).symm)
+      R hg hgenus γ p hp (dist_pos.mpr (hnofix p).symm)
   · rintro ⟨ℓ, hℓ, hpℓ, hinvariant⟩
     rcases invariantLine_reflection_or_orbit_minimum
         R hg hgenus γ p ℓ hℓ hpℓ hinvariant with ⟨c, hc⟩ | ⟨_, hp⟩

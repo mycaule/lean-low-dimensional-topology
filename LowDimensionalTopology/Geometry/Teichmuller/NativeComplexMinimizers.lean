@@ -141,7 +141,7 @@ theorem point_surjective {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) :
   let := R.toRiemannAtlas.toChartedSpace
   intro p
   obtain ⟨a, ha⟩ := TeichmullerSpace.toSource_surjective R hg hgenus
-    (canonicalHandleGroupPresentation g) p
+    p
   have hrep : ∃ σ : PositiveComplexStructure R, σ.point = TeichmullerSpace.toSource R a := by
     refine Quotient.inductionOn a ?_
     intro M

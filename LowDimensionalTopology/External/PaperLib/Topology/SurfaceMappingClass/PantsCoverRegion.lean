@@ -7,8 +7,8 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PantsCuffSeparation
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
 
 /-!
 # Pants Universal Covers, Klein Convexity, and Cuff-Fixing Preservation

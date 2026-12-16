@@ -6,17 +6,17 @@ See the adjacent LICENSE and source notices for attribution. -/
 module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.IdealBoundaryMap
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Fuchsian.ProperAction
+public import TauCeti.Analysis.Complex.Fuchsian.ProperAction
 
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Compactification.OnePoint.Basic
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.FixedPoints
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.OrderOf
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
+import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
+import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.FixedPoints
+import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
+import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.OrderOf
+import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 
 /-!
 # Nielsen's Boundary Extension Theorem for Cocompact Fuchsian Groups

@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalHarmonicEichlerJets
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonHarmonicLocalCoefficients
 public import Mathlib.MeasureTheory.Function.Jacobian
 public import Mathlib.Tactic.FieldSimp
@@ -69,7 +70,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 local notation "I" => Fin (3 * g - 3)
 local notation "q" => nativeWeilPeterssonHarmonicFrame R hp hg hgenus hΓ
 local notation "L" => weightedLinearBersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hp
+  hΓ hp
 local notation "N" => nativeWeilPeterssonHarmonicParameter
   (Γ := Γ) (p := p) (g := g) R hp hg hgenus hΓ
 local notation "Y" => deformedNativeSurface (Γ := Γ) (p := p) (g := g) R hgenus hΓ hp
@@ -124,7 +125,7 @@ theorem nativeWeilPeterssonHarmonicAxis_parameter (l : I) (s : ℂ)
 /-- The unchanged kernel integral is exactly the lift of the genuine
 deformed Riesz quadratic, pulled through the same normalized map. -/
 theorem nativeWeilPeterssonPulledQuadratic_axis_eq_riesz
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0}) (j l : I) :
+    (j l : I) :
     ∀ᶠ s : ℂ in 𝓝 0,
       ∃ ht : ‖(L).symm (Pi.single l s)‖ < 1 / 2,
         let ν := N (Pi.single l s) ht
@@ -139,7 +140,7 @@ theorem nativeWeilPeterssonPulledQuadratic_axis_eq_riesz
                 (canonicalFamily R p (q l) s z) *
               dz (canonicalFamily R p (q l) s) z ^ 2 := by
   classical
-  obtain ⟨_, _, _, _, _, _, _, ⟨ε, hε, hC1⟩, _⟩ := hjets X R Γ p hp (q l)
+  obtain ⟨_, _, _, _, _, _, _, ⟨ε, hε, hC1⟩, _⟩ := HarmonicFirstVariation.canonicalHarmonicEichlerJets X R Γ p hp (q l)
   let A : (I → ℂ) →L[ℂ] BersWeighted.Automorphic Γ := (L).symm.toContinuousLinearMap
   have hsingle : Continuous (fun s : ℂ => (Pi.single l s : I → ℂ)) :=
     (ContinuousLinearMap.single ℂ (fun _ : I => ℂ) l).continuous

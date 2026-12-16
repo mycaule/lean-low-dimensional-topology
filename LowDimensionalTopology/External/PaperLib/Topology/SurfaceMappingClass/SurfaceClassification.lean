@@ -9,7 +9,7 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicSurface
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.TriangulationToDisk
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Homological
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Homological
 
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.DiskPolygon
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PolygonWordReduction

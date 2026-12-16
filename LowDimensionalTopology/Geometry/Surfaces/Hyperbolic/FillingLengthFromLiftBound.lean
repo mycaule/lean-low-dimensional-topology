@@ -41,14 +41,13 @@ length by its original finite geometric-intersection coordinates. -/
 theorem exists_intersection_length_bound_of_uniform_lift_complement_bound
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (M : HyperbolicSurfaceModel R.toRiemannSurface)
     (F : Finset (EssentialSimpleCircle X))
     (hgeo : ∀ b ∈ F, ∃ r : OriginalClosedGeodesic M,
       Function.Injective (r.periodic.lift : AddCircle (1 : ℝ) → X) ∧
         range r.curve = range b.val)
     (hfill : ∀ a : EssentialSimpleFreeClass X, ∃ b ∈ F,
-      0 < geometricIntersectionNumber R hg hR hGeom a b.freeClass)
+      0 < geometricIntersectionNumber R hg hR a b.freeClass)
     (D : ℝ) (hD : 0 ≤ D)
     (hbound : UniformLiftComplementBound M
       (⋃ b ∈ (F : Set (EssentialSimpleCircle X)), range b.val) D) :
@@ -56,7 +55,7 @@ theorem exists_intersection_length_bound_of_uniform_lift_complement_bound
       Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X) →
       ∀ c : EssentialSimpleCircle X, range c.val = range q.curve →
         q.length.toReal ≤ K *
-          ((∑ b ∈ F, geometricIntersectionNumber R hg hR hGeom c.freeClass b.freeClass : ℕ) : ℝ) := by
+          ((∑ b ∈ F, geometricIntersectionNumber R hg hR c.freeClass b.freeClass : ℕ) : ℝ) := by
   classical
   let := R.compactSpace
   choose r hr htrace using fun b : F => hgeo b.val b.property
@@ -64,13 +63,13 @@ theorem exists_intersection_length_bound_of_uniform_lift_complement_bound
   have hA : 0 ≤ A := Finset.sum_nonneg (fun _ _ => ENNReal.toReal_nonneg)
   refine ⟨2 * D + A, by positivity, ?_⟩
   intro q hq c hc
-  let n : ℕ := ∑ b ∈ F, geometricIntersectionNumber R hg hR hGeom c.freeClass b.freeClass
+  let n : ℕ := ∑ b ∈ F, geometricIntersectionNumber R hg hR c.freeClass b.freeClass
   have hn : 1 ≤ n := by
     obtain ⟨b, hb, hpos⟩ := hfill c.freeClass
-    change 1 ≤ ∑ d ∈ F, geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass
+    change 1 ≤ ∑ d ∈ F, geometricIntersectionNumber R hg hR c.freeClass d.freeClass
     exact (Nat.succ_le_of_lt hpos).trans
       (Finset.single_le_sum (fun d _ => Nat.zero_le
-        (geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass)) hb)
+        (geometricIntersectionNumber R hg hR c.freeClass d.freeClass)) hb)
   have hnR : (1 : ℝ) ≤ n := by exact_mod_cast hn
   by_cases he : ∃ b ∈ F, range q.curve = range b.val
   · obtain ⟨b, hb, hqb⟩ := he
@@ -100,10 +99,10 @@ theorem exists_intersection_length_bound_of_uniform_lift_complement_bound
       exact mem_iUnion₂.mpr ⟨b, hb, hxq, hxb⟩
     have hcount (b : EssentialSimpleCircle X) (hb : b ∈ F) :
         (range q.curve ∩ range b.val).ncard =
-          geometricIntersectionNumber R hg hR hGeom c.freeClass b.freeClass := by
+          geometricIntersectionNumber R hg hR c.freeClass b.freeClass := by
       let j : F := ⟨b, hb⟩
       simpa only [htrace j] using
-        q.intersection_ncard_eq_geometricIntersectionNumber R hg hR hGeom
+        q.intersection_ncard_eq_geometricIntersectionNumber R hg hR
           (r j) hq (hr j) (hne j) c b hc (htrace j).symm
     have hcard : (range q.curve ∩
         ⋃ b ∈ (F : Set (EssentialSimpleCircle X)), range b.val).ncard ≤ n := by

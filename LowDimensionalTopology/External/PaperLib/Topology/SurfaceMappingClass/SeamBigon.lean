@@ -7,8 +7,8 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.LowDimTopology.MappingClassGroup.SeamInnermostBigon
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
-import LowDimensionalTopology.External.TauCeti.Topology.FilledHull
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Topology.FilledHull
 
 /-!
 # Step B: Innermost-Bigon Elimination for Transverse Orthogeodesic Seams

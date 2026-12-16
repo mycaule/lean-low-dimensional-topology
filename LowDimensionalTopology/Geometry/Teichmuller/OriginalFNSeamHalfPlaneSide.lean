@@ -5,7 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNBookLeftCopyTransport
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNCopyLeftGerm
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNMarkedPantsTopology
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalGeodesicTwistCollarMetric
 

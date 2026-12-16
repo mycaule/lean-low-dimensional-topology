@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFiniteTypePantsEquivalence
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.InteriorGeodesicMulticurve
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.NegativeEulerNonElementary
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.AbelianRiemannClassification
 import all LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.AbelianRiemannClassification

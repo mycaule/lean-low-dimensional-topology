@@ -5,7 +5,7 @@ public import LowDimensionalTopology.Geometry.Euclidean.Convexity.Separation
 public import LowDimensionalTopology.Geometry.Fuchsian.FundamentalDomain.Refinement.OriginalRefinedSides
 public import LowDimensionalTopology.Geometry.Fuchsian.FundamentalDomain.Refinement.OriginalCompactSideBoundary
 public import LowDimensionalTopology.Geometry.Polygon.Support.ConvexDiscPolygonSupports
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.PolygonalJordan
+public import LeanPool.ClassificationOfSurfaces.Moise.PolygonalJordan
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 /-! Original determinant, convex support and boundary-traversal proofs for the actual original side pairing. Finite and ideal endpoints are treated in the same closed Klein model. -/
 @[expose] public section

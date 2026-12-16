@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalQuasiconformalSmoothing
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonKernelSquareBounds
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonInvariantTruncation
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonBilinearMobiusCovariance
@@ -25,16 +26,15 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "β" => coefficientProjection R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
-local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
+  hΓ hfree hp
+local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
 local notation "TH" => nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
 private theorem native_bilinear_row_bound
     (ν : Ball Γ)
@@ -45,8 +45,8 @@ private theorem native_bilinear_row_bound
         (∫ z : ℍ, ‖SourceKernel.bilinear (μ ν P F hF u) (μ ν P F hF v) ζ z‖ ^ 2 ∂flatArea) ≤
           M * (ζ.im ^ 2)⁻¹ := by
   let := C
-  let bu := TH ν P F hF hsmooth ((K (β ν.val)).symm u)
-  let bv := TH ν P F hF hsmooth ((K (β ν.val)).symm v)
+  let bu := TH ν P F hF ((K (β ν.val)).symm u)
+  let bv := TH ν P F hF ((K (β ν.val)).symm v)
   let b : Ambient := bu.val.val
   let c : Ambient := bv.val.val
   rcases (NativePetersson.mem_harmonicSubmodule_iff_exists_quadratic
@@ -63,7 +63,7 @@ private theorem native_bilinear_row_bound
   have he : SourceKernel.bilinear (μ ν P F hF u) (μ ν P F hF v) ζ =
       fun z : ℍ => -(Real.pi : ℂ) * SourceKernel.squareCrossIntegral f z := by
     funext z
-    rw [nativeWeilPetersson_bilinear_transpose R hp hg hgenus hΓ hfree hsmooth ν P F hF u v ζ z]
+    rw [nativeWeilPetersson_bilinear_transpose R hp hg hgenus hΓ hfree ν P F hF u v ζ z]
     exact SourceKernel.bilinear_eq_squareCross _ _ z ζ
   rw [he]
   refine ⟨hQ.1.const_mul (-(Real.pi : ℂ)), ?_⟩
@@ -100,8 +100,8 @@ private theorem native_sesquilinear_row_bound
         (∫ z : ℍ, ‖SourceKernel.sesquilinear (μ ν P F hF u) (μ ν P F hF v) ζ z‖ ^ 2 ∂flatArea) ≤
           M * (ζ.im ^ 2)⁻¹ := by
   let := C
-  let b : Ambient := (TH ν P F hF hsmooth ((K (β ν.val)).symm u)).val.val
-  let c : Ambient := (TH ν P F hF hsmooth ((K (β ν.val)).symm v)).val.val
+  let b : Ambient := (TH ν P F hF ((K (β ν.val)).symm u)).val.val
+  let c : Ambient := (TH ν P F hF ((K (β ν.val)).symm v)).val.val
   let M : ℝ := SourceKernel.squareRowMass ^ 4 * ‖b‖ ^ 2 * ‖c‖ ^ 2 * Real.pi / 4
   refine ⟨M, by dsimp only [M]; positivity, fun ζ => ?_⟩
   have h := SourceKernel.sesquilinear_row_square_bound b c ζ
@@ -130,7 +130,7 @@ theorem nativeWeilPetersson_four_integrable
     IntegrableOn (fun ζ => ∫ z : ℍ, SourceKernel.four
       (μ ν P F hF u) (μ ν P F hF v) (μ ν P F hF w) (μ ν P F hF s) ζ z ∂flatArea) F flatArea := by
   let := C
-  let b : E → Ambient := fun a => (TH ν P F hF hsmooth ((K (β ν.val)).symm a)).val.val
+  let b : E → Ambient := fun a => (TH ν P F hF ((K (β ν.val)).symm a)).val.val
   let A : E → E → ℍ → ℍ → ℂ := fun a c =>
     SourceKernel.bilinear (μ ν P F hF a) (μ ν P F hF c)
   let B : E → E → ℍ → ℍ → ℂ := fun a c =>
@@ -138,19 +138,19 @@ theorem nativeWeilPetersson_four_integrable
   have hA (a c : E) : StronglyMeasurable (fun p : ℍ × ℍ => A a c p.1 p.2) := by
     exact SourceKernel.square_bilinear_stronglyMeasurable (b a) (b c)
       (fun z ξ => nativeWeilPetersson_inner_principalValueExists
-        R hp hg hgenus hΓ hfree hsmooth ν P F hF c z ξ)
+        R hp hg hgenus hΓ hfree ν P F hF c z ξ)
   have hB (a c : E) : StronglyMeasurable (fun p : ℍ × ℍ => B a c p.1 p.2) :=
     SourceKernel.square_sesquilinear_stronglyMeasurable (b a) (b c)
   have hFour : StronglyMeasurable (fun p : ℍ × ℍ => SourceKernel.four
       (μ ν P F hF u) (μ ν P F hF v) (μ ν P F hF w) (μ ν P F hF s) p.1 p.2) :=
     (((hA u w).add (hA w u)).mul ((hA v s).add (hA s v)).star).add
       ((stronglyMeasurable_const.mul (hB u v)).mul (hB s w).star)
-  obtain ⟨Ma, _, ha⟩ := native_bilinear_row_bound R hp hg hgenus hΓ hfree hsmooth ν P F hF u w
-  obtain ⟨Mb, _, hb⟩ := native_bilinear_row_bound R hp hg hgenus hΓ hfree hsmooth ν P F hF w u
-  obtain ⟨Mc, _, hc⟩ := native_bilinear_row_bound R hp hg hgenus hΓ hfree hsmooth ν P F hF v s
-  obtain ⟨Md, _, hd⟩ := native_bilinear_row_bound R hp hg hgenus hΓ hfree hsmooth ν P F hF s v
-  obtain ⟨Me, _, he⟩ := native_sesquilinear_row_bound R hp hg hgenus hΓ hfree hsmooth ν P F hF u v
-  obtain ⟨Mf, _, hf⟩ := native_sesquilinear_row_bound R hp hg hgenus hΓ hfree hsmooth ν P F hF s w
+  obtain ⟨Ma, _, ha⟩ := native_bilinear_row_bound R hp hg hgenus hΓ hfree ν P F hF u w
+  obtain ⟨Mb, _, hb⟩ := native_bilinear_row_bound R hp hg hgenus hΓ hfree ν P F hF w u
+  obtain ⟨Mc, _, hc⟩ := native_bilinear_row_bound R hp hg hgenus hΓ hfree ν P F hF v s
+  obtain ⟨Md, _, hd⟩ := native_bilinear_row_bound R hp hg hgenus hΓ hfree ν P F hF s v
+  obtain ⟨Me, _, he⟩ := native_sesquilinear_row_bound R hp hg hgenus hΓ hfree ν P F hF u v
+  obtain ⟨Mf, _, hf⟩ := native_sesquilinear_row_bound R hp hg hgenus hΓ hfree ν P F hF s w
   have hinner (ζ : ℍ) : Integrable (SourceKernel.four
       (μ ν P F hF u) (μ ν P F hF v) (μ ν P F hF w) (μ ν P F hF s) ζ) flatArea := by
     have hfirst := ((ha ζ).1.add (hb ζ).1).integrable_mul
@@ -249,16 +249,15 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "β" => coefficientProjection R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
-local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
+  hΓ hfree hp
+local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
 local notation "TH" => nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
 /-- The individual original bilinear product is absolutely integrable on
 its actual fundamental-region cylinder. This uses its three actual square
@@ -273,18 +272,18 @@ theorem nativeWeilPetersson_bilinear_product_integrable
           SourceKernel.bilinear (μ ν P F hF s) (μ ν P F hF v) q.1 q.2))
       ((flatArea.restrict F).prod flatArea) := by
   let := C
-  let b : E → Ambient := fun a => (TH ν P F hF hsmooth ((K (β ν.val)).symm a)).val.val
+  let b : E → Ambient := fun a => (TH ν P F hF ((K (β ν.val)).symm a)).val.val
   let A : E → E → ℍ → ℍ → ℂ := fun a c =>
     SourceKernel.bilinear (μ ν P F hF a) (μ ν P F hF c)
   let Φ : ℍ × ℍ → ℂ := fun q => A u w q.1 q.2 * conj (A v s q.1 q.2 + A s v q.1 q.2)
   have hA (a c : E) : StronglyMeasurable (fun q : ℍ × ℍ => A a c q.1 q.2) :=
     SourceKernel.square_bilinear_stronglyMeasurable (b a) (b c)
       (fun z ξ => nativeWeilPetersson_inner_principalValueExists
-        R hp hg hgenus hΓ hfree hsmooth ν P F hF c z ξ)
+        R hp hg hgenus hΓ hfree ν P F hF c z ξ)
   have hΦ : StronglyMeasurable Φ := (hA u w).mul ((hA v s).add (hA s v)).star
-  obtain ⟨Ma, _, ha⟩ := native_bilinear_row_bound R hp hg hgenus hΓ hfree hsmooth ν P F hF u w
-  obtain ⟨Mb, _, hb⟩ := native_bilinear_row_bound R hp hg hgenus hΓ hfree hsmooth ν P F hF v s
-  obtain ⟨Mc, _, hc⟩ := native_bilinear_row_bound R hp hg hgenus hΓ hfree hsmooth ν P F hF s v
+  obtain ⟨Ma, _, ha⟩ := native_bilinear_row_bound R hp hg hgenus hΓ hfree ν P F hF u w
+  obtain ⟨Mb, _, hb⟩ := native_bilinear_row_bound R hp hg hgenus hΓ hfree ν P F hF v s
+  obtain ⟨Mc, _, hc⟩ := native_bilinear_row_bound R hp hg hgenus hΓ hfree ν P F hF s v
   have hinner (ζ : ℍ) : Integrable (fun z : ℍ => Φ (ζ, z)) flatArea := by
     simpa only [Φ, A, Pi.mul_def, Pi.add_def] using ((ha ζ).1.integrable_mul
       (SourceKernel.squareConj_memLp_two _ ((hb ζ).1.add (hc ζ).1)))
@@ -385,14 +384,14 @@ private theorem bilinear_domain_height (γ : Deck) (z : ℍ) :
   rw [Complex.mul_conj]
   exact_mod_cast him
 
-include g R hp hg hgenus hΓ hfree hsmooth ν P F hF u v w s in
+include g R hp hg hgenus hΓ hfree ν P F hF u v w s in
 private theorem native_bilinear_product_density_deck
     (γ : Deck) (hγ : γ ∈ deformedGroup hΓ ν) (q : ℍ × ℍ) : Ω (γ • q) = Ω q := by
   simp only [Prod.smul_fst, Prod.smul_snd]
   rw [bilinear_domain_height, bilinear_domain_height,
-    nativeWeilPetersson_bilinear_deck R hp hg hgenus hΓ hfree hsmooth ν P F hF u w γ hγ q.1 q.2,
-    nativeWeilPetersson_bilinear_deck R hp hg hgenus hΓ hfree hsmooth ν P F hF v s γ hγ q.1 q.2,
-    nativeWeilPetersson_bilinear_deck R hp hg hgenus hΓ hfree hsmooth ν P F hF s v γ hγ q.1 q.2]
+    nativeWeilPetersson_bilinear_deck R hp hg hgenus hΓ hfree ν P F hF u w γ hγ q.1 q.2,
+    nativeWeilPetersson_bilinear_deck R hp hg hgenus hΓ hfree ν P F hF v s γ hγ q.1 q.2,
+    nativeWeilPetersson_bilinear_deck R hp hg hgenus hΓ hfree ν P F hF s v γ hγ q.1 q.2]
   have hdc (z : ℍ) : conj (denominator γ z) ≠ 0 := by
     intro hz
     apply denominator_ne_zero γ z
@@ -400,7 +399,7 @@ private theorem native_bilinear_product_density_deck
   simp only [map_mul, map_add, map_pow, Complex.conj_conj]
   field_simp [denominator_ne_zero γ q.1, denominator_ne_zero γ q.2, hdc q.1, hdc q.2]
 
-include g R hp hg hgenus hΓ hfree hsmooth ν P F hF u v w s in
+include g R hp hg hgenus hΓ hfree ν P F hF u v w s in
 private theorem native_bilinear_product_density_to_flat
     (S : Set (ℍ × ℍ)) (hS : MeasurableSet S) :
     (∫ q in S, Ω q ∂μ₂) = ∫ q in S, Φ q ∂λ₂ := by
@@ -421,7 +420,7 @@ private theorem native_bilinear_product_density_to_flat
     push_cast
     field_simp [q.1.im_ne_zero, q.2.im_ne_zero]
 
-include g R hp hg hgenus hΓ hfree hsmooth ν P F hF u v w s in
+include g R hp hg hgenus hΓ hfree ν P F hF u v w s in
 private theorem native_bilinear_product_cylinder_integral :
     (∫ q : ℍ × ℍ in F ×ˢ (univ : Set ℍ), Φ q ∂λ₂) =
       ∫ q : ℍ × ℍ in (univ : Set ℍ) ×ˢ F, Φ q ∂λ₂ := by
@@ -451,15 +450,15 @@ private theorem native_bilinear_product_cylinder_integral :
     obtain ⟨A, hA, hAa⟩ := Subgroup.mem_map.mp a.property
     change Ω (a • q.1, a • q.2) = _
     rw [P.nativeAction_realSL a A hAa q.1, P.nativeAction_realSL a A hAa q.2]
-    exact native_bilinear_product_density_deck R hp hg hgenus hΓ hfree hsmooth ν P F hF u v w s A hA q
+    exact native_bilinear_product_density_deck R hp hg hgenus hΓ hfree ν P F hF u v w s A hA q
   have he := hfirst.setIntegral_eq hsecond (f := Ω) hinv
-  rw [native_bilinear_product_density_to_flat R hp hg hgenus hΓ hfree hsmooth ν P F hF u v w s
+  rw [native_bilinear_product_density_to_flat R hp hg hgenus hΓ hfree ν P F hF u v w s
       (F ×ˢ (univ : Set ℍ)) (hF.1.measurableSet.prod MeasurableSet.univ),
-    native_bilinear_product_density_to_flat R hp hg hgenus hΓ hfree hsmooth ν P F hF u v w s
+    native_bilinear_product_density_to_flat R hp hg hgenus hΓ hfree ν P F hF u v w s
       ((univ : Set ℍ) ×ˢ F) (MeasurableSet.univ.prod hF.1.measurableSet)] at he
   exact he
 
-include g R hp hg hgenus hΓ hfree hsmooth ν P F hF u v w s in
+include g R hp hg hgenus hΓ hfree ν P F hF u v w s in
 /-- The two actual integration orders for the original bilinear product
 agree on the same given fundamental region. Both product integrals are
 absolutely convergent before applying the fundamental-domain equality
@@ -468,7 +467,7 @@ theorem nativeWeilPetersson_bilinear_product_domain_exchange :
     (∫ ζ in F, ∫ z : ℍ, Φ (ζ, z) ∂flatArea ∂flatArea) =
       ∫ ζ in F, ∫ z : ℍ, Φ (z, ζ) ∂flatArea ∂flatArea := by
   have hfirst := nativeWeilPetersson_bilinear_product_integrable
-    R hp hg hgenus hΓ hfree hsmooth ν P F hF u v w s
+    R hp hg hgenus hΓ hfree ν P F hF u v w s
   have hswap : Φ ∘ Prod.swap = (fun q : ℍ × ℍ =>
       SourceKernel.bilinear (μ ν P F hF w) (μ ν P F hF u) q.1 q.2 *
         conj (SourceKernel.bilinear (μ ν P F hF v) (μ ν P F hF s) q.1 q.2 +
@@ -477,15 +476,15 @@ theorem nativeWeilPetersson_bilinear_product_domain_exchange :
     change SourceKernel.bilinear (μ ν P F hF u) (μ ν P F hF w) q.2 q.1 *
       conj (SourceKernel.bilinear (μ ν P F hF v) (μ ν P F hF s) q.2 q.1 +
         SourceKernel.bilinear (μ ν P F hF s) (μ ν P F hF v) q.2 q.1) = _
-    rw [nativeWeilPetersson_bilinear_transpose R hp hg hgenus hΓ hfree hsmooth ν P F hF u w q.2 q.1,
-      nativeWeilPetersson_bilinear_transpose R hp hg hgenus hΓ hfree hsmooth ν P F hF v s q.2 q.1,
-      nativeWeilPetersson_bilinear_transpose R hp hg hgenus hΓ hfree hsmooth ν P F hF s v q.2 q.1,
+    rw [nativeWeilPetersson_bilinear_transpose R hp hg hgenus hΓ hfree ν P F hF u w q.2 q.1,
+      nativeWeilPetersson_bilinear_transpose R hp hg hgenus hΓ hfree ν P F hF v s q.2 q.1,
+      nativeWeilPetersson_bilinear_transpose R hp hg hgenus hΓ hfree ν P F hF s v q.2 q.1,
       add_comm]
   have hlast : Integrable Φ (flatArea.prod (flatArea.restrict F)) := by
     apply integrable_swap_iff.mp
     rw [hswap]
     exact nativeWeilPetersson_bilinear_product_integrable
-      R hp hg hgenus hΓ hfree hsmooth ν P F hF w v u s
+      R hp hg hgenus hΓ hfree ν P F hF w v u s
   have hfirstSet : IntegrableOn Φ (F ×ˢ (univ : Set ℍ)) λ₂ := by
     unfold IntegrableOn
     rw [← Measure.prod_restrict, Measure.restrict_univ]
@@ -494,7 +493,7 @@ theorem nativeWeilPetersson_bilinear_product_domain_exchange :
     unfold IntegrableOn
     rw [← Measure.prod_restrict, Measure.restrict_univ]
     exact hlast
-  have he := native_bilinear_product_cylinder_integral R hp hg hgenus hΓ hfree hsmooth ν P F hF u v w s
+  have he := native_bilinear_product_cylinder_integral R hp hg hgenus hΓ hfree ν P F hF u v w s
   rw [setIntegral_prod Φ hfirstSet, setIntegral_prod Φ hlastSet] at he
   simp only [setIntegral_univ] at he
   calc
@@ -513,16 +512,15 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "β" => coefficientProjection R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
-local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
+  hΓ hfree hp
+local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
 local notation "TH" => nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
 /-- Each actual bilinear kernel is square integrable on the same given
 fundamental-region cylinder, using its original completed Hilbert pairing. -/
@@ -533,12 +531,12 @@ theorem nativeWeilPetersson_bilinear_region_memLp_two
     MemLp (fun a : ℍ × ℍ => SourceKernel.bilinear (μ ν P F hF u) (μ ν P F hF w) a.1 a.2) 2
       ((flatArea.restrict F).prod flatArea) := by
   let := C
-  let b : E → Ambient := fun a => (TH ν P F hF hsmooth ((K (β ν.val)).symm a)).val.val
+  let b : E → Ambient := fun a => (TH ν P F hF ((K (β ν.val)).symm a)).val.val
   let A : ℍ × ℍ → ℂ := fun a => SourceKernel.bilinear (μ ν P F hF u) (μ ν P F hF w) a.1 a.2
   have hA : StronglyMeasurable A := SourceKernel.square_bilinear_stronglyMeasurable (b u) (b w)
     (fun z ξ => nativeWeilPetersson_inner_principalValueExists
-      R hp hg hgenus hΓ hfree hsmooth ν P F hF w z ξ)
-  obtain ⟨M, hM, hb⟩ := native_bilinear_row_bound R hp hg hgenus hΓ hfree hsmooth ν P F hF u w
+      R hp hg hgenus hΓ hfree ν P F hF w z ξ)
+  obtain ⟨M, hM, hb⟩ := native_bilinear_row_bound R hp hg hgenus hΓ hfree ν P F hF u w
   have hheight := SourceKernel.square_inverseHeight_integrable
     (deformedNativeSurface R hgenus hΓ hp ν)
     (deformedNativeSurface_uniformization R hgenus hΓ hp ν) P F hF
@@ -559,7 +557,6 @@ theorem nativeWeilPetersson_bilinear_region_memLp_two
   exact (memLp_two_iff_integrable_sq_norm hA.aestronglyMeasurable).2 hsq
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace
-
 
 namespace LowDimensionalTopology.Geometry.Teichmuller.WeilPetersson.SourceKernel
 
@@ -718,7 +715,6 @@ private theorem cut_ofQuadratic_bound
 
 end LowDimensionalTopology.Geometry.Teichmuller.WeilPetersson.SourceKernel
 
-
 namespace LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace
 
 open Surfaces GammaMeasurableBeltrami NormalizedCoefficientTransport WeilPetersson
@@ -728,16 +724,15 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "β" => coefficientProjection R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
-local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
+  hΓ hfree hp
+local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
 local notation "TH" => nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
 private theorem native_invariantBilinear_control
     (ν : Ball Γ)
@@ -755,8 +750,8 @@ private theorem native_invariantBilinear_control
         (𝓝[>] (0 : ℝ))
         (𝓝 (SourceKernel.bilinear (μ ν P F hF u) (μ ν P F hF w) a.1 a.2)) := by
   let := C
-  let bu := TH ν P F hF hsmooth ((K (β ν.val)).symm u)
-  let bw := TH ν P F hF hsmooth ((K (β ν.val)).symm w)
+  let bu := TH ν P F hF ((K (β ν.val)).symm u)
+  let bw := TH ν P F hF ((K (β ν.val)).symm w)
   let S := deformedNativeSurface R hgenus hΓ hp ν
   have hcover := deformedNativeSurface_uniformization R hgenus hΓ hp ν
   rcases (NativePetersson.mem_harmonicSubmodule_iff_exists_quadratic S P
@@ -817,27 +812,27 @@ theorem nativeWeilPetersson_invariant_bilinear_product_ordered_tendsto
   let cylinderMeasure := (flatArea.restrict F).prod flatArea
   let W : ℍ × ℍ → ℝ := fun q => SourceKernel.absoluteCrossPair q.1 q.2
   have hA : MemLp A 2 cylinderMeasure := nativeWeilPetersson_bilinear_region_memLp_two
-    R hp hg hgenus hΓ hfree hsmooth ν P F hF u w
+    R hp hg hgenus hΓ hfree ν P F hF u w
   have hB : MemLp B 2 cylinderMeasure := by
     cases reverse with
     | false =>
         simpa only [B, lower, Bool.false_eq_true, ↓reduceIte, id_eq] using
-          nativeWeilPetersson_bilinear_region_memLp_two R hp hg hgenus hΓ hfree hsmooth ν P F hF v s
+          nativeWeilPetersson_bilinear_region_memLp_two R hp hg hgenus hΓ hfree ν P F hF v s
     | true =>
         have hi := nativeWeilPetersson_bilinear_region_memLp_two
-          R hp hg hgenus hΓ hfree hsmooth ν P F hF s v
+          R hp hg hgenus hΓ hfree ν P F hF s v
         apply (memLp_congr_ae (g := B) ?_).mp hi
         exact Eventually.of_forall fun q => by
           simpa only [B, lower, ↓reduceIte, Prod.fst_swap, Prod.snd_swap] using
             (nativeWeilPetersson_bilinear_transpose
-              R hp hg hgenus hΓ hfree hsmooth ν P F hF v s q.2 q.1).symm
+              R hp hg hgenus hΓ hfree ν P F hF v s q.2 q.1).symm
   have hW : MemLp W 2 cylinderMeasure := SourceKernel.absoluteCrossPair_region_memLp_two
     (deformedNativeSurface R hgenus hΓ hp ν)
     (deformedNativeSurface_uniformization R hgenus hΓ hp ν) P F hF
   obtain ⟨Ca, hCa, hAm, hAb, hAlim⟩ := native_invariantBilinear_control
-    R hp hg hgenus hΓ hfree hsmooth ν P F hF u w
+    R hp hg hgenus hΓ hfree ν P F hF u w
   obtain ⟨Cb, hCb, hBrawm, hBrawb, hBrawlim⟩ := native_invariantBilinear_control
-    R hp hg hgenus hΓ hfree hsmooth ν P F hF v s
+    R hp hg hgenus hΓ hfree ν P F hF v s
   have hBm (t : ℝ) : StronglyMeasurable (Bc t) := by
     cases reverse with
     | false => simpa [Bc, lower] using hBrawm t

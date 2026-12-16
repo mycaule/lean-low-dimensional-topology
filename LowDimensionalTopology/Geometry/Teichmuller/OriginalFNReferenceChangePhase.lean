@@ -62,8 +62,8 @@ variable {e₀ : X ≃ₜ PolygonQuotient g}
     (D₀ : OriginalFNRealization M inc)
     {N : HyperbolicSurfaceModel m.surface.toRiemannSurface}
     (D₁ : OriginalFNRealization N inc) (t₀₁ : OriginalFNMarkedTransport D₀ m D₁)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e₀)
-    (hA₁ : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable m.surface hg e₁)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e₀ m))
+    (hA₁ : ∀ n, Nonempty (NormalizedCanonicalFuchsianModel (R := m.surface) hg e₁ n))
     (A₁ : OriginalFNGeometricFamily hA₁ D₁)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (φ₁ : C(nativeFrickeImage hA₁, Fin (3 * g - 3) → Circle))

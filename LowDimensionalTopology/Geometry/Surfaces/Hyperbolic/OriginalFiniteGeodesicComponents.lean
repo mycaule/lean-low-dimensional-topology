@@ -260,7 +260,7 @@ theorem finite_geodesicComplementComponents (L : Set (Set X)) (hL : L.Finite)
     exact axis_chart_local_complement e' x hxe' hAxis'
   exact Auxiliary.finite_complement_components_of_compact_locally_finite hK hK.isClosed hlocal
 
-open LowDimensionalTopology.Unproved.Teichmuller in
+open LowDimensionalTopology.Geometry.Teichmuller in
 /-- The finite original circle family has finitely many actual Hubbard pieces. The inputs retain
 single-traversal geodesic witnesses; no finiteness or local-complement certificate is assumed. -/
 theorem finite_hubbardPieces_of_single_traversal

@@ -61,15 +61,14 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "β" => coefficientProjection R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
-local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree hsmooth
-local notation "μD" => nativeWeilPeterssonDiscSourceDirection R hp hg hgenus hΓ hfree hsmooth
-local notation "Q" => nativeWeilPeterssonSourceQuadratic R hp hg hgenus hΓ hfree hsmooth
+  hΓ hfree hp
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
+local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree
+local notation "μD" => nativeWeilPeterssonDiscSourceDirection R hp hg hgenus hΓ hfree
+local notation "Q" => nativeWeilPeterssonSourceQuadratic R hp hg hgenus hΓ hfree
 local notation "Y" => deformedNativeSurface R hgenus hΓ hp
 local notation "pY" => deformedTargetCover R hgenus hΓ hp
 local notation "hpY" => deformedNativeSurface_uniformization R hgenus hΓ hp
@@ -95,15 +94,15 @@ theorem nativeWeilPeterssonLocalCoefficient_eq_innerGamma
       TakhtajanTeo.innerGamma (DiskPoincare.liftedDiscGroup (deformedGroup hΓ ν))
         (μD ν P F hF (Pi.single j 1)) (μD ν P F hF (Pi.single k 1)) := by
   rw [nativeWeilPeterssonLocalCoefficient_disc_harmonic_integral
-    R hp hg hgenus hΓ hfree hsmooth a ν P F hF j k,
+    R hp hg hgenus hΓ hfree a ν P F hF j k,
     TakhtajanTeo.innerGamma_eq_integral
       (DiskPoincare.liftedDiscGroup_sourceFuchsian (deformedGroup hΓ ν)
         (deformedGroup_spec hΓ ν).1)
       (DiskPoincare.cayleyRegion_sourceFundDomain P F hF)
       (nativeWeilPeterssonDiscSourceDirection_isGammaInvD
-        R hp hg hgenus hΓ hfree hsmooth ν P F hF (Pi.single j 1))
+        R hp hg hgenus hΓ hfree ν P F hF (Pi.single j 1))
       (nativeWeilPeterssonDiscSourceDirection_isGammaInvD
-        R hp hg hgenus hΓ hfree hsmooth ν P F hF (Pi.single k 1))]
+        R hp hg hgenus hΓ hfree ν P F hF (Pi.single k 1))]
   apply setIntegral_congr_fun (cayleyRegion_measurable F hF.1.measurableSet)
   intro z _
   dsimp only [TakhtajanTeo.rho]

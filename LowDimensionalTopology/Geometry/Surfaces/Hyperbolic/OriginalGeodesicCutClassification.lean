@@ -6,8 +6,8 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalGeodesicCutHalfSpaceCharts
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.HubbardCutSurfaceTopology
-public import LowDimensionalTopology.External.LeanPool.GraphMinor.Surface.Classification
-public import LowDimensionalTopology.External.LeanPool.GraphMinor.Surface.Cuffs
+public import LeanPool.GraphMinor.Surface.Classification
+public import LeanPool.GraphMinor.Surface.Cuffs
 
 /-! Reusing LeanPool's actual classification and boundary-circle theorems
 on the literal completed cut. Compactness and the manifold structure are
@@ -20,7 +20,7 @@ set_option autoImplicit false
 open Set Topology
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Mobius
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] {R : RiemannSurface X}
   (M : HyperbolicSurfaceModel R) (L : Set (Set X))

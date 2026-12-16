@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.GenusOnePeriodInverse
 public import LowDimensionalTopology.Geometry.Teichmuller.GenusOneNativeHermitianCore
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
@@ -18,24 +19,23 @@ open Surfaces
 /-- The original Hermitian data have smooth coefficients in the actual complex period frame. -/
 theorem contMDiff_nativePeriodHermitianCore_coordinates
     (τ₀ : ℍ)
-    (hperiod : Unproved.Teichmuller.OriginalGenusOnePeriodCoordinates τ₀)
     (u v : ℂ) :
-    letI := nativePeriodChartedSpace τ₀ hperiod
+    letI := nativePeriodChartedSpace τ₀
     letI : IsManifold 𝓘(ℝ, ℂ) ω
         (TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀)) :=
-      (nativePeriodChart τ₀ hperiod).isManifold_singleton
-        (nativePeriodChart_source τ₀ hperiod)
+      (nativePeriodChart τ₀).isManifold_singleton
+        (nativePeriodChart_source τ₀)
     ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞
       (fun q : TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀) =>
-        (nativePeriodHermitianCore τ₀ hperiod q).inner
-          ((nativePeriodTangentCoordinateEquiv τ₀ hperiod q).symm v)
-          ((nativePeriodTangentCoordinateEquiv τ₀ hperiod q).symm u)) := by
-  let := nativePeriodChartedSpace τ₀ hperiod
+        (nativePeriodHermitianCore τ₀ q).inner
+          ((nativePeriodTangentCoordinateEquiv τ₀ q).symm v)
+          ((nativePeriodTangentCoordinateEquiv τ₀ q).symm u)) := by
+  let := nativePeriodChartedSpace τ₀
   let T := TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀)
   let RI := 𝓘(ℝ, ℂ)
-  let : IsManifold RI ω T := (nativePeriodChart τ₀ hperiod).isManifold_singleton
-    (nativePeriodChart_source τ₀ hperiod)
-  let E : ℍ ≃ₜ T := Classical.choose hperiod
+  let : IsManifold RI ω T := (nativePeriodChart τ₀).isManifold_singleton
+    (nativePeriodChart_source τ₀)
+  let E : ℍ ≃ₜ T := Classical.choose (GenusOne.originalGenusOnePeriodCoordinates τ₀)
   have hchart : ContMDiff RI RI ∞ (((↑) : ℍ → ℂ) ∘ E.symm) := by
     intro q
     change ContMDiffAt RI RI ∞ (extChartAt RI q) q
@@ -51,12 +51,12 @@ theorem contMDiff_nativePeriodHermitianCore_coordinates
     (Complex.ofRealCLM.comp ((1 / 2 : ℝ) • ContinuousLinearMap.id ℝ ℝ))
   have hF : ContMDiff RI RI ∞ (fun q : T => L (parameterTensor (E.symm q) 1 1)) :=
     L.contMDiff.comp ((hG.clm_apply contMDiff_const).clm_apply contMDiff_const)
-  have heq (q : T) : (nativePeriodHermitianCore τ₀ hperiod q).inner
-      ((nativePeriodTangentCoordinateEquiv τ₀ hperiod q).symm v)
-      ((nativePeriodTangentCoordinateEquiv τ₀ hperiod q).symm u) =
+  have heq (q : T) : (nativePeriodHermitianCore τ₀ q).inner
+      ((nativePeriodTangentCoordinateEquiv τ₀ q).symm v)
+      ((nativePeriodTangentCoordinateEquiv τ₀ q).symm u) =
         L (parameterTensor (E.symm q) 1 1) := by
     let σ := E.symm q
-    let K := nativePeriodTangentCoordinateEquiv τ₀ hperiod q
+    let K := nativePeriodTangentCoordinateEquiv τ₀ q
     change inner ℂ (K (K.symm v) * tangentBeltrami σ)
       (K (K.symm u) * tangentBeltrami σ) = _
     simp only [ContinuousLinearEquiv.apply_symm_apply]

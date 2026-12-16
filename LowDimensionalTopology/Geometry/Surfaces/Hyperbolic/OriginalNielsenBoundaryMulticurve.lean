@@ -20,7 +20,6 @@ open Set Topology
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 open LowDimensionalTopology.Geometry.Teichmuller
-open LowDimensionalTopology.Unproved.Teichmuller
 
 /-- Reversing the actual circle retains exactly its original geometric range. -/
 theorem EssentialSimpleCircle.range_reverse

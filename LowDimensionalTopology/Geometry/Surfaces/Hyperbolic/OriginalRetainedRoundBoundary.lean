@@ -23,7 +23,7 @@ namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Mobius
 
 open Fuchsian MeasureTheory
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {S : Type} [TopologicalSpace S] {U : TopologicalSpace.Opens S} {A : RiemannAtlas U}
   (input : OriginalGeodesicBoundaryInput U A)
@@ -124,6 +124,5 @@ theorem OriginalGeodesicBoundaryInput.exists_compact_retained_region_of_complete
       exact disjoint_image_of_injective hj.injective (hd hab)
     · rw [hfront, hB, hu, image_iUnion]
       exact iUnion_congr fun a => (he a).symm
-
 
 end LowDimensionalTopology.Geometry.Surfaces

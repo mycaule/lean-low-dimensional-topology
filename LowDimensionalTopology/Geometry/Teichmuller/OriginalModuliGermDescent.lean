@@ -31,14 +31,12 @@ local notation "Q" => CompactGenusModuliSpace g
 local notation "hfree" =>
   @LiZhongQC.s27g_actsFreely X inferInstance R.toRiemannAtlas.toChartedSpace Γ p hp
 local notation "Bers" => TeichmullerSpace.bersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
-
+  hΓ hfree hp
 
 open TeichmullerSpace
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "G" => gammaBersCoordinates R hg hgenus hΓ hfree hp
 local notation "D" => Set.range Bers
-local notation "B" => (Equiv.ofInjective Bers (bersCoordinates_injective R hg hgenus hP hΓ hfree hp))
+local notation "B" => (Equiv.ofInjective Bers (bersCoordinates_injective R hg hgenus hΓ hfree hp))
 
 local notation "ρ" => originalModuliBersAction R hg hgenus hΓ hp
 local notation "π" => originalModuliAmbientProjection R hg hgenus hΓ hp
@@ -55,7 +53,7 @@ theorem originalModuliAmbientProjection_fiber {z w : E} (hz : z ∈ D) (hw : w �
   rw [originalModuliAmbientProjection_bers, originalModuliAmbientProjection_bers,
     toCompactGenusModuli_eq_iff_exists_mappingClass hgenus]
   simp only [originalModuliBersAction_apply,
-    (bersCoordinates_injective R hg hgenus hP hΓ hfree hp).eq_iff]
+    (bersCoordinates_injective R hg hgenus hΓ hfree hp).eq_iff]
 
 theorem originalModuliAmbientProjection_action (χ : MappingClassGroup R) {z : E} (hz : z ∈ D) :
     π z = π (ρ χ z) := by
@@ -70,7 +68,7 @@ theorem analyticAt_originalModuliPullback_of_sameFiber (f : Q → ℂ) {z w : E}
   have ha := analyticAt_originalModuliBersAction R hg hgenus hΓ hp χ w hw
   rw [← hχ] at hf
   apply (hf.comp ha).congr
-  filter_upwards [(isOpen_range_bersCoordinates R hg hgenus hP hΓ hfree hp).mem_nhds hw]
+  filter_upwards [(isOpen_range_bersCoordinates R hg hgenus hΓ hfree hp).mem_nhds hw]
     with v hv
   exact congrArg f (originalModuliAmbientProjection_action R hg hgenus hΓ hp χ hv).symm
 
@@ -88,7 +86,7 @@ theorem mem_originalModuliNearHolomorphicRing_iff (f : Q → ℂ) {z : E} (hz : 
   have h : ∀ᶠ m in 𝓝 (π z), ∀ w ∈ D, π w = m → AnalyticAt ℂ (f ∘ π) w := by
     rw [← map_nhds_originalModuliAmbientProjection R hg hgenus hΓ hp z hz, eventually_map]
     filter_upwards [hf.eventually_analyticAt,
-      (isOpen_range_bersCoordinates R hg hgenus hP hΓ hfree hp).mem_nhds hz] with v hv hv'
+      (isOpen_range_bersCoordinates R hg hgenus hΓ hfree hp).mem_nhds hz] with v hv hv'
     exact fun w hw he => analyticAt_originalModuliPullback_of_sameFiber R hg hgenus hΓ hp
       f hv' hw he.symm hv
   obtain ⟨U, hs, ho, hm⟩ := mem_nhds_iff.mp h

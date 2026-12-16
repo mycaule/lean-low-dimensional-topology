@@ -36,10 +36,10 @@ theorem exists_tendsto_subseq_of_bounded_modular_adjustments
     (a : TeichmullerSpace.{0, 0} R) (r : ℝ)
     (hbound : ∀ n, fromQCDistance R a (χ n • points n) ≤ r) :
     letI : MetricSpace (TeichmullerSpace.{0, 0} R) :=
-      fromQCMetricSpace R hg hgenus (canonicalHandleGroupPresentation g)
+      fromQCMetricSpace R hg hgenus
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∃ q : TeichmullerSpace.{0, 0} R,
       Tendsto (fun n => χ (σ n) • points (σ n)) atTop (𝓝 q) := by
-  let mT := fromQCMetricSpace R hg hgenus (canonicalHandleGroupPresentation g)
+  let mT := fromQCMetricSpace R hg hgenus
   let : MetricSpace (TeichmullerSpace.{0, 0} R) := mT
   let : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=
     mT.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace

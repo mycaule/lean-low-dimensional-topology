@@ -32,8 +32,6 @@ theorem finiteFrickeCoordinates_injective_of_originalOrientedCut :
       (canonicalNormalizedModelsAvailable_of_originalOrientedCut hg D)) :=
   finiteFrickeCoordinates_injective
     (canonicalNormalizedModelsAvailable_of_originalOrientedCut hg D)
-    (fun m => (chosenCanonicalModel
-      (canonicalNormalizedModelsAvailable_of_originalOrientedCut hg D) m).canonicalLastPairAxisAlternation)
 
 /-- The original full QC topology has the same finite Fricke open embedding,
 with actual model availability produced from the original positive cut. -/
@@ -47,8 +45,6 @@ theorem finiteFrickeCoordinates_openEmbedding_of_originalOrientedCut
       (canonicalNormalizedModelsAvailable_of_originalOrientedCut hg D)) :=
   finiteFrickeCoordinates_qc_isOpenEmbedding R hg hgenus
     (canonicalNormalizedModelsAvailable_of_originalOrientedCut hg D)
-    (fun m => (chosenCanonicalModel
-      (canonicalNormalizedModelsAvailable_of_originalOrientedCut hg D) m).canonicalLastPairAxisAlternation)
 
 /-- The entire original Fricke image is an open simply connected domain
 homeomorphic to the complete original coordinate space. -/
@@ -60,7 +56,5 @@ theorem nativeFrickeImage_domain_of_originalOrientedCut
       Nonempty (nativeFrickeImage hA ≃ₜ (Fin (6 * g - 6) → ℝ)) :=
   nativeFrickeImage_domain R hg hgenus
     (canonicalNormalizedModelsAvailable_of_originalOrientedCut hg D)
-    (fun m => (chosenCanonicalModel
-      (canonicalNormalizedModelsAvailable_of_originalOrientedCut hg D) m).canonicalLastPairAxisAlternation)
 
 end LowDimensionalTopology.Geometry.Teichmuller

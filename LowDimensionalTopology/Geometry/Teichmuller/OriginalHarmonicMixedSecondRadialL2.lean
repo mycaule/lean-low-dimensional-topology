@@ -87,7 +87,6 @@ square integrable in the same inner evaluation point. Its squared norm is
 at most a fixed constant times radius squared divided by outer height to
 the fourth power. The inner reflected radial value is unchanged. -/
 theorem canonicalMixedSecondInput_radial_error_square_bound
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     (φ : HolomorphicQuadraticDifferential R.toRiemannAtlas) :
     let J₂ := fun (η : ℍ) => SourceKernel.upperExtension (fun ρ : ℍ => harmonicPlane R p φ ρ *
       conj (hilbertHSmooth (canonicalPassiveWeightedKernelInput R p φ ρ 0) η))
@@ -116,7 +115,7 @@ theorem canonicalMixedSecondInput_radial_error_square_bound
       ∫ ρ : ℂ in {ρ : ℂ | s < ‖ρ - ξ‖}, f ρ / (ρ - ξ) ^ 2
     have hpv : SourceKernel.PrincipalValueExists f ξ :=
       (canonicalBiparameterKernel_mixed_ordered_principal_values_of_commutator
-        R p hcomm hp φ η).2.2.1 ξ
+        R p hp φ η).2.2.1 ξ
     have hfinite (s : ℝ) (hs : 0 < s) (hsr : s < r) :
         T s - T r = -(1 / (Real.pi : ℂ)) *
           ∫ ρ : ℂ in annulusAt (ξ : ℂ) s r, rem ρ := by

@@ -1,11 +1,13 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalQuasiconformalSmoothing
 public import LowDimensionalTopology.Geometry.Teichmuller.AngularOneSupportFromActualFibers
 public import LowDimensionalTopology.Geometry.Teichmuller.MarkedGeodesicLength
 public import LowDimensionalTopology.Geometry.Teichmuller.DeformedReferenceChangeDerivative
 public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.ParabolicReflectionPencils
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
-public import LowDimensionalTopology.Statements.Teichmuller.QuasiconformalSmoothing
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRealization
+public import LowDimensionalTopology.Geometry.Teichmuller.SourceMarking
 
 /-!
 # The full original cuff in a prescribed covering of the same actual target
@@ -161,14 +163,10 @@ theorem originalFN_deformedReference_exists_normalization
     (hp : letI := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (ν : Ball Γ) (j : Fin (3 * g - 3)) :
     let Y := deformedNativeSurface R hgenus hΓ hp ν
     letI := Y.toRiemannAtlas.toChartedSpace
@@ -194,14 +192,14 @@ theorem originalFN_deformedReference_exists_normalization
   let := Y.toRiemannAtlas.toChartedSpace
   let eY := deformedTargetMarking R hgenus hΓ hp ν
   obtain ⟨K, hqc⟩ := deformedTargetMarking_nativeQC R hp hgenus hΓ ν
-  obtain ⟨F, hF, hhom, _hnorm⟩ := hsmooth R Y eY K hqc.1 hqc 1 zero_lt_one
+  obtain ⟨F, hF, hhom, _hnorm⟩ := quasiconformalSmoothing_proved R Y eY K hqc.1 hqc 1 zero_lt_one
   let m : MarkedRiemannSurface.{0, 0} R :=
     { carrier := (deformedTargetSource R hgenus hΓ hp ν).carrier
       topology := inferInstance
       surface := Y
       marking := F
       orientation_preserving := hF }
-  obtain ⟨family, _hrepresentative, _hmodel, _hphase⟩ := hU
+  obtain ⟨family, _hrepresentative, _hmodel, _hphase⟩ := (originalFNTwistPhaseAnalytic_proved D₀ hg hgenus hA)
   let D := (family m).1
   let α : LiZhongQC.Loop (deformedTargetSource R hgenus hΓ hp ν).carrier :=
     ⟨eY (D₀.cuff j).toLoop.1, (D₀.cuff j).toLoop.2.map eY.continuous⟩

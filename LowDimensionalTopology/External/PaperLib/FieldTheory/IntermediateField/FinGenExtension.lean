@@ -22,7 +22,7 @@ import Mathlib.FieldTheory.FinTrdeg
 import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.RingTheory.Polynomial.Eisenstein.Criterion
 import Mathlib.RingTheory.Polynomial.GaussLemma
-import LowDimensionalTopology.External.TauCeti.FieldTheory.AlgebraicClosure
+import TauCeti.FieldTheory.AlgebraicClosure
 
 /-!
 # Finitely Generated Field Extensions, Trace Fields, Bounded Degree, and Real Radicals

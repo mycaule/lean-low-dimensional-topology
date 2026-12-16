@@ -13,7 +13,7 @@ open Set MeasureTheory
 open scoped ENNReal
 
 namespace LowDimensionalTopology.Geometry.Surfaces
-open Hyperbolic LowDimensionalTopology.Unproved.Teichmuller
+open Hyperbolic LowDimensionalTopology.Geometry.Teichmuller
 
 theorem OriginalGeodesicBoundaryRegion.areaMeasure_univ_eq_top
     {Y : Type} [TopologicalSpace Y] {RY : RiemannSurface Y}

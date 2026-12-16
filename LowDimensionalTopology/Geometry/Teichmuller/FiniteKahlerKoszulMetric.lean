@@ -19,7 +19,7 @@ set_option autoImplicit false
 open Filter Topology
 open scoped ComplexConjugate Matrix
 
-namespace LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+namespace LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract
 
 theorem metric_add_left {n : ℕ} (H : Coeff n) (x u v w : E n) :
     metric H x (u + v) w = metric H x u w + metric H x v w := by
@@ -153,4 +153,4 @@ theorem koszul_comm {n : ℕ} (H : Coeff n) (x : E n)
   rw [hd]
   ring
 
-end LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+end LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract

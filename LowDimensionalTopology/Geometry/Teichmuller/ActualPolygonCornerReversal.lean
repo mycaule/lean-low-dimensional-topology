@@ -13,7 +13,7 @@ open Set
 open scoped Topology
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open LiZhongQC
 
 /-- Actual closed traces of the reversed original path. -/
 theorem actual_symm_extend_trace

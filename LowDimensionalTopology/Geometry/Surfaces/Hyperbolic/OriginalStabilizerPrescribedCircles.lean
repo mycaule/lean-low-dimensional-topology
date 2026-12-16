@@ -7,7 +7,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalMetricGeodesicCircle
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalNielsenStabilizerHomotopyType
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFiniteTypePantsEquivalence
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.InteriorGeodesicMulticurve
 
 /-! Literal prescribed circle maps enter the actual whole stabilizer through
 its isometric inclusion and its literal retraction, preserving essential free

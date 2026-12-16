@@ -33,15 +33,12 @@ This proposition is unproved and contains no assumed compactification result. -/
 def NativeThurstonClosedBall
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X) {g : ℕ}
     (hg : 2 ≤ g) (hgenus : R.HasGenus g) {e : X ≃ₜ PolygonQuotient g}
-    (hA : CanonicalNormalizedModelsAvailable R (Nat.lt_of_succ_le hg) e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
     (a₀ : EssentialSimpleFreeClass X) : Prop :=
-  let f := frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt a₀
-  let C := frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt a₀
+  let f := frickeProjectiveMarkedLengthSpectrum R hg hgenus hA a₀
+  let C := frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA a₀
   let I := Set.range f
-  let B := closure (Set.range (projectiveIntersectionSpectrum R hg hgenus hGeom))
+  let B := closure (Set.range (projectiveIntersectionSpectrum R hg hgenus))
   let D := Metric.closedBall (0 : EuclideanSpace ℝ (Fin (6 * g - 6))) 1
   let U := Metric.ball (0 : EuclideanSpace ℝ (Fin (6 * g - 6))) 1
   let S := Metric.sphere (0 : EuclideanSpace ℝ (Fin (6 * g - 6))) 1

@@ -1,6 +1,10 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNNativeSmoothInverse
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNNativeSmoothInverseProof
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNNativeCoordinates
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonLocalCoefficients
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNAnalyticRealCoordinates
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeRealTangentTrivialization
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
@@ -29,12 +33,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
 
 local notation "T" => TeichmullerSpace R
@@ -43,18 +44,17 @@ local notation "F" => (Fin (3*g-3) → ℝ) × (Fin (3*g-3) → ℝ)
 local notation "RI" => 𝓘(ℝ, E)
 local notation "FI" => 𝓘(ℝ, F)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "c" => nativeWeilPeterssonCoordinateChart
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   (I := RI) (n := ω)
   (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 
 variable
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3*g-3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3*g-3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0,0} R)
@@ -64,21 +64,17 @@ variable
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m,rfl⟩⟩ j = D₁.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
 
-local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
+local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
 local notation "K" => FN ∘ OpenPartialHomeomorph.symm c
-local notation "Compat" => Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-  R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
 
+include hφ hΘ in
 private theorem originalFN_normed_regular_and_isInvertible
-    (hCompat : Compat) (z : E) (hz : z ∈ (c).target) :
+    (z : E) (hz : z ∈ (c).target) :
     ContDiffAt ℝ ∞ K z ∧ (fderiv ℝ K z).IsInvertible := by
   let := C
-  rcases hCompat z hz with ⟨f, hzf, _, hfK, hf, hfinv⟩
+  rcases (TeichmullerSpace.originalFNNativeSmoothInverse_proved
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ) z hz with ⟨f, hzf, _, hfK, hf, hfinv⟩
   have hfAt : ContDiffAt ℝ ∞ (f : E → F) z :=
     hf.contDiffAt (f.open_source.mem_nhds hzf)
   have hfinvAt : ContDiffAt ℝ ∞ (f.symm : F → E) (f z) :=
@@ -109,9 +105,10 @@ private theorem originalFN_normed_regular_and_isInvertible
   rw [hKe.fderiv_eq (𝕜 := ℝ)]
   exact ContinuousLinearMap.IsInvertible.of_inverse hAB hBA
 
+include hφ hΘ in
 /-- The same FN map is smooth and its genuine native differential is
 invertible at every original marked point under the supplied local inverses. -/
-theorem sameOriginalFN_native_regular_and_isInvertible (hCompat : Compat) :
+theorem sameOriginalFN_native_regular_and_isInvertible :
     letI := C
     letI : IsManifold RI ω T := realManifold
     ContMDiff RI FI ∞ FN ∧ ∀ q : T, (mfderiv RI FI FN q).IsInvertible := by
@@ -121,8 +118,8 @@ theorem sameOriginalFN_native_regular_and_isInvertible (hCompat : Compat) :
     change ContMDiffAt RI RI ∞ (extChartAt RI (basePoint R)) q
     exact contMDiffAt_extChartAt' (mem_chart_source E q)
   have hreg (q : T) : ContDiffAt ℝ ∞ K (c q) ∧ (fderiv ℝ K (c q)).IsInvertible :=
-    originalFN_normed_regular_and_isInvertible R hp hg hgenus hΓ hfree hsmooth
-      hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat (c q)
+    originalFN_normed_regular_and_isInvertible R hp hg hgenus hΓ hfree
+      hA D₀ φ Θ hφ hΘ (c q)
       ((c).map_source (mem_chart_source E q))
   have hFN : FN = K ∘ c := by
     funext q
@@ -141,7 +138,7 @@ theorem sameOriginalFN_native_regular_and_isInvertible (hCompat : Compat) :
         (trivializationAt E (TangentSpace RI) (basePoint R)).continuousLinearMapAt ℝ q =
           (D q).toContinuousLinearMap :=
       nativeWeilPeterssonRealTangentCoordinateEquiv_trivialization
-        R hp hg hgenus hΓ hfree hsmooth (basePoint R) q
+        R hp hg hgenus hΓ hfree (basePoint R) q
     have ht := TangentBundle.continuousLinearMapAt_trivializationAt (I := RI)
       (show q ∈ (chartAt E (basePoint R)).source from mem_chart_source E q)
     exact ht.symm.trans htriv

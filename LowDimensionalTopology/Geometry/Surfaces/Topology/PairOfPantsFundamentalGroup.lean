@@ -2,11 +2,11 @@ module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.PairOfPantsOpenCover
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.PairOfPantsConnectivity
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Basic
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.HomotopyEquiv
-public import LowDimensionalTopology.External.TauCeti.GroupTheory.CoprodI
+public import TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Basic
+public import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
+public import TauCeti.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
+public import TauCeti.Topology.Homotopy.HomotopyEquiv
+public import TauCeti.GroupTheory.CoprodI
 
 /-! The fundamental group of the actual planar pants is free on two generators.
 This consumes TauCeti's full based van Kampen theorem, its circle computation,

@@ -29,16 +29,14 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
 local notation "TI" => 𝓘(ℂ, E)
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
-local notation "L" => weightedLinearBersCoordinates R hg hgenus hP hΓ hp
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
+local notation "L" => weightedLinearBersCoordinates R hg hgenus hΓ hp
 local notation "q" => nativeWeilPeterssonHarmonicFrame R hp hg hgenus hΓ
 local notation "ν₀" => zeroCoefficient Γ
 
@@ -52,7 +50,7 @@ theorem nativeWeilPeterssonSourceDirection_zeroCoefficient_frame_ae
     (P₀ : Fuchsian.HalfPlaneFuchsianGroup
       ((deformedGroup hΓ ν₀).map Hyperbolic.realSLMobius))
     (hF₀ : Fuchsian.IsHalfPlaneFundamentalRegion P₀ F) (j : I) :
-    nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+    nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
         ν₀ P₀ F hF₀ (Pi.single j 1) =ᵐ[flatArea]
       fun z : ℍ => HarmonicFirstVariation.harmonicPlane R p (q j) z := by
   let := C
@@ -65,34 +63,34 @@ theorem nativeWeilPeterssonSourceDirection_zeroCoefficient_frame_ae
     exact NativePetersson.ahlforsWeill_mem_harmonicSubmodule
       R P p hp F hF ((L).symm (Pi.single j 1))
   have hK : K (basePoint R) v = Pi.single j 1 := by
-    change L (canonicalBaseTangentEquiv R hg hgenus hP hΓ hfree hp hsmooth v) = _
+    change L (canonicalBaseTangentEquiv R hg hgenus hΓ hfree hp v) = _
     rw [canonicalBaseTangentEquiv_mfderiv_coefficientProjection
-      R hg hgenus hP hΓ hfree hp hsmooth η,
+      R hg hgenus hΓ hfree hp η,
       hη, BersWeighted.automorphicIntegralOperator_ahlforsWeill]
     exact (L).apply_symm_apply (Pi.single j 1)
   have hv : v = (K (basePoint R)).symm (Pi.single j 1) := by
     apply (K (basePoint R)).injective
     rw [hK, ContinuousLinearEquiv.apply_symm_apply]
-  let BH := baseTangentHarmonicEquiv R hg hgenus hΓ hfree hp hsmooth P F hF
+  let BH := baseTangentHarmonicEquiv R hg hgenus hΓ hfree hp P F hF
   have hBH : (BH ((K (basePoint R)).symm (Pi.single j 1))).val = η := by
-    have h := baseTangentHarmonicEquiv_derivative R hg hgenus hΓ hfree hp hsmooth P F hF η
+    have h := baseTangentHarmonicEquiv_derivative R hg hgenus hΓ hfree hp P F hF η
     change BH v = _ at h
     rw [hv] at h
     exact (congrArg Subtype.val h).trans
       ((NativePetersson.mem_harmonicSubmodule_iff R P p hp F hF η).mp hmem)
   have hzero : β (ν₀).val = basePoint R := by
     change β 0 = basePoint R
-    exact coefficientProjection_zero R hg hgenus hP hΓ hfree hp
+    exact coefficientProjection_zero R hg hgenus hΓ hfree hp
   have hamb :
-      (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν₀ P₀ F hF₀ hsmooth
+      (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν₀ P₀ F hF₀
         ((K (β (ν₀).val)).symm (Pi.single j 1))).val.val = η.val := by
     rw [hzero]
     exact (nonzeroTangentHarmonicEquiv_zeroCoefficient_ambient
-      R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀
+      R hp hg hgenus hΓ hfree P F hF P₀ hF₀
         ((K (basePoint R)).symm (Pi.single j 1))).trans (congrArg Subtype.val hBH)
   apply ae_hyperbolic_iff.mp
   change (fun z : ℍ =>
-    (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν₀ P₀ F hF₀ hsmooth
+    (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν₀ P₀ F hF₀
       ((K (β (ν₀).val)).symm (Pi.single j 1))).val.val z) =ᵐ[volume] _
   rw [hamb]
   simpa only [HarmonicFirstVariation.harmonicPlane_eq_coefficient] using

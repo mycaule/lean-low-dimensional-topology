@@ -1,7 +1,7 @@
 module
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.FiniteSmoothDiskNeighborhoods
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.FinitePunctureExtension
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.PuncturedSurface
+public import LeanPool.ClassificationOfSurfaces.Moise.PuncturedSurface
 
 /-! Finite punctures preserve the actual path connectedness of the same
 original Riemann surface. The global finite-puncture argument is reused from

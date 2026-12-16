@@ -17,7 +17,7 @@ set_option autoImplicit false
 open Set Filter Topology
 open scoped ComplexConjugate ComplexOrder ContDiff Matrix.Norms.Elementwise
 
-namespace LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+namespace LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract
 
 theorem hermitian_conj {n : ℕ} (H : Coeff n) (x : E n)
     (hH : (H x).IsHermitian) (u v : E n) :
@@ -251,4 +251,4 @@ theorem holomorphicPlane_quotient {n : ℕ} (domain : Set (E n)) (H : Coeff n)
   holomorphicPlane_quotient_of_mixed H x (hpos x hx).isHermitian
     (realCurvature_eq_mixed domain H hopen hH hpos hclosed x hx) v
 
-end LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+end LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract

@@ -139,8 +139,7 @@ theorem NormalizedCanonicalFuchsianModel.exists_negative_mirror_endpointFrame
 model of that same ordered polygon on the conjugate original surface. -/
 theorem NormalizedCanonicalFuchsianModel.mirror_not_available
     (P : NormalizedCanonicalFuchsianModel hg e (MarkedRiemannSurface.refl R)) :
-    ¬ Unproved.Teichmuller.CanonicalNormalizedModelsAvailable
-      (originalMirrorNative R.toSourceClosedRS) hg e := by
+    ¬ (∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := (originalMirrorNative R.toSourceClosedRS)) hg e m)) := by
   obtain ⟨F, hcoord, _hbase, _hmatrices, _hcover⟩ := P.exists_negative_mirror_endpointFrame
   intro h
   have hp := (F.availability_iff_positive (originalMirrorNative R.toSourceClosedRS) hg e).mp h
@@ -153,9 +152,9 @@ fails the fixed positive ordered normalization. -/
 theorem exists_closed_ordered_marking_without_normalized_models
     (R : ClosedRiemannSurface X) (hg : 1 < g) (e : X ≃ₜ PolygonQuotient g) :
     ∃ S : ClosedRiemannSurface X,
-      ¬ Unproved.Teichmuller.CanonicalNormalizedModelsAvailable S hg e := by
+      ¬ (∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := S) hg e m)) := by
   classical
-  by_cases h : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e
+  by_cases h : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)
   · obtain ⟨P⟩ := h (MarkedRiemannSurface.refl R)
     exact ⟨originalMirrorNative R.toSourceClosedRS, P.mirror_not_available⟩
   · exact ⟨R, h⟩
@@ -166,7 +165,7 @@ whole geometric frame is produced, rather than postulated from a scalar. -/
 theorem exists_negative_originalCanonicalEndpointFrame
     (R : ClosedRiemannSurface X) (hg : 1 < g) (e : X ≃ₜ PolygonQuotient g) :
     ∃ S : ClosedRiemannSurface X, ∃ F : OriginalCanonicalEndpointFrame S hg e,
-      F.coordinate < 0 ∧ ¬ Unproved.Teichmuller.CanonicalNormalizedModelsAvailable S hg e := by
+      F.coordinate < 0 ∧ ¬ (∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := S) hg e m)) := by
   obtain ⟨S, hS⟩ := exists_closed_ordered_marking_without_normalized_models R hg e
   obtain ⟨F⟩ := nonempty_originalCanonicalEndpointFrame S hg e
   have hnot : ¬ 0 < F.coordinate := fun h => hS ((F.availability_iff_positive S hg e).mpr h)

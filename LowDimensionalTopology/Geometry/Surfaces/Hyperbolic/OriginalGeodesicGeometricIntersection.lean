@@ -51,7 +51,6 @@ conversion from the already proved finite extended minimum. -/
 theorem OriginalClosedGeodesic.intersection_ncard_eq_geometricIntersectionNumber
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     {M : HyperbolicSurfaceModel R.toRiemannSurface} (q r : OriginalClosedGeodesic M)
     (hq : Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X))
     (hr : Function.Injective (r.periodic.lift : AddCircle (1 : ℝ) → X))
@@ -59,7 +58,7 @@ theorem OriginalClosedGeodesic.intersection_ncard_eq_geometricIntersectionNumber
     (c d : EssentialSimpleCircle X)
     (hc : range c.val = range q.curve) (hd : range d.val = range r.curve) :
     (range q.curve ∩ range r.curve).ncard =
-      geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass := by
+      geometricIntersectionNumber R hg hR c.freeClass d.freeClass := by
   apply ENat.natCast_inj.mp
   calc
     ((range q.curve ∩ range r.curve).ncard : ℕ∞) =
@@ -67,15 +66,14 @@ theorem OriginalClosedGeodesic.intersection_ncard_eq_geometricIntersectionNumber
       (q.finite_inter_of_trace_ne r hneq).cast_ncard_eq
     _ = geometricIntersectionNumberENat c.freeClass d.freeClass :=
       q.intersection_encard_eq_geometricIntersectionNumberENat R hg hR r hq hr hneq c d hc hd
-    _ = (geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass : ℕ∞) :=
-      (natCast_geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass).symm
+    _ = (geometricIntersectionNumber R hg hR c.freeClass d.freeClass : ℕ∞) :=
+      (natCast_geometricIntersectionNumber R hg hR c.freeClass d.freeClass).symm
 
 /-- Any choice of actual circle parameterizations of the two distinct
 geodesic traces gives the same exact original intersection count. -/
 theorem OriginalClosedGeodesic.exists_circle_geometricIntersectionNumber
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     {M : HyperbolicSurfaceModel R.toRiemannSurface} (q r : OriginalClosedGeodesic M)
     (hq : Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X))
     (hr : Function.Injective (r.periodic.lift : AddCircle (1 : ℝ) → X))
@@ -83,11 +81,11 @@ theorem OriginalClosedGeodesic.exists_circle_geometricIntersectionNumber
     ∃ c d : EssentialSimpleCircle X,
       range c.val = range q.curve ∧ range d.val = range r.curve ∧
       (range q.curve ∩ range r.curve).ncard =
-        geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass := by
+        geometricIntersectionNumber R hg hR c.freeClass d.freeClass := by
   let := R.compactSpace
   obtain ⟨c, hc, _⟩ := q.exists_essentialSimpleCircle hq
   obtain ⟨d, hd, _⟩ := r.exists_essentialSimpleCircle hr
   exact ⟨c, d, hc, hd,
-    q.intersection_ncard_eq_geometricIntersectionNumber R hg hR hGeom r hq hr hneq c d hc hd⟩
+    q.intersection_ncard_eq_geometricIntersectionNumber R hg hR r hq hr hneq c d hc hd⟩
 
 end LowDimensionalTopology.Geometry.Surfaces

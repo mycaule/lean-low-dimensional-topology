@@ -17,7 +17,7 @@ set_option autoImplicit false
 open Set Topology
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Teichmuller
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 variable {S Y : Type} [TopologicalSpace S] [TopologicalSpace Y]
   {U : TopologicalSpace.Opens S} {A : RiemannAtlas U}
   (G : OriginalCompleteGeodesicBoundaryMetric U A) {R : RiemannSurface Y}

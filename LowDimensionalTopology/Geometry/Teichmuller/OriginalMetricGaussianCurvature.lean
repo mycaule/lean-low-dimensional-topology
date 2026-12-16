@@ -1,6 +1,8 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalSmoothMetricGaussianCurvature
+public import LowDimensionalTopology.Geometry.Quasiconformal.SmoothCompactBeltramiRegularity
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalSmoothMetricGaussianCurvature
+public import LowDimensionalTopology.Geometry.Teichmuller.MetricGaussianCurvatureCoordinates
 
 /-!
 # Gaussian curvature and the two original metric slices
@@ -21,17 +23,15 @@ namespace LowDimensionalTopology.Geometry.Teichmuller
 open Surfaces
 universe u
 variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
-    (hreg : Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
-    (hcurv : Unproved.Teichmuller.OriginalSmoothMetricGaussianCurvature.{u})
 
 /-- The same coordinate law determines a function uniquely, by genuine
 chart coverage and the inverse of the actual original marking. -/
 theorem metricGaussianCurvatureCoordinates_unique
     (g : SmoothSurfaceMetric R.toRiemannSurface) (K L : X → ℝ)
-    (hK : HasMetricGaussianCurvatureCoordinates R hreg g K)
-    (hL : HasMetricGaussianCurvatureCoordinates R hreg g L) : K = L := by
-  let S := rawMetricIsothermalSurface R.toRiemannSurface hreg g
-  let f := rawMetricIsothermalMarking R.toRiemannSurface hreg g
+    (hK : HasMetricGaussianCurvatureCoordinates R g K)
+    (hL : HasMetricGaussianCurvatureCoordinates R g L) : K = L := by
+  let S := rawMetricIsothermalSurface R.toRiemannSurface g
+  let f := rawMetricIsothermalMarking R.toRiemannSurface g
   let := S.toRiemannAtlas.toChartedSpace
   funext x
   let y := f.toHomeomorph x
@@ -51,32 +51,32 @@ theorem metricGaussianCurvatureCoordinates_unique
 
 /-- The actual Gaussian curvature function on the original point carrier. -/
 def metricGaussianCurvature (g : SmoothSurfaceMetric R.toRiemannSurface) : X → ℝ :=
-  (hcurv X R hreg g).choose
+  (originalSmoothMetricGaussianCurvature X R g).choose
 
 /-- Smoothness and the exact same-metric coordinate formula of the chosen function. -/
 theorem metricGaussianCurvature_spec (g : SmoothSurfaceMetric R.toRiemannSurface) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isRealManifold
-    ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ) ∞ (metricGaussianCurvature R hreg hcurv g) ∧
-      HasMetricGaussianCurvatureCoordinates R hreg g
-        (metricGaussianCurvature R hreg hcurv g) := by
-  exact (hcurv X R hreg g).choose_spec
+    ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ) ∞ (metricGaussianCurvature R g) ∧
+      HasMetricGaussianCurvatureCoordinates R g
+        (metricGaussianCurvature R g) := by
+  exact (originalSmoothMetricGaussianCurvature X R g).choose_spec
 
 /-- The coordinate law alone identifies any other candidate with the
 chosen Gaussian curvature; no smoothness premise is needed for uniqueness. -/
 theorem metricGaussianCurvature_unique (g : SmoothSurfaceMetric R.toRiemannSurface)
-    (K : X → ℝ) (hK : HasMetricGaussianCurvatureCoordinates R hreg g K) :
-    K = metricGaussianCurvature R hreg hcurv g := by
-  exact metricGaussianCurvatureCoordinates_unique R hreg g K
-    (metricGaussianCurvature R hreg hcurv g) hK (metricGaussianCurvature_spec R hreg hcurv g).2
+    (K : X → ℝ) (hK : HasMetricGaussianCurvatureCoordinates R g K) :
+    K = metricGaussianCurvature R g := by
+  exact metricGaussianCurvatureCoordinates_unique R g K
+    (metricGaussianCurvature R g) hK (metricGaussianCurvature_spec R g).2
 
 /-- All original smooth metrics whose Gaussian curvature is minus one. -/
 def curvatureMinusOneMetrics : Set (SmoothSurfaceMetric R.toRiemannSurface) :=
-  {g | ∀ x : X, metricGaussianCurvature R hreg hcurv g x = -1}
+  {g | ∀ x : X, metricGaussianCurvature R g x = -1}
 
 /-- The separate Gaussian level minus one half, corresponding to standard
 real scalar curvature minus one in dimension two. -/
 def gaussianCurvatureMinusHalfMetrics : Set (SmoothSurfaceMetric R.toRiemannSurface) :=
-  {g | ∀ x : X, metricGaussianCurvature R hreg hcurv g x = -(1 / 2 : ℝ)}
+  {g | ∀ x : X, metricGaussianCurvature R g x = -(1 / 2 : ℝ)}
 
 end LowDimensionalTopology.Geometry.Teichmuller

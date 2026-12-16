@@ -1,7 +1,7 @@
 /- Released under Apache 2.0 license as described in the file LICENSE. -/
 module
 public import LowDimensionalTopology.Geometry.Fuchsian.FundamentalDomain.CyclicPresentation.OriginalCyclicFaceExtension
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.FiniteCyclicCanonicalRealization
+public import LeanPool.ClassificationOfSurfaces.FiniteCyclicCanonicalRealization
 /-!
 # Geometry of boundary-word occurrences
 

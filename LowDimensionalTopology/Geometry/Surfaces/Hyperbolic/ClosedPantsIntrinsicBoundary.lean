@@ -30,7 +30,7 @@ open Set Topology
 namespace LowDimensionalTopology.Geometry.Surfaces
 
 open Hyperbolic Mobius
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- The actual open kernel of a finite original geodesic cut is regular
 open in its unchanged exact-stabilizer extension. -/

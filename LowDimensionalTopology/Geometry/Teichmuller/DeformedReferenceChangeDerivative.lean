@@ -86,15 +86,15 @@ local notation "hΔ" => And.left (deformedGroup_spec hΓ ν)
 local notation "hfY" => deformedNativeSurface_actsFreely R hgenus hΓ hp ν
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "β" => coefficientProjection R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
+  hΓ hfree hp
 local notation "BC" => bersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
+  hΓ hfree hp
 local notation "BCY" => bersCoordinates Y hg hY
-  (canonicalHandleGroupPresentation g) hΔ hfY hpY
+  hΔ hfY hpY
 local notation "W" => weightedLinearBersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hp
+  hΓ hp
 local notation "WY" => weightedLinearBersCoordinates Y hg hY
-  (canonicalHandleGroupPresentation g) hΔ hpY
+  hΔ hpY
 
 /-- The existing original reference change, specialized to the actual
 normalized deformed target and the actual chosen marking. -/
@@ -107,9 +107,9 @@ local notation "Aν" => deformedReferenceChangeEquiv R hp hg hgenus hΓ ν
 /-- Every original coefficient is changed by the genuine normalized
 translation, in the exact original and actual deformed native groups. -/
 theorem deformedReferenceChangeEquiv_coefficientProjection (μ : Ball Γ) :
-    Aν (coefficientProjectionBall R hg hgenus (canonicalHandleGroupPresentation g)
+    Aν (coefficientProjectionBall R hg hgenus
       hΓ hfree hp μ) =
-      coefficientProjectionBall Y hg hY (canonicalHandleGroupPresentation g)
+      coefficientProjectionBall Y hg hY
         hΔ hfY hpY (translatedBall hΓ ν μ) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := (Y).toRiemannAtlas.toChartedSpace
@@ -164,20 +164,18 @@ private theorem deformedReference_sourceCoordinate_mem (a : TeichmullerSpace.{0,
   rw [coefficientProjectionBall_coordinates, ContinuousLinearEquiv.symm_apply_apply]
   exact (mem_coefficientBersImage_iff_coefficient hΓ _).mpr ⟨μ, rfl⟩
 
-variable (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
-
 /-- Holomorphy is in the canonical atlases on the original realized quotient
 topologies used by the actual WP tangent fibres. -/
 theorem deformedReferenceChangeEquiv_canonical_contMDiff :
-    letI := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-      hΓ hfree hp hsmooth
-    letI := canonicalComplexChartedSpace Y hg hY (canonicalHandleGroupPresentation g)
-      hΔ hfY hpY hsmooth
+    letI := canonicalComplexChartedSpace R hg hgenus
+      hΓ hfree hp
+    letI := canonicalComplexChartedSpace Y hg hY
+      hΔ hfY hpY
     ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) ω Aν := by
-  let := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-    hΓ hfree hp hsmooth
-  let := canonicalComplexChartedSpace Y hg hY (canonicalHandleGroupPresentation g)
-    hΔ hfY hpY hsmooth
+  let := canonicalComplexChartedSpace R hg hgenus
+    hΓ hfree hp
+  let := canonicalComplexChartedSpace Y hg hY
+    hΔ hfY hpY
   let G : E → E := fun z => WY (bersTranslation hΓ ν ((W).symm z))
   have hG : AnalyticOnNhd ℂ G (range BC) := by
     rintro z ⟨a, rfl⟩
@@ -187,41 +185,41 @@ theorem deformedReferenceChangeEquiv_canonical_contMDiff :
           ((W).symm.toContinuousLinearMap.analyticAt (BC a)))
   have hBC : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) ω BC :=
     contMDiff_isOpenEmbedding
-      (canonicalBersCoordinates_isOpenEmbedding R hg hgenus (canonicalHandleGroupPresentation g)
-        hΓ hfree hp hsmooth)
+      (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
+        hΓ hfree hp)
   have hcomp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) ω (G ∘ BC) :=
     hG.contDiffOn_of_completeSpace.contMDiffOn.comp_contMDiff hBC (fun a => mem_range_self a)
   have htarget : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) ω (BCY ∘ Aν) :=
     hcomp.congr (fun a => deformedReferenceChangeEquiv_bersCoordinates
       R hp hg hgenus hΓ hfree ν a)
   exact htarget.of_comp_isOpenEmbedding
-    (canonicalBersCoordinates_isOpenEmbedding Y hg hY (canonicalHandleGroupPresentation g)
-      hΔ hfY hpY hsmooth)
+    (canonicalBersCoordinates_isOpenEmbedding Y hg hY
+      hΔ hfY hpY)
 
 /-- In the actual canonical Bers tangent frames, the derivative of the
 original reference map is the true derivative of its fixed Bers translation
 at every original marked point. -/
 theorem deformedReferenceChangeEquiv_mfderiv_bersCoordinates :
-    letI := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-      hΓ hfree hp hsmooth
-    letI := canonicalComplexChartedSpace Y hg hY (canonicalHandleGroupPresentation g)
-      hΔ hfY hpY hsmooth
+    letI := canonicalComplexChartedSpace R hg hgenus
+      hΓ hfree hp
+    letI := canonicalComplexChartedSpace Y hg hY
+      hΔ hfY hpY
     ∀ (a : TeichmullerSpace.{0,0} R) (v : TangentSpace 𝓘(ℂ, E) a),
-      canonicalBersTangentEquiv Y hg hY (canonicalHandleGroupPresentation g)
-          hΔ hfY hpY hsmooth (Aν a) (mfderiv 𝓘(ℂ, E) 𝓘(ℂ, E) Aν a v) =
+      canonicalBersTangentEquiv Y hg hY
+          hΔ hfY hpY (Aν a) (mfderiv 𝓘(ℂ, E) 𝓘(ℂ, E) Aν a v) =
         fderiv ℂ (bersTranslation hΓ ν) ((W).symm (BC a))
-          (canonicalBersTangentEquiv R hg hgenus (canonicalHandleGroupPresentation g)
-            hΓ hfree hp hsmooth a v) := by
-  let := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-    hΓ hfree hp hsmooth
-  let := canonicalComplexChartedSpace Y hg hY (canonicalHandleGroupPresentation g)
-    hΔ hfY hpY hsmooth
+          (canonicalBersTangentEquiv R hg hgenus
+            hΓ hfree hp a v) := by
+  let := canonicalComplexChartedSpace R hg hgenus
+    hΓ hfree hp
+  let := canonicalComplexChartedSpace Y hg hY
+    hΔ hfY hpY
   let : IsManifold 𝓘(ℂ, E) ω (TeichmullerSpace.{0,0} R) :=
-    canonicalComplex_isManifold R hg hgenus (canonicalHandleGroupPresentation g)
-      hΓ hfree hp hsmooth
+    canonicalComplex_isManifold R hg hgenus
+      hΓ hfree hp
   let : IsManifold 𝓘(ℂ, E) ω (TeichmullerSpace.{0,0} Y) :=
-    canonicalComplex_isManifold Y hg hY (canonicalHandleGroupPresentation g)
-      hΔ hfY hpY hsmooth
+    canonicalComplex_isManifold Y hg hY
+      hΔ hfY hpY
   intro a v
   let G : E → E := fun z => WY (bersTranslation hΓ ν ((W).symm z))
   have hχ := ((analyticOnNhd_bersTranslation_coefficientBersImage R hp hg hgenus hΓ ν) _
@@ -233,14 +231,14 @@ theorem deformedReferenceChangeEquiv_mfderiv_bersCoordinates :
       (W).symm.toContinuousLinearMap.hasFDerivAt
   have hBC : MDifferentiableAt 𝓘(ℂ, E) 𝓘(ℂ, E) BC a :=
     (contMDiff_isOpenEmbedding (n := ω)
-      (canonicalBersCoordinates_isOpenEmbedding R hg hgenus (canonicalHandleGroupPresentation g)
-        hΓ hfree hp hsmooth)).mdifferentiableAt (by simp)
+      (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
+        hΓ hfree hp)).mdifferentiableAt (by simp)
   have hBCY : MDifferentiableAt 𝓘(ℂ, E) 𝓘(ℂ, E) BCY (Aν a) :=
     (contMDiff_isOpenEmbedding (n := ω)
-      (canonicalBersCoordinates_isOpenEmbedding Y hg hY (canonicalHandleGroupPresentation g)
-        hΔ hfY hpY hsmooth)).mdifferentiableAt (by simp)
+      (canonicalBersCoordinates_isOpenEmbedding Y hg hY
+        hΔ hfY hpY)).mdifferentiableAt (by simp)
   have hA := (deformedReferenceChangeEquiv_canonical_contMDiff
-    R hp hg hgenus hΓ hfree ν hsmooth).mdifferentiableAt (x := a) (by simp)
+    R hp hg hgenus hΓ hfree ν).mdifferentiableAt (x := a) (by simp)
   have heq : BCY ∘ Aν = G ∘ BC :=
     funext (deformedReferenceChangeEquiv_bersCoordinates R hp hg hgenus hΓ hfree ν)
   have hleft := mfderiv_comp_apply a hBCY hA v
@@ -249,9 +247,9 @@ theorem deformedReferenceChangeEquiv_mfderiv_bersCoordinates :
     ((congrArg (fun f => mfderiv 𝓘(ℂ, E) 𝓘(ℂ, E) f a v) heq).trans hright)
   rw [hG.hasMFDerivAt.mfderiv] at hc
   have hframeR := canonicalBersTangentEquiv_coordinate_apply R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth a v
+    hΓ hfree hp a v
   have hframeY := canonicalBersTangentEquiv_coordinate_apply Y hg hY
-    (canonicalHandleGroupPresentation g) hΔ hfY hpY hsmooth (Aν a)
+    hΔ hfY hpY (Aν a)
       (mfderiv 𝓘(ℂ, E) 𝓘(ℂ, E) Aν a v)
   apply (WY).injective
   change WY _ = mfderiv 𝓘(ℂ, E) 𝓘(ℂ, E) BCY (Aν a)

@@ -71,7 +71,6 @@ namespace MarkedRiemannSurface
 
 variable {X : Type u} [TopologicalSpace X] {R : ClosedRiemannSurface X}
 
-
 /-- Package a proved smooth positive representative of a source marking as an
 actual native marked surface. -/
 def ofSourceRepresentative :
@@ -150,21 +149,19 @@ theorem toSource_surjective_of_sourceGenus {g : ℕ} (hg : 1 < g)
 
 /-- Native topological genus supplies the source genus under the single
 explicit canonical handle fundamental-group presentation. -/
-theorem toSource_surjective {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hPresentation : Unproved.HandleGroupPresentation g) :
+theorem toSource_surjective {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) :
     Function.Surjective (toSource R) :=
-  toSource_surjective_of_sourceGenus R hg (R.sourceHasGenus hgenus hPresentation)
+  toSource_surjective_of_sourceGenus R hg (R.sourceHasGenus hgenus)
 
 /-- The higher-genus QC quotient and native smooth-marked quotient agree,
 conditional only on the separately tracked, concrete canonical handle
 fundamental-group presentation. -/
-def sourceEquiv {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hPresentation : Unproved.HandleGroupPresentation g) :
+def sourceEquiv {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) :
     TeichmullerSpace.{u, u} R ≃
       letI := R.toRiemannAtlas.toChartedSpace
       LiZhongQC.TeichSpace X :=
   Equiv.ofBijective (toSource R)
-    ⟨toSource_injective R, toSource_surjective R hg hgenus hPresentation⟩
+    ⟨toSource_injective R, toSource_surjective R hg hgenus⟩
 
 end TeichmullerSpace
 

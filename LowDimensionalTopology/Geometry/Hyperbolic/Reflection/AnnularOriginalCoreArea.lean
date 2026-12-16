@@ -105,13 +105,49 @@ theorem annularOriginalNielsenCoreArea_le_two_pi
 end LowDimensionalTopology.Geometry.Hyperbolic
 
 namespace LowDimensionalTopology.Geometry.Hyperbolic
+open Fuchsian Mobius Surfaces
 
 /-- Both original clauses hold for the unchanged original annular group,
 its literal three boundary words, and every original Dirichlet center. -/
 theorem annularPairBoundaryRecognition :
-    LowDimensionalTopology.Unproved.Fuchsian.AnnularPairBoundaryRecognition := by
+    ∀ (E r x : ℝ) (hE : 1 < E) (hr : 0 < r)
+      (hin : 1 + r < x) (hout : x + r < E),
+      let P := (annularPairReflectionHalfPlaneData E r x hE hr hin hout).cayleyData
+      let hNE := annularPairReflectionDiscGroup_nonElementary E r x hE hr hin
+      (∀ i : Fin 3, IsBoundaryHyperbolic P.asFuchsianDisc
+        (annularDiscPeripheralWord E r x hE hr hin hout i)) ∧
+      ∀ (w : P.domain.carrier), IsDirichletCenter P w →
+        fuchsianNielsenCoreArea P hNE (dirichletDomain P w) ≤
+          ENNReal.ofReal (2 * Real.pi) := by
   intro E r x hE hr hin hout
   exact ⟨annularDiscPeripheralWords_boundaryHyperbolic E r x hE hr hin hout,
     annularOriginalNielsenCoreArea_le_two_pi E r x hE hr hin hout⟩
+
+section
+open Fuchsian Mobius Surfaces
+variable (E r x : ℝ) (hE : 1 < E) (hr : 0 < r)
+  (hin : 1 + r < x) (hout : x + r < E)
+local notation "P" => annularPairReflectionHalfPlaneData E r x hE hr hin hout
+local notation "D" => HalfPlaneFuchsianGroup.cayleyData P
+local notation "hNE" => annularPairReflectionDiscGroup_nonElementary E r x hE hr hin
+local notation "K" =>
+  HalfPlaneFuchsianGroup.cayleyCoordinate P ⁻¹' fuchsianNielsenCore D hNE
+local notation "S" => annularPairReflectionMirrors E r x (zero_lt_one.trans hE) hr
+local notation "A" => annularPeripheralMatrix E r x (zero_lt_one.trans hE) hr
+local notation "g" => annularDiscPeripheralWord E r x hE hr hin hout
+
+/-- Boundary recognition supplies the needed frontier feet. -/
+theorem annularSixFeet_frontier_of_boundaryRecognition
+    (K12 K23 K31 : HalfPlaneLine) (p12 p21 p23 p32 p31 p13 : ℍ)
+    (h12 : (S 0).OrthogonalAt K12 p12) (h21 : (S 1).OrthogonalAt K12 p21)
+    (h23 : (S 1).OrthogonalAt K23 p23) (h32 : (S 2).OrthogonalAt K23 p32)
+    (h31 : (S 2).OrthogonalAt K31 p31) (h13 : (S 0).OrthogonalAt K31 p13) :
+    p12 ∈ frontier K ∧ p21 ∈ frontier K ∧ p23 ∈ frontier K ∧
+      p32 ∈ frontier K ∧ p31 ∈ frontier K ∧ p13 ∈ frontier K := by
+  exact annularSixFeet_mem_originalNielsenLift_frontier E r x hE hr hin hout
+    (annularPairBoundaryRecognition E r x hE hr hin hout).1 K12 K23 K31 p12 p21 p23 p32 p31 p13
+    h12 h21 h23 h32 h31 h13
+
+end
 
 end LowDimensionalTopology.Geometry.Hyperbolic

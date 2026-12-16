@@ -17,15 +17,13 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "TI" => 𝓘(ℂ, Fin (3*g-3) → ℂ)
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "hfree" => closedUniformization_deckActsFreely R hp
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
 local notation "mΓ" => gammaQCMetricSpace R hg hgenus hΓ hfree hp
 local notation "CG" => gammaBersChartedSpace R hg hgenus hΓ hfree hp
-local notation "H" => gammaWeilPeterssonCore R hp hg hgenus hΓ hsmooth
+local notation "H" => gammaWeilPeterssonCore R hp hg hgenus hΓ
 
 /-- Every original full modular class preserves the original WP form under QC smoothing. -/
 theorem gammaWeilPeterssonCore_upperModular_invariant_of_smoothing :
@@ -49,8 +47,8 @@ theorem gammaWeilPeterssonCore_upperModular_invariant_of_smoothing :
   let := mΓ
   let := CG
   intro γ a v w
-  exact gammaWeilPeterssonCore_upperModular_invariant R hp hg hgenus hΓ hsmooth
-    (markingPrecompositionHarmonicNaturality_of_smoothing R hp hg hgenus hΓ hsmooth) γ a v w
+  exact gammaWeilPeterssonCore_upperModular_invariant R hp hg hgenus hΓ
+    γ a v w
 
 /-- The same original full modular action preserves the twice-real-part WP pairing. -/
 theorem gammaWeilPeterssonRealPairing_upperModular_invariant_of_smoothing :
@@ -74,7 +72,7 @@ theorem gammaWeilPeterssonRealPairing_upperModular_invariant_of_smoothing :
   let := mΓ
   let := CG
   intro γ a v w
-  exact gammaWeilPeterssonRealPairing_upperModular_invariant R hp hg hgenus hΓ hsmooth
-    (markingPrecompositionHarmonicNaturality_of_smoothing R hp hg hgenus hΓ hsmooth) γ a v w
+  exact gammaWeilPeterssonRealPairing_upperModular_invariant R hp hg hgenus hΓ
+    γ a v w
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

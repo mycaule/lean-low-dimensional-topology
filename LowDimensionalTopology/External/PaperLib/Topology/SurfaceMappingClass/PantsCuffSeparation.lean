@@ -9,11 +9,11 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.KleinDisk
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PantsCuffStar
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Fuchsian.ProperAction
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.LocallyFinite
+import TauCeti.Analysis.Complex.Fuchsian.ProperAction
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.LocallyFinite
 
 /-!
 # Cuff Axis Separation, Exact Stabilizers, and Locally-Finite Hexagonal Tiling

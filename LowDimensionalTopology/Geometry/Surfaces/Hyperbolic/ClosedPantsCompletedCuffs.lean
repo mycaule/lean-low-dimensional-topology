@@ -6,7 +6,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.ClosedPantsCuffProjectionHomeomorph
-public import LowDimensionalTopology.External.TauCeti.Topology.ConnectedComponents
+public import TauCeti.Topology.ConnectedComponents
 
 /-!
 # Every entire intrinsic completed cuff projects to one whole original cuff
@@ -26,7 +26,7 @@ open Set Topology
 namespace LowDimensionalTopology.Geometry.Surfaces
 
 open Hyperbolic Mobius
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- Every genuine completion uses the same literal original projection at
 every point, since the actual closed-lift projection is surjective. -/

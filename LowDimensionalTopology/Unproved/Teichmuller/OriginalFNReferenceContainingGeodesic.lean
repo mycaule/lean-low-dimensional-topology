@@ -1,14 +1,14 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRealization
 
 /-!
-# A reference FN realization retaining one prescribed original geodesic
+# Legacy FN statement allowing non-simple geodesics
 
 The reference data consist of the complete indexed decomposition, intrinsic
 cuff copies and actual shortest seams on the same original hyperbolic model.
-One labelled cuff is the prescribed geodesic itself, retaining its orientation
-and full period. No target family or signed deformation identity is asserted.
+The source requires a simple closed geodesic. This older formulation allows
+repeated traversal, so a twice-traversed geodesic gives a counterexample.
 -/
 
 @[expose] public section
@@ -18,8 +18,8 @@ namespace LowDimensionalTopology.Unproved.Teichmuller
 
 open Geometry.Surfaces Geometry.Teichmuller
 
-/-- One complete reference FN realization has the prescribed original
-geodesic as an exactly equal labelled cuff. Existence is left unproved. -/
+/-- The prescribed geodesic is a labelled cuff of a complete FN realization.
+This is proved precisely when its period-circle map is injective. -/
 def OriginalFNReferenceContainingGeodesic
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (g : ℕ) (M : HyperbolicSurfaceModel R.toRiemannSurface)

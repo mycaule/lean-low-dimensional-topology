@@ -73,7 +73,7 @@ private theorem finite_positive_gap {A : Type*} (s : Finset A) (f : A → ℝ) :
 stabilizer of its center in the original mapping class group. -/
 theorem exists_originalModuli_stabilizer_ball
     (a : TeichmullerSpace.{0, 0} R) :
-    letI := TeichmullerSpace.fromQCMetricSpace R hg hgenus (canonicalHandleGroupPresentation g)
+    letI := TeichmullerSpace.fromQCMetricSpace R hg hgenus
     ∃ r : ℝ, 0 < r ∧
       (MulAction.stabilizer (MappingClassGroup R) a : Set (MappingClassGroup R)).Finite ∧
       ∀ b ∈ ball a r, ∀ c ∈ ball a r,
@@ -81,7 +81,7 @@ theorem exists_originalModuli_stabilizer_ball
           TeichmullerSpace.toCompactGenusModuli R hgenus c ↔
         ∃ χ : MulAction.stabilizer (MappingClassGroup R) a, (χ : MappingClassGroup R) • b = c := by
   classical
-  let mT := TeichmullerSpace.fromQCMetricSpace R hg hgenus (canonicalHandleGroupPresentation g)
+  let mT := TeichmullerSpace.fromQCMetricSpace R hg hgenus
   let : MetricSpace (TeichmullerSpace.{0, 0} R) := mT
   let S : Set (MappingClassGroup R) := {χ | ∃ b : TeichmullerSpace.{0, 0} R,
     dist a b < 1 ∧ dist a (χ • b) < 1}
@@ -118,10 +118,10 @@ theorem exists_originalModuli_stabilizer_ball
 theorem mappingClass_stabilizer_mapsTo_ball
     (a : TeichmullerSpace.{0, 0} R) (r : ℝ)
     (χ : MulAction.stabilizer (MappingClassGroup R) a) :
-    letI := TeichmullerSpace.fromQCMetricSpace R hg hgenus (canonicalHandleGroupPresentation g)
+    letI := TeichmullerSpace.fromQCMetricSpace R hg hgenus
     Set.MapsTo (fun b : TeichmullerSpace.{0, 0} R => (χ : MappingClassGroup R) • b)
       (ball a r) (ball a r) := by
-  let := TeichmullerSpace.fromQCMetricSpace R hg hgenus (canonicalHandleGroupPresentation g)
+  let := TeichmullerSpace.fromQCMetricSpace R hg hgenus
   intro b hb
   have hfix : (χ : MappingClassGroup R) • a = a := χ.property
   have hiso := TeichmullerSpace.fromQCDistance_smul R χ.val b a
@@ -132,7 +132,7 @@ theorem mappingClass_stabilizer_mapsTo_ball
 /-- Every open QC ball maps onto its actual moduli image by an open quotient map. -/
 theorem isOpenQuotientMap_originalModuli_ball_image
     (a : TeichmullerSpace.{0, 0} R) (r : ℝ) :
-    letI mT := TeichmullerSpace.fromQCMetricSpace R hg hgenus (canonicalHandleGroupPresentation g)
+    letI mT := TeichmullerSpace.fromQCMetricSpace R hg hgenus
     letI : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=
       mT.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
     letI : TopologicalSpace (CompactGenusModuliSpace g) := CompactGenusModuliSpace.qcTopology R hg hgenus
@@ -141,7 +141,7 @@ theorem isOpenQuotientMap_originalModuli_ball_image
         (⟨TeichmullerSpace.toCompactGenusModuli R hgenus b,
           mem_image_of_mem _ b.property⟩ :
           TeichmullerSpace.toCompactGenusModuli R hgenus '' ball a r)) := by
-  let mT := TeichmullerSpace.fromQCMetricSpace R hg hgenus (canonicalHandleGroupPresentation g)
+  let mT := TeichmullerSpace.fromQCMetricSpace R hg hgenus
   let : MetricSpace (TeichmullerSpace.{0, 0} R) := mT
   let : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=
     mT.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace

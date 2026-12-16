@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonLocalCoefficientSmoothnessProof
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonChristoffelRegularity
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonSourceKernels
 public import Mathlib.Tactic.Ring
@@ -27,19 +28,18 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
 local notation "Dz" => nativeWeilPeterssonCoordinateDz (g := g)
 local notation "Dbar" => nativeWeilPeterssonCoordinateDbar (g := g)
-local notation "H" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree hsmooth
-local notation "M" => nativeWeilPeterssonCoefficientMatrix R hp hg hgenus hΓ hfree hsmooth
-local notation "G" => nativeWeilPeterssonChristoffelExpression R hp hg hgenus hΓ hfree hsmooth
+local notation "H" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree
+local notation "M" => nativeWeilPeterssonCoefficientMatrix R hp hg hgenus hΓ hfree
+local notation "G" => nativeWeilPeterssonChristoffelExpression R hp hg hgenus hΓ hfree
 local notation "L" => nativeWeilPeterssonLoweredCurvatureExpression
-  R hp hg hgenus hΓ hfree hsmooth
-local notation "C4" => nativeWeilPeterssonLoweredContraction R hp hg hgenus hΓ hfree hsmooth
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
+local notation "C4" => nativeWeilPeterssonLoweredContraction R hp hg hgenus hΓ hfree
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
 
 private theorem coordinateDbar_mul (f₁ f₂ : E → ℂ) (r : I) (t : E)
     (h₁ : DifferentiableAt ℝ f₁ t) (h₂ : DifferentiableAt ℝ f₂ t) :
@@ -73,19 +73,18 @@ private theorem coordinateDz_conj (f : E → ℂ) (r : I) (t : E) :
 /-- The unchanged fully lowered expression is the actual mixed Hessian
 minus its original inverse-matrix correction on every genuine chart target. -/
 theorem nativeWeilPeterssonLoweredCurvatureExpression_eq_corrected_mixed
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
     (a : TeichmullerSpace.{0,0} R) (t : E) (ht : t ∈ (chart a).target)
     (j k l m : I) :
     L a j k l m t = Dz (fun s => Dbar (H a j k) m s) l t -
       ∑ n, ∑ r, Dz (H a j n) l t * (M a t)⁻¹ n r * Dbar (H a r k) m t := by
   classical
   have hH (b c : I) : DifferentiableAt ℝ (H a b c) t :=
-    ((hWP a b c).contDiffAt ((chart a).open_target.mem_nhds ht)).differentiableAt
+    (((TeichmullerSpace.nativeWeilPeterssonLocalCoefficientSmoothness
+      R hp hg hgenus hΓ hfree) a b c).contDiffAt ((chart a).open_target.mem_nhds ht)).differentiableAt
       (by simp)
   have hG (b c d : I) : DifferentiableAt ℝ (G a b c d) t :=
     differentiableAt_nativeWeilPeterssonChristoffelExpression_of_localSmoothness
-      R hp hg hgenus hΓ hfree hsmooth hWP a b c d t ht
+      R hp hg hgenus hΓ hfree a b c d t ht
   have hder :
       (∑ n, (Dbar (G a n k m) l t * H a n j t +
         G a n k m t * Dbar (H a n j) l t)) =
@@ -93,7 +92,7 @@ theorem nativeWeilPeterssonLoweredCurvatureExpression_eq_corrected_mixed
     have hfun : (fun s => ∑ n, G a n k m s * H a n j s) =
         (fun s => Dz (H a k j) m s) :=
       funext (nativeWeilPeterssonChristoffelExpression_contract
-        R hp hg hgenus hΓ hfree hsmooth a k m j)
+        R hp hg hgenus hΓ hfree a k m j)
     calc
       _ = Dbar (fun s => ∑ n, G a n k m s * H a n j s) l t := by
         rw [coordinateDbar_sum (fun n s => G a n k m s * H a n j s) l t
@@ -104,14 +103,14 @@ theorem nativeWeilPeterssonLoweredCurvatureExpression_eq_corrected_mixed
       _ = _ := congrArg (fun f : E → ℂ => Dbar f l t) hfun
   have hbar (b c r : I) : conj (Dbar (H a b c) r t) = Dz (H a c b) r t := by
     have hc := congrArg conj (nativeWeilPeterssonCoefficientDz_conj
-      R hp hg hgenus hΓ hfree hsmooth a c b r t)
+      R hp hg hgenus hΓ hfree a c b r t)
     simpa only [Complex.conj_conj] using hc.symm
   have hsecond : conj (Dbar (fun s => Dz (H a k j) m s) l t) =
       Dz (fun s => Dbar (H a j k) m s) l t := by
     have hfun : (fun s => conj (Dz (H a k j) m s)) =
         (fun s => Dbar (H a j k) m s) :=
       funext (nativeWeilPeterssonCoefficientDz_conj
-        R hp hg hgenus hΓ hfree hsmooth a k j m)
+        R hp hg hgenus hΓ hfree a k j m)
     calc
       _ = Dz (fun s => conj (Dz (H a k j) m s)) l t :=
         (coordinateDz_conj (fun s => Dz (H a k j) m s) l t).symm
@@ -155,8 +154,6 @@ theorem nativeWeilPeterssonLoweredCurvatureExpression_eq_corrected_mixed
 /-- The same four-direction contraction retains every inverse correction
 when expanded in the original mixed parameter derivatives. -/
 theorem nativeWeilPeterssonLoweredContraction_eq_corrected_mixed
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
     (a : TeichmullerSpace.{0,0} R) (t : E) (ht : t ∈ (chart a).target)
     (u v w s : E) :
     C4 a u v w s t = ∑ j, ∑ k, ∑ l, ∑ m,
@@ -165,6 +162,6 @@ theorem nativeWeilPeterssonLoweredContraction_eq_corrected_mixed
         u j * conj (v k) * w l * conj (s m) := by
   unfold nativeWeilPeterssonLoweredContraction
   simp_rw [nativeWeilPeterssonLoweredCurvatureExpression_eq_corrected_mixed
-    R hp hg hgenus hΓ hfree hsmooth hWP a t ht]
+    R hp hg hgenus hΓ hfree a t ht]
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

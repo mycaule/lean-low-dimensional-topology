@@ -53,13 +53,12 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3*g-3)
 local notation "E" => I → ℂ
-local notation "M" => nativeWeilPeterssonCoefficientMatrix R hp hg hgenus hΓ hfree hsmooth
+local notation "M" => nativeWeilPeterssonCoefficientMatrix R hp hg hgenus hΓ hfree
 local notation "raised" =>
-  nativeWeilPeterssonRaisedInverseCoefficient R hp hg hgenus hΓ hfree hsmooth
+  nativeWeilPeterssonRaisedInverseCoefficient R hp hg hgenus hΓ hfree
 
 /-- A genuine complex coordinate basis with completeness for the unchanged
 raised metric coefficients. Existence uses the original positive WP matrix. -/
@@ -68,6 +67,6 @@ theorem nativeWeilPeterssonCoordinateFrame_exists
     ∃ b : Module.Basis I ℂ E,
       ∀ l r, raised a l r t = ∑ α, b α l * conj (b α r) := by
   exact inverse_transpose_frame (M a t)
-    (nativeWeilPeterssonCoefficientMatrix_posDef R hp hg hgenus hΓ hfree hsmooth a t)
+    (nativeWeilPeterssonCoefficientMatrix_posDef R hp hg hgenus hΓ hfree a t)
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

@@ -120,23 +120,22 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
     {p : UpperHalfPlane → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{u})
 
 /-- The full contraction operator on the original native marked quotient. -/
 def nativeInterior (n : ℕ) :
-    letI := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-      hΓ hfree hp hsmooth
+    letI := canonicalComplexChartedSpace R hg hgenus
+      hΓ hfree hp
     letI : IsManifold 𝓘(ℝ, Fin (3 * g - 3) → ℂ) ∞ (TeichmullerSpace.{u, u} R) :=
-      (canonicalBersCoordinates_isOpenEmbedding R hg hgenus (canonicalHandleGroupPresentation g)
-        hΓ hfree hp hsmooth).isManifold_singleton
+      (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
+        hΓ hfree hp).isManifold_singleton
     SmoothVectorField 𝓘(ℝ, Fin (3 * g - 3) → ℂ) (M := TeichmullerSpace.{u, u} R) →
       SmoothForm 𝓘(ℝ, Fin (3 * g - 3) → ℂ) (M := TeichmullerSpace.{u, u} R) (n + 1) →
       SmoothForm 𝓘(ℝ, Fin (3 * g - 3) → ℂ) (M := TeichmullerSpace.{u, u} R) n := by
-  letI := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-    hΓ hfree hp hsmooth
+  letI := canonicalComplexChartedSpace R hg hgenus
+    hΓ hfree hp
   letI : IsManifold 𝓘(ℝ, Fin (3 * g - 3) → ℂ) ∞ (TeichmullerSpace.{u, u} R) :=
-    (canonicalBersCoordinates_isOpenEmbedding R hg hgenus (canonicalHandleGroupPresentation g)
-      hΓ hfree hp hsmooth).isManifold_singleton
+    (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
+      hΓ hfree hp).isManifold_singleton
   exact interior 𝓘(ℝ, Fin (3 * g - 3) → ℂ)
 
 end LowDimensionalTopology.Geometry.Teichmuller.FormInterior

@@ -1,6 +1,7 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNBookLeftCopyTransport
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNBookLeftCopyTransport
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNCopyLeftGerm
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRescaledRealTwistCoordinate
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring.Basic
@@ -85,7 +86,7 @@ end CuffPhase
 def originalFNBookAngle
     {X : Type} [TopologicalSpace X] {R : ClosedRiemannSurface X}
     {g : ℕ} {hg : 1 < g} {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (left : Fin (3 * g - 3) → Fin 2) :
     C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ) :=
@@ -97,9 +98,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface}
     {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
 
 /-- The same actual positive cuff length rescales the book full real angle. -/
@@ -107,7 +106,7 @@ def originalFNBookTwistCoordinate
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (left : Fin (3 * g - 3) → Fin 2) :
     nativeFrickeImage hA → (Fin (3 * g - 3) → ℝ) :=
-  originalFNRescaledRealTwistCoordinate R hg hgenus hA hAlt D₀
+  originalFNRescaledRealTwistCoordinate R hg hgenus hA D₀
     (originalFNBookAngle hA Θ left)
 
 /-- The book twist is exactly the geometrically fixed sign times the raw
@@ -116,9 +115,9 @@ theorem originalFNBookTwistCoordinate_eq
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (left : Fin (3 * g - 3) → Fin 2)
     (t : nativeFrickeImage hA) (j : Fin (3 * g - 3)) :
-    originalFNBookTwistCoordinate R hg hgenus hA hAlt D₀ Θ left t j =
+    originalFNBookTwistCoordinate R hg hgenus hA D₀ Θ left t j =
       originalFNBookSideSign (left j) *
-        originalFNRescaledRealTwistCoordinate R hg hgenus hA hAlt D₀ Θ t j := by
+        originalFNRescaledRealTwistCoordinate R hg hgenus hA D₀ Θ t j := by
   change (_ / (2 * Real.pi)) * (originalFNBookSideSign (left j) * Θ t j) =
     originalFNBookSideSign (left j) * ((_ / (2 * Real.pi)) * Θ t j)
   dsimp only [originalFNRealCoordinateMap]
@@ -127,7 +126,6 @@ theorem originalFNBookTwistCoordinate_eq
 /-- The geometric left-copy input yields an actual left-to-right branch on
 every compatible marked target; the raw labels and the supplied branch remain. -/
 theorem exists_originalFN_book_coordinates
-    (hBook : Unproved.Teichmuller.OriginalFNBookLeftCopyTransport D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -148,11 +146,11 @@ theorem exists_originalFN_book_coordinates
             ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
               ⟨TeichmullerSpace.mk m, rfl⟩⟩ j) = originalFNBookPhase D left j) ∧
       ∀ (t : nativeFrickeImage hA) (j : Fin (3 * g - 3)),
-        originalFNBookTwistCoordinate R hg hgenus hA hAlt D₀ Θ left t j =
+        originalFNBookTwistCoordinate R hg hgenus hA D₀ Θ left t j =
           originalFNBookSideSign (left j) *
-            originalFNRescaledRealTwistCoordinate R hg hgenus hA hAlt D₀ Θ t j := by
-  obtain ⟨left, href, htarget⟩ := hBook
-  refine ⟨left, href, ?_, originalFNBookTwistCoordinate_eq R hg hgenus hA hAlt D₀ Θ left⟩
+            originalFNRescaledRealTwistCoordinate R hg hgenus hA D₀ Θ t j := by
+  obtain ⟨left, href, htarget⟩ := (originalFNBookLeftCopyTransport_proved D₀)
+  refine ⟨left, href, ?_, originalFNBookTwistCoordinate_eq R hg hgenus hA D₀ Θ left⟩
   intro m N D transport j
   refine ⟨htarget m N D transport j, ?_⟩
   have hraw := (congrFun (hΘ j)

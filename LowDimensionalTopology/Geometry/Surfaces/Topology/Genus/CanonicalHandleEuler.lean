@@ -2,7 +2,7 @@
 module
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.CanonicalHandleCW
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.LowGenusUniqueness
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
+public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 @[expose] public section
 noncomputable section
 set_option autoImplicit false

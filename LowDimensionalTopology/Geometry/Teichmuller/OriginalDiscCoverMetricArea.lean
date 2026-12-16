@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalSmoothMetricAreaMeasure
 public import LowDimensionalTopology.Geometry.Teichmuller.DiscCoverPoincareMetric
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalTensorPairingIsothermal
 public import Mathlib.MeasureTheory.Function.Jacobian
@@ -26,8 +27,6 @@ variable {X : Type*} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 
 private theorem selected_discCover_area_on_sheet
     (M : HyperbolicSurfaceModel R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R
-      (discCoverAtlasInducedMetric M).metric)
     (j : X) (l : OpenPartialHomeomorph extendedUnitDisc X)
     (hl : M.discCover = (l : extendedUnitDisc → X)) :
     letI := R.toRiemannAtlas.toChartedSpace
@@ -35,7 +34,7 @@ private theorem selected_discCover_area_on_sheet
     letI : MeasurableSpace X := borel X
     ∀ (s : Set X), MeasurableSet s →
       s ⊆ (chosenChart R.toRiemannSurface j).val.source ∩ l.target →
-      harea.exists.choose s =
+      (originalSmoothMetricAreaMeasure R (discCoverAtlasInducedMetric M).metric).exists.choose s =
         discHyperbolicArea ((fun x => discFiniteHomeomorph (l.symm x)) '' s) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
@@ -43,7 +42,7 @@ private theorem selected_discCover_area_on_sheet
   let : BorelSpace X := ⟨rfl⟩
   intro s hs hsub
   let e := chosenChart R.toRiemannSurface j
-  let μ : Measure X := harea.exists.choose
+  let μ : Measure X := (originalSmoothMetricAreaMeasure R (discCoverAtlasInducedMetric M).metric).exists.choose
   let T : Set ℂ := e.val '' s
   let F := discCoverSheetCoordinate e l
   have hTs : T ⊆ e.val.target := by
@@ -72,7 +71,7 @@ private theorem selected_discCover_area_on_sheet
       ((volume : Measure ℂ).withDensity (fun z =>
         ENNReal.ofReal ((discCoverAtlasInducedMetric M).density e (e.val.symm z)))).restrict
           e.val.target := originalMetricArea_isothermal_preferred_chart R
-            (discCoverAtlasInducedMetric M) harea j
+            (discCoverAtlasInducedMetric M) j
   have he : AEMeasurable (e.val : X → ℂ) (μ.restrict e.val.source) :=
     e.val.continuousOn.aemeasurable e.val.open_source.measurableSet
   have hmu : μ s = ∫⁻ z in T,
@@ -148,13 +147,11 @@ private theorem selected_discCover_area_on_sheet
 /-- The selected native area of the existing disk-cover metric is exactly
 the intrinsic hyperbolic area of that same original model. -/
 theorem originalMetricArea_discCover_eq_intrinsic
-    (M : HyperbolicSurfaceModel R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R
-      (discCoverAtlasInducedMetric M).metric) :
+    (M : HyperbolicSurfaceModel R.toRiemannSurface) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI : MeasurableSpace X := borel X
     letI : BorelSpace X := ⟨rfl⟩
-    harea.exists.choose = M.areaMeasure := by
+    (originalSmoothMetricAreaMeasure R (discCoverAtlasInducedMetric M).metric).exists.choose = M.areaMeasure := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   let : MeasurableSpace X := borel X
@@ -163,7 +160,7 @@ theorem originalMetricArea_discCover_eq_intrinsic
       (unitDiscMobiusInvariantDomain M.group M.invariant)) :=
     discQuotient_secondCountable M.invariant
   let : SecondCountableTopology X := M.homeomorph.secondCountableTopology
-  let μ : Measure X := harea.exists.choose
+  let μ : Measure X := (originalSmoothMetricAreaMeasure R (discCoverAtlasInducedMetric M).metric).exists.choose
   have hall : μ.restrict Set.univ = M.areaMeasure.restrict Set.univ := by
     apply Auxiliary.Measure.measure_restrict_eq_of_locally_eq
     intro x _hx
@@ -216,7 +213,7 @@ theorem originalMetricArea_discCover_eq_intrinsic
     calc
       μ (s ∩ U) = discHyperbolicArea
           ((fun y => discFiniteHomeomorph (l.symm y)) '' (s ∩ U)) :=
-        selected_discCover_area_on_sheet R M harea x l hl (s ∩ U) (hs.inter hUo.measurableSet)
+        selected_discCover_area_on_sheet R M x l hl (s ∩ U) (hs.inter hUo.measurableSet)
           (fun y hy => ⟨hUE y hy.2, hUL y hy.2⟩)
       _ = discHyperbolicArea (β '' (Subtype.val ⁻¹' s)) := congrArg discHyperbolicArea him
       _ = discHyperbolicArea (α '' (Subtype.val ⁻¹' s)) := hcompare

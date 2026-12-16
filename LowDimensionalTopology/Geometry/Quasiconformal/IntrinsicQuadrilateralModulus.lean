@@ -22,18 +22,16 @@ namespace LowDimensionalTopology.Geometry.Quasiconformal
 
 /-- The raw intrinsic modulus is the ratio of any actual rectangular model. -/
 theorem intrinsicQuadrilateralModulus_eq_of_rectangular_model
-    (hHard : Unproved.Quasiconformal.JordanBoundaryOrderComparison)
     (Q : IntrinsicQuadrilateral) {a b : ℝ}
     (h : LiZhongQC.EquivRect Q.dom Q.vert a b) :
     intrinsicQuadrilateralModulus Q = a / b := by
   let P : LiZhongQC.TopQuad := ⟨Q.dom, Q.vert,
-    (intrinsicQuadrilateral_iff_presented hHard Q.isIntrinsic.2.1).1 Q.isIntrinsic⟩
+    (intrinsicQuadrilateral_iff_presented Q.isIntrinsic.2.1).1 Q.isIntrinsic⟩
   exact quadrilateralModulus_eq_of_rectangular_model P h
 
 /-- Every intrinsic quadrilateral has a genuine rectangular model; any two such
 models differ by positive scaling of their sides and give the same modulus. -/
 theorem intrinsic_quadrilateral_rectangular_model_complete
-    (hHard : Unproved.Quasiconformal.JordanBoundaryOrderComparison)
     (Q : IntrinsicQuadrilateral) :
     (∃ a b : ℝ, LiZhongQC.EquivRect Q.dom Q.vert a b) ∧
       ∀ a b c d : ℝ,
@@ -41,11 +39,11 @@ theorem intrinsic_quadrilateral_rectangular_model_complete
           LiZhongQC.EquivRect Q.dom Q.vert c d →
             (∃ r : ℝ, 0 < r ∧ c = r * a ∧ d = r * b) ∧ a / b = c / d := by
   let P : LiZhongQC.TopQuad := ⟨Q.dom, Q.vert,
-    (intrinsicQuadrilateral_iff_presented hHard Q.isIntrinsic.2.1).1 Q.isIntrinsic⟩
+    (intrinsicQuadrilateral_iff_presented Q.isIntrinsic.2.1).1 Q.isIntrinsic⟩
   refine ⟨LiZhongQC.thm1_1_exists_rectangle P, ?_⟩
   intro a b c d h h'
   exact ⟨quadrilateral_rectangular_model_unique P h h',
-    (intrinsicQuadrilateralModulus_eq_of_rectangular_model hHard Q h).symm.trans
-      (intrinsicQuadrilateralModulus_eq_of_rectangular_model hHard Q h')⟩
+    (intrinsicQuadrilateralModulus_eq_of_rectangular_model Q h).symm.trans
+      (intrinsicQuadrilateralModulus_eq_of_rectangular_model Q h')⟩
 
 end LowDimensionalTopology.Geometry.Quasiconformal

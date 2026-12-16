@@ -6,10 +6,10 @@ See the adjacent LICENSE and source notices for attribution. -/
 module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PantsTileStar
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Fuchsian.ProperAction
+public import TauCeti.Analysis.Complex.Fuchsian.ProperAction
 
 import Mathlib.Topology.Homotopy.Lifting
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
 
 /-!
 # Global Homeomorphisms from Equivariant Tile Realizations of a Pants Decomposition

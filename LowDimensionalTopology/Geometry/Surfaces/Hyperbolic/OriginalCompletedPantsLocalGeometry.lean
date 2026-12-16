@@ -15,7 +15,7 @@ open Set Topology MeasureTheory
 open scoped UpperHalfPlane Complex.UnitDisc unitInterval ENNReal
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Fuchsian
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 private def borderedHalfPlaneComplexHomeomorph :
     originalBorderedHalfPlane ≃ₜ {z : ℂ | 0 ≤ z.re ∧ 0 < z.im} where

@@ -6,7 +6,7 @@ See NOTICE.CELLULAR_CLASSIFICATION.md and LICENSE for source and licensing. -/
 module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.CubicTruncation
-public import LowDimensionalTopology.External.TauCeti.Topology.JordanCurve.Path
+public import TauCeti.Topology.JordanCurve.Path
 
 /-!
 # Cubic Embedded Surface Graphs via Vertex Truncation

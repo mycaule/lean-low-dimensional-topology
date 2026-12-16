@@ -9,10 +9,10 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicSurface
 
 import Mathlib.Topology.Algebra.Group.DiscontinuousSubgroup
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Geometry
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Tessellation
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Geometry
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Tessellation
 
 /-!
 # Hyperbolic Kneser Finiteness Bound via Regular Polygon Chords

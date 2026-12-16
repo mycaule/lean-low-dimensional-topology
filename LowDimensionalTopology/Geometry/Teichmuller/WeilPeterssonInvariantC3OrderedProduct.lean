@@ -27,12 +27,11 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+  hΓ hfree hp
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
 /-- The native product with the third first-region coefficient order has
 genuine finite and intermediate integrability and the original ordered
@@ -60,7 +59,7 @@ theorem nativeWeilPetersson_third_first_region_invariant_ordered_tendsto
       ∫ q : ℍ × ℍ, A w u q * conj (A v s q) ∂cylinderMeasure := by
   let := C
   have h := nativeWeilPetersson_invariant_bilinear_product_ordered_tendsto
-    R hp hg hgenus hΓ hfree hsmooth ν P F hF w v u s false
+    R hp hg hgenus hΓ hfree ν P F hF w v u s false
   simpa only [Bool.false_eq_true, ↓reduceIte, id_eq] using h
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

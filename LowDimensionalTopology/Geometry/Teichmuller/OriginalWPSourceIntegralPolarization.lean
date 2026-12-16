@@ -28,11 +28,10 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 local notation "c" => (12 / (Real.pi : ℂ) ^ 5)
 
 /-- The actual normalized full source integral is recovered from four
@@ -61,7 +60,7 @@ theorem nativeWeilPeterssonSourceFour_integral_last_polarization
       A j k l m * u j * conj (v k) * x l * conj (y m) := by
     dsimp only [B]
     rw [nativeWeilPeterssonSourceFour_integral_coordinate_expansion
-      R hp hg hgenus hΓ hfree hsmooth ν P F hF u v x y]
+      R hp hg hgenus hΓ hfree ν P F hF u v x y]
     simp only [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro j _

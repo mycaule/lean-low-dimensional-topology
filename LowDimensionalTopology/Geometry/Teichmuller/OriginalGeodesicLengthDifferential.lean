@@ -1,6 +1,8 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeFrickeBersRealAnalyticCompatibilityProof
+public import LowDimensionalTopology.Geometry.Teichmuller.ComplexCanonicalAtlas
+public import LowDimensionalTopology.Geometry.Teichmuller.NormalizedCanonicalGlobalFricke
 public import LowDimensionalTopology.Geometry.Teichmuller.FrickeGeodesicLengthAnalytic
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
@@ -29,16 +31,16 @@ variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : ℍ → X}
 variable (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
 variable (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
-variable (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
+
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
 
 local notation "T" => TeichmullerSpace R
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "RI" => 𝓘(ℝ, E)
 local notation "FI" => 𝓘(ℝ, Fin (6 * g - 6) → ℝ)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 
 /-- The real differential of the same original marked geodesic length. -/
 def originalClosedGeodesic_nativeLengthDifferential
@@ -48,23 +50,20 @@ def originalClosedGeodesic_nativeLengthDifferential
   letI := C
   mvfderiv RI (markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus q.toLoop)
 
+include hA in
 /-- The same scalar length is real analytic and genuinely differentiable
 at every native point. Its cotangent-coordinate coefficients are analytic,
 and its named real covector is the actual differential everywhere. -/
 theorem originalClosedGeodesic_nativeLength_realAnalytic_differential
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-    (hFrickeBers : Unproved.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
-      R hg hgenus hΓ hfree hp hsmooth hA)
     {M : HyperbolicSurfaceModel R.toRiemannSurface} (q : OriginalClosedGeodesic M) :
     letI := C
     letI : IsManifold RI ω T :=
       (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth).isManifold_singleton
+        hΓ hfree hp).isManifold_singleton
     let L : T → ℝ :=
       markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus q.toLoop
     let dL := originalClosedGeodesic_nativeLengthDifferential
-      R hg hgenus hΓ hfree hp hsmooth q
+      R hg hgenus hΓ hfree hp q
     ContMDiff RI 𝓘(ℝ, ℝ) ω L ∧
       (∀ a : T, MDifferentiableAt RI 𝓘(ℝ, ℝ) L a) ∧
       (∀ a : T,
@@ -76,21 +75,22 @@ theorem originalClosedGeodesic_nativeLength_realAnalytic_differential
   let := C
   let : IsManifold RI ω T :=
     (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth).isManifold_singleton
+      hΓ hfree hp).isManifold_singleton
   let L : T → ℝ :=
     markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus q.toLoop
-  have hFC : ContMDiff RI FI ω (finiteFrickeCoordinates hA) := hFrickeBers
+  have hFC : ContMDiff RI FI ω (finiteFrickeCoordinates hA) :=
+    (nativeFrickeBersRealAnalyticCompatibility R hg hgenus hΓ hfree hp hA)
   have hvalue (a : T) :
-      frickeGeodesicLength R hg hgenus hA hAlt q.toLoop
+      frickeGeodesicLength R hg hgenus hA q.toLoop
         ⟨finiteFrickeCoordinates hA a, ⟨a, rfl⟩⟩ = L a := by
     refine Quotient.inductionOn a ?_
     intro m
-    exact frickeGeodesicLength_coordinates R hg hgenus hA hAlt q.toLoop m
+    exact frickeGeodesicLength_coordinates R hg hgenus hA q.toLoop m
   have hL : ContMDiff RI 𝓘(ℝ, ℝ) ω L := by
     intro a
     let v : nativeFrickeImage hA := ⟨finiteFrickeCoordinates hA a, ⟨a, rfl⟩⟩
     obtain ⟨F, hF, W, hW, hEq⟩ := frickeGeodesicLength_exists_analytic_germ
-      R hg hgenus hA hAlt q.toLoop q.not_isNullHomotopicLoop v
+      R hg hgenus hA q.toLoop q.not_isNullHomotopicLoop v
     have hFreg : ContMDiffAt FI 𝓘(ℝ, ℝ) ω F (finiteFrickeCoordinates hA a) :=
       hF.contDiffAt.contMDiffAt
     apply (hFreg.comp a (hFC a)).congr_of_eventuallyEq

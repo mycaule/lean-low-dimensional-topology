@@ -17,7 +17,7 @@ set_option autoImplicit false
 open Set
 open scoped UpperHalfPlane
 namespace LowDimensionalTopology.Geometry.Teichmuller.OriginalFNNonCuffPeriodData
-open Surfaces Hyperbolic Fuchsian
+open Surfaces Hyperbolic LowDimensionalTopology.Geometry.Fuchsian
 
 variable {X : Type} [TopologicalSpace X] {R : ClosedRiemannSurface X}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {g : ℕ} {inc : OriginalFNCuffIncidence g}

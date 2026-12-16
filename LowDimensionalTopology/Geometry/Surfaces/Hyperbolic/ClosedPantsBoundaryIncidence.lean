@@ -27,7 +27,7 @@ open Set Topology
 namespace LowDimensionalTopology.Geometry.Surfaces
 
 open Hyperbolic Mobius
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- The actual projection of every genuine literal completion is its
 closed-kernel projection, pointwise on the whole unchanged carrier. -/

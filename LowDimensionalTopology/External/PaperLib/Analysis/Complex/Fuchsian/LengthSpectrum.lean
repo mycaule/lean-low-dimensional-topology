@@ -13,7 +13,7 @@ public import LowDimensionalTopology.External.PaperLib.Analysis.Complex.Fuchsian
 public import LowDimensionalTopology.External.PaperLib.FieldTheory.IntermediateField.FinGenExtension
 public import LowDimensionalTopology.External.PaperLib.Geometry.Hyperbolic.GeodesicReflection
 
-import LowDimensionalTopology.External.TauCeti.GroupTheory.Finiteness
+import TauCeti.GroupTheory.Finiteness
 
 /-!
 # Trace Fields, Hyperbolic Translation Lengths, and Non-Arithmeticity of Fuchsian Length Spectra

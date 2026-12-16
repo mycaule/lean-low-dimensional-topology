@@ -1,6 +1,6 @@
 /- Released under Apache 2.0 license as described in the file LICENSE. -/
 module
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.FiniteCyclicNormalizationResult
+public import LeanPool.ClassificationOfSurfaces.FiniteCyclicNormalizationResult
 @[expose] public section
 noncomputable section
 set_option autoImplicit false

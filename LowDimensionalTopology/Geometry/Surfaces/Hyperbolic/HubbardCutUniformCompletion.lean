@@ -17,7 +17,7 @@ obligation, rather than postulated in this construction.
 noncomputable section
 set_option autoImplicit false
 open Set Topology UniformSpace
-namespace LowDimensionalTopology.Unproved.Teichmuller
+namespace LowDimensionalTopology.Geometry.Teichmuller
 open Geometry.Surfaces
 
 variable {X : Type} [TopologicalSpace X] {R : RiemannSurface X}
@@ -90,4 +90,4 @@ theorem uniformCompletionIsometry_coe (a : P) :
   exact Completion.extension_coe W.inclusion_isometry.uniformContinuous a
 
 end HubbardCutCompletion
-end LowDimensionalTopology.Unproved.Teichmuller
+end LowDimensionalTopology.Geometry.Teichmuller

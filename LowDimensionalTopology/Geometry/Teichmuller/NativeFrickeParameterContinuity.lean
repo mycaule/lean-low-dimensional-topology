@@ -20,7 +20,7 @@ variable {e : X ≃ₜ PolygonQuotient g}
 /-- The same entire original L1 parameter map is continuous into the actual
 native Fricke image and into its ambient finite Euclidean coordinates. -/
 theorem nativeFrickeParameterMap_continuous
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
     let mQ : MetricSpace ↥(QuadraticL1.openUnitBall R) := QuadraticL1.unitBallMetricSpace R
     let : TopologicalSpace ↥(QuadraticL1.openUnitBall R) :=
       mQ.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace

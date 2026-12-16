@@ -17,7 +17,7 @@ set_option autoImplicit false
 open Set Filter Topology
 open scoped ContDiff Matrix.Norms.Elementwise
 
-namespace LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+namespace LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract
 
 local instance {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] E n) :=
   ContinuousLinearMap.toNormedAddCommGroup
@@ -169,4 +169,4 @@ theorem realCurvature_map {n : ℕ} (H K : Coeff n) (f : E n → E n)
     (hf.contDiffAt (hs.mem_nhds hx)) hconn u v w
   simpa only [realCurvature, hDB, hDC, hB0 x hx, hC0 (f x) (hft hx)] using hc
 
-end LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+end LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract

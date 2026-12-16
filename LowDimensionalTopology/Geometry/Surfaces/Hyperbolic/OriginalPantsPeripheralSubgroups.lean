@@ -36,7 +36,7 @@ of the opposite group. -/
 def pantsOriginalPlanarMonodromyEquiv :
     FundamentalGroup pantsPlanarRegion pantsPlanarBasepoint ≃*
       pantsNielsenStabilizer M P z :=
-  (TauCeti.FundamentalGroup.homeomorphMulEquivOfEq e hbase).symm.trans
+  (_root_.FundamentalGroup.homeomorphMulEquivOfEq e hbase).symm.trans
     ((pantsOriginalLiftFundamentalGroupEquiv M P z hP u).trans
       (MulEquiv.inv' (pantsNielsenStabilizer M P z)).symm)
 

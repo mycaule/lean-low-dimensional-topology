@@ -8,7 +8,7 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.BigonPush
 
 import Mathlib.Topology.MetricSpace.Thickening
-import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.AmbientIsotopyConj
+import TauCeti.Topology.Homotopy.AmbientIsotopyConj
 
 /-!
 # Controlled Bigon Elimination, Nested-Jordan Annular Isotopy, and Taming Collar

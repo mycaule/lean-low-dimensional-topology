@@ -24,8 +24,6 @@ gives an original reducibility witness under the explicit straightening input. -
 theorem isReducible_of_disjoint_periodic_freeClass_orbit
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hStraight : LowDimensionalTopology.Unproved.Surfaces.SimultaneousAdmissibleCurveStraightening
-      R g)
     (f : X ≃ₜ X) (a : EssentialSimpleFreeClass X) {n : ℕ} (hn : 0 < n)
     (hperiod : Function.IsPeriodicPt (essentialSimpleFreeClassEquiv f) n a)
     (cs : Fin n → EssentialSimpleCircle X)
@@ -96,6 +94,6 @@ theorem isReducible_of_disjoint_periodic_freeClass_orbit
       obtain ⟨d, hd⟩ := hsurj ⟨b, hb⟩
       exact ⟨d.val, d.property, congrArg Subtype.val hd⟩
   exact isReducible_of_preserves_admissibleFreeClasses_of_straightening
-    R hg hgenus hStraight f C hinvariant
+    R hg hgenus f C hinvariant
 
 end LowDimensionalTopology.Geometry.Surfaces

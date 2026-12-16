@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.SetTheory.Cardinal.Free
 public import LowDimensionalTopology.External.Jacobians.Abel.AbelDbarKill
 public import LowDimensionalTopology.External.Uniformization.RiemannDynamics.Uniformization.Trichotomy
 public import LowDimensionalTopology.External.Jacobians.TailDuality.RiemannRochUnconditional

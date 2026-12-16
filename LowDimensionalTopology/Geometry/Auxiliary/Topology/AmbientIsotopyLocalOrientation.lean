@@ -10,7 +10,7 @@ in TauCeti's LocalHomology/LocalIndex.lean; see its retained source notices.
 module
 
 public import LowDimensionalTopology.Geometry.Auxiliary.Topology.HomeomorphLocalOrientation
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Isotopy.Basic
+public import TauCeti.Topology.Homotopy.Isotopy.Basic
 
 /-! An actual ambient isotopy has proper evaluation because its total map
 is a homeomorphism and the time interval is compact. Its final map therefore

@@ -119,20 +119,19 @@ actual target projection, for this fixed reference surface. -/
     TopologicalSpace (CompactGenusModuliSpace g) :=
   TopologicalSpace.coinduced (TeichmullerSpace.toCompactGenusModuli R hgenus)
     (TeichmullerSpace.fromQCMetricSpace R hg hgenus
-      (canonicalHandleGroupPresentation g)).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
+     ).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
 
 /-- The full target projection is a genuine quotient map for the displayed
 native QC topology, using the proved all-target positive marking theorem. -/
 theorem isQuotientMap_toCompactGenusModuli (R : ClosedRiemannSurface X)
     (hg : 1 < g) (hgenus : R.HasGenus g) :
     letI mT : MetricSpace (TeichmullerSpace.{0, 0} R) :=
-      TeichmullerSpace.fromQCMetricSpace R hg hgenus (canonicalHandleGroupPresentation g)
+      TeichmullerSpace.fromQCMetricSpace R hg hgenus
     letI : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=
       mT.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
     letI : TopologicalSpace (CompactGenusModuliSpace g) := qcTopology R hg hgenus
     Topology.IsQuotientMap (TeichmullerSpace.toCompactGenusModuli R hgenus) := by
   let mT := TeichmullerSpace.fromQCMetricSpace R hg hgenus
-    (canonicalHandleGroupPresentation g)
   let : MetricSpace (TeichmullerSpace.{0, 0} R) := mT
   let : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=
     mT.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace

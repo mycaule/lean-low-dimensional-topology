@@ -2,7 +2,10 @@ module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.SimpleCircleAxisPrimitivity
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalSimplePrimitiveGeodesic
-public import LowDimensionalTopology.Statements.Surfaces.SimpleClosedGeodesicRepresentatives
+public import LowDimensionalTopology.Geometry.Surfaces.EssentialSimpleFreeClasses
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalClosedGeodesicExistence
+public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.Closed
+public import LowDimensionalTopology.Geometry.Teichmuller.CircleRepresentativeLoops
 
 /-!
 # Simple geodesic representatives in the original full free class
@@ -27,7 +30,10 @@ geodesic in its original full free homotopy class on the same surface. -/
 theorem simpleClosedGeodesicRepresentatives
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X) (g : ℕ)
     (M : HyperbolicSurfaceModel R.toRiemannSurface) :
-    LowDimensionalTopology.Unproved.Surfaces.SimpleClosedGeodesicRepresentatives R g M := by
+    2 ≤ g → R.HasGenus g → ∀ c : EssentialSimpleCircle X,
+      ∃ q : OriginalClosedGeodesic M,
+        LiZhongQC.FreelyHomotopic (circleRepresentativeLoop c.val) q.toLoop ∧
+          Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X) := by
   intro _hg _hgenus c
   let := R.toRiemannAtlas.toChartedSpace
   let := R.t2Space

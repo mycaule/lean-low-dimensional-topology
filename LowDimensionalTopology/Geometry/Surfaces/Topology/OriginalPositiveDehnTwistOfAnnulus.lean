@@ -39,7 +39,6 @@ theorem OriginalPositiveAnnularNeighborhood.twist_orientationPreserving
 its orientation, its literal coordinate formulas and its fixed boundary. -/
 theorem exists_originalPositiveDehnTwist_of_positiveAnnularNeighborhoods
     (R : ClosedRiemannSurface X)
-    (hAnnulus : Unproved.Surfaces.SimpleCirclePositiveAnnularNeighborhoods R)
     (c : Circle → X) (hc : Topology.IsEmbedding c) :
     letI := R.toRiemannAtlas.toChartedSpace
     ∃ A : OriginalPositiveAnnularNeighborhood R c,
@@ -51,6 +50,6 @@ theorem exists_originalPositiveDehnTwist_of_positiveAnnularNeighborhoods
       (∀ s : Circle, A.twist (A.map (s, (0 : unitInterval))) = A.map (s, (0 : unitInterval))) ∧
       (∀ s : Circle, A.twist (A.map (s, (1 : unitInterval))) = A.map (s, (1 : unitInterval))) ∧
       (∀ s : Circle, A.twist (c s) = c (s * Circle.exp (2 * Real.pi * (A.coreHeight : ℝ)))) :=
-  exists_originalPositiveDehnTwist R hAnnulus (positiveAnnularFullTurnOrientation R) c hc
+  exists_originalPositiveDehnTwist R c hc
 
 end LowDimensionalTopology.Geometry.Surfaces

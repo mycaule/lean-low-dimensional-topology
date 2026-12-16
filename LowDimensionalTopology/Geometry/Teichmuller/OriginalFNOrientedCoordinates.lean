@@ -26,8 +26,6 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
 
 local notation "hA" => canonicalNormalizedModelsAvailable_of_originalOrientedCut hg cut
-local notation "hAlt" =>
-  (fun m => NormalizedCanonicalFuchsianModel.canonicalLastPairAxisAlternation (chosenCanonicalModel (hA) m))
 
 /-- Choose the principal twist arguments at any one base point, then keep
 the continuous real lifts on the entire space. The coordinate identities
@@ -38,12 +36,12 @@ theorem exists_originalFNHomeomorphism_of_originalOrientedCut
       (TeichmullerSpace.qcMetricSpace R hg hgenus).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
     ∃ (φ : C(nativeFrickeImage (hA), Fin (3 * g - 3) → Circle))
       (Θ : C(nativeFrickeImage (hA), Fin (3 * g - 3) → ℝ)),
-      let F := originalFNRealCoordinateMap R hg hgenus (hA) (hAlt) D₀ Θ
+      let F := originalFNRealCoordinateMap R hg hgenus (hA) D₀ Θ
       (∀ j, Θ t₀ j = Complex.arg (φ t₀ j)) ∧
       (∀ j, Circle.exp ∘ (fun x => Θ x j) = fun x => φ x j) ∧
       IsHomeomorph F ∧
       IsHomeomorph (F ∘ Set.rangeFactorization (finiteFrickeCoordinates (hA))) ∧
-      AnalyticOnNhd ℝ (originalFNRealCoordinateZeroExtension R hg hgenus (hA) (hAlt) D₀ Θ)
+      AnalyticOnNhd ℝ (originalFNRealCoordinateZeroExtension R hg hgenus (hA) D₀ Θ)
         (nativeFrickeImage (hA)) ∧
       ∀ (m : MarkedRiemannSurface.{0, 0} R)
         (N : HyperbolicSurfaceModel m.surface.toRiemannSurface)
@@ -54,7 +52,7 @@ theorem exists_originalFNHomeomorphism_of_originalOrientedCut
   let : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=
     (TeichmullerSpace.qcMetricSpace R hg hgenus).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
   obtain ⟨φ, Θ, hzero, hΘ, ha, he⟩ := exists_originalFNAnalyticRealCoordinates_from_reference
-    R hg hgenus (hA) (hAlt) D₀ t₀
+    R hg hgenus (hA) D₀ t₀
   have hφ (m : MarkedRiemannSurface.{0, 0} R)
       (N : HyperbolicSurfaceModel m.surface.toRiemannSurface)
       (D : OriginalFNRealization N inc) (u : OriginalFNMarkedTransport D₀ m D)
@@ -62,7 +60,7 @@ theorem exists_originalFNHomeomorphism_of_originalOrientedCut
       φ (Set.rangeFactorization (finiteFrickeCoordinates (hA)) (TeichmullerSpace.mk m)) j =
         D.phase j :=
     (congrFun (hΘ j) _).symm.trans (he m N D u j).2
-  have hF := originalFNRealCoordinateMap_isHomeomorph_proved R hg hgenus (hA) (hAlt)
+  have hF := originalFNRealCoordinateMap_isHomeomorph_proved R hg hgenus (hA)
     D₀ φ Θ hφ hΘ
   have h₀ := finiteFrickeCoordinates_openEmbedding_of_originalOrientedCut R hg cut hgenus
   refine ⟨φ, Θ, hzero, hΘ, hF, hF.comp h₀.isEmbedding.toHomeomorph.isHomeomorph, ha, ?_⟩
@@ -77,7 +75,7 @@ theorem exists_originalFNCoordinates_of_originalOrientedCut
       (TeichmullerSpace.qcMetricSpace R hg hgenus).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
     ∃ (inc : OriginalFNCuffIncidence g) (D₀ : OriginalFNRealization M inc)
       (Θ : C(nativeFrickeImage (hA), Fin (3 * g - 3) → ℝ)),
-      IsHomeomorph (originalFNRealCoordinateMap R hg hgenus (hA) (hAlt) D₀ Θ ∘
+      IsHomeomorph (originalFNRealCoordinateMap R hg hgenus (hA) D₀ Θ ∘
         Set.rangeFactorization (finiteFrickeCoordinates (hA))) ∧
       ∀ (m : MarkedRiemannSurface.{0, 0} R)
         (N : HyperbolicSurfaceModel m.surface.toRiemannSurface)

@@ -19,7 +19,7 @@ open Set Topology
 open scoped UpperHalfPlane
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Mobius
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 variable {X : Type} [TopologicalSpace X] {R : RiemannSurface X}
   (M : HyperbolicSurfaceModel R) (P : Set X) (z : M.discCover ⁻¹' P)
 
@@ -82,7 +82,6 @@ theorem openLiftKernel_bounded_piece_compact
   · refine ⟨∅, isCompact_empty, ?_⟩
     intro w hw
     exact (hne ⟨w, hw⟩).elim
-
 
 /-- Retain exactly the connected local sides belonging to the actual component.
 Different local sides may belong to that same global component. -/

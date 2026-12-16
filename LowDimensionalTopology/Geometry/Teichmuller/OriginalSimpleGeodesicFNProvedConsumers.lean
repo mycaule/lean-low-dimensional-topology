@@ -28,12 +28,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
 
 local notation "T" => TeichmullerSpace R
 local notation "I" => Fin (3*g-3)
@@ -42,10 +39,10 @@ local notation "F" => (I → ℝ) × (I → ℝ)
 local notation "RI" => 𝓘(ℝ, E)
 local notation "FI" => 𝓘(ℝ, F)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
-local notation "r" => nativeRealComplexTangentEquiv R hp hg hgenus hΓ hfree hsmooth
-local notation "metric" => nativeWeilPeterssonRealBilinForm R hp hg hgenus hΓ hfree hsmooth
-local notation "omega" => nativeWeilPeterssonRealFundamentalForm R hp hg hgenus hΓ hfree hsmooth
+  hΓ hfree hp
+local notation "r" => nativeRealComplexTangentEquiv R hp hg hgenus hΓ hfree
+local notation "metric" => nativeWeilPeterssonRealBilinForm R hp hg hgenus hΓ hfree
+local notation "omega" => nativeWeilPeterssonRealFundamentalForm R hp hg hgenus hΓ hfree
 local notation "unitTwist" => (fun j : I =>
   ((0 : I → ℝ), Pi.single (M := fun _ => ℝ) j (1 : ℝ)))
 local notation "lengthOf" => markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus
@@ -67,8 +64,8 @@ theorem simpleOriginalGeodesic_exists_book_FN_length_duality_proved
           φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
             ⟨TeichmullerSpace.mk m, rfl⟩⟩ k = D.phase k)
         (_hΘ : ∀ k, Circle.exp ∘ (fun t => Θ t k) = fun t => φ t k),
-        (∀ k, Θ (nativeFrickeHomeomorph hA hAlt (basePoint R)) k =
-          Complex.arg (φ (nativeFrickeHomeomorph hA hAlt (basePoint R)) k)) ∧
+        (∀ k, Θ (nativeFrickeHomeomorph hA (basePoint R)) k =
+          Complex.arg (φ (nativeFrickeHomeomorph hA (basePoint R)) k)) ∧
         ∃ left : I → Fin 2,
           (∀ k, OriginalFNCopyLeftGerm D₀ k (left k)) ∧
           (∀ (m : MarkedRiemannSurface.{0,0} R)
@@ -78,24 +75,19 @@ theorem simpleOriginalGeodesic_exists_book_FN_length_duality_proved
           let := C
           ∀ (a : T) (z : TangentSpace RI a),
             let v := VectorField.mpullback RI FI
-              (originalFNBookNativeCoordinateMap R hg hgenus hA hAlt D₀ Θ left)
+              (originalFNBookNativeCoordinateMap R hg hgenus hA D₀ Θ left)
               (fun y : F => (NormedSpace.fromTangentSpace (𝕜 := ℝ) y).symm (unitTwist j)) a
             metric a (Complex.I • r a v) (r a z) = mfderiv RI 𝓘(ℝ) (lengthOf q.toLoop) a z ∧
               omega a ![v, z] = mfderiv RI 𝓘(ℝ) (lengthOf q.toLoop) a z := by
   obtain ⟨inc, D₀, j, hC, hrest⟩ :=
     simpleOriginalGeodesic_exists_book_FN_length_duality
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt q hq
-  let hU := originalFNTwistPhaseAnalytic_proved D₀ hg hgenus hA hAlt
+      R hp hg hgenus hΓ hfree hA q hq
   obtain ⟨φ, Θ, hφ, hΘ, hbase, left, hleft, hmarked, hdual⟩ :=
-    hrest hU (originalFNBookLeftCopyTransport_proved D₀)
-  let hRigid := originalFNMarkedCoordinateRigidity_proved R hg hgenus hA hAlt D₀ φ Θ
-  let hRealize := originalFNMarkedGluingRealization_proved R hg hgenus hA hAlt D₀ φ Θ
-  have hCompat := originalFNNativeSmoothInverse_proved R hp hg hgenus hΓ hfree hsmooth
-    hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
+    hrest
   have hRebase := originalFNSameCurveDeformedReferenceMarking_proved
-    R hp hg hgenus hΓ hfree hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left hleft
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left hleft
   exact ⟨inc, D₀, j, hC, φ, Θ, hφ, hΘ, hbase, left, hleft, hmarked,
-    hdual hRigid hRealize hCompat hRebase⟩
+    hdual hRebase⟩
 
 /-- Two independent prescribed simple full-period geodesics have their
 actual book cross-length reciprocity on the same original native space.
@@ -115,8 +107,8 @@ theorem simpleOriginalGeodesics_exists_book_FN_cross_length_reciprocity_proved
           φ i ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
             ⟨TeichmullerSpace.mk m, rfl⟩⟩ k = D.phase k)
         (_hΘ : ∀ i k, Circle.exp ∘ (fun t => Θ i t k) = fun t => φ i t k),
-        (∀ i k, Θ i (nativeFrickeHomeomorph hA hAlt (basePoint R)) k =
-          Complex.arg (φ i (nativeFrickeHomeomorph hA hAlt (basePoint R)) k)) ∧
+        (∀ i k, Θ i (nativeFrickeHomeomorph hA (basePoint R)) k =
+          Complex.arg (φ i (nativeFrickeHomeomorph hA (basePoint R)) k)) ∧
         ∃ left : Fin 2 → I → Fin 2,
           (∀ i k, OriginalFNCopyLeftGerm (D₀ i) k (left i k)) ∧
           (∀ (i : Fin 2) (m : MarkedRiemannSurface.{0,0} R)
@@ -127,26 +119,19 @@ theorem simpleOriginalGeodesics_exists_book_FN_cross_length_reciprocity_proved
           let := C
           ∀ a : T,
             let v := fun i : Fin 2 => VectorField.mpullback RI FI
-              (originalFNBookNativeCoordinateMap R hg hgenus hA hAlt (D₀ i) (Θ i) (left i))
+              (originalFNBookNativeCoordinateMap R hg hgenus hA (D₀ i) (Θ i) (left i))
               (fun y : F => (NormedSpace.fromTangentSpace (𝕜 := ℝ) y).symm (unitTwist (j i))) a
             mfderiv RI 𝓘(ℝ) (lengthOf (q 1).toLoop) a (v 0) =
               -mfderiv RI 𝓘(ℝ) (lengthOf (q 0).toLoop) a (v 1) := by
   obtain ⟨inc, D₀, j, hC, hrest⟩ :=
     simpleOriginalGeodesics_exists_book_FN_cross_length_reciprocity
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt q hq
-  let hU (i : Fin 2) := originalFNTwistPhaseAnalytic_proved (D₀ i) hg hgenus hA hAlt
+      R hp hg hgenus hΓ hfree hA q hq
   obtain ⟨φ, Θ, hφ, hΘ, hbase, left, hleft, hmarked, hrecip⟩ :=
-    hrest hU (fun i => originalFNBookLeftCopyTransport_proved (D₀ i))
-  let hRigid (i : Fin 2) :=
-    originalFNMarkedCoordinateRigidity_proved R hg hgenus hA hAlt (D₀ i) (φ i) (Θ i)
-  let hRealize (i : Fin 2) :=
-    originalFNMarkedGluingRealization_proved R hg hgenus hA hAlt (D₀ i) (φ i) (Θ i)
-  have hCompat (i : Fin 2) := originalFNNativeSmoothInverse_proved R hp hg hgenus hΓ hfree hsmooth
-    hA hAlt (D₀ i) (hU i) (φ i) (Θ i) (hφ i) (hΘ i) (hRigid i) (hRealize i)
+    hrest
   have hRebase (i : Fin 2) := originalFNSameCurveDeformedReferenceMarking_proved
-    R hp hg hgenus hΓ hfree hA hAlt (D₀ i) (hU i) (φ i) (Θ i) (hφ i) (hΘ i)
-      (hRigid i) (hRealize i) (left i) (hleft i)
+    R hp hg hgenus hΓ hfree hA (D₀ i) (φ i) (Θ i) (hφ i) (hΘ i)
+      (left i) (hleft i)
   exact ⟨inc, D₀, j, hC, φ, Θ, hφ, hΘ, hbase, left, hleft, hmarked,
-    hrecip hRigid hRealize hCompat hRebase⟩
+    hrecip hRebase⟩
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

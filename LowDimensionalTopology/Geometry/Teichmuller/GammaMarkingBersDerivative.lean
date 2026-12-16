@@ -17,14 +17,13 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (hΓ : LiZhongQC.IsFuchsian Γ)
 local notation "TI" => 𝓘(ℂ, Fin (3*g-3) → ℂ)
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "hfree" => closedUniformization_deckActsFreely R hp
 local notation "mΓ" => gammaQCMetricSpace R hg hgenus hΓ hfree hp
 local notation "CG" => gammaBersChartedSpace R hg hgenus hΓ hfree hp
-local notation "E" => gammaEquiv R hg hgenus hP hΓ hfree hp
-local notation "BC" => bersCoordinates R hg hgenus hP hΓ hfree hp
+local notation "E" => gammaEquiv R hg hgenus hΓ hfree hp
+local notation "BC" => bersCoordinates R hg hgenus hΓ hfree hp
 local notation "GC" => gammaBersCoordinates R hg hgenus hΓ hfree hp
-local notation "W" => weightedLinearBersCoordinates R hg hgenus hP hΓ hp
+local notation "W" => weightedLinearBersCoordinates R hg hgenus hΓ hp
 local notation "coord" => gammaWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ
 
 variable (f : letI := R.toRiemannAtlas.toChartedSpace
@@ -68,7 +67,7 @@ theorem referenceGammaEquiv_mfderiv_weighted (a : LiZhongQC.TeichGamma Γ) :
   let Z : (Fin (3*g-3) → ℂ) → (Fin (3*g-3) → ℂ) := fun z => W (G ((W).symm z))
   have hmem : (W).symm (GC a) ∈ coefficientBersImage hΓ := by
     obtain ⟨ν, rfl⟩ := gammaCoefficientProjectionBall_surjective R hg hgenus hΓ hfree hp a
-    change (W).symm (BC (coefficientProjectionBall R hg hgenus hP hΓ hfree hp ν)) ∈ _
+    change (W).symm (BC (coefficientProjectionBall R hg hgenus hΓ hfree hp ν)) ∈ _
     rw [coefficientProjectionBall_coordinates, ContinuousLinearEquiv.symm_apply_apply]
     exact (mem_coefficientBersImage_iff_coefficient hΓ _).mpr ⟨ν, rfl⟩
   have hG := ((givenReferenceBersMap_analytic_bothDirections R R hg hgenus hΓ hΓ hp hp
@@ -105,11 +104,10 @@ theorem referenceGammaEquiv_mfderiv_weighted (a : LiZhongQC.TeichGamma Γ) :
     change W (fderiv ℂ G ((W).symm (GC a)) ((W).symm (mfderiv TI TI GC a v))) = _
     rw [← hsrc]))
 
-variable (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "D" => canonicalGammaDiffeomorph R hp hg hgenus hΓ hfree hsmooth
-local notation "T" => gammaWeilPeterssonTangentHarmonicEquiv R hp hg hgenus hΓ hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "D" => canonicalGammaDiffeomorph R hp hg hgenus hΓ hfree
+local notation "T" => gammaWeilPeterssonTangentHarmonicEquiv R hp hg hgenus hΓ
 
 /-- Equality transport preserves the same actual original Γ coordinate frame. -/
 theorem gammaWeilPeterssonCoordinateEquiv_pointEq :
@@ -136,18 +134,18 @@ theorem gammaWeilPeterssonTangentHarmonicEquiv_val_eq_ahlforsWeill
   intro v
   let a := D (β ν.val)
   let u := mfderiv TI TI (D).symm a v
-  let j := canonicalTangentEquivOfPointEq R hp hg hgenus hΓ hfree hsmooth
+  let j := canonicalTangentEquivOfPointEq R hp hg hgenus hΓ hfree
     ((D).symm_apply_apply (β ν.val))
-  let K := canonicalBersTangentEquiv R hg hgenus hP hΓ hfree hp hsmooth
+  let K := canonicalBersTangentEquiv R hg hgenus hΓ hfree hp
   have hframe : K (β ν.val) (j u) = (W).symm (coord a v) := by
-    have he := canonicalBersTangentEquiv_pointEq R hp hg hgenus hΓ hfree hsmooth
+    have he := canonicalBersTangentEquiv_pointEq R hp hg hgenus hΓ hfree
       ((D).symm_apply_apply (β ν.val)) u
     have hc := congrArg (fun L : TangentSpace TI a →L[ℂ] (Fin (3*g-3) → ℂ) => L v)
-      (gammaWeilPeterssonCoordinateEquiv_comp_inverseDifferential R hp hg hgenus hΓ hsmooth a)
+      (gammaWeilPeterssonCoordinateEquiv_comp_inverseDifferential R hp hg hgenus hΓ a)
     apply (W).injective
     calc
       W (K (β ν.val) (j u)) = W (K ((D).symm a) u) := congrArg (fun q => W q) he
-      _ = nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth ((D).symm a) u := rfl
+      _ = nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree ((D).symm a) u := rfl
       _ = coord a v := hc
       _ = W ((W).symm (coord a v)) := ((W).apply_symm_apply _).symm
   let L := (D).symm.mfderivToContinuousLinearEquiv (by decide) a
@@ -156,7 +154,7 @@ theorem gammaWeilPeterssonTangentHarmonicEquiv_val_eq_ahlforsWeill
       (fun L₀ : TangentSpace TI a →L[ℂ] TangentSpace TI ((D).symm a) => L₀ v)
       ((D).symm.mfderivToContinuousLinearEquiv_coe (by decide))
   dsimp only [gammaWeilPeterssonTangentHarmonicEquiv, ContinuousLinearEquiv.trans_apply]
-  change (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν P F hF hsmooth (j (L v))).val.val = _
+  change (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν P F hF (j (L v))).val.val = _
   rw [hL, nonzeroTangentHarmonicEquiv_apply, hframe]
   exact congrArg Subtype.val (NativePetersson.harmonicDerivativeEquiv_symm_val_eq_ahlforsWeill
     (deformedNativeSurface R hgenus hΓ hp ν) P (deformedTargetCover R hgenus hΓ hp ν)

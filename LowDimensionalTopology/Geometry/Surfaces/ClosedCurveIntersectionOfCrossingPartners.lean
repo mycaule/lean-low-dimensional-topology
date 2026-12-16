@@ -83,7 +83,19 @@ theorem closedCurveIntersectionGeometry_of_simple_crossing_partners
         ∃ r : OriginalClosedGeodesic M,
           Function.Injective (r.periodic.lift : AddCircle (1 : ℝ) → X) ∧
           range q.curve ≠ range r.curve ∧ (range q.curve ∩ range r.curve).Nonempty) :
-    LowDimensionalTopology.Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus := by
+    (∀ a b : EssentialSimpleFreeClass X,
+      ∃ c d : EssentialSimpleCircle X,
+        c.freeClass = a ∧ d.freeClass = b ∧
+          (Set.range c.val ∩ Set.range d.val).Finite) ∧
+    (∀ a : EssentialSimpleFreeClass X,
+      ∃ c d : EssentialSimpleCircle X,
+        c.freeClass = a ∧ d.freeClass = a ∧
+          Disjoint (Set.range c.val) (Set.range d.val)) ∧
+    ∀ a : EssentialSimpleFreeClass X,
+      ∃ b : EssentialSimpleFreeClass X,
+        ∀ c d : EssentialSimpleCircle X,
+          c.freeClass = a → d.freeClass = b →
+            (Set.range c.val ∩ Set.range d.val).Nonempty := by
   let := R.compactSpace
   apply (closedCurveIntersectionGeometry_iff_unavoidable_duals R hg hgenus).mpr
   intro a

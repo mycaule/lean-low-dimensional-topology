@@ -20,12 +20,41 @@ open scoped ComplexConjugate ComplexOrder ContDiff Matrix.Norms.Elementwise
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
 
-open Unproved.Teichmuller.FiniteKahlerCoordinateContract
+open Geometry.Teichmuller.FiniteKahlerCoordinateContract
 
 /-- The unchanged, fully quantified classical finite-coordinate theorem.
 No curvature identity or connection property is an additional premise. -/
 theorem classicalFiniteKahlerCoordinateCurvature :
-    ClassicalFiniteKahlerCoordinateCurvature := by
+    ∀ (n : ℕ) (domain : Set (E n)) (H : Coeff n),
+      IsOpen domain →
+      ContDiffOn ℝ ∞ H domain →
+      (∀ x ∈ domain, (H x).PosDef) →
+      (∀ x ∈ domain, ∀ u v w : E n,
+        fderiv ℝ (fun t => omega H t v w) x u -
+          fderiv ℝ (fun t => omega H t u w) x v +
+          fderiv ℝ (fun t => omega H t u v) x w = 0) →
+      (∀ u v : E n, ContDiffOn ℝ ∞ (fun t => koszul H t u v) domain) ∧
+      ∀ x ∈ domain,
+        (∀ u v : E n, koszul H x u v = koszul H x v u) ∧
+        (∀ u v w : E n,
+          fderiv ℝ (fun t => metric H t v w) x u =
+            metric H x (koszul H x u v) w + metric H x v (koszul H x u w)) ∧
+        (∀ u v : E n, koszul H x u (Complex.I • v) =
+          Complex.I • koszul H x u v) ∧
+        (∀ (u v : E n) (j : Fin n),
+          koszul H x u v j = ∑ k, ∑ l, gamma H x j k l * v k * u l) ∧
+        (∀ (u v w : E n) (j : Fin n),
+          realCurvature H x u v w j = ∑ k, ∑ l, ∑ m,
+            mixed H x j k l m * w k * (u l * conj (v m) - v l * conj (u m))) ∧
+        (∀ u v : E n, (lower4 H x u u v v).im = 0) ∧
+        (∀ v : E n, (ricciQ H x v).im = 0 ∧
+          realRicci H x v v = 2 * (ricciQ H x v).re) ∧
+        ((bookScalar H x).im = 0 ∧ realScalar H x = 2 * (bookScalar H x).re) ∧
+        (∀ v : E n, v ≠ 0 →
+          metric H x (realCurvature H x v (Complex.I • v) (Complex.I • v)) v /
+            (metric H x v v * metric H x (Complex.I • v) (Complex.I • v) -
+              (metric H x v (Complex.I • v)) ^ 2) =
+          -(lower4 H x v v v v).re / (hermitian H x v v).re ^ 2) := by
   intro n domain H hopen hH hpos hclosed
   refine ⟨contDiffOn_koszul domain H hopen hH hpos hclosed, ?_⟩
   intro x hx

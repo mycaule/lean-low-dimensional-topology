@@ -21,8 +21,6 @@ open scoped ENNReal ContDiff
 
 namespace LowDimensionalTopology.Geometry.Quasiconformal
 
-open LowDimensionalTopology.Unproved.Quasiconformal
-
 private theorem realHilbertTruncation_translate (ψ : ℝ → ℂ) (ξ ε : ℝ) :
     realHilbertTruncation (fun x => ψ (x + ξ)) 0 ε =
       realHilbertTruncation ψ ξ ε := by

@@ -4,7 +4,7 @@ public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalGeodes
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalGeodesicRegionOffCore
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalOrdinaryBoundaryArea
 public import LowDimensionalTopology.Geometry.Hyperbolic.Convexity.NativeHalfPlaneComponents
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalNielsenExtensionGeometry
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalNielsenExtension
 
 /-!
 # The original finite-area geodesic region is the same-group closed core
@@ -188,7 +188,12 @@ theorem OriginalGeodesicBoundaryRegion.eq_closedNielsenCore
 
 /-- The exact original finite-area geodesic-region statement. -/
 theorem originalFiniteAreaGeodesicRegionCore :
-    LowDimensionalTopology.Unproved.Teichmuller.OriginalFiniteAreaGeodesicRegionCore := by
+    ∀ (Y : Type) (tY : TopologicalSpace Y),
+      letI := tY
+      ∀ (RY : RiemannSurface Y) (M : HyperbolicSurfaceModel RY)
+        (D : OriginalGeodesicBoundaryRegion M),
+        D.region = closure
+          (fuchsianNielsenCore (originalHyperbolicDiscGroup M) D.non_elementary) := by
   intro Y tY RY M D
   exact D.eq_closedNielsenCore
 

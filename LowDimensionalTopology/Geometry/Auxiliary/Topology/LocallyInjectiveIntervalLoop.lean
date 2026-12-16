@@ -1,8 +1,8 @@
 /- Released under Apache 2.0 license as described in the file LICENSE. -/
 module
 
-public import LowDimensionalTopology.External.TauCeti.Topology.Circle.Loop
-public import LowDimensionalTopology.External.TauCeti.Topology.JordanCurve.Interval
+public import TauCeti.Topology.Circle.Loop
+public import TauCeti.Topology.JordanCurve.Interval
 public import Mathlib.Topology.SeparatedMap
 public import Mathlib.Topology.Subpath
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas

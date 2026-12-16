@@ -22,13 +22,12 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 local notation "E" => Fin (3*g-3) → ℂ
 local notation "TI" => 𝓘(ℂ, E)
 local notation "RI" => 𝓘(ℝ, E)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
-local notation "K" => nativeRealComplexTangentEquiv R hp hg hgenus hΓ hfree hsmooth
+  hΓ hfree hp
+local notation "K" => nativeRealComplexTangentEquiv R hp hg hgenus hΓ hfree
 
 /-- The actual same-point real tangent endomorphism K-inverse(i*K). -/
 def nativeRealAlmostComplex (q : TeichmullerSpace.{0,0} R) :
@@ -43,8 +42,8 @@ def nativeRealAlmostComplex (q : TeichmullerSpace.{0,0} R) :
 theorem nativeRealAlmostComplex_sq (q : TeichmullerSpace.{0,0} R) :
     letI := C
     ∀ v : TangentSpace RI q,
-      nativeRealAlmostComplex R hp hg hgenus hΓ hfree hsmooth q
-        (nativeRealAlmostComplex R hp hg hgenus hΓ hfree hsmooth q v) = -v := by
+      nativeRealAlmostComplex R hp hg hgenus hΓ hfree q
+        (nativeRealAlmostComplex R hp hg hgenus hΓ hfree q v) = -v := by
   let := C
   intro v
   simp only [nativeRealAlmostComplex, LinearMap.comp_apply,

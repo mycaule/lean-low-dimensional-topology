@@ -12,7 +12,7 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Topology.Homotopy.Basic
-import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.AmbientIsotopyConj
+import TauCeti.Topology.Homotopy.AmbientIsotopyConj
 
 /-!
 # Annulus Crosscut Isotopy and Single-Seam-Crossing Essential Curve Isotopy

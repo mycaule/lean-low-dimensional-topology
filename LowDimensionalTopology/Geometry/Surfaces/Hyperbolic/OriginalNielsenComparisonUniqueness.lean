@@ -72,14 +72,13 @@ theorem originalNielsenExtension_existsUnique_comparison_iff_exists
 /-- A supplied comparison is the unique comparison of the actual closed cores,
 using the separate region-to-core identity for those same extensions. -/
 theorem OriginalNielsenExtensionComparison.existsUnique_core_comparison
-    (hCore : Unproved.Teichmuller.OriginalFiniteAreaGeodesicRegionCore)
     {J : Y ≃ₜ Z} (hJ : OriginalNielsenExtensionComparison D E J) :
     ∃! K : Y ≃ₜ Z, OriginalNielsenExtensionComparison D E K ∧
       K '' originalModelConvexCore M D.non_elementary =
         originalModelConvexCore N E.non_elementary := by
   refine ⟨J, ⟨hJ, ?_⟩, fun K hK => hK.1.eq hJ⟩
-  rw [← originalNielsenExtension_image_eq_modelConvexCore hCore D,
-    ← originalNielsenExtension_image_eq_modelConvexCore hCore E, ← Set.range_comp]
+  rw [← originalNielsenExtension_image_eq_modelConvexCore D,
+    ← originalNielsenExtension_image_eq_modelConvexCore E, ← Set.range_comp]
   exact congrArg Set.range (funext hJ.2.2.2)
 
 end LowDimensionalTopology.Geometry.Surfaces

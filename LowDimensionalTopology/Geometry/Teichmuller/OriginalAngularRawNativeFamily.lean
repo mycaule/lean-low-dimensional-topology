@@ -32,7 +32,7 @@ theorem OriginalFNRealization.exists_raw_angular_native_family
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     {M : HyperbolicSurfaceModel R.toRiemannSurface}
     {inc : OriginalFNCuffIncidence g} (D : OriginalFNRealization M inc)
     (j : Fin (3 * g - 3)) {Γ : Subgroup Deck}

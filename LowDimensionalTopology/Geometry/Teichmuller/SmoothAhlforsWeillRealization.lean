@@ -73,7 +73,6 @@ literal coefficient class, original projection value, and exact QC bound. -/
 theorem exists_smooth_ahlforsWeill_realization
     {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hPresentation : Unproved.HandleGroupPresentation g)
     {Γ : Subgroup Deck} (hΓ : IsFuchsian Γ) (hfree : ActsFreely Γ)
     {p : UpperHalfPlane → X}
     (hp : letI := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
@@ -89,9 +88,9 @@ theorem exists_smooth_ahlforsWeill_realization
           (1 - ‖(BersWeighted.ahlforsWeill φ).val‖)) ∧
       (s27u_liftCoeff p m.marking =ᵐ[volume.restrict upperHalf]
         planeRepresentative (BersWeighted.ahlforsWeill φ).val) ∧
-      toSource R (coefficientProjectionBall R hg hgenus hPresentation hΓ hfree hp
+      toSource R (coefficientProjectionBall R hg hgenus hΓ hfree hp
         (ahlforsWeillBall φ hφ)) = Quot.mk _ m := by
-  apply exists_smooth_coefficientProjectionBall_realization R hg hgenus hPresentation
+  apply exists_smooth_coefficientProjectionBall_realization R hg hgenus
     hΓ hfree hp (ahlforsWeillBall φ hφ)
     (k := 2 * ‖φ‖) (mul_nonneg (by norm_num) (norm_nonneg φ)) (by linarith)
     (BersWeighted.ahlforsWeill_planar_contDiffOn φ) _

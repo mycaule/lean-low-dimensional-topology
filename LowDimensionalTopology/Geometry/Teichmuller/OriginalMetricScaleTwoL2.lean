@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalSmoothMetricAreaMeasure
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricScaleTwoArea
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalTensorL2PositiveBilinear
 
@@ -32,16 +33,13 @@ local instance canonicalScaleTwoL2TensorSMul : SMul ℝ (SmoothSymmetricTwoTenso
 metric has half the original native L2 integral. -/
 theorem metricTensorL2Pairing_scaleTwo
     (g : SmoothSurfaceMetric R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R g)
-    (harea₂ : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R
-      (scaleTwoOriginalMetric R g))
     (h k : SmoothSymmetricTwoTensor R) :
-    metricTensorL2Pairing R (scaleTwoOriginalMetric R g) harea₂ h k =
-      (1 / 2 : ℝ) * metricTensorL2Pairing R g harea h k := by
+    metricTensorL2Pairing R (scaleTwoOriginalMetric R g) h k =
+      (1 / 2 : ℝ) * metricTensorL2Pairing R g h k := by
   let : MeasurableSpace X := borel X
-  let μ : Measure X := harea.exists.choose
-  let μ₂ : Measure X := harea₂.exists.choose
-  have hμ : μ₂ = (2 : ℝ≥0∞) • μ := originalMetricArea_scaleTwo R g harea harea₂
+  let μ : Measure X := (originalSmoothMetricAreaMeasure R g).exists.choose
+  let μ₂ : Measure X := (originalSmoothMetricAreaMeasure R (scaleTwoOriginalMetric R g)).exists.choose
+  have hμ : μ₂ = (2 : ℝ≥0∞) • μ := originalMetricArea_scaleTwo R g
   have hf : metricTensorPointwisePairing R (scaleTwoOriginalMetric R g) h k =
       fun x => (1 / 4 : ℝ) * metricTensorPointwisePairing R g h k x :=
     funext (fun x => metricTensorPointwisePairing_scaleTwo R g h k x)
@@ -58,25 +56,22 @@ theorem metricTensorL2Pairing_scaleTwo
 metric-doubling comparison has factor two rather than one half. -/
 theorem metricTensorL2Pairing_scaleTwo_pullback
     (g : SmoothSurfaceMetric R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R g)
-    (harea₂ : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R
-      (scaleTwoOriginalMetric R g))
     (h k : SmoothSymmetricTwoTensor R) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isRealManifold
-    metricTensorL2Pairing R (scaleTwoOriginalMetric R g) harea₂
+    metricTensorL2Pairing R (scaleTwoOriginalMetric R g)
         ((2 : ℝ) • h : SmoothSymmetricTwoTensor R)
         ((2 : ℝ) • k : SmoothSymmetricTwoTensor R) =
-      2 * metricTensorL2Pairing R g harea h k := by
+      2 * metricTensorL2Pairing R g h k := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
-  obtain ⟨B, hB, _, _, _⟩ := exists_metricTensorL2BilinForm R g harea
-  have hdouble : metricTensorL2Pairing R g harea
+  obtain ⟨B, hB, _, _, _⟩ := exists_metricTensorL2BilinForm R g
+  have hdouble : metricTensorL2Pairing R g
         ((2 : ℝ) • h : SmoothSymmetricTwoTensor R)
         ((2 : ℝ) • k : SmoothSymmetricTwoTensor R) =
-      4 * metricTensorL2Pairing R g harea h k := by
+      4 * metricTensorL2Pairing R g h k := by
     calc
-      metricTensorL2Pairing R g harea
+      metricTensorL2Pairing R g
           ((2 : ℝ) • h : SmoothSymmetricTwoTensor R)
           ((2 : ℝ) • k : SmoothSymmetricTwoTensor R) =
         B ((2 : ℝ) • h : SmoothSymmetricTwoTensor R)
@@ -85,16 +80,16 @@ theorem metricTensorL2Pairing_scaleTwo_pullback
         rw [LinearMap.map_smul B, LinearMap.smul_apply, LinearMap.map_smul (B h)]
         change (2 : ℝ) * (2 * B h k) = 4 * B h k
         ring
-      _ = 4 * metricTensorL2Pairing R g harea h k := by rw [hB h k]
+      _ = 4 * metricTensorL2Pairing R g h k := by rw [hB h k]
   calc
-    metricTensorL2Pairing R (scaleTwoOriginalMetric R g) harea₂
+    metricTensorL2Pairing R (scaleTwoOriginalMetric R g)
         ((2 : ℝ) • h : SmoothSymmetricTwoTensor R)
         ((2 : ℝ) • k : SmoothSymmetricTwoTensor R) =
-      (1 / 2 : ℝ) * metricTensorL2Pairing R g harea
+      (1 / 2 : ℝ) * metricTensorL2Pairing R g
         ((2 : ℝ) • h : SmoothSymmetricTwoTensor R)
         ((2 : ℝ) • k : SmoothSymmetricTwoTensor R) :=
-      metricTensorL2Pairing_scaleTwo R g harea harea₂ _ _
-    _ = 2 * metricTensorL2Pairing R g harea h k := by
+      metricTensorL2Pairing_scaleTwo R g _ _
+    _ = 2 * metricTensorL2Pairing R g h k := by
       rw [hdouble]
       ring
 

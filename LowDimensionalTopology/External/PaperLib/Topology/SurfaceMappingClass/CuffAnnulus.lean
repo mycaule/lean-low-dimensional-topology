@@ -9,16 +9,16 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicCollar
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.KleinDisk
 public import Mathlib.Topology.Covering.Basic
-public import LowDimensionalTopology.External.TauCeti.Topology.FilledHull
+public import TauCeti.Topology.FilledHull
 
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PlanarAnnulus
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PlanarBigon
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PlanarSchoenflies
 import Mathlib.Topology.Homotopy.Lifting
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Segment
-import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.FilledHull
-import LowDimensionalTopology.External.TauCeti.Topology.Covering.Homeomorph
-import LowDimensionalTopology.External.TauCeti.Topology.Covering.Prod
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Segment
+import TauCeti.Analysis.Normed.Module.FilledHull
+import TauCeti.Topology.Covering.Homeomorph
+import TauCeti.Topology.Covering.Prod
 
 /-!
 # Annular Covering Projection, Isotopy Lifting, and Planar Inner-Jordan Annulus Shift

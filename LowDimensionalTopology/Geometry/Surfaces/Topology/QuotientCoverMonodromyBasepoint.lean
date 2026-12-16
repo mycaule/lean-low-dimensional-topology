@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
+public import TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
 public import Mathlib.Topology.Homotopy.Lifting
 
 /-!

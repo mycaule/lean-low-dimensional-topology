@@ -12,7 +12,7 @@ open Set
 open scoped UpperHalfPlane
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Mobius
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- The middle radius of the actual logarithmic annulus. -/
 def dilationAnnulusCoreRadius (lam : ℝ) : ℝ :=

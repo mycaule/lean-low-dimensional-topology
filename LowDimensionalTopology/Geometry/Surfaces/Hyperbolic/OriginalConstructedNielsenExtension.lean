@@ -4,7 +4,7 @@ public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalNielse
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalNielsenStabilizerDeformation
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalFunnelStandardCompletion
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalNielsenExteriorPieces
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalNielsenExtensionGeometry
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalNielsenExtension
 
 /-! Assemble the original Nielsen extension from its actual constructed
 region, original analytic inclusion and metric, and all actual exterior funnels. -/
@@ -16,7 +16,7 @@ open Set
 open scoped UpperHalfPlane
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Fuchsian
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {S : Type} [TopologicalSpace S] {U : TopologicalSpace.Opens S} {A : RiemannAtlas U}
   (input : OriginalBorderedHyperbolicInput U A)
@@ -131,7 +131,14 @@ def OriginalBorderedHyperbolicInput.stabilizerNielsenExtension :
 /-- The unchanged original existence contract, with no added certificate
 or compactness premise, is now an output of the actual construction. -/
 theorem originalBorderedNielsenExtensionExistence :
-    LowDimensionalTopology.Unproved.Teichmuller.OriginalBorderedNielsenExtensionExistence := by
+    ∀ (S : Type) (tS : TopologicalSpace S),
+      letI := tS
+      ∀ (U : TopologicalSpace.Opens S) (A : RiemannAtlas U)
+        (input : OriginalBorderedHyperbolicInput U A),
+        ∃ (Y : Type) (tY : TopologicalSpace Y),
+          letI := tY
+          ∃ (RY : RiemannSurface Y) (M : HyperbolicSurfaceModel RY),
+            Nonempty (OriginalNielsenExtension input M) := by
   intro S tS U A input
   exact ⟨input.stabilizerSurface, inferInstance, input.stabilizerRiemannSurface,
     input.stabilizerModel, ⟨input.stabilizerNielsenExtension⟩⟩

@@ -20,7 +20,6 @@ open Set
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
 open Surfaces LiZhongQC
-open LowDimensionalTopology.Unproved.Teichmuller
 
 /-- Smooth injective fixed-phase arcs joining the same actual lifted zeros
 have the same unit phase, using finite bigon geometry and the local angle bound. -/
@@ -28,9 +27,7 @@ theorem native_thetaArc_phase_eq_of_zero_endpoints
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (g : ℕ) (_hg : 2 ≤ g) (_hgenus : R.HasGenus g)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
-    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X}
-    (hbigon : QuadraticGeodesicBigonExtraction R q hq (Γ := Γ) (p := p))
-    (hangle : QuadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p := p)) :
+    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     ∀ _hp : IsUniformization Γ p,
@@ -69,7 +66,7 @@ theorem native_thetaArc_phase_eq_of_zero_endpoints
     native_smooth_thetaArc_isPhiGeodesic R q hq hp β θβ hβSmooth hβArc
   have htrace : Set.range α = Set.range β :=
     native_quadratic_geodesic_range_eq_of_bigon_inputs
-      R q hq hbigon hangle hp α β hab hαGeo hβGeo
+      R q hq hp α β hab hαGeo hβGeo
   have hs : (1 / 2 : ℝ) ∈ Ioo (0 : ℝ) 1 := by constructor <;> norm_num
   have hregular : ψ (α.extend (1 / 2) : ℂ) ≠ 0 :=
     (mul_ne_zero_iff.mp (hαArc (1 / 2) hs).2.2.1).2

@@ -7,7 +7,7 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PantsCuffStar
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Segment
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Segment
 
 /-!
 # Canonical Source Homeomorphism and Global Cuff Separation for Pants Decompositions

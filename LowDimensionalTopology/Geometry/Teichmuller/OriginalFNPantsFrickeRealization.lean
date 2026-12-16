@@ -46,9 +46,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem exists_originalFNPantsFrickeRealization
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g) {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R (Nat.lt_of_succ_le hg) e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
     (D : OriginalFNRealization M inc) (L : Fin (3 * g - 3) → EssentialSimpleCircle X)
     (htrace : ∀ j, range (L j).val = range (D.cuff j).curve)
@@ -61,12 +59,12 @@ theorem exists_originalFNPantsFrickeRealization
       x = ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m), ⟨TeichmullerSpace.mk m, rfl⟩⟩ ∧
         b' = essentialSimpleFreeClassEquiv m.marking.toHomeomorph b ∧ b' ∉ D'.cuffFreeClasses ∧
         (∀ P : OriginalFNNonCuffPeriodData D' b', P.geodesic.length.toReal =
-          (frickeMarkedLengthSpectrum R hg hgenus hA hAlt x b : ℝ)) ∧
+          (frickeMarkedLengthSpectrum R hg hgenus hA x b : ℝ)) ∧
         ∀ j, (D'.cuff j).length.toReal =
-          (frickeMarkedLengthSpectrum R hg hgenus hA hAlt x (L j).freeClass : ℝ) := by
+          (frickeMarkedLengthSpectrum R hg hgenus hA x (L j).freeClass : ℝ) := by
   classical
   let := nativeFrickeTopology hA
-  let H := nativeFrickeHomeomorph hA hAlt
+  let H := nativeFrickeHomeomorph hA
   obtain ⟨m, hm⟩ := Quotient.exists_rep (H.symm x)
   let N := (chosenCanonicalModel hA m).model
   obtain ⟨D', t⟩ := originalFNGeometricFamily D (Nat.lt_of_succ_le hg) hgenus hA m

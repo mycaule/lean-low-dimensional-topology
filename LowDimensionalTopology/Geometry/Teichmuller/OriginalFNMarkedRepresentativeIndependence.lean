@@ -46,7 +46,7 @@ theorem originalFNGeometricFamily_representative_independent
     {X : Type} [TopologicalSpace X] {R : ClosedRiemannSurface X} {g : ℕ}
     {hg : 1 < g} {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc) (A : OriginalFNGeometricFamily hA D₀) :
     ∀ m n : MarkedRiemannSurface.{0,0} R, MarkedRiemannSurface.Equivalent m n →
       ∀ j, (A m).1.phase j = (A n).1.phase j := by

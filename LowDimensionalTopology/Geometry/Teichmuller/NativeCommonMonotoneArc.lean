@@ -24,7 +24,18 @@ namespace LowDimensionalTopology.Geometry.Teichmuller
 /-- Two native Lipschitz paths with interval fibers and the same image
 factor through one injective Lipschitz arc by continuous monotone clocks. -/
 theorem nativeCommonMonotoneArc :
-    LowDimensionalTopology.Unproved.Teichmuller.NativeCommonMonotoneArc := by
+    ∀ {a b : UpperHalfPlane} (α β : Path a b), a ≠ b →
+      (∃ K : NNReal, LipschitzOnWith K (fun u : ℝ => (α.extend u : ℂ)) (Icc 0 1)) →
+      (∃ K : NNReal, LipschitzOnWith K (fun u : ℝ => (β.extend u : ℂ)) (Icc 0 1)) →
+      NativePathHasIntervalFibers α → NativePathHasIntervalFibers β →
+      Set.range α = Set.range β →
+      ∃ (κ : Path a b) (K : NNReal) (σ τ : unitInterval → unitInterval)
+        (hσ : Continuous σ) (hσ0 : σ 0 = 0) (hσ1 : σ 1 = 1)
+        (hτ : Continuous τ) (hτ0 : τ 0 = 0) (hτ1 : τ 1 = 1),
+        Function.Injective κ ∧
+        LipschitzOnWith K (fun u : ℝ => (κ.extend u : ℂ)) (Icc 0 1) ∧
+        Monotone σ ∧ Monotone τ ∧
+        α = κ.reparam σ hσ hσ0 hσ1 ∧ β = κ.reparam τ hτ hτ0 hτ1 := by
   classical
   intro a b α β hab hαLip _hβLip hαFib hβFib hRange
   obtain ⟨κ, K, σ, hσ, hσ0, hσ1, hκinj, hK, hσmono, hαEq⟩ :=

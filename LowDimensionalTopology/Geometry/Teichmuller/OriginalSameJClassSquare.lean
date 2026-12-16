@@ -49,12 +49,12 @@ theorem originalMirror_referenceGamma_class
   let := R1.toRiemannAtlas.toChartedSpace
   let := R0.toRiemannAtlas.isManifold
   let := R1.toRiemannAtlas.isManifold
-  let E0 := sourceGammaEquiv R0 hg hgenus0 (canonicalHandleGroupPresentation g)
+  let E0 := sourceGammaEquiv R0 hg hgenus0
     hΓ0 (s27g_actsFreely hp0) hp0
-  let E1 := sourceGammaEquiv R1 hg hgenus1 (canonicalHandleGroupPresentation g)
+  let E1 := sourceGammaEquiv R1 hg hgenus1
     hΓ1 (s27g_actsFreely hp1) hp1
-  let N0 := sourceEquiv R0 hg hgenus0 (canonicalHandleGroupPresentation g)
-  let N1 := sourceEquiv R1 hg hgenus1 (canonicalHandleGroupPresentation g)
+  let N0 := sourceEquiv R0 hg hgenus0
+  let N1 := sourceEquiv R1 hg hgenus1
   have hMarked : toClosedSource R1 (mk (referenceMarked e he m)) =
       SourceReferenceChange.quotientMap e he (toClosedSource R0 (mk m)) := by
     rfl

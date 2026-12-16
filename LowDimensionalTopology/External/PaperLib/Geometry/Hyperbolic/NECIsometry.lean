@@ -7,17 +7,17 @@ module
 public import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.PSL.ConjJ
-public import LowDimensionalTopology.External.TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Basic
-public import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
-public import LowDimensionalTopology.External.TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
+public import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.ConjJ
+public import TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Basic
+public import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
+public import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
 import Mathlib.Data.Set.Card
 import Mathlib.GroupTheory.Index
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Rotation
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.FixedPoints
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Dilation
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import TauCeti.Analysis.Complex.UpperHalfPlane.Rotation
+import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.FixedPoints
+import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Dilation
+import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 
 /-!
 # NEC Hyperbolic Isometries, Friedrich's Elliptic Commutator Obstruction, and Boundary Rigidity

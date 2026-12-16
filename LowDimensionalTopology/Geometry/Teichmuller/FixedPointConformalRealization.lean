@@ -3,7 +3,8 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeComplexMinimizers
 public import LowDimensionalTopology.Geometry.Surfaces.Riemann.AnalyticAutomorphismGroup
-public import LowDimensionalTopology.Statements.Teichmuller.FiniteCyclicNielsenRealization
+public import LowDimensionalTopology.Geometry.Teichmuller.SourceQCModularAction
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 /-! A common fixed point of the original QC modular action gives a coherent
 faithful action by actual analytic automorphisms. Coherence comes from

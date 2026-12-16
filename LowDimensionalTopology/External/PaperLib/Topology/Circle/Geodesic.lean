@@ -7,8 +7,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import LowDimensionalTopology.External.TauCeti.Topology.Circle.Arc
-import LowDimensionalTopology.External.TauCeti.Topology.Circle.Metric
+import TauCeti.Topology.Circle.Arc
+import TauCeti.Topology.Circle.Metric
 
 /-!
 # Intrinsic Geodesic Distance, Cyclic Order, and Pair Separation on the Circle

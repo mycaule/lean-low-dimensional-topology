@@ -127,7 +127,7 @@ theorem ambientFirstBookMatrix_model_scale
 
 /-- Identification with the genuine literal native Fricke coordinates. -/
 theorem finiteFrickeCoordinates_eq_model
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (P : NormalizedCanonicalFuchsianModel hg e m) :
     finiteFrickeCoordinates hA (TeichmullerSpace.mk m) =
       flattenFirstBookData P.firstBookCoordinates := by

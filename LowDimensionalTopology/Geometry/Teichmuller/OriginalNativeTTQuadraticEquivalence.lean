@@ -75,11 +75,10 @@ theorem metricTensorTrace_quadraticDifferentialTensor
 /-- The entire actual native covector divergence of Q's tensor vanishes. -/
 theorem metricTensorDivergence_quadraticDifferentialTensor
     (G : AtlasInducedMetric R.toRiemannSurface)
-    (hdiv : Unproved.Teichmuller.OriginalSmoothMetricTensorDivergence.{u})
     (Q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (x : X) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isRealManifold
-    (metricTensorDivergence R G.metric hdiv (quadraticDifferentialTensor R Q)).toFun x = 0 := by
+    (metricTensorDivergence R G.metric (quadraticDifferentialTensor R Q)).toFun x = 0 := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   let e := chosenChart R.toRiemannSurface x
@@ -124,9 +123,9 @@ theorem metricTensorDivergence_quadraticDifferentialTensor
     rw [haD, hbD]
     change -(A 1).im - (A Complex.I).re = 0
     linarith [hre]
-  have hlocal := metricTensorDivergence_local_isothermal_cr R G hdiv
+  have hlocal := metricTensorDivergence_local_isothermal_cr R G
     (quadraticDifferentialTensor R Q) e z hz htrace
-  have hzero : (metricTensorDivergence R G.metric hdiv
+  have hzero : (metricTensorDivergence R G.metric
       (quadraticDifferentialTensor R Q)).toFun (e.val.symm z) = 0 :=
     hlocal.2.2.mpr ⟨hCR0, hCR1⟩
   have hback : e.val.symm z = x := e.val.left_inv hx
@@ -213,13 +212,12 @@ open scoped Classical in
 /-- The same actual native QD and TT carriers are mutually inverse, with the
 original coefficient family and every original tangent slot preserved. -/
 theorem exists_native_tensor_quadratic_equiv
-    (G : AtlasInducedMetric R.toRiemannSurface)
-    (hdiv : Unproved.Teichmuller.OriginalSmoothMetricTensorDivergence.{u}) :
+    (G : AtlasInducedMetric R.toRiemannSurface) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isRealManifold
     let TT : Type u := {h : SmoothSymmetricTwoTensor R //
       (∀ x : X, metricTensorTrace R G.metric h x = 0) ∧
-      (∀ x : X, (metricTensorDivergence R G.metric hdiv h).toFun x = 0)}
+      (∀ x : X, (metricTensorDivergence R G.metric h).toFun x = 0)}
     ∃ E : HolomorphicQuadraticDifferential R.toRiemannAtlas ≃ TT,
       (∀ (Q : HolomorphicQuadraticDifferential R.toRiemannAtlas)
           (p : X) (z : ℂ) (hz : z ∈ (chartAt ℂ p).target),
@@ -241,17 +239,17 @@ theorem exists_native_tensor_quadratic_equiv
   let := R.toRiemannAtlas.isRealManifold
   let TT : Type u := {h : SmoothSymmetricTwoTensor R //
     (∀ x : X, metricTensorTrace R G.metric h x = 0) ∧
-    (∀ x : X, (metricTensorDivergence R G.metric hdiv h).toFun x = 0)}
+    (∀ x : X, (metricTensorDivergence R G.metric h).toFun x = 0)}
   let F : HolomorphicQuadraticDifferential R.toRiemannAtlas → TT := fun Q =>
     ⟨quadraticDifferentialTensor R Q,
       (fun x => metricTensorTrace_quadraticDifferentialTensor R G Q x),
-      (fun x => metricTensorDivergence_quadraticDifferentialTensor R G hdiv Q x)⟩
+      (fun x => metricTensorDivergence_quadraticDifferentialTensor R G Q x)⟩
   have hinj : Function.Injective F := by
     intro Q P h
     exact quadratic_tensor_injective R (congrArg Subtype.val h)
   have hsurj : Function.Surjective F := by
     intro t
-    have hw := native_tt_quadratic_coefficient_family R G hdiv t.val t.property.1 t.property.2
+    have hw := native_tt_quadratic_coefficient_family R G t.val t.property.1 t.property.2
     obtain ⟨Q, _, hrep⟩ := hw.2.2.2
     refine ⟨Q, ?_⟩
     apply Subtype.ext
@@ -272,7 +270,7 @@ theorem exists_native_tensor_quadratic_equiv
       (Q.val p (e.val x) * D v * D w).re at hs
     simpa only [x, e.val.right_inv hz] using hs
   · intro t
-    have hw := native_tt_quadratic_coefficient_family R G hdiv t.val t.property.1 t.property.2
+    have hw := native_tt_quadratic_coefficient_family R G t.val t.property.1 t.property.2
     obtain ⟨Q, hcoeff, hrep⟩ := hw.2.2.2
     have hQt : E Q = t := by
       apply Subtype.ext

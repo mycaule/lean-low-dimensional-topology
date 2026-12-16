@@ -28,7 +28,7 @@ theorem originalMetricGaussianCurvature_scaleTwo
     (g : SmoothSurfaceMetric R.toRiemannSurface) (x : X) :
     originalMetricGaussianCurvature R (scaleTwoOriginalMetric R g) x =
       (1 / 2 : ℝ) * originalMetricGaussianCurvature R g x :=
-  metricGaussianCurvature_scaleTwo R Quasiconformal.smoothCompactBeltramiRegularity
-    originalSmoothMetricGaussianCurvature originalMetricGaussianCurvatureCovariance g x
+  metricGaussianCurvature_scaleTwo R
+    g x
 
 end LowDimensionalTopology.Geometry.Teichmuller

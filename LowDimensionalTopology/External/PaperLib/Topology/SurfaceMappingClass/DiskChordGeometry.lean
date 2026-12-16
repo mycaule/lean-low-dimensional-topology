@@ -9,7 +9,7 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PolygonQuotientModel
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
 
 /-!
 # Euclidean Chord Geometry and `Γ_g`-Orbit Separation on the Regular `4g`-gon Disk

@@ -1,7 +1,8 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.GammaMarkingBersDerivative
-public import LowDimensionalTopology.Statements.Teichmuller.MarkingPrecompositionHarmonicNaturality
+public import LowDimensionalTopology.Geometry.Teichmuller.GammaWeilPeterssonCore
+public import LowDimensionalTopology.Geometry.Teichmuller.QCModularGammaAction
 public import LowDimensionalTopology.Geometry.Teichmuller.SourceFuchsianRegions
 
 /-! Actual target witnesses and the original marking harmonic naturality obligation. -/
@@ -188,25 +189,43 @@ private theorem markingTarget_projectiveImage (e : X ≃ₜ X) (w : ℍ ≃ₜ �
     change M • (M⁻¹ • (C • z)) = M • (A • (M⁻¹ • z)) at he
     simpa only [mul_smul, smul_inv_smul] using he
 
-variable (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 local notation "TI" => 𝓘(ℂ, Fin (3*g-3) → ℂ)
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "hfree" => closedUniformization_deckActsFreely R hp
 local notation "mΓ" => gammaQCMetricSpace R hg hgenus hΓ hfree hp
 local notation "CG" => gammaBersChartedSpace R hg hgenus hΓ hfree hp
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "D" => canonicalGammaDiffeomorph R hp hg hgenus hΓ hfree hsmooth
-local notation "T" => gammaWeilPeterssonTangentHarmonicEquiv R hp hg hgenus hΓ hsmooth
-local notation "W" => weightedLinearBersCoordinates R hg hgenus hP hΓ hp
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "D" => canonicalGammaDiffeomorph R hp hg hgenus hΓ hfree
+local notation "T" => gammaWeilPeterssonTangentHarmonicEquiv R hp hg hgenus hΓ
+local notation "W" => weightedLinearBersCoordinates R hg hgenus hΓ hp
 local notation "GC" => gammaBersCoordinates R hg hgenus hΓ hfree hp
 local notation "coord" => gammaWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ
 
-/-- The original full marking harmonic naturality obligation follows with
-only the already explicit original QC smoothing hypothesis. -/
+/-- The full marking harmonic naturality law holds for the actual lifted
+precomposition and its normalized deformed references. -/
 theorem markingPrecompositionHarmonicNaturality_of_smoothing :
-    LowDimensionalTopology.Unproved.Teichmuller.MarkingPrecompositionHarmonicNaturality
-      R hp hg hgenus hΓ hsmooth := by
+    letI := R.toRiemannAtlas.toChartedSpace
+    letI := R.toRiemannAtlas.isManifold
+    letI := C
+    letI := mΓ
+    letI := CG
+    ∀ (f : SourceQCModular.Aut X) (ν : Ball Γ)
+      (P : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν).map Hyperbolic.realSLMobius))
+      (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F),
+      let A := referenceGammaEquiv R R hg hgenus hgenus f.val f.property hΓ hΓ hp hp
+      ∃ (ν' : Ball Γ) (M : Deck)
+        (_hpoint : A (D (β ν.val)) = D (β ν'.val))
+        (P' : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν').map Hyperbolic.realSLMobius))
+        (hF' : Fuchsian.IsHalfPlaneFundamentalRegion P' ((fun z : ℍ => M • z) ⁻¹' F))
+        (c : (deformedTargetSource R hgenus hΓ hp ν').carrier ≃ₜ
+          (deformedTargetSource R hgenus hΓ hp ν).carrier),
+        RiemannAnalyticMap (Y ν').toRiemannAtlas (Y ν).toRiemannAtlas c ∧
+        (∀ z : ℍ, c (q ν' z) = q ν (M • z)) ∧
+        ∀ v : TangentSpace TI (D (β ν.val)),
+          (T ν' P' ((fun z : ℍ => M • z) ⁻¹' F) hF'
+            (tangentSpaceCast TI (A (D (β ν.val))) (D (β ν'.val))
+              (mfderiv TI TI A (D (β ν.val)) v))).val.val =
+            pullback M (T ν P F hF v).val.val := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   let := R.t2Space
@@ -243,8 +262,8 @@ theorem markingPrecompositionHarmonicNaturality_of_smoothing :
   have hbase : (W).symm (GC a) = baseBersValue hΓ ν := by
     change (W).symm (GC (D (β ν.val))) = baseBersValue hΓ ν
     rw [canonicalGammaDiffeomorph_projection]
-    change (W).symm (bersCoordinates R hg hgenus hP hΓ hfree hp
-      (coefficientProjectionBall R hg hgenus hP hΓ hfree hp ν)) = _
+    change (W).symm (bersCoordinates R hg hgenus hΓ hfree hp
+      (coefficientProjectionBall R hg hgenus hΓ hfree hp ν)) = _
     rw [coefficientProjectionBall_coordinates, ContinuousLinearEquiv.symm_apply_apply]
     rfl
   have hframe : (W).symm (coord a' u') =
@@ -256,9 +275,9 @@ theorem markingPrecompositionHarmonicNaturality_of_smoothing :
     exact (congrArg (fun z => (W).symm z) he).trans hd
   change (T ν' P' ((fun z : ℍ => M • z) ⁻¹' F) hF' u').val.val =
     pullback M (T ν P F hF v).val.val
-  rw [gammaWeilPeterssonTangentHarmonicEquiv_val_eq_ahlforsWeill R hp hg hgenus hΓ hsmooth ν'
+  rw [gammaWeilPeterssonTangentHarmonicEquiv_val_eq_ahlforsWeill R hp hg hgenus hΓ ν'
       P' _ hF' u',
-    gammaWeilPeterssonTangentHarmonicEquiv_val_eq_ahlforsWeill R hp hg hgenus hΓ hsmooth ν P F hF v,
+    gammaWeilPeterssonTangentHarmonicEquiv_val_eq_ahlforsWeill R hp hg hgenus hΓ ν P F hF v,
     hframe]
   exact haw ((W).symm (coord a v))
 

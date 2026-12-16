@@ -8,8 +8,8 @@ Its selected source closure retains its original copyright and licence headers.
 -/
 module
 
-public import LowDimensionalTopology.Statements.Surfaces.ThreeSphericalDiscs
-public import LowDimensionalTopology.External.LeanPool.GraphMinor.Surface.DiscMatch
+public import LowDimensionalTopology.Geometry.Surfaces.SphericalDiscSphere
+public import LeanPool.GraphMinor.Surface.DiscMatch
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.Analysis.Normed.Module.Connected
@@ -34,7 +34,6 @@ set_option autoImplicit false
 open Set Metric
 
 namespace LowDimensionalTopology.Geometry.Surfaces
-open LowDimensionalTopology.Unproved.Surfaces
 
 private def graphMinorClosedDiscHomeomorph :
     ↥GraphMinor.Surface.ClosedUnitDisc ≃ₜ Complex.UnitClosedDisc where
@@ -69,7 +68,14 @@ private theorem sphericalDiscSphere_isClosedSurface :
 /-- The original strong three-disc statement: arbitrary ordered triples of
 embedded closed discs with disjoint whole images admit an ambient sphere
 homeomorphism matching the same indices. -/
-theorem threeSphericalDiscs_proved : ThreeSphericalDiscs := by
+theorem threeSphericalDiscs_proved :
+  ∀ e f : Fin 3 → Complex.UnitClosedDisc → SphericalDiscSphere,
+    (∀ i, Topology.IsEmbedding (e i)) →
+    (∀ i, Topology.IsEmbedding (f i)) →
+    Pairwise (fun i j => Disjoint (Set.range (e i)) (Set.range (e j))) →
+    Pairwise (fun i j => Disjoint (Set.range (f i)) (Set.range (f j))) →
+    ∃ h : SphericalDiscSphere ≃ₜ SphericalDiscSphere,
+      ∀ i, h '' Set.range (e i) = Set.range (f i) := by
   let : ConnectedSpace SphericalDiscSphere := Subtype.connectedSpace
     (isConnected_sphere (by rw [← Module.finrank_eq_rank]; simp)
       (0 : EuclideanSpace ℝ (Fin 3)) (by norm_num : (0 : ℝ) ≤ 1))

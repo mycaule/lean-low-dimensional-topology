@@ -63,14 +63,12 @@ theorem originalNativeTeichmullerReflection_basePoint :
 
 variable {Γ : Subgroup Deck} (hΓ : IsFuchsian Γ) {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "hfree" => closedUniformization_deckActsFreely R hp
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
 local notation "mΓ" => gammaQCMetricSpace R hg hgenus hΓ hfree hp
 local notation "CG" => gammaBersChartedSpace R hg hgenus hΓ hfree hp
-local notation "D" => canonicalGammaDiffeomorph R hp hg hgenus hΓ hfree hsmooth
+local notation "D" => canonicalGammaDiffeomorph R hp hg hgenus hΓ hfree
 
 /-- The actual normalized-lift map intertwines the SAME native and group reflections. -/
 theorem originalNativeTeichmullerReflection_gamma_square :
@@ -89,7 +87,7 @@ theorem originalNativeTeichmullerReflection_gamma_square :
   let E := closedSourceEquiv R
   let Q := TeichmullerSpace.qcEquiv R hg hgenus
   let N := E.trans Q.symm
-  let S := sourceGammaEquiv R hg hgenus hP hΓ hfree hp
+  let S := sourceGammaEquiv R hg hgenus hΓ hfree hp
   let HR := closedGammaHomeomorph R hg hgenus hΓ hp
   have hsquare (a : ClosedSpace R) : D (N a) = HR a := by
     change S.symm (Q (Q.symm (E a))) = S.symm (E a)

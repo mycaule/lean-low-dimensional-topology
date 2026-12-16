@@ -3,7 +3,7 @@ module
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticArcMeasureHolonomy
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticArcMeasureSupport
 public import LowDimensionalTopology.Geometry.Auxiliary.Analysis.AffineIntervalParameters
-public import LowDimensionalTopology.Statements.Teichmuller.CanonicalQuadraticTransverseMeasureExistence
+public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalQuadraticFoliation
 
 /-!
 # Canonical transverse measures of the actual differential
@@ -23,7 +23,6 @@ open scoped ENNReal
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
 open Surfaces Auxiliary
-open LowDimensionalTopology.Unproved.Teichmuller
 variable {X : Type} [TopologicalSpace X] {R : ClosedRiemannSurface X}
   {q : HolomorphicQuadraticDifferential R.toRiemannAtlas} {A : SingularFoliationAtlas R}
 
@@ -61,7 +60,10 @@ theorem canonicalQuadraticTransverseInvariantMeasure_nondegenerate
 /-- The complete original horizontal (and, at `-q`, vertical) transverse-measure statement. -/
 theorem canonicalQuadraticTransverseMeasureExistence_proved (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) :
-    CanonicalQuadraticTransverseMeasureExistence R q := by
+    q ≠ 0 → ∀ A : SingularFoliationAtlas R, IsHorizontalFoliationAtlasOf R q A →
+      ∃ μ : TransverseInvariantMeasure A,
+        HasCanonicalQuadraticTransverseMeasure R q A μ ∧
+          (⟨A, μ⟩ : SingularMeasuredFoliation R).IsNondegenerate := by
   intro _ A hA
   exact ⟨canonicalQuadraticTransverseInvariantMeasure hA,
     canonicalQuadraticTransverseInvariantMeasure_canonical hA,

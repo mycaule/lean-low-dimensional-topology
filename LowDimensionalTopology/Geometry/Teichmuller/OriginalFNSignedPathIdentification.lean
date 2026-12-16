@@ -6,7 +6,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalAngularArbitraryTargetPath
-public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNUnitNativeTwist
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNUnitCurve
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNReferenceChangePhase
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNMarkedRealizationExistence
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNBookLeftCopyTransport
@@ -28,13 +28,8 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
-
-variable
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3*g-3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3*g-3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0,0} R)
@@ -44,18 +39,14 @@ variable
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m,rfl⟩⟩ j = D₁.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
 
 open AngularTwist
 
-local notation "H" => sameOriginalFNPointwiseEquiv R hg hgenus hA hAlt D₀
-  hU φ Θ hφ hΘ hRigid hRealize
+local notation "H" => sameOriginalFNPointwiseEquiv R hg hgenus hA D₀
+  φ Θ hφ hΘ
 
-local notation "σ" => sameOriginalFNUnitCurve R hg hgenus hA hAlt D₀
-  hU φ Θ hφ hΘ hRigid hRealize
+local notation "σ" => sameOriginalFNUnitCurve R hg hgenus hA D₀
+  φ Θ hφ hΘ
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Identify the entire marked path, including its parametrization, on the
@@ -92,13 +83,13 @@ theorem sameOriginalFN_unitCurve_prescribed_markings
   let := m.surface.toRiemannAtlas.toChartedSpace
   let := nativeFrickeTopology hA
   obtain ⟨c, hc, δ, μ, _, hcoord, hclass, hcoeff⟩ :=
-    OriginalFNRealization.exists_prescribed_angular_path_at_target R hg hgenus hA hAlt
+    OriginalFNRealization.exists_prescribed_angular_path_at_target R hg hgenus hA
       D₀ φ Θ hφ hΘ m D hD hp j A Q s hs hAΓ hcov hQA
   have hcb := (D.existsUnique_copyLeftGerm j).unique hc hb
   subst c
   have hlength : ((H (mk m)).1 j : ℝ) = (D.cuff j).length.toReal :=
     ((originalFNRealCoordinateMap_analytic_and_coordinates_from_reference
-      R hg hgenus hA hAlt D₀ φ Θ hφ hΘ).2 m N D hD j).1
+      R hg hgenus hA D₀ φ Θ hφ hΘ).2 m N D hD j).1
   refine ⟨μ, ?_, hcoeff⟩
   intro t
   have hδ : σ (mk m) j b t = δ t := by

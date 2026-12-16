@@ -45,7 +45,7 @@ private theorem zeroEndpoint_complex_affine_image_mem_line {A B z : ℂ}
 
 /-- Every original continuous embedded quadratic segment has a positive-ray
 tail in the supplied actual normalized coordinate at either endpoint.
-The proof of `NativeQuadraticZeroEndpointRay` uses neither positivity of
+The argument uses neither positivity of
 the order nor vanishing of the original coefficient at this endpoint;
 retaining order zero is necessary for regular bigon joins. -/
 theorem native_quadratic_normalized_endpoint_ray_of_segment :

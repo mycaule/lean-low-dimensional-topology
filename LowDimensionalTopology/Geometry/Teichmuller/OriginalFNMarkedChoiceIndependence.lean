@@ -71,7 +71,7 @@ theorem originalFNGeometricFamily_choice_independent
     {X : Type} [TopologicalSpace X] {R : ClosedRiemannSurface X} {g : ℕ}
     {hg : 1 < g} {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc) (A : OriginalFNGeometricFamily hA D₀) :
     ∀ (m : MarkedRiemannSurface.{0,0} R)
       (N : HyperbolicSurfaceModel m.surface.toRiemannSurface)

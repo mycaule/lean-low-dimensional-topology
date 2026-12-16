@@ -1,6 +1,9 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalTeichmullerReflectionWPIsometry
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalReflectionWPIsometryProof
+public import LowDimensionalTopology.Geometry.Teichmuller.CompactQCMetricTopologyTransport
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMarkedReflectionInvolution
+public import LowDimensionalTopology.Geometry.Teichmuller.GammaWeilPeterssonRealTangentForm
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMarkedReflectionAnalytic
 public import LowDimensionalTopology.Geometry.Teichmuller.GammaWeilPeterssonFundamentalForm
 public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
@@ -104,10 +107,7 @@ theorem originalTeichmullerReflection_real_derivative :
   simp only [Complex.star_def, Complex.conj_I, neg_smul]
 
 /-- The concrete real WP metric assertion reverses the full original tangent two-form. -/
-theorem originalTeichmullerReflection_antiSymplectic
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
-    (hWP : Unproved.Teichmuller.OriginalTeichmullerReflectionWPIsometry
-      R hp hg hgenus hΓ J hJ hsmooth) :
+theorem originalTeichmullerReflection_antiSymplectic :
     letI := R.toRiemannAtlas.toChartedSpace
     letI : TopologicalSpace (ClosedSpace R) :=
       distanceTopology (Surface.ofRiemannSurface R.toRiemannSurface)
@@ -116,25 +116,26 @@ theorem originalTeichmullerReflection_antiSymplectic
     let HR := closedGammaHomeomorph R hg hgenus hΓ hp
     let rΓ : TG → TG := fun a => HR (originalTeichmullerReflection R J hJ (HR.symm a))
     ∀ a : TG,
-      (gammaWeilPeterssonRealFundamentalForm R hp hg hgenus hΓ hsmooth (rΓ a)).compContinuousLinearMap
-        (mfderiv RI RI rΓ a) = -gammaWeilPeterssonRealFundamentalForm R hp hg hgenus hΓ hsmooth a := by
+      (gammaWeilPeterssonRealFundamentalForm R hp hg hgenus hΓ (rΓ a)).compContinuousLinearMap
+        (mfderiv RI RI rΓ a) = -gammaWeilPeterssonRealFundamentalForm R hp hg hgenus hΓ a := by
   classical
   let := R.toRiemannAtlas.toChartedSpace
   let := mΓ
   let := CG
   let : TopologicalSpace (ClosedSpace R) :=
     distanceTopology (Surface.ofRiemannSurface R.toRiemannSurface)
-  let := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-    hΓ (s27g_actsFreely hp) hp hsmooth
+  let := canonicalComplexChartedSpace R hg hgenus
+    hΓ (s27g_actsFreely hp) hp
   let HR := closedGammaHomeomorph R hg hgenus hΓ hp
   let rΓ : TG → TG := fun a => HR (originalTeichmullerReflection R J hJ (HR.symm a))
   let Ireal := fun (a : TG) (v : TangentSpace RI a) =>
     (realify a).symm (I • realify a v)
-  let metric := gammaWeilPeterssonRealTangentForm R hp hg hgenus hΓ hsmooth
-  let omega := gammaWeilPeterssonRealFundamentalForm R hp hg hgenus hΓ hsmooth
-  let H := gammaWeilPeterssonCore R hp hg hgenus hΓ hsmooth
+  let metric := gammaWeilPeterssonRealTangentForm R hp hg hgenus hΓ
+  let omega := gammaWeilPeterssonRealFundamentalForm R hp hg hgenus hΓ
+  let H := gammaWeilPeterssonCore R hp hg hgenus hΓ
   have hmetric (a : TG) (v w : TangentSpace RI a) :
-      metric (rΓ a) (mfderiv RI RI rΓ a v) (mfderiv RI RI rΓ a w) = metric a v w := hWP a v w
+      metric (rΓ a) (mfderiv RI RI rΓ a v) (mfderiv RI RI rΓ a w) = metric a v w :=
+        (GeneralQC.originalTeichmullerReflectionWPIsometry R hp hg hgenus hΓ J hJ) a v w
   have homega (a : TG) (v w : TangentSpace RI a) :
       omega a ![v, w] = metric a (Ireal a v) w := by
     rw [gammaWeilPeterssonRealFundamentalForm_apply, gammaWeilPeterssonRealTangentForm_apply]

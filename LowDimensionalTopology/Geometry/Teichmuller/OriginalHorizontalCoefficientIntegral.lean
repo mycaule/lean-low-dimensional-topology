@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalSmoothMetricAreaMeasure
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHorizontalQuadraticTensors
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalTensorL2Integrability
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
@@ -90,25 +91,24 @@ for the same prescribed metric area, and computes the actual horizontal integral
 theorem metricTensorBookL2Pairing_horizontal_coefficient_integral
     {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (G : AtlasInducedMetric R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R G.metric)
     (Q P : HolomorphicQuadraticDifferential R.toRiemannAtlas) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isRealManifold
     letI : MeasurableSpace X := borel X
-    let μ : Measure X := harea.exists.choose
+    let μ : Measure X := (originalSmoothMetricAreaMeasure R G.metric).exists.choose
     let f : X → ℂ := fun x =>
       let e := chosenChart R.toRiemannSurface x
       Q.val x (e.val x) * conj (P.val x (e.val x)) /
         ((G.density e x ^ 2 : ℝ) : ℂ)
     Continuous f ∧ Integrable f μ ∧
-      metricTensorBookL2Pairing R G.metric harea
+      metricTensorBookL2Pairing R G.metric
         ((2 : ℝ) • quadraticDifferentialTensor R Q)
         ((2 : ℝ) • quadraticDifferentialTensor R P) =
           2 * (∫ x, f x ∂μ).re := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   let : MeasurableSpace X := borel X
-  let μ : Measure X := harea.exists.choose
+  let μ : Measure X := (originalSmoothMetricAreaMeasure R G.metric).exists.choose
   let f : X → ℂ := fun x =>
     let e := chosenChart R.toRiemannSurface x
     Q.val x (e.val x) * conj (P.val x (e.val x)) /
@@ -137,7 +137,7 @@ theorem metricTensorBookL2Pairing_horizontal_coefficient_integral
     continuous_metricTensorPointwisePairing R G.metric _ _
   have hintegrable (T : HolomorphicQuadraticDifferential R.toRiemannAtlas) :
       Integrable (F T) μ :=
-    integrable_metricTensorPointwisePairing R G.metric harea _ _
+    integrable_metricTensorPointwisePairing R G.metric _ _
   have hc : Continuous f := by
     rw [hrepr]
     exact (Complex.continuous_ofReal.comp ((hcontinuous P).div_const 8)).add

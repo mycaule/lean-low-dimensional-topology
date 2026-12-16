@@ -7,10 +7,10 @@ public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticAngleCo
 /-!
 # Source-smooth geodesic consumers with their actual normalization
 
-The original source-smooth normalization and smooth cofinality now supply
-the two corresponding inputs of the chapter's existing consumers. The
-original surface, differential, uniformization, path clocks and conclusions
-are retained, as are every remaining explicit finite geometric input.
+The proved source-smooth normalization, smooth cofinality and finite geometry
+results supply the chapter's geodesic consumers. The original surface,
+differential, uniformization, path clocks and path regularity conditions
+are retained.
 -/
 
 @[expose] public section
@@ -18,7 +18,7 @@ noncomputable section
 set_option autoImplicit false
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open Surfaces LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open Surfaces LiZhongQC
 
 /-- The original local/global equivalence with the normalization and
 smooth-cofinality inputs supplied by their exact producers. -/
@@ -26,9 +26,7 @@ theorem native_sourceSmooth_isPhiGeodesic_iff_globalMinimizer_of_geometry
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (g : ℕ) (hg : 2 ≤ g) (hgenus : R.HasGenus g)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
-    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X}
-    (hbigon : QuadraticGeodesicBigonExtraction R q hq (Γ := Γ) (p := p))
-    (hextract : QuadraticGeodesicFinitePolygonExtraction R q hq (Γ := Γ) (p := p)) :
+    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     ∀ hp : IsUniformization Γ p,
@@ -41,18 +39,15 @@ theorem native_sourceSmooth_isPhiGeodesic_iff_globalMinimizer_of_geometry
           IsGlobalQuadraticMinimizer upperHalfNativeSurface qH L ∧
             NativeQuadraticPathClock L) := by
   exact native_sourceSmooth_isPhiGeodesic_iff_globalMinimizer_of_normalization
-    nativeQuadraticSmoothCofinality R g hg hgenus q hq
-    (quadraticGeodesicSourceSmoothTrace R q hq (Γ := Γ) (p := p))
-    hbigon hextract (quadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p := p))
+    R g hg hgenus q hq
 
 /-- Distinct original lifted endpoints have a source-smooth minimum with
-the unique native geodesic range under the remaining geometric inputs. -/
+the unique native geodesic range, using the proved finite geometry results. -/
 theorem native_sourceSmooth_lifted_geodesic_exists_unique_minimum_of_geometry
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (g : ℕ) (_hg : 2 ≤ g) (_hgenus : R.HasGenus g)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
-    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X}
-    (hbigon : QuadraticGeodesicBigonExtraction R q hq (Γ := Γ) (p := p)) :
+    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     ∀ hp : IsUniformization Γ p,
@@ -75,24 +70,22 @@ theorem native_sourceSmooth_lifted_geodesic_exists_unique_minimum_of_geometry
   obtain ⟨γ, hγfinite, hγmin⟩ :=
     exists_native_lifted_finite_minimum R q hq hp a b
   obtain ⟨δ, hδsmooth, hδgeo, hδmin, _htrace⟩ :=
-    native_finite_minimum_smooth_normalization R q hq hp γ hab hγfinite hγmin
+    normalize_native_finite_minimum R q hq hp γ hab hγfinite hγmin
   have hδsmoothMin : IsGlobalQuadraticMinimizer upperHalfNativeSurface qH δ :=
     (isGlobalQuadraticMinimizer_iff_length_le upperHalfNativeSurface qH δ).mpr
       ⟨hδsmooth, fun η _hη => hδmin η⟩
   refine ⟨δ, hδgeo, hδsmoothMin, ?_⟩
   intro η hη
   exact native_quadratic_geodesic_range_eq_of_bigonExtraction
-    R q hq hbigon hp δ η hab hδgeo hη
+    R q hq hp δ η hab hδgeo hη
 
 /-- The original smooth quadratic segment is the unique minimizing range
-under the same remaining finite bigon and polygon extraction inputs. -/
+using the proved finite bigon and polygon extraction results. -/
 theorem native_sourceSmooth_segment_uniqueGlobalMinimizer_of_extraction
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (g : ℕ) (hg : 2 ≤ g) (hgenus : R.HasGenus g)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
-    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X}
-    (hbigon : QuadraticGeodesicBigonExtraction R q hq (Γ := Γ) (p := p))
-    (hextract : QuadraticGeodesicFinitePolygonExtraction R q hq (Γ := Γ) (p := p)) :
+    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     ∀ hp : IsUniformization Γ p,
@@ -106,8 +99,6 @@ theorem native_sourceSmooth_segment_uniqueGlobalMinimizer_of_extraction
           ∀ δ : Path a b, IsGlobalQuadraticMinimizer upperHalfNativeSurface qH δ →
             Set.range δ = Set.range L := by
   exact native_sourceSmooth_segment_uniqueGlobalMinimizer_of_normalization_and_extraction
-    nativeQuadraticSmoothCofinality R g hg hgenus q hq
-    (quadraticGeodesicSourceSmoothTrace R q hq (Γ := Γ) (p := p))
-    hbigon hextract
+    R g hg hgenus q hq
 
 end LowDimensionalTopology.Geometry.Teichmuller

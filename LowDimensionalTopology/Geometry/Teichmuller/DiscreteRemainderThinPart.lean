@@ -21,39 +21,32 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 local notation "P₀" => ProjectiveNonnegativeSpectrum X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hgenus hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA
+local notation "B₀" => originalThurstonBoundary R hg hgenus
 local notation "V₀" => NonzeroNonnegativeSpectrum X
 local notation "W₀" => Ioi (0 : ℝ)
 local notation "π₀" => projectivizeNonnegativeSpectrum (X := X)
-local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA
 
 local notation "J₀" => Fin (3 * g - 3)
 local notation "L₁" => J₀ → EssentialSimpleCircle X
 
-local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus hGeom
+local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus
 local notation "K₀" => (fun a₀ => C₀ a₀ \ range (I₀ a₀))
 
-
 local notation "N₀" => NonnegativeSpectrum X
-local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA hAlt
-local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA hAlt
+local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA
+local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA
 
 local notation "M₁" => ClosedHyperbolicSurface.model (ClosedRiemannSurface.hyperbolicOfGenusGeTwo R hg hgenus)
 local notation "P₁" => (J₀ → Ioi (0 : ℝ)) × (J₀ → ℝ)
-
 
 set_option quotPrecheck false in
 local notation "T₁" => TeichmullerSpace.{0,0} R
@@ -63,7 +56,7 @@ local notation "ℓ" => markedLengthSpectrum R hg hgenus
 theorem thick_detects_remainder (a₀ : A₀) (δ : ℝ) (hδ : 0 < δ) :
     ∃ B : ℝ, ∀ t : T₁, (∀ b, δ < (ℓ t b : ℝ)) →
       ∀ f : V₀, π₀ f ∈ K₀ a₀ → ∃ b, 0 < (f.val b : ℝ) ∧ (ℓ t b : ℝ) ≤ B := by
-  obtain ⟨F,hF⟩ := exists_uniform_remainder_test R hg hgenus hA hAlt a₀
+  obtain ⟨F,hF⟩ := exists_uniform_remainder_test R hg hgenus hA a₀
   obtain ⟨B,hB⟩ := thick_finite_marking_bound R hg hgenus δ hδ F
   refine ⟨B,?_⟩
   intro t ht f hf
@@ -90,7 +83,7 @@ theorem discrete_dominating_metric_thin (a₀ : A₀) (f : V₀) (hf : π₀ f �
     (hd : WDiscretelyValued f.val) (δ : ℝ) (hδ : 0 < δ) :
     ∀ᶠ r : W₀ in atTop, ∀ t : T₁, (∀ b, r.val * (f.val b : ℝ) ≤ (ℓ t b : ℝ)) →
       (∃ b, (ℓ t b : ℝ) ≤ δ) ∧ ∀ b, (ℓ t b : ℝ) ≤ δ → (f.val b : ℝ) = 0 := by
-  obtain ⟨B,hB⟩ := thick_detects_remainder R hg hgenus hA hAlt a₀ δ hδ
+  obtain ⟨B,hB⟩ := thick_detects_remainder R hg hgenus hA a₀ δ hδ
   obtain ⟨c,hc,hg'⟩ := discrete_spectrum_gap f.val hd
   have hm : 0 < max δ B := hδ.trans_le (le_max_left _ _)
   filter_upwards [eventually_gt_atTop (⟨max δ B / c,div_pos hm hc⟩ : W₀)] with r hr

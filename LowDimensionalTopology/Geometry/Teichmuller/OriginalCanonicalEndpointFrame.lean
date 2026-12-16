@@ -154,7 +154,7 @@ namespace OriginalCanonicalEndpointFrame
 /-- The original full availability contract is exactly positivity of the
 actual coordinate of this automatically produced original endpoint frame. -/
 theorem availability_iff_positive (F : OriginalCanonicalEndpointFrame R hg e) :
-    Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e ↔ 0 < F.coordinate :=
+    (∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) ↔ 0 < F.coordinate :=
   canonicalNormalizedModelsAvailable_iff_positive_reference_endpoint R hg e F.model
     F.liftBase F.liftBase_proj F.matrices F.represents F.alphaAttract F.betaAttract F.betaRepel
     F.alpha_attracting F.beta_attracting_repelling F.frame F.frame_beta_repel F.frame_beta_attract

@@ -32,10 +32,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
 
 local notation "hfree" => LiZhongQC.s27g_actsFreely hp
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "Z" => Fin (3 * g - 3) → ℂ
 local notation "G" => gammaBersCoordinates R hg hgenus hΓ hfree hp
-local notation "E" => gammaEquiv R hg hgenus hP hΓ hfree hp
+local notation "E" => gammaEquiv R hg hgenus hΓ hfree hp
 local notation "mΓ" => gammaQCMetricSpace R hg hgenus hΓ hfree hp
 local notation "CG" => gammaBersChartedSpace R hg hgenus hΓ hfree hp
 
@@ -54,7 +53,7 @@ theorem gamma_exists_bounded_holomorphic_separator :
   let := CG
   have hGopen := gammaBersCoordinates_isOpenEmbedding R hg hgenus hΓ hfree hp
   have hGbound : Bornology.IsBounded (Set.range G) := by
-    apply (isBounded_range_bersCoordinates R hg hgenus hP hΓ hfree hp).subset
+    apply (isBounded_range_bersCoordinates R hg hgenus hΓ hfree hp).subset
     rintro z ⟨a, rfl⟩
     exact ⟨(E).symm a, rfl⟩
   obtain ⟨C, hC, hCbound⟩ := hGbound.exists_pos_norm_lt

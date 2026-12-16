@@ -20,11 +20,10 @@ open Set Topology
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Mobius DiscreteGroups.Action
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] {R : RiemannSurface X}
   (M : HyperbolicSurfaceModel R) (P : Set X) (s : M.discCover ⁻¹' P)
-
 
 /-- Only the actual relative closed lift is embedded into the sphere. -/
 def hubbardClosedLiftSphereHomeomorph :

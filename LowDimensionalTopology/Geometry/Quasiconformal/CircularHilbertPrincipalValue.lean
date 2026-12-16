@@ -104,7 +104,9 @@ theorem hasCircularHilbertPrincipalValue {φ : ℂ → ℂ}
 /-- The complete original radial principal-value obligation holds for the
 literal directional average on all smooth compact planar tests. -/
 theorem circularHilbertPrincipalValue :
-    LowDimensionalTopology.Unproved.Quasiconformal.CircularHilbertPrincipalValue := by
+    ∀ (φ : ℂ → ℂ),
+      ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ → HasCompactSupport φ →
+        ∀ ζ : ℂ, HasCircularHilbertPrincipalValue φ ζ := by
   intro φ hφ hc ζ
   exact hasCircularHilbertPrincipalValue hφ hc ζ
 

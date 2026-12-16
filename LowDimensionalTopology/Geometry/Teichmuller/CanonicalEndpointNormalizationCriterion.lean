@@ -122,7 +122,7 @@ theorem canonicalNormalizedModelsAvailable_iff_positive_reference_endpoint
     (hQr : (realSLMobius Q).val betaRepel = (0 : ℂ))
     (hQb : (realSLMobius Q).val betaAttract = ∞)
     (x : ℝ) (hQa : (realSLMobius Q).val α = ((x : ℂ) : ExtendedComplex)) :
-    Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e ↔ 0 < x := by
+    (∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) ↔ 0 < x := by
   rw [canonicalNormalizedModelsAvailable_iff_reference]
   exact nonempty_normalizedCanonicalModel_iff_positive_endpoint hg e
     (MarkedRiemannSurface.refl R) M a ha γ hγ α betaAttract betaRepel hα hβ Q hQr hQb x hQa

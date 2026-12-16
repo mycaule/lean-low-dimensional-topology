@@ -32,7 +32,6 @@ local notation "Jn" => annularPairQuotientReflection E r x (zero_lt_one.trans hE
 
 /-- The same original closed core has exactly the three disjoint entire closed clips as its fixed set. -/
 theorem annularSixFeet_original_closedCore_fixed_union
-    (hTorsion : Unproved.Hyperbolic.AnnularReflectionTorsion E r x hE hr hin hout)
     (hB : ∀ i : Fin 3, IsBoundaryHyperbolic (D).asFuchsianDisc (g i))
     (hsig : HasNielsenFuchsianSignature D hNE hFG 0 [] 0 3)
     (K12 K23 K31 : HalfPlaneLine) (p12 p21 p23 p32 p31 p13 : ℍ)
@@ -50,7 +49,7 @@ theorem annularSixFeet_original_closedCore_fixed_union
   let v : Fin 3 → ℍ := ![p13, p23, p31]
   let Φ := annularPairCayleyOrbitHomeomorph E r x hE hr hin hout
   obtain ⟨hforward, hdisjoint⟩ := annularSixFeet_original_closedClips_fixed_and_disjoint
-    E r x hE hr hin hout hTorsion hB hsig K12 K23 K31 p12 p21 p23 p32 p31 p13
+    E r x hE hr hin hout hB hsig K12 K23 K31 p12 p21 p23 p32 p31 p13
       h12 h21 h23 h32 h31 h13
   obtain ⟨hc0, hc1, hc2⟩ := annularSixFeet_originalNielsenLift_closed_mirror_clips
     E r x hE hr hin hout hB K12 K23 K31 p12 p21 p23 p32 p31 p13
@@ -89,8 +88,8 @@ theorem annularSixFeet_original_closedCore_fixed_union
     rw [Φ.apply_symm_apply]
     exact hJq
   obtain ⟨i, z, hzS, hpz⟩ :=
-    (annularPairQuotientReflection_fixed_iff_mirror_projection_of_torsion
-      E r x hE hr hin hout hTorsion (Φ.symm q)).mp hfix
+    (annularPairQuotientReflection_fixed_iff_mirror_projection
+      E r x hE hr hin hout (Φ.symm q)).mp hfix
   have he : πn z = πn w := hpz.trans hnw.symm
   obtain ⟨a, ha⟩ := (Quotient.exact he : MulAction.orbitRel G ℍ z w)
   have haz : a • w = z := ha

@@ -26,7 +26,7 @@ open scoped UpperHalfPlane
 namespace LowDimensionalTopology.Geometry.Surfaces
 
 open Hyperbolic Mobius Fuchsian DiscreteGroups
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- A covering period of an intrinsic loop that is an actual ambient deck
 element is already a deck element of the exact chosen-lift extension. The

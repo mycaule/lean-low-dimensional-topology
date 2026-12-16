@@ -22,7 +22,7 @@ set_option autoImplicit false
 open Set Topology
 
 namespace LowDimensionalTopology.Geometry.Surfaces
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- The retained half-annulus has no outer boundary circle and is not compact. -/
 theorem not_compactSpace_hubbardHalfAnnulus (ρ : ℝ) (hρ : 1 < ρ) :

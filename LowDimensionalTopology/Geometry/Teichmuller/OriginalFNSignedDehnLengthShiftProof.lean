@@ -24,9 +24,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc) (B : OriginalFNThreeBlockData D₀)
     (φ : C(nativeFrickeImage hA, Fin (3*g-3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3*g-3) → ℝ))
@@ -35,14 +33,35 @@ set_option backward.isDefEq.respectTransparency false in
 /-- A full annular twist acts on the measured length of the transverse
 loop by translation by one signed turn of the real coordinate. -/
 theorem originalFNSignedDehnLengthShift_proved :
-    Unproved.Teichmuller.OriginalFNSignedDehnLengthShift R hg hgenus hA hAlt D₀ B φ Θ := by
+    letI := nativeFrickeTopology hA
+    (∀ (m : MarkedRiemannSurface.{0, 0} R)
+      (N : HyperbolicSurfaceModel m.surface.toRiemannSurface)
+      (D : OriginalFNRealization N inc) (_transport : OriginalFNMarkedTransport D₀ m D)
+      (j : Fin (3 * g - 3)),
+      φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
+        ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j) →
+    (∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j) →
+    ∃ ε : Fin (3 * g - 3) → ℝ, (∀ j, ε j = 1 ∨ ε j = -1) ∧
+      ∀ (t₀ : nativeFrickeImage hA) (j : Fin (3 * g - 3))
+        (γ : C(ℝ, TeichmullerSpace.{0, 0} R)),
+        (∀ s : ℝ,
+          originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+            (nativeFrickeHomeomorph hA (γ s)) =
+              ((originalFNRealCoordinateMap R hg hgenus hA D₀ Θ t₀).1,
+                Function.update
+                  (originalFNRealCoordinateMap R hg hgenus hA D₀ Θ t₀).2 j
+                  ((originalFNRealCoordinateMap R hg hgenus hA D₀ Θ t₀).2 j + s))) →
+        ∀ s : ℝ,
+          frickeGeodesicLength R hg hgenus hA (B.tau1 j).toLoop
+            (nativeFrickeHomeomorph hA (γ s)) =
+          frickeGeodesicLength R hg hgenus hA (B.tau0 j).toLoop
+            (nativeFrickeHomeomorph hA (γ (s + ε j * (2 * Real.pi)))) := by
   let := R.t2Space
   let := R.toRiemannAtlas.toChartedSpace
   let := nativeFrickeTopology hA
-  unfold Unproved.Teichmuller.OriginalFNSignedDehnLengthShift
-  intro hU hφ hΘ hRigid hRealize
-  refine originalFNSignedDehnLengthShift_of_selfMarkings R hg hgenus hA hAlt D₀ B φ Θ
-    hφ hΘ ?_ hU hφ hΘ hRigid hRealize
+  intro hφ hΘ
+  refine originalFNSignedDehnLengthShift_of_selfMarkings R hg hgenus hA D₀ B φ Θ
+    hφ hΘ ?_
   intro j
   obtain ⟨Γ, _, hp⟩ := M.exists_halfPlaneCover_uniformization
   obtain ⟨A, hAΓ, hcov, hAne, htA⟩ := (D₀.cuff j).exists_actual_hyperbolic_cover hp
@@ -58,7 +77,7 @@ theorem originalFNSignedDehnLengthShift_proved :
   have hcollar := full_period_annulus_collar pQ s hs E he ho hE hfib
   have hoff := full_period_annulus_off pQ s hs E he ho hE
   obtain ⟨f, hf, hhom, ε, hε, hcoord⟩ := originalFN_smooth_marking_turn_coordinates
-    R hg hgenus hA hAlt D₀ φ Θ hφ hΘ j hp A Q s hs hAΓ hcov hQA C hcollar hoff
+    R hg hgenus hA D₀ φ Θ hφ hΘ j hp A Q s hs hAΓ hcov hQA C hcollar hoff
   obtain ⟨tf⟩ := originalFNMarkedTransport_of_fullTurn D₀ j hp A Q s hs hAΓ hcov hQA
     C hcollar hoff f hf hhom
   refine ⟨f, hf, tf, ε, hε, hcoord, ?_⟩

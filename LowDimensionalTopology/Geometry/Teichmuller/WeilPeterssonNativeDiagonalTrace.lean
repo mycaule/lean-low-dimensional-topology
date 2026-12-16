@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalQuasiconformalSmoothing
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonHarmonicDiagonalTrace
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonRealCoefficients
 
@@ -82,19 +83,18 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "β" => coefficientProjection R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
-local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
-local notation "H" => nativeWeilPeterssonCore R hp hg hgenus hΓ hfree hsmooth
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
-local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree hsmooth
+  hΓ hfree hp
+local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
+local notation "H" => nativeWeilPeterssonCore R hp hg hgenus hΓ hfree
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
+local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree
 local notation "TH" => nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
 private theorem coordinate_inner_self_eq_sum (a : TeichmullerSpace R) (v t : E) :
     letI := C
@@ -107,7 +107,7 @@ private theorem coordinate_inner_self_eq_sum (a : TeichmullerSpace R) (v t : E) 
   let x := (K q).symm v
   let S : ℂ := ∑ j, ∑ k, v j * conj (v k) * coeff a j k t
   have hre := nativeWeilPeterssonRealCoordinatePairing_eq_sum
-    R hp hg hgenus hΓ hfree hsmooth a v v t
+    R hp hg hgenus hΓ hfree a v v t
   change 2 * ((H q).inner x x).re = 2 * S.re at hre
   have hcoreim : ((H q).inner x x).im = 0 := by
     have hi := congrArg Complex.im ((H q).conj_inner_symm x x)
@@ -116,7 +116,7 @@ private theorem coordinate_inner_self_eq_sum (a : TeichmullerSpace R) (v t : E) 
   have hSconj : conj S = S := by
     dsimp only [S]
     simp only [map_sum, map_mul, Complex.conj_conj,
-      nativeWeilPeterssonLocalCoefficient_conj R hp hg hgenus hΓ hfree hsmooth]
+      nativeWeilPeterssonLocalCoefficient_conj R hp hg hgenus hΓ hfree]
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro j _
@@ -142,13 +142,13 @@ theorem nativeWeilPetersson_sesquilinear_diagonal_trace_core
       (-(Real.pi ^ 2 / 12) : ℂ) *
         (H (β ν.val)).inner ((K (β ν.val)).symm v) ((K (β ν.val)).symm u) := by
   let := C
-  let b := TH ν P F hF hsmooth ((K (β ν.val)).symm u)
-  let c := TH ν P F hF hsmooth ((K (β ν.val)).symm v)
+  let b := TH ν P F hF ((K (β ν.val)).symm u)
+  let c := TH ν P F hF ((K (β ν.val)).symm v)
   have h := SourceKernel.harmonic_class_sesquilinear_diagonal_trace
     (deformedNativeSurface R hgenus hΓ hp ν) (deformedTargetCover R hgenus hΓ hp ν)
     (deformedNativeSurface_uniformization R hgenus hΓ hp ν) P F hF b c
   exact h.trans (congrArg (fun z : ℂ => (-(Real.pi ^ 2 / 12) : ℂ) * z)
-    (nativeWeilPeterssonCore_integral R hp hg hgenus hΓ hfree hsmooth ν P F hF
+    (nativeWeilPeterssonCore_integral R hp hg hgenus hΓ hfree ν P F hF
       ((K (β ν.val)).symm u) ((K (β ν.val)).symm v))).symm
 
 /-- The exact original native diagonal trace, for every coefficient point
@@ -163,11 +163,11 @@ theorem nativeWeilPetersson_sesquilinear_diagonal_trace
   let := C
   have hq : (chart a).symm ((chart a) (β ν.val)) = β ν.val :=
     (chart a).left_inv (show β ν.val ∈ (chart a).source from mem_chart_source E (β ν.val))
-  have hs := coordinate_inner_self_eq_sum R hp hg hgenus hΓ hfree hsmooth
+  have hs := coordinate_inner_self_eq_sum R hp hg hgenus hΓ hfree
     a v ((chart a) (β ν.val))
   rw [hq] at hs
   have h := (nativeWeilPetersson_sesquilinear_diagonal_trace_core
-    R hp hg hgenus hΓ hfree hsmooth ν P F hF v v).trans
+    R hp hg hgenus hΓ hfree ν P F hF v v).trans
       (congrArg (fun z : ℂ => (-(Real.pi ^ 2 / 12) : ℂ) * z) hs)
   simpa only [Complex.ofReal_neg, Complex.ofReal_div, Complex.ofReal_pow,
     Complex.ofReal_ofNat] using h

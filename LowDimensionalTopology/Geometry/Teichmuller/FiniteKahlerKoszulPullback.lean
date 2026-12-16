@@ -18,7 +18,7 @@ set_option autoImplicit false
 open Set Filter Topology
 open scoped ContDiff ComplexConjugate Matrix Matrix.Norms.Elementwise
 
-namespace LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+namespace LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract
 
 theorem contDiffOn_metricOperator {n : ℕ} (H : Coeff n) (s : Set (E n))
     (hH : ContDiffOn ℝ ∞ H s) : ContDiffOn ℝ ∞ (metricOperator H) s := by
@@ -117,4 +117,4 @@ theorem koszul_map {n : ℕ} (H K : Coeff n) (f : E n → E n) (x : E n)
     (fderiv ℝ (fderiv ℝ f) x u w) hKs]
   ring
 
-end LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+end LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract

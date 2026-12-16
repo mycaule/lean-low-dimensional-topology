@@ -8,7 +8,7 @@ module
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.VertexSectors
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.CellularSurface
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.EdgeTwoSides
-import LowDimensionalTopology.External.TauCeti.Topology.JordanCurve.Interval
+import TauCeti.Topology.JordanCurve.Interval
 
 /-!
 # Polygonal Face-Boundary Cycles of Cubic Embedded Surface Graphs

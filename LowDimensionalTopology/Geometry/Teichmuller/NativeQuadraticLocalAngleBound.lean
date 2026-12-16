@@ -17,10 +17,10 @@ two pieces from below and the competitor from above.
 noncomputable section
 set_option autoImplicit false
 open Set Metric Filter
-open scoped Topology ENNReal NNReal Manifold
+open scoped Real Topology ENNReal NNReal Manifold
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open Surfaces LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open Surfaces LiZhongQC
 
 private theorem angle_native_chartAt_fun (x : UpperHalfPlane) :
     letI := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
@@ -73,8 +73,25 @@ theorem quadraticGeodesicLocalAngleBound
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
-    LowDimensionalTopology.Unproved.Teichmuller.QuadraticGeodesicLocalAngleBound
-      R q hq (Γ := Γ) (p := p) := by
+    (by
+      exact letI := R.toRiemannAtlas.toChartedSpace
+          letI := R.toRiemannAtlas.isManifold
+          ∀ hp : IsUniformization Γ p,
+            let ψ : ℂ → ℂ := utm_liftQD (q : X → ℂ → ℂ) p
+            let qH := upperHalfNativeQuadratic ψ (utm_liftQD_differentiableOn q.property hp)
+            letI := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
+            ∀ {a b : UpperHalfPlane} (δ : Path a b),
+              IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) δ →
+              ∀ (c : ℂ) (r : ℝ), 0 < r →
+                MapsTo (fun w : ℂ => c + (r : ℂ) * w) unitDisc upperHalf →
+                ∀ (n : ℕ) [NeZero n]
+                  (P : PhiPolygon (fun w => (r : ℂ) ^ 2 * ψ (c + (r : ℂ) * w)) n)
+                  (j : Fin n) (l v : ℝ),
+                  FollowsActualPolygonCorner δ l v c r P j →
+                  ∀ m : ℕ,
+                    meromorphicOrderAt (fun w => (r : ℂ) ^ 2 * ψ (c + (r : ℂ) * w))
+                      (P.vert j) = (m : ℤ) →
+                    2 * π / ((m : ℝ) + 2) ≤ P.angle j) := by
   let := R.t2Space
   let := R.connectedSpace
   let := R.toRiemannAtlas.toChartedSpace

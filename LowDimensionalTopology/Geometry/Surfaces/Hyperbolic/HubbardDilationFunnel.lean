@@ -15,7 +15,7 @@ open Set
 open scoped UpperHalfPlane
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Mobius
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- Rewriting an equal radius preserves the specified round-annulus atlas. -/
 theorem roundAnnulus_radius_change_analytic

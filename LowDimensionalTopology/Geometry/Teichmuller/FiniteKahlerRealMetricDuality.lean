@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.FiniteKahlerCoordinateCurvature
+public import LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinates
 public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.Tactic.Ring
 
@@ -17,7 +17,7 @@ noncomputable section
 set_option autoImplicit false
 open scoped ComplexConjugate Matrix
 
-namespace LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+namespace LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract
 
 theorem realLinearMap_eq_basis_sum {n : ℕ} (a : E n →ₗ[ℝ] ℝ) (w : E n) :
     a w = ∑ j, ((w j).re * a (basis j) +
@@ -117,4 +117,4 @@ theorem eq_of_metric_eq {n : ℕ} (H : Coeff n) (x : E n)
     _ = sharp H x (fun w => metric H x v w) := congrArg (sharp H x) (funext h)
     _ = v := sharp_metric H x hH v
 
-end LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+end LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract

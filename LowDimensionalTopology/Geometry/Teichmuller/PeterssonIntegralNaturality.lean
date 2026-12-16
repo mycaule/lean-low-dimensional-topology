@@ -1,5 +1,6 @@
 module
-public import LowDimensionalTopology.Statements.Teichmuller.SamePointPeterssonIntegralNaturality
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeNonzeroTangentNaturality
+public import LowDimensionalTopology.Geometry.Teichmuller.HarmonicHermitianCompatibility
 public import LowDimensionalTopology.Geometry.Fuchsian.FundamentalDomain.HalfPlaneMeasure
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticPointwisePairing
 @[expose] public section
@@ -100,8 +101,26 @@ theorem samePointPeterssonIntegralNaturality
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ) :
-    LowDimensionalTopology.Unproved.Teichmuller.SamePointPeterssonIntegralNaturality R hp hg hgenus hΓ hfree := by
-  intro ν ν' hpoint P F hF P' F' hF' η ξ
+    let Y := deformedNativeSurface R hgenus hΓ hp
+    let pY := deformedTargetCover R hgenus hΓ hp
+    let hpY := deformedNativeSurface_uniformization R hgenus hΓ hp
+    ∀ (ν ν' : Ball Γ)
+      (hpoint : TeichmullerSpace.coefficientProjectionBall R hg hgenus
+        hΓ hfree hp ν =
+        TeichmullerSpace.coefficientProjectionBall R hg hgenus
+          hΓ hfree hp ν')
+      (P : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν).map Hyperbolic.realSLMobius))
+      (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
+      (P' : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν').map Hyperbolic.realSLMobius))
+      (F' : Set ℍ) (hF' : Fuchsian.IsHalfPlaneFundamentalRegion P' F')
+      (η ξ : NativePetersson.Harmonic (Y ν) P (pY ν) (hpY ν) F hF),
+      WeilPetersson.beltramiPairing F η.val.val ξ.val.val =
+        WeilPetersson.beltramiPairing F'
+          (nativePointDeformedHarmonicEquiv R hp hg hgenus hΓ hfree ν ν' hpoint
+            P F hF P' F' hF' η).val.val
+          (nativePointDeformedHarmonicEquiv R hp hg hgenus hΓ hfree ν ν' hpoint
+            P F hF P' F' hF' ξ).val.val := by
+  intro _ _ _ ν ν' hpoint P F hF P' F' hF' η ξ
   simp only [nativePointDeformedHarmonicEquiv_val, nativePointDeformedCoefficientEquiv_val]
   have hs := sourcePoint_eq_of_sameNativePoint R hp hg hgenus hΓ hfree ν ν' hpoint
   have hproj := realSL_image_eq_of_actions

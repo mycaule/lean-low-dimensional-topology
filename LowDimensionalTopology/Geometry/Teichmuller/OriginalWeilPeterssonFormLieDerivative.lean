@@ -43,27 +43,26 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3*g-3) → ℂ
 local notation "RI" => 𝓘(ℝ, E)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
-local notation "χ" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth (basePoint R)
-local notation "L" => nativeWeilPeterssonRealTangentCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
+  hΓ hfree hp
+local notation "χ" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree (basePoint R)
+local notation "L" => nativeWeilPeterssonRealTangentCoordinateEquiv R hp hg hgenus hΓ hfree
 local notation "Ω" => nativeWeilPeterssonFundamentalRealCoordinateForm
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   (I := RI) (n := ω)
   (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 
 /-- The actual time family in the fixed canonical real Bers coordinates. -/
 def nativeWeilPeterssonFormFlowCoordinates
     (Φ : ℝ → TeichmullerSpace.{0,0} R → TeichmullerSpace.{0,0} R) (t : ℝ) (x : E) : E :=
   χ (Φ t ((χ).symm x))
 
-local notation "Ψ" => nativeWeilPeterssonFormFlowCoordinates R hp hg hgenus hΓ hfree hsmooth
+local notation "Ψ" => nativeWeilPeterssonFormFlowCoordinates R hp hg hgenus hΓ hfree
 
 /-- Pull back the whole original form by the actual differential in both slots. -/
 def nativeWeilPeterssonFormFlowPullback
@@ -71,12 +70,10 @@ def nativeWeilPeterssonFormFlowPullback
     E [⋀^Fin 2]→L[ℝ] ℝ :=
   (Ω (Ψ Φ t x)).compContinuousLinearMap (fderiv ℝ (Ψ Φ t) x)
 
-local notation "PB" => nativeWeilPeterssonFormFlowPullback R hp hg hgenus hΓ hfree hsmooth
+local notation "PB" => nativeWeilPeterssonFormFlowPullback R hp hg hgenus hΓ hfree
 
 /-- Joint smoothness of the actual family makes its entire pullback curve differentiable. -/
 theorem differentiableAt_nativeWeilPeterssonFormFlowPullback
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
     (q : TeichmullerSpace.{0,0} R) (V : TopologicalSpace.Opens (TeichmullerSpace.{0,0} R)) (hq : q ∈ V)
     (ε : ℝ) (hε : 0 < ε) (Φ : ℝ → (TeichmullerSpace.{0,0} R) → (TeichmullerSpace.{0,0} R))
     (hzero : ∀ r ∈ V, Φ 0 r = r) :
@@ -117,14 +114,12 @@ theorem differentiableAt_nativeWeilPeterssonFormFlowPullback
   have hΩ : ContDiffAt ℝ ∞ Ω (Ψ Φ 0 (χ q)) := by
     rw [hzero']
     exact (contDiffOn_nativeWeilPeterssonFundamentalRealCoordinateForm_of_localSmoothness
-      R hp hg hgenus hΓ hfree hsmooth hWP (basePoint R)).contDiffAt
+      R hp hg hgenus hΓ hfree (basePoint R)).contDiffAt
       ((χ).open_target.mem_nhds hx)
   exact wp_flow_pullback_differentiable Ω (Ψ Φ) (χ q) hjoint hΩ
 
 /-- The whole pullback curve has its actual time derivative at zero. -/
 theorem hasDerivAt_nativeWeilPeterssonFormFlowPullback
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
     (q : TeichmullerSpace.{0,0} R) (V : TopologicalSpace.Opens (TeichmullerSpace.{0,0} R)) (hq : q ∈ V)
     (ε : ℝ) (hε : 0 < ε) (Φ : ℝ → (TeichmullerSpace.{0,0} R) → (TeichmullerSpace.{0,0} R))
     (hzero : ∀ r ∈ V, Φ 0 r = r) :
@@ -138,7 +133,7 @@ theorem hasDerivAt_nativeWeilPeterssonFormFlowPullback
   let : IsManifold RI ω (TeichmullerSpace.{0,0} R) := realManifold
   intro hΦ
   exact (differentiableAt_nativeWeilPeterssonFormFlowPullback
-    R hp hg hgenus hΓ hfree hsmooth hWP q V hq ε hε Φ hzero hΦ).hasDerivAt
+    R hp hg hgenus hΓ hfree q V hq ε hε Φ hzero hΦ).hasDerivAt
 
 /-- The original form's Lie derivative along the given local flow of the same field. -/
 def nativeWeilPeterssonFormLieDerivativeAlong

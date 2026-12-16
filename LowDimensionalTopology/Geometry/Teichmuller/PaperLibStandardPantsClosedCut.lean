@@ -37,7 +37,6 @@ open Set
 namespace LowDimensionalTopology.Geometry.Teichmuller
 
 open Surfaces Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
 
 /-- The full literal component family of any original simple geodesic cut
 is finite, without a separate finiteness premise on the cut. -/

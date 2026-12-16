@@ -7,9 +7,9 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.AnnulusStripCover
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.LocalSeparation
-import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.AmbientIsotopyConj
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Analysis.Complex.PlaneSeparation.LocalSeparation
+import TauCeti.Topology.Homotopy.AmbientIsotopyConj
 
 /-!
 # Innermost-Bigon Elimination on `CompactAnnulus`

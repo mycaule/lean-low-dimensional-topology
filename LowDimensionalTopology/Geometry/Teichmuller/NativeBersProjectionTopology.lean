@@ -34,11 +34,10 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
 
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "BC" => bersCoordinates R hg hgenus hP hΓ hfree hp
-local notation "W" => weightedLinearBersCoordinates R hg hgenus hP hΓ hp
-local notation "E" => gammaEquiv R hg hgenus hP hΓ hfree hp
-local notation "β" => coefficientProjectionBall R hg hgenus hP hΓ hfree hp
+local notation "BC" => bersCoordinates R hg hgenus hΓ hfree hp
+local notation "W" => weightedLinearBersCoordinates R hg hgenus hΓ hp
+local notation "E" => gammaEquiv R hg hgenus hΓ hfree hp
+local notation "β" => coefficientProjectionBall R hg hgenus hΓ hfree hp
 
 include R hg hgenus hp in
 /-- The actual Bers projection is continuous at every point of its entire native ball. -/
@@ -68,7 +67,7 @@ theorem weightedBersEmbedding_toSource (a : TeichmullerSpace.{u, u} R) :
   have he : (weightedBersEmbedding R hg hgenus hΓ hfree hp a).toSource =
       (⟨LiZhongQC.bersMapGamma Γ (E a), (LiZhongQC.bersMapGamma_mem hΓ _).1⟩ :
         LiZhongQC.automorphicQD Γ) := by
-    apply (linearBersCoordinates R hg hgenus hP hΓ hp).injective
+    apply (linearBersCoordinates R hg hgenus hΓ hp).injective
     rw [← weightedLinearBersCoordinates_apply]
     exact (W).apply_symm_apply (BC a)
   exact congrArg (fun φ : LiZhongQC.automorphicQD Γ => (φ : ℂ → ℂ)) he
@@ -80,28 +79,28 @@ theorem weightedBersEmbedding_coefficientProjectionBall (μ : Ball Γ) :
   apply (W).injective
   change W ((W).symm (BC (β μ))) = _
   rw [(W).apply_symm_apply]
-  exact coefficientProjectionBall_coordinates R hg hgenus hP hΓ hfree hp μ
+  exact coefficientProjectionBall_coordinates R hg hgenus hΓ hfree hp μ
 
 /-- Bers embedding continuity holds for the actual original QC metric topology. -/
 theorem continuous_weightedBersEmbedding_fromQC :
-    letI : MetricSpace (TeichmullerSpace.{u, u} R) := fromQCMetricSpace R hg hgenus hP
+    letI : MetricSpace (TeichmullerSpace.{u, u} R) := fromQCMetricSpace R hg hgenus
     Continuous (weightedBersEmbedding R hg hgenus hΓ hfree hp) := by
-  let : MetricSpace (TeichmullerSpace.{u, u} R) := fromQCMetricSpace R hg hgenus hP
+  let : MetricSpace (TeichmullerSpace.{u, u} R) := fromQCMetricSpace R hg hgenus
   exact (W).symm.continuous.comp
-    (continuous_bersCoordinates_fromQC R hg hgenus hP hΓ hfree hp)
+    (continuous_bersCoordinates_fromQC R hg hgenus hΓ hfree hp)
 
 /-- The original full-ball marked-surface projection is continuous in the QC metric. -/
 theorem continuous_coefficientProjectionBall_fromQC :
-    letI : MetricSpace (TeichmullerSpace.{u, u} R) := fromQCMetricSpace R hg hgenus hP
+    letI : MetricSpace (TeichmullerSpace.{u, u} R) := fromQCMetricSpace R hg hgenus
     Continuous β := by
-  let : MetricSpace (TeichmullerSpace.{u, u} R) := fromQCMetricSpace R hg hgenus hP
-  let H := fromQCBersCoordinateHomeomorph R hg hgenus hP hΓ hfree hp
+  let : MetricSpace (TeichmullerSpace.{u, u} R) := fromQCMetricSpace R hg hgenus
+  let H := fromQCBersCoordinateHomeomorph R hg hgenus hΓ hfree hp
   let C : Ball Γ → range BC := fun μ => ⟨BC (β μ), mem_range_self (β μ)⟩
   have hBC : Continuous (fun μ : Ball Γ => BC (β μ)) := by
     have hc := (W).continuous.comp (continuous_automorphicProjectionBall R hg hgenus hΓ hp)
     apply hc.congr
     intro μ
-    exact (coefficientProjectionBall_coordinates R hg hgenus hP hΓ hfree hp μ).symm
+    exact (coefficientProjectionBall_coordinates R hg hgenus hΓ hfree hp μ).symm
   have hC : Continuous C := hBC.subtype_mk (fun μ => mem_range_self (β μ))
   have he : (fun μ : Ball Γ => H.symm (C μ)) = β := by
     funext μ
@@ -144,7 +143,7 @@ theorem gammaCoefficientProjectionBall_eq_iff_lower (μ ν : Ball Γ) :
 
 /-- The genuine original QC metric transported through the actual normalized-lift equivalence. -/
 @[instance_reducible] def gammaQCMetricSpace : MetricSpace (LiZhongQC.TeichGamma Γ) := by
-  letI : MetricSpace (TeichmullerSpace.{u, u} R) := fromQCMetricSpace R hg hgenus hP
+  letI : MetricSpace (TeichmullerSpace.{u, u} R) := fromQCMetricSpace R hg hgenus
   exact MetricSpace.induced (E).symm (E).symm.injective inferInstance
 
 /-- This explicit metric is exactly twice the book half-log distance, on every pair. -/
@@ -152,14 +151,14 @@ theorem gammaQCMetricSpace_dist (a b : LiZhongQC.TeichGamma Γ) :
     letI := gammaQCMetricSpace R hg hgenus hΓ hfree hp
     dist a b = 2 * LiZhongQC.teichDistanceGamma a b := by
   change fromQCDistance R ((E).symm a) ((E).symm b) = _
-  rw [fromQCDistance_eq_two_mul_gamma R hg hgenus hP hΓ hfree hp,
+  rw [fromQCDistance_eq_two_mul_gamma R hg hgenus hΓ hfree hp,
     (E).apply_symm_apply, (E).apply_symm_apply]
 
 /-- The full-ball boundary projection is continuous for the original book topology. -/
 theorem continuous_gammaCoefficientProjectionBall :
     letI := gammaQCMetricSpace R hg hgenus hΓ hfree hp
     Continuous (gammaCoefficientProjectionBall (Γ := Γ)) := by
-  let : MetricSpace (TeichmullerSpace.{u, u} R) := fromQCMetricSpace R hg hgenus hP
+  let : MetricSpace (TeichmullerSpace.{u, u} R) := fromQCMetricSpace R hg hgenus
   let := gammaQCMetricSpace R hg hgenus hΓ hfree hp
   apply continuous_induced_rng.mpr
   exact continuous_coefficientProjectionBall_fromQC R hg hgenus hΓ hfree hp
@@ -185,7 +184,7 @@ theorem gammaCoefficientProjectionBall_continuous_surjective :
 
 /-- Both the actual full-ball Bers projection and the original Bers embedding are continuous. -/
 theorem bersProjection_embedding_continuous_fromQC :
-    letI : MetricSpace (TeichmullerSpace.{u, u} R) := fromQCMetricSpace R hg hgenus hP
+    letI : MetricSpace (TeichmullerSpace.{u, u} R) := fromQCMetricSpace R hg hgenus
     Continuous (fun μ : Ball Γ => BersWeighted.automorphicProjection hΓ μ.val) ∧
       Continuous (weightedBersEmbedding R hg hgenus hΓ hfree hp) := by
   exact ⟨continuous_automorphicProjectionBall R hg hgenus hΓ hp,

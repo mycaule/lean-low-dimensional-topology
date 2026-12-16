@@ -2,7 +2,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticFiniteMinimumFibers
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticCompactTraceZeros
-public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticLipschitzNormalization
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticLipschitzMinimum
 
 /-!
 # Finitely many zero times of a normalized actual quadratic minimum
@@ -19,7 +19,7 @@ open Set
 open scoped ENNReal NNReal Manifold ContDiff
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open Surfaces LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open Surfaces LiZhongQC
 
 /-- An injective actual path meets the zeros of the same lifted coefficient
 at finitely many times. Endpoints are included. -/

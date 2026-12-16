@@ -8,11 +8,11 @@ module
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.AlexanderSeam
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PlanarBigon
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
-import LowDimensionalTopology.External.TauCeti.Topology.Covering.Convex
-import LowDimensionalTopology.External.TauCeti.Topology.Covering.Homeomorph
-import LowDimensionalTopology.External.TauCeti.Topology.Covering.Prod
-import LowDimensionalTopology.External.TauCeti.Topology.Covering.Quotient
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Topology.Covering.Convex
+import TauCeti.Topology.Covering.Homeomorph
+import TauCeti.Topology.Covering.Prod
+import TauCeti.Topology.Covering.Quotient
 
 /-!
 # Annular Covering Lifts, Isotopy Extension, and Seam-Arc Stubs

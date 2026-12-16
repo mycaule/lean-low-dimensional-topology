@@ -13,7 +13,7 @@ module
 public import LowDimensionalTopology.Geometry.Teichmuller.PaperLibBaerSurfaceModel
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.BaerIsotopy
 public import LowDimensionalTopology.Geometry.Teichmuller.Space
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRealization
 
 /-!
 # Ambient isotopies of the original marked closed surfaces

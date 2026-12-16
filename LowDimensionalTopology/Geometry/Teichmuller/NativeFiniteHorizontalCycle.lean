@@ -19,7 +19,7 @@ open Set Filter Metric MeasureTheory
 open scoped Topology ENNReal NNReal Manifold
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open Surfaces LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open Surfaces LiZhongQC
 
 private theorem native_horizontal_interval_minimum
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
@@ -164,7 +164,6 @@ private theorem native_positive_order_zero_coordinate
 /-- A finite embedded cycle of actual horizontal sides, with its genuine zero
 cuts and original smooth subdivision, is locally geodesic in the same native metric. -/
 theorem native_finite_horizontal_cycle_isPhiGeodesic
-    (hzero : NativeQuadraticZeroEndpointRay)
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
@@ -306,7 +305,7 @@ theorem native_finite_horizontal_cycle_isPhiGeodesic
             ψ z = (((m : ℂ) + 2) / 2) ^ 2 * ξ z ^ m * deriv ξ z ^ 2 := by
       simpa only [Path.extend_apply δ τ.property] using ⟨hξa, hξ0, hξd, hξq⟩
     obtain ⟨ε₀, hε₀, hcross⟩ := native_horizontal_zero_join_crossing_minimum
-      hzero R q hq hp δ hSmooth l τ r hlτ hτr hiWindow hLeft hRight m hm ξ hξat
+      R q hq hp δ hSmooth l τ r hlτ hτr hiWindow hLeft hRight m hm ξ hξat
     let ε : ℝ := min ε₀ (min ((τ : ℝ) - l) ((r : ℝ) - τ))
     have hε : 0 < ε := lt_min hε₀ (lt_min (sub_pos.mpr hlτ) (sub_pos.mpr hτr))
     have hε₀' : ε ≤ ε₀ := min_le_left _ _

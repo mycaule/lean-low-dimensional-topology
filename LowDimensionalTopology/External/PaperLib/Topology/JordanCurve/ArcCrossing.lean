@@ -6,16 +6,16 @@ See the adjacent LICENSE and source notices for attribution. -/
 module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.Circle.Geodesic
-public import LowDimensionalTopology.External.TauCeti.Topology.FilledHull
-public import LowDimensionalTopology.External.TauCeti.Topology.JordanCurve.Basic
+public import TauCeti.Topology.FilledHull
+public import TauCeti.Topology.JordanCurve.Basic
 
 import LowDimensionalTopology.External.PaperLib.Topology.Path.Arc
-import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Conformal.Jordan.Schoenflies
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Conformal.PrimeEnd.Crosscut.Basic
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
-import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.Ball.Radial.Cone
-import LowDimensionalTopology.External.TauCeti.Topology.Path.Arc
+import TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint
+import TauCeti.Analysis.Complex.Conformal.Jordan.Schoenflies
+import TauCeti.Analysis.Complex.Conformal.PrimeEnd.Crosscut.Basic
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Analysis.Normed.Module.Ball.Radial.Cone
+import TauCeti.Topology.Path.Arc
 
 /-!
 # Maehara's Rectangle Crossing Theorem and Alternating Crosscuts on Jordan Curves

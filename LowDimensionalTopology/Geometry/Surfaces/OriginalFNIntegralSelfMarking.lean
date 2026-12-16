@@ -53,9 +53,7 @@ signed full real turn on every marked point, preserving all cuff lengths. -/
 theorem OriginalFNRealization.exists_signed_integral_self_marking
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hR : R.HasGenus g) {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (Geometry.Teichmuller.NormalizedCanonicalFuchsianModel (R := R) hg e m))
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
@@ -69,13 +67,13 @@ theorem OriginalFNRealization.exists_signed_integral_self_marking
     ∃ (f : OrientedSurfaceAut R) (ε : ℝ), (ε = 1 ∨ ε = -1) ∧
       letI := nativeFrickeTopology hA
       ∀ q : TeichmullerSpace.{0, 0} R,
-        (originalFNRealCoordinateMap R hg hR hA hAlt D₀ Θ
-          (nativeFrickeHomeomorph hA hAlt
+        (originalFNRealCoordinateMap R hg hR hA D₀ Θ
+          (nativeFrickeHomeomorph hA
             (originalFNSelfMarkingAction R hg hR f.smooth f.orientation_preserving q))).1 =
-          (originalFNRealCoordinateMap R hg hR hA hAlt D₀ Θ (nativeFrickeHomeomorph hA hAlt q)).1 ∧
-        ∀ k, Θ (nativeFrickeHomeomorph hA hAlt
+          (originalFNRealCoordinateMap R hg hR hA D₀ Θ (nativeFrickeHomeomorph hA q)).1 ∧
+        ∀ k, Θ (nativeFrickeHomeomorph hA
           (originalFNSelfMarkingAction R hg hR f.smooth f.orientation_preserving q)) k =
-            Θ (nativeFrickeHomeomorph hA hAlt q) k + (if k = j then ε * (2 * Real.pi) else 0) := by
+            Θ (nativeFrickeHomeomorph hA q) k + (if k = j then ε * (2 * Real.pi) else 0) := by
   let := R.t2Space
   let := R.toRiemannAtlas.toChartedSpace
   let := nativeFrickeTopology hA
@@ -93,10 +91,10 @@ theorem OriginalFNRealization.exists_signed_integral_self_marking
   have hcollar := full_period_annulus_collar pQ s hs E he ho hE hfib
   have hoff := full_period_annulus_off pQ s hs E he ho hE
   obtain ⟨f, hf, hhom, ε, hε, hbase⟩ := originalFN_smooth_marking_turn_coordinates
-    R hg hR hA hAlt D₀ φ Θ hφ hΘ j hp A Q s hs hAΓ hcov hQA C hcollar hoff
+    R hg hR hA D₀ φ Θ hφ hΘ j hp A Q s hs hAΓ hcov hQA C hcollar hoff
   obtain ⟨tf⟩ := originalFNMarkedTransport_of_fullTurn D₀ j hp A Q s hs hAΓ hcov hQA
     C hcollar hoff f hf hhom
   exact ⟨⟨f, hf⟩, ε, hε, originalFNSelfMarkingAction_global_coordinates
-    R hg hR hA hAlt D₀ φ Θ hφ hΘ f hf tf (fun k => if k = j then ε * (2 * Real.pi) else 0) hbase⟩
+    R hg hR hA D₀ φ Θ hφ hΘ f hf tf (fun k => if k = j then ε * (2 * Real.pi) else 0) hbase⟩
 
 end LowDimensionalTopology.Geometry.Teichmuller

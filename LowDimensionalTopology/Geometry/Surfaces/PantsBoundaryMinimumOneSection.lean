@@ -16,25 +16,24 @@ open Surfaces
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     {κ : Type*} [Fintype κ] [Nonempty κ] (L : κ → EssentialSimpleCircle X)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The original positive-pants boundary domain is exactly its minimum-one
 section. This normalization changes no original curve coordinate arbitrarily. -/
 def pantsBoundaryMinimumOneHomeomorph :
-    nativePantsBoundaryDomain R hg hR L hGeom ≃ₜ
-      {x : pantsIntersectionSpectrumDomain R hg hR hGeom L //
+    nativePantsBoundaryDomain R hg hR L ≃ₜ
+      {x : pantsIntersectionSpectrumDomain R hg hR L //
         testMin Finset.univ Finset.univ_nonempty (fun j => (L j).freeClass) x.val = 1} where
   toFun w := by
     let z : finiteSpectrumProjectiveDomain Finset.univ (fun j => (L j).freeClass) :=
       ⟨w.val, w.property.2⟩
     let v := finiteSpectrumMinSection Finset.univ Finset.univ_nonempty (fun j => (L j).freeClass) z
-    have hB : projectivizeNonnegativeSpectrum v ∈ originalThurstonBoundary R hg hR hGeom := by
+    have hB : projectivizeNonnegativeSpectrum v ∈ originalThurstonBoundary R hg hR := by
       rw [projectivize_finiteSpectrumMinSection]
       exact w.property.1
     have hclosure := (projectivizeNonnegativeSpectrum_mem_originalThurstonBoundary_iff
-      R hg hR hGeom v).mp hB
+      R hg hR v).mp hB
     have hpos : ∀ j, 0 < (v.val (L j).freeClass : ℝ) := fun j =>
       finiteSpectrumMinSection_mem Finset.univ Finset.univ_nonempty
         (fun j => (L j).freeClass) z j (Finset.mem_univ j)
@@ -44,7 +43,7 @@ def pantsBoundaryMinimumOneHomeomorph :
     let v : NonzeroNonnegativeSpectrum X := ⟨x.val.val,
       fun hz => x.val.property.1.2 (mem_singleton_iff.mpr hz)⟩
     exact ⟨projectivizeNonnegativeSpectrum v,
-      (projectivizeNonnegativeSpectrum_mem_originalThurstonBoundary_iff R hg hR hGeom v).mpr
+      (projectivizeNonnegativeSpectrum_mem_originalThurstonBoundary_iff R hg hR v).mpr
         x.val.property.1.1,
       v, (fun j _ => x.val.property.2 j), rfl⟩
   left_inv w := by
@@ -64,7 +63,7 @@ def pantsBoundaryMinimumOneHomeomorph :
       (finiteSpectrumMinSection_eq_of_testMin_one
         Finset.univ Finset.univ_nonempty (fun j => (L j).freeClass) w v rfl x.property)
   continuous_toFun := by
-    have hc : Continuous (fun w : nativePantsBoundaryDomain R hg hR L hGeom =>
+    have hc : Continuous (fun w : nativePantsBoundaryDomain R hg hR L =>
         (⟨w.val, w.property.2⟩ : finiteSpectrumProjectiveDomain Finset.univ
           (fun j => (L j).freeClass))) := continuous_subtype_val.subtype_mk _
     exact ((continuous_subtype_val.comp ((continuous_finiteSpectrumMinSection

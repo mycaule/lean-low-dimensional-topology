@@ -8,7 +8,9 @@ module
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalAngularRawNativeFamily
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalAngularNativePhaseLaw
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalAngularTargetClassIdentification
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalSignedAngularTwistMarking
+public import LowDimensionalTopology.Geometry.Teichmuller.AngularTwistCanonicalCoefficientCurve
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNConditionalHomeomorph
+public import LowDimensionalTopology.Geometry.Teichmuller.SourceMarking
 
 /-! The complete original signed angular surgery marking. The SAME raw
 QC family produces actual native pants, complete BV cuff lengths, target
@@ -37,9 +39,7 @@ theorem originalSignedAngularTwistMarkingRealization
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface}
     {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ n : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA n))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -50,21 +50,51 @@ theorem originalSignedAngularTwistMarkingRealization
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk n),
         ⟨TeichmullerSpace.mk n, rfl⟩⟩ k = E.phase k)
     (hΘ : ∀ k, Circle.exp ∘ (fun x => Θ x k) = fun x => φ x k)
-    (hF : IsHomeomorph (originalFNRealCoordinateMap R hg hgenus hA hAlt D Θ))
+    (hF : IsHomeomorph (originalFNRealCoordinateMap R hg hgenus hA D Θ))
     {Γ : Subgroup Deck}
     (hp : let := R.toRiemannAtlas.toChartedSpace;
       LiZhongQC.IsUniformization Γ M.halfPlaneCover)
     (j : Fin (3 * g - 3)) (A Q : Deck) (s : ℝ) (hs : 0 < s) (hAΓ : A ∈ Γ)
     (hcov : LiZhongQC.Covers M.halfPlaneCover A (D.cuff j).toLoop)
     (hQA : realSLMobius (Q * A * Q⁻¹) = realSLMobius (hLogDilationSL s)) :
-    Unproved.Teichmuller.OriginalSignedAngularTwistMarkingRealization
-      R hg hgenus hA hAlt D φ Θ hφ hΘ hF hp j A Q s hs hAΓ hcov hQA := by
+    let := R.toRiemannAtlas.toChartedSpace
+    let := nativeFrickeTopology hA
+    let q := D.cuff j
+    let L := q.length.toReal
+    let pQ := LiZhongQC.adjustProjection M.halfPlaneCover Q
+    let ΓQ := Γ.map (MulAut.conj Q).toMonoidHom
+    let θ := AngularTwist.canonicalBandWidth s hs
+    let F := originalFNRealCoordinateMap R hg hgenus hA D Θ
+    let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
+    let lengths₀ := (F x₀).1
+    let angles₀ := (F x₀).2
+    ∀ (γ : C(ℝ, TeichmullerSpace.{0, 0} R)),
+      (∀ ξ : ℝ,
+        F (nativeFrickeHomeomorph hA (γ ξ)) =
+          (lengths₀, Function.update angles₀ j ξ)) →
+      ∃ (b : Fin 2) (v : C(I, ℍ)),
+        (∀ u : I, pQ (v u) =
+          (D.pants (inc.copy (j, b)).1).projection ((D.seam (j, b)).curve u)) ∧
+        (v 0 : ℂ).re = 0 ∧
+        (∃ δ : ℝ, 0 < δ ∧
+          ∀ u : I, 0 < (u : ℝ) → (u : ℝ) < δ → (v u : ℂ).re < 0) ∧
+        let sideSign : ℝ := if b = 0 then 1 else -1
+        ∃ m : ℝ → LiZhongQC.MarkedRS X,
+          (∀ t : ℝ,
+            Quot.mk (LiZhongQC.MarkedRS.Equiv (S₀ := X)) (m t) =
+              TeichmullerSpace.toSource R
+                (γ (angles₀ j + sideSign * (2 * Real.pi / L) * t))) ∧
+          ∀ t : ℝ,
+            LiZhongQC.s27u_liftCoeff pQ (m t).marking =ᵐ[
+                volume.restrict LiZhongQC.upperHalf]
+              AngularTwist.rightCosetCoefficientSum θ ΓQ s t := by
   classical
   let := R.toRiemannAtlas.toChartedSpace
   let := nativeFrickeTopology hA
   let pQ := LiZhongQC.adjustProjection M.halfPlaneCover Q
   let ΓQ := Γ.map (MulAut.conj Q).toMonoidHom
   let θ := canonicalBandWidth s hs
+  dsimp only
   intro γ hγ
   obtain ⟨b, v, hb, hv, hv₀, hneg, μ, F, hMF⟩ :=
     OriginalFNRealization.exists_left_seam_actual_angular_markings
@@ -88,7 +118,7 @@ theorem originalSignedAngularTwistMarkingRealization
   have hnδ (t : ℝ) : TeichmullerSpace.mk (n t) = δ t := by
     apply TeichmullerSpace.toSource_injective R
     exact (hnclass t).trans (hδclass t (μ t) (hMF t).2.2.2)
-  have hclass := originalFN_class_path_eq_inverse_of_target_pants R hg hgenus hA hAlt D
+  have hclass := originalFN_class_path_eq_inverse_of_target_pants R hg hgenus hA D
     φ Θ hφ hΘ hF j a δ γ hδ₀ n N E u hnδ hlength hphase hγ
   intro t
   exact (hδclass t (μ t) (hMF t).2.2.2).trans

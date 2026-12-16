@@ -18,7 +18,7 @@ open scoped ENNReal
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Mobius Fuchsian
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {S Y : Type} [TopologicalSpace S] [TopologicalSpace Y]
   {U : TopologicalSpace.Opens S} {A : RiemannAtlas U}

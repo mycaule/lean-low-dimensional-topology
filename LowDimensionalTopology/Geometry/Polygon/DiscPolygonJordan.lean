@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 public import LowDimensionalTopology.Geometry.Hyperbolic.ModelMaps.PoincareKlein.Ambient
 public import LowDimensionalTopology.Geometry.Polygon.Support.SupportedDiscPolygons
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.PolygonalJordan
+public import LeanPool.ClassificationOfSurfaces.Moise.PolygonalJordan
 /-! # Genuine Jordan regions of actual native geodesic polygons
 
 The actual cyclic native edges are transported through the ambient Klein

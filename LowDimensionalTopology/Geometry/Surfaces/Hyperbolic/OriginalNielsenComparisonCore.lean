@@ -33,7 +33,7 @@ theorem OriginalNielsenExtensionComparison.existsUnique_actual_core_comparison
       K '' originalModelConvexCore M D.non_elementary =
         originalModelConvexCore N E.non_elementary :=
   OriginalNielsenExtensionComparison.existsUnique_core_comparison
-    originalFiniteAreaGeodesicRegionCore hJ
+    hJ
 
 /-- Every supplied whole-surface comparison agrees pointwise on the actual
 core with the canonical comparison induced by the original inclusion. -/

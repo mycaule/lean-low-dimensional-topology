@@ -3,7 +3,7 @@ module
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandlePuncturedRetraction
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandlePunctureCover
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandleBoundaryWord
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
+public import TauCeti.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
 public import Mathlib.Tactic.NormNum
 
 /-!
@@ -183,14 +183,14 @@ theorem overlapGenerator_boundary (g : ℕ) :
       FundamentalGroup.mapOfEq (circleToOverlap g)
         (rfl : circleToOverlap g 1 = circleToOverlap g 1) (pathClass Circle.expLoop)
     exact (DFunLike.congr_fun
-      (TauCeti.FundamentalGroup.mapOfEq_rfl (x := (1 : Circle)) (circleToOverlap g))
+      (_root_.FundamentalGroup.mapOfEq_rfl (x := (1 : Circle)) (circleToOverlap g))
       (pathClass Circle.expLoop)).symm
-  have hc := TauCeti.FundamentalGroup.mapOfEq_comp
+  have hc := _root_.FundamentalGroup.mapOfEq_comp
     (x := (1 : Circle)) (y := overlapBase g) (z := boundaryBase g)
     (boundaryFromOverlap g) (circleToOverlap g)
     (rfl : circleToOverlap g 1 = overlapBase g) (boundaryFromOverlap_base g)
     (pathClass Circle.expLoop)
-  have hd := TauCeti.FundamentalGroup.mapOfEq_congr
+  have hd := _root_.FundamentalGroup.mapOfEq_congr
     (x := (1 : Circle)) (y := boundaryBase g)
     (boundaryFromOverlap_comp_circleToOverlap g)
     (show ((boundaryFromOverlap g).comp (circleToOverlap g)) 1 = boundaryBase g from

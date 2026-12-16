@@ -10,7 +10,9 @@ public import LowDimensionalTopology.Geometry.Teichmuller.OriginalBersCenteredBo
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeGammaHolomorphicCoordinates
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeGammaHolomorphicSeparation
 public import LowDimensionalTopology.Geometry.Teichmuller.TeichmullerGammaSigmaCompact
-public import LowDimensionalTopology.Statements.Teichmuller.TeichmullerGammaStein
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeAhlforsWeillNeighborhood
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+public import Mathlib.Topology.Compactness.SigmaCompact
 
 /-! Holomorphic convexity and the three Stein conditions in the original Gamma quotient. -/
 
@@ -30,13 +32,11 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
 
 local notation "hfree" => LiZhongQC.s27g_actsFreely hp
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "Z" => Fin (3 * g - 3) → ℂ
 local notation "G" => gammaBersCoordinates R hg hgenus hΓ hfree hp
-local notation "E" => gammaEquiv R hg hgenus hP hΓ hfree hp
+local notation "E" => gammaEquiv R hg hgenus hΓ hfree hp
 local notation "mΓ" => gammaQCMetricSpace R hg hgenus hΓ hfree hp
 local notation "CG" => gammaBersChartedSpace R hg hgenus hΓ hfree hp
-
 
 local notation "I" => 𝓘(ℂ, Z)
 
@@ -58,7 +58,7 @@ theorem gamma_holomorphic_hull_compact :
   intro K hk
   have hopen := gammaBersCoordinates_isOpenEmbedding R hg hgenus hΓ hfree hp
   have hbound : Bornology.IsBounded (Set.range G) := by
-    apply (isBounded_range_bersCoordinates R hg hgenus hP hΓ hfree hp).subset
+    apply (isBounded_range_bersCoordinates R hg hgenus hΓ hfree hp).subset
     rintro z ⟨a, rfl⟩
     exact ⟨(E).symm a, rfl⟩
   obtain ⟨B, hB, hbound'⟩ := hbound.exists_pos_norm_lt
@@ -79,7 +79,23 @@ theorem gamma_holomorphic_hull_compact :
 
 /-- The given Bers atlas and QC topology have all the original Stein properties. -/
 theorem teichmullerGammaStein_proved :
-    Unproved.Teichmuller.TeichmullerGammaStein R hg hgenus hΓ hp := by
+    letI := R.toRiemannAtlas.toChartedSpace
+    letI := R.toRiemannAtlas.isManifold
+    letI := R.t2Space
+    letI := R.connectedSpace
+    letI := R.compactSpace
+    letI := gammaQCMetricSpace R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
+    letI := gammaBersChartedSpace R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
+    letI := gammaBers_isManifold R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
+    SigmaCompactSpace (LiZhongQC.TeichGamma Γ) ∧
+    (∀ K : Set (LiZhongQC.TeichGamma Γ), IsCompact K →
+      IsCompact {a | ∀ f : LiZhongQC.TeichGamma Γ → ℂ,
+        ContMDiff I 𝓘(ℂ) ω f → (∀ b ∈ K, ‖f b‖ ≤ 1) → ‖f a‖ ≤ 1}) ∧
+    (∀ a b : LiZhongQC.TeichGamma Γ, a ≠ b →
+      ∃ f : LiZhongQC.TeichGamma Γ → ℂ, ContMDiff I 𝓘(ℂ) ω f ∧ f a ≠ f b) ∧
+    (∀ a : LiZhongQC.TeichGamma Γ,
+      ∃ F : LiZhongQC.TeichGamma Γ → Fin (3 * g - 3) → ℂ,
+        ContMDiff I I ω F ∧ Function.Bijective (mfderiv I I F a)) := by
   let := R.toRiemannAtlas.toChartedSpace
   exact ⟨gammaQC_sigmaCompact R hg hgenus hΓ hp,
     gamma_holomorphic_hull_compact R hg hgenus hΓ hp,

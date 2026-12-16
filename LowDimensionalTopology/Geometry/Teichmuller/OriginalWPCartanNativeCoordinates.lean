@@ -26,25 +26,24 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "T" => TeichmullerSpace R
 local notation "E" => Fin (3*g-3) → ℂ
 local notation "RI" => 𝓘(ℝ, E)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "c" => nativeWeilPeterssonCoordinateChart
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "Ω" => nativeWeilPeterssonFundamentalRealCoordinateForm
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "ωWP" => nativeWeilPeterssonRealFundamentalForm
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   (I := RI) (n := ω)
   (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 
 /-- In the existing singleton atlas, the actual real chart differential is
 the identity on the existing tangent model carrier. -/
@@ -79,7 +78,7 @@ theorem nativeWP_lieBracket_coordinates :
         (fun z => D ((c).symm z) (U ((c).symm z))) := by
     filter_upwards [(c).open_target.mem_nhds hx] with z hz
     rw [VectorField.mpullbackWithin_apply,
-      nativeWP_realTangentCoordinate_apply_eq R hp hg hgenus hΓ hfree hsmooth]
+      nativeWP_realTangentCoordinate_apply_eq R hp hg hgenus hΓ hfree]
     have h := mfderivWithin_extChartAt_symm_inverse_apply
       (I := RI) (x := (c).symm z) (U ((c).symm z))
     change (mfderivWithin RI RI (c).symm (range RI) (c ((c).symm z))).inverse
@@ -87,7 +86,7 @@ theorem nativeWP_lieBracket_coordinates :
     rw [(c).right_inv hz] at h
     exact h
   refine (nativeWP_realTangentCoordinate_apply_eq
-    R hp hg hgenus hΓ hfree hsmooth q _).trans ?_
+    R hp hg hgenus hΓ hfree q _).trans ?_
   erw [← VectorField.mlieBracketWithin_univ,
     VectorField.mlieBracketWithin_apply, mfderiv_extChartAt_self,
     ContinuousLinearMap.inverse_id]
@@ -115,9 +114,7 @@ theorem nativeWP_form_apply_coordinates :
 
 /-- The scalar derivative of a native two-form evaluation is the derivative
 of the same evaluation in the actual Bers coordinates. -/
-theorem nativeWP_form_evaluation_mvfderiv_coordinates
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth) :
+theorem nativeWP_form_evaluation_mvfderiv_coordinates :
     letI := C
     letI : IsManifold RI ω T := realManifold
     ∀ (W Y Z : FormInterior.SmoothVectorField RI (M := T)) (q : T),
@@ -134,13 +131,13 @@ theorem nativeWP_form_evaluation_mvfderiv_coordinates
   have hx : c q ∈ (c).target := (c).map_source (mem_chart_source E q)
   have hΩ : DifferentiableAt ℝ Ω (c q) :=
     ((contDiffOn_nativeWeilPeterssonFundamentalRealCoordinateForm_of_localSmoothness
-      R hp hg hgenus hΓ hfree hsmooth hWP (basePoint R)).contDiffAt
+      R hp hg hgenus hΓ hfree (basePoint R)).contDiffAt
         ((c).open_target.mem_nhds hx)).differentiableAt (by simp)
   have hυ : DifferentiableAt ℝ υ (c q) :=
-    ((nativeWP_vectorFieldCoordinates_contDiffOn R hp hg hgenus hΓ hfree hsmooth Y).contDiffAt
+    ((nativeWP_vectorFieldCoordinates_contDiffOn R hp hg hgenus hΓ hfree Y).contDiffAt
       ((c).open_target.mem_nhds hx)).differentiableAt (by simp)
   have hζ : DifferentiableAt ℝ ζ (c q) :=
-    ((nativeWP_vectorFieldCoordinates_contDiffOn R hp hg hgenus hΓ hfree hsmooth Z).contDiffAt
+    ((nativeWP_vectorFieldCoordinates_contDiffOn R hp hg hgenus hΓ hfree Z).contDiffAt
       ((c).open_target.mem_nhds hx)).differentiableAt (by simp)
   have hH : DifferentiableAt ℝ H (c q) := by
     apply hΩ.continuousAlternatingMap_apply
@@ -155,12 +152,12 @@ theorem nativeWP_form_evaluation_mvfderiv_coordinates
     funext r
     dsimp only [Function.comp_def, H, υ, ζ]
     rw [(c).left_inv (mem_chart_source E r)]
-    exact nativeWP_form_apply_coordinates R hp hg hgenus hΓ hfree hsmooth r (Y r) (Z r)
+    exact nativeWP_form_apply_coordinates R hp hg hgenus hΓ hfree r (Y r) (Z r)
   rw [hEq, mvfderiv_comp_apply q hH.mdifferentiableAt hchart, mvfderiv_eq_fderiv]
   change fderiv ℝ H (c q)
       ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (c q)) (mfderiv RI RI c q (W q))) = _
   exact congrArg (fderiv ℝ H (c q))
     (nativeWeilPeterssonRealTangentCoordinateEquiv_apply
-      R hp hg hgenus hΓ hfree hsmooth q (W q)).symm
+      R hp hg hgenus hΓ hfree q (W q)).symm
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

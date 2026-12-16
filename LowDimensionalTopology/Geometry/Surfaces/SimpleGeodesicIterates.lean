@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.SimpleClosedGeodesicRepresentatives
 public import LowDimensionalTopology.Geometry.Surfaces.SimpleWolpertImage
 public import Mathlib.Logic.Function.Iterate
 
@@ -26,7 +27,6 @@ theorem EssentialSimpleCircle.exists_simple_wolpert_iterates
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
     (M : HyperbolicSurfaceModel R.toRiemannSurface)
-    (hSimple : LowDimensionalTopology.Unproved.Surfaces.SimpleClosedGeodesicRepresentatives R g M)
     (c : EssentialSimpleCircle X) (q : OriginalClosedGeodesic M)
     (hq : LiZhongQC.FreelyHomotopic (circleRepresentativeLoop c.val) q.toLoop)
     (f : X ≃ₜ X) {K : ℝ}
@@ -43,7 +43,7 @@ theorem EssentialSimpleCircle.exists_simple_wolpert_iterates
   let := R.compactSpace
   let cs : ℕ → EssentialSimpleCircle X :=
     fun n => ((EssentialSimpleCircle.mapHomeomorph f)^[n]) c
-  choose qs hqs hqi using fun n : ℕ => hSimple hg hgenus (cs n)
+  choose qs hqs hqi using fun n : ℕ => (simpleClosedGeodesicRepresentatives R g M) hg hgenus (cs n)
   have hzeroTrace : (qs 0).lengthTrace = q.lengthTrace :=
     (qs 0).lengthTrace_eq_of_freelyHomotopic q
       (LiZhongQC.s30b_fh_trans (LiZhongQC.s30b_fh_symm (hqs 0)) hq)
@@ -51,7 +51,7 @@ theorem EssentialSimpleCircle.exists_simple_wolpert_iterates
   have hstep (n : ℕ) : (qs (n + 1)).length.toReal ≤ K * (qs n).length.toReal := by
     obtain ⟨r, hr, _hri, hupper⟩ :=
       EssentialSimpleCircle.exists_simple_wolpert_image
-        R hg hgenus M hSimple (cs n) (qs n) (hqs n) f hf
+        R hg hgenus M (cs n) (qs n) (hqs n) f hf
     have hr' : LiZhongQC.FreelyHomotopic
         (circleRepresentativeLoop (cs (n + 1)).val) r.toLoop := by
       simpa only [cs, Function.iterate_succ_apply'] using hr

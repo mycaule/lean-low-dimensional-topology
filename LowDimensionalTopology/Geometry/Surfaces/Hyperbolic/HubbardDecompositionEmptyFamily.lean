@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- The extension property for finite geodesic families supplies a geodesic
 family with the same completed-piece and residual-boundary data. -/

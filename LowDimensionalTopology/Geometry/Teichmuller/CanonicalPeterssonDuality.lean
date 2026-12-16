@@ -28,56 +28,54 @@ open Surfaces
 universe u
 variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hPresentation : Unproved.HandleGroupPresentation g)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)}
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
     {p : UpperHalfPlane → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{u})
 
 /-- The actual closed-kernel quotient is identified with the actual base-point
 tangent fibre through the original chart differential and true Bers derivative. -/
 def canonicalDerivativeQuotientTangentEquiv :
-    letI := canonicalComplexChartedSpace R hg hgenus hPresentation hΓ hfree hp hsmooth
+    letI := canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
     NativePetersson.TangentQuotient Γ ≃L[ℂ]
       TangentSpace 𝓘(ℂ, Fin (3 * g - 3) → ℂ) (basePoint R) := by
-  letI := canonicalComplexChartedSpace R hg hgenus hPresentation hΓ hfree hp hsmooth
+  letI := canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
   exact (BersWeighted.derivativeQuotientEquiv R p hp hΓ).trans
-    (canonicalBaseTangentEquiv R hg hgenus hPresentation hΓ hfree hp hsmooth).symm
+    (canonicalBaseTangentEquiv R hg hgenus hΓ hfree hp).symm
 
 /-- The genuine base-point tangent space is continuously complex-linearly
 isomorphic to the continuous dual of the full original Petersson Hilbert space. -/
 def canonicalBasePeterssonDuality
     (P : Fuchsian.HalfPlaneFuchsianGroup (Γ.map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F) :
-    letI := canonicalComplexChartedSpace R hg hgenus hPresentation hΓ hfree hp hsmooth
+    letI := canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
     TangentSpace 𝓘(ℂ, Fin (3 * g - 3) → ℂ) (basePoint R) ≃L[ℂ]
       StrongDual ℂ (NativePetersson.Space R P p hp F hF) := by
-  letI := canonicalComplexChartedSpace R hg hgenus hPresentation hΓ hfree hp hsmooth
-  exact (canonicalBaseTangentEquiv R hg hgenus hPresentation hΓ hfree hp hsmooth).trans
+  letI := canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+  exact (canonicalBaseTangentEquiv R hg hgenus hΓ hfree hp).trans
     (BersWeighted.automorphicPeterssonDuality R p hp hΓ P F hF)
 
 /-- On every original Beltrami direction, the chart differential of the
 corresponding tangent vector is exactly the already proved Bers derivative. -/
 theorem canonicalDerivativeQuotientTangentEquiv_coordinate_apply
     (μ : GammaMeasurableBeltrami.Space Γ) :
-    letI := canonicalComplexChartedSpace R hg hgenus hPresentation hΓ hfree hp hsmooth
+    letI := canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
     (NormedSpace.fromTangentSpace
-      (bersCoordinates R hg hgenus hPresentation hΓ hfree hp (basePoint R)))
+      (bersCoordinates R hg hgenus hΓ hfree hp (basePoint R)))
       (mfderiv 𝓘(ℂ, Fin (3 * g - 3) → ℂ) 𝓘(ℂ, Fin (3 * g - 3) → ℂ)
-        (bersCoordinates R hg hgenus hPresentation hΓ hfree hp) (basePoint R)
-        (canonicalDerivativeQuotientTangentEquiv R hg hgenus hPresentation hΓ hfree hp hsmooth
+        (bersCoordinates R hg hgenus hΓ hfree hp) (basePoint R)
+        (canonicalDerivativeQuotientTangentEquiv R hg hgenus hΓ hfree hp
           (Submodule.Quotient.mk μ))) =
-      weightedLinearBersCoordinates R hg hgenus hPresentation hΓ hp
+      weightedLinearBersCoordinates R hg hgenus hΓ hp
         (BersWeighted.automorphicIntegralOperator hΓ μ) := by
-  let := canonicalComplexChartedSpace R hg hgenus hPresentation hΓ hfree hp hsmooth
-  have he := canonicalBersTangentEquiv_coordinate_apply R hg hgenus hPresentation hΓ hfree hp
-    hsmooth (basePoint R)
-    (canonicalDerivativeQuotientTangentEquiv R hg hgenus hPresentation hΓ hfree hp hsmooth
+  let := canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+  have he := canonicalBersTangentEquiv_coordinate_apply R hg hgenus hΓ hfree hp
+    (basePoint R)
+    (canonicalDerivativeQuotientTangentEquiv R hg hgenus hΓ hfree hp
       (Submodule.Quotient.mk μ))
-  change weightedLinearBersCoordinates R hg hgenus hPresentation hΓ hp
-    ((canonicalBaseTangentEquiv R hg hgenus hPresentation hΓ hfree hp hsmooth)
-      ((canonicalBaseTangentEquiv R hg hgenus hPresentation hΓ hfree hp hsmooth).symm
+  change weightedLinearBersCoordinates R hg hgenus hΓ hp
+    ((canonicalBaseTangentEquiv R hg hgenus hΓ hfree hp)
+      ((canonicalBaseTangentEquiv R hg hgenus hΓ hfree hp).symm
         (BersWeighted.derivativeQuotientEquiv R p hp hΓ (Submodule.Quotient.mk μ)))) = _ at he
   rw [ContinuousLinearEquiv.apply_symm_apply,
     BersWeighted.derivativeQuotientEquiv_apply_mk] at he
@@ -91,18 +89,18 @@ theorem canonicalBasePeterssonDuality_apply_quotient
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
     (μ : GammaMeasurableBeltrami.Space Γ)
     (q : NativePetersson.Space R P p hp F hF) :
-    letI := canonicalComplexChartedSpace R hg hgenus hPresentation hΓ hfree hp hsmooth
-    canonicalBasePeterssonDuality R hg hgenus hPresentation hΓ hfree hp hsmooth P F hF
-      (canonicalDerivativeQuotientTangentEquiv R hg hgenus hPresentation hΓ hfree hp hsmooth
+    letI := canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+    canonicalBasePeterssonDuality R hg hgenus hΓ hfree hp P F hF
+      (canonicalDerivativeQuotientTangentEquiv R hg hgenus hΓ hfree hp
         (Submodule.Quotient.mk μ)) q =
       ∫ z in UpperHalfPlane.coe '' F,
         GammaMeasurableBeltrami.planeRepresentative μ.val z *
           QuadraticBergman.uniformizedQuadratic R p
             (NativePetersson.toQuadratic R P p hp F hF q) z := by
-  let := canonicalComplexChartedSpace R hg hgenus hPresentation hΓ hfree hp hsmooth
+  let := canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
   change BersWeighted.automorphicPeterssonDuality R p hp hΓ P F hF
-    ((canonicalBaseTangentEquiv R hg hgenus hPresentation hΓ hfree hp hsmooth)
-      ((canonicalBaseTangentEquiv R hg hgenus hPresentation hΓ hfree hp hsmooth).symm
+    ((canonicalBaseTangentEquiv R hg hgenus hΓ hfree hp)
+      ((canonicalBaseTangentEquiv R hg hgenus hΓ hfree hp).symm
         (BersWeighted.derivativeQuotientEquiv R p hp hΓ (Submodule.Quotient.mk μ)))) q = _
   rw [ContinuousLinearEquiv.apply_symm_apply, BersWeighted.derivativeQuotientEquiv_apply_mk]
   exact BersWeighted.automorphicPeterssonDuality_apply_derivative R p hp hΓ P F hF μ q

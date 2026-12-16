@@ -83,7 +83,7 @@ theorem equivalent_symm {M N : OriginalGeneratorMarkedSurface g}
           (FundamentalGroup.fundamentalGroupMulEquivOfPath p x) := by
     subst b'
     simp only [Path.cast_rfl_rfl]
-    exact (TauCeti.FundamentalGroup.mapOfEq_id rfl
+    exact (_root_.FundamentalGroup.mapOfEq_id rfl
       (FundamentalGroup.fundamentalGroupMulEquivOfPath p x)).symm
   refine ⟨h.symm, riemannAnalyticMap_homeomorph_symm h hh, d, ?_⟩
   intro i
@@ -93,14 +93,14 @@ theorem equivalent_symm {M N : OriginalGeneratorMarkedSurface g}
   rw [hcast, ← fundamentalGroup_map_basepoint_natural k c.symm]
   rw [FundamentalGroup.fundamentalGroupMulEquivOfPath_symm, ← hc i,
     MulEquiv.symm_apply_apply]
-  rw [← TauCeti.FundamentalGroup.mapOfEq_rfl (x := N.point) f,
-    ← TauCeti.FundamentalGroup.mapOfEq_rfl (x := h N.point) k]
+  rw [← _root_.FundamentalGroup.mapOfEq_rfl (x := N.point) f,
+    ← _root_.FundamentalGroup.mapOfEq_rfl (x := h N.point) k]
   calc
     _ = FundamentalGroup.mapOfEq k hr
         (FundamentalGroup.mapOfEq f rfl (N.classes i)) :=
-      TauCeti.FundamentalGroup.mapOfEq_comp (ContinuousMap.id N.carrier) k rfl hr _
+      _root_.FundamentalGroup.mapOfEq_comp (ContinuousMap.id N.carrier) k rfl hr _
     _ = N.classes i :=
-      TauCeti.FundamentalGroup.mapOfEq_mapOfEq_of_comp_eq_id k f rfl hr
+      _root_.FundamentalGroup.mapOfEq_mapOfEq_of_comp_eq_id k f rfl hr
         (ContinuousMap.ext fun x => h.symm_apply_apply x) (N.classes i)
 
 /-- Composition uses the image of the second common path followed by the

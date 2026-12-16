@@ -110,7 +110,7 @@ theorem analyticOnNhd_inverseBersGerm_of_uniformization
       (Metric.ball (0 : BersWeighted.Automorphic (deformedGroup hΓ ν))
         (inverseSectionRadius ν)) := by
   let e := TeichmullerSpace.weightedLinearBersEquiv R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hp
+    hΓ hp
   let : FiniteDimensional ℂ (BersWeighted.Automorphic Γ) :=
     FiniteDimensional.of_injective e.toLinearMap e.injective
   let : FiniteDimensional ℂ (BersWeighted.Automorphic (deformedGroup hΓ ν)) :=

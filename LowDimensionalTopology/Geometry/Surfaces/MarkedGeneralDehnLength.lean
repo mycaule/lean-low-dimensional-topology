@@ -24,9 +24,8 @@ at an arbitrary positive geometric intersection. -/
 theorem markedLengthSpectrum_weakened_mul_le_each_dehn_pow_of_intersection_pos
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (c d : EssentialSimpleCircle X)
-    (hi : 0 < geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass)
+    (hi : 0 < geometricIntersectionNumber R hg hR c.freeClass d.freeClass)
     (A : Circle × I → X) (hA : Topology.IsClosedEmbedding A)
     (hAo : IsOpen (A '' {p : Circle × I | 0 < (p.2 : ℝ) ∧ (p.2 : ℝ) < 1}))
     (a : I) (ha : 0 < (a : ℝ) ∧ (a : ℝ) < 1)
@@ -94,14 +93,13 @@ theorem markedLengthSpectrum_weakened_mul_le_each_dehn_pow_of_intersection_pos
         (dehnAmbientHomeomorph A hA hAo) (dehnAmbientHomeomorph Ae hAe hAeo) e
         (dehnAmbientHomeomorph_comp_homeomorph A hA hAo e hAe hAeo) k)
     rwa [hright] at h
-  let hGeomS := closedCurveIntersectionGeometry m.surface hg hS
-  have hiS : 0 < geometricIntersectionNumber m.surface hg hS hGeomS cq.freeClass dr.freeClass := by
+  have hiS : 0 < geometricIntersectionNumber m.surface hg hS cq.freeClass dr.freeClass := by
     rw [hclassq, hclassr]
-    change 0 < geometricIntersectionNumber m.surface hg hS hGeomS
+    change 0 < geometricIntersectionNumber m.surface hg hS
       (essentialSimpleFreeClassEquiv e c.freeClass) (essentialSimpleFreeClassEquiv e d.freeClass)
-    rw [geometricIntersectionNumber_homeomorph R m.surface hg hR hS hGeom hGeomS e]
+    rw [geometricIntersectionNumber_homeomorph R m.surface hg hR hS e]
     exact hi
-  have hbound := q.weakened_mul_length_le_each_dehn_pow_of_intersection_pos m.surface hg hS hGeomS r hq hr
+  have hbound := q.weakened_mul_length_le_each_dehn_pow_of_intersection_pos m.surface hg hS r hq hr
     cq dr hcq hdr hiS B hB hBo a ha (hcoreB.trans hcq) hk
   have hqval : (markedLengthSpectrum R hg hR (TeichmullerSpace.mk m) c.freeClass : ℝ) =
       q.length.toReal := markedLengthSpectrum_mk_eq R hg hR c m M q hqfree

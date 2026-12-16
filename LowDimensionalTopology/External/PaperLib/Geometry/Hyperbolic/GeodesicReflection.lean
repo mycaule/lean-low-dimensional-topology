@@ -7,12 +7,12 @@ module
 public import LowDimensionalTopology.External.PaperLib.Geometry.Hyperbolic.NECIsometry
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicHexagon
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.IdealBoundaryMap
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.InteriorAngle
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Segment
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.InteriorAngle
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Segment
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
+import TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
+import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
+import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
 
 /-!
 # Geodesic Reflection Decompositions and Angle-Bisector Symmetry in `ℍ`

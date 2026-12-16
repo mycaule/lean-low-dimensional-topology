@@ -1,6 +1,7 @@
 /- Released under Apache 2.0 license as described in the file LICENSE. -/
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticLocalAngleBound
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticEmbeddedLoopCornerData
 public import LowDimensionalTopology.Geometry.Teichmuller.UpperHalfRegularCornerPolygon
 public import LowDimensionalTopology.Geometry.Teichmuller.ActualClosedChainPolygonCorners
@@ -19,7 +20,7 @@ open Set
 open scoped Topology Real ENNReal Manifold
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open Surfaces LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open Surfaces LiZhongQC
 open LowDimensionalTopology.Geometry.Auxiliary.Topology
 
 /-- The original actual lifted local geodesic cannot be an embedded loop.
@@ -150,7 +151,26 @@ theorem quadraticGeodesicFinitePolygonExtraction_proved
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
-    QuadraticGeodesicFinitePolygonExtraction R q hq (Γ := Γ) (p := p) := by
+    letI := R.toRiemannAtlas.toChartedSpace
+    letI := R.toRiemannAtlas.isManifold
+    ∀ hp : IsUniformization Γ p,
+      let ψ : ℂ → ℂ := utm_liftQD (q : X → ℂ → ℂ) p
+      let qH := upperHalfNativeQuadratic ψ (utm_liftQD_differentiableOn q.property hp)
+      letI := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
+      ∀ {a b : UpperHalfPlane} (δ : Path a b),
+        IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) δ →
+        ∀ s t : ℝ, 0 ≤ s → s < t → t ≤ 1 → δ.extend s = δ.extend t →
+        (∃ u ∈ Icc s t, δ.extend u ≠ δ.extend s) →
+        ∃ (c : ℂ) (r : ℝ), 0 < r ∧
+          MapsTo (fun w : ℂ => c + (r : ℂ) * w) unitDisc upperHalf ∧
+          ∃ (n : ℕ) (hn : NeZero n),
+            letI := hn
+            ∃ (P : PhiPolygon (fun w => (r : ℂ) ^ 2 * ψ (c + (r : ℂ) * w)) n)
+              (E : Finset (Fin n)),
+              (fun w : ℂ => c + (r : ℂ) * w) '' frontier P.dom ⊆
+                (fun u : ℝ => (δ.extend u : ℂ)) '' Icc s t ∧
+              E.card ≤ 2 ∧
+              ∀ j ∉ E, FollowsActualPolygonCorner δ s t c r P j := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   intro hp

@@ -70,7 +70,6 @@ theorem nonzeroQuotientHarmonicEquiv_apply_mk (μ : Space Γ) :
   exact (NativePetersson.harmonicProjection_eq_ahlforsWeill_integral
     RY P pY hpY F hF (deformedGroup_spec hΓ ν).1 (gammaDerivative hΓ ν μ)).symm
 
-
 /-- The literal bounded H composed with L, in the existing harmonic subspace. -/
 def harmonicTransport : Space Γ →L[ℂ] HB :=
   ((NativePetersson.harmonicProjection RY P pY hpY F hF).comp (gammaDerivative hΓ ν)).codRestrict
@@ -131,38 +130,37 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (ν : GammaMeasurableBeltrami.Ball Γ)
     (P : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν).map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{u})
 
 local notation "RY" => deformedNativeSurface R hgenus hΓ hp ν
 local notation "pY" => deformedTargetCover R hgenus hΓ hp ν
 local notation "hpY" => deformedNativeSurface_uniformization R hgenus hΓ hp ν
 local notation "HB" => NativePetersson.Harmonic RY P pY hpY F hF
 local notation "a" => coefficientProjection R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp ν.val
+  hΓ hfree hp ν.val
 local notation "E" => Fin (3 * g - 3) → ℂ
 
 /-- The actual original tangent at the actual marked point has its literal deformed harmonic model. -/
 def nonzeroTangentHarmonicEquiv :
-    letI := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-      hΓ hfree hp hsmooth
+    letI := canonicalComplexChartedSpace R hg hgenus
+      hΓ hfree hp
     TangentSpace 𝓘(ℂ, E) a ≃L[ℂ] HB :=
-  ((canonicalBersTangentEquiv R hg hgenus (canonicalHandleGroupPresentation g)
-    hΓ hfree hp hsmooth a).trans
+  ((canonicalBersTangentEquiv R hg hgenus
+    hΓ hfree hp a).trans
       (inverseBersDerivativeEquiv R hp hg hgenus hΓ ν).symm).trans
         (NativePetersson.harmonicDerivativeEquiv RY P pY hpY F hF (deformedGroup_spec hΓ ν).1).symm
 
 /-- This is the same isomorphism induced by the exact original nonzero derivative quotient. -/
 theorem nonzeroTangentHarmonicEquiv_quotient
     (ξ : NonzeroTangentQuotient R hp hg hgenus hΓ ν) :
-    letI := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-      hΓ hfree hp hsmooth
-    nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν P F hF hsmooth
-      (nonzeroDerivativeQuotientTangentEquiv R hp hg hgenus hΓ hfree ν hsmooth ξ) =
+    letI := canonicalComplexChartedSpace R hg hgenus
+      hΓ hfree hp
+    nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν P F hF
+      (nonzeroDerivativeQuotientTangentEquiv R hp hg hgenus hΓ hfree ν ξ) =
         nonzeroQuotientHarmonicEquiv R hp hg hgenus hΓ ν P F hF ξ := by
-  let := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-    hΓ hfree hp hsmooth
-  let e := canonicalBersTangentEquiv R hg hgenus (canonicalHandleGroupPresentation g)
-    hΓ hfree hp hsmooth a
+  let := canonicalComplexChartedSpace R hg hgenus
+    hΓ hfree hp
+  let e := canonicalBersTangentEquiv R hg hgenus
+    hΓ hfree hp a
   change (NativePetersson.harmonicDerivativeEquiv RY P pY hpY F hF
     (deformedGroup_spec hΓ ν).1).symm
       ((inverseBersDerivativeEquiv R hp hg hgenus hΓ ν).symm
@@ -174,57 +172,57 @@ theorem nonzeroTangentHarmonicEquiv_quotient
 
 /-- The original projection's genuine manifold derivative is represented by the exact H L coefficient. -/
 theorem nonzeroTangentHarmonicEquiv_derivative (μ : GammaMeasurableBeltrami.Space Γ) :
-    letI := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-      hΓ hfree hp hsmooth
-    nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν P F hF hsmooth
+    letI := canonicalComplexChartedSpace R hg hgenus
+      hΓ hfree hp
+    nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν P F hF
       (mfderiv 𝓘(ℂ, GammaMeasurableBeltrami.Space Γ) 𝓘(ℂ, E)
-        (coefficientProjection R hg hgenus (canonicalHandleGroupPresentation g) hΓ hfree hp)
+        (coefficientProjection R hg hgenus hΓ hfree hp)
           ν.val μ) =
       (⟨NativePetersson.harmonicProjection RY P pY hpY F hF (gammaDerivative hΓ ν μ),
         ⟨gammaDerivative hΓ ν μ, rfl⟩⟩ : HB) := by
-  let := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-    hΓ hfree hp hsmooth
-  rw [← nonzeroDerivativeQuotientTangentEquiv_apply_mk R hp hg hgenus hΓ hfree ν hsmooth μ,
+  let := canonicalComplexChartedSpace R hg hgenus
+    hΓ hfree hp
+  rw [← nonzeroDerivativeQuotientTangentEquiv_apply_mk R hp hg hgenus hΓ hfree ν μ,
     nonzeroTangentHarmonicEquiv_quotient]
   apply Subtype.ext
   exact nonzeroQuotientHarmonicEquiv_apply_mk R hp hg hgenus hΓ ν P F hF μ
 
 /-- The target is the actual identity tangent of the same normalized deformed compact surface. -/
 def nonzeroTangentToDeformedBaseEquiv :
-    letI := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-      hΓ hfree hp hsmooth
+    letI := canonicalComplexChartedSpace R hg hgenus
+      hΓ hfree hp
     letI := canonicalComplexChartedSpace RY hg
-      (deformedNativeSurface_hasGenus R hgenus hΓ hp ν) (canonicalHandleGroupPresentation g)
-      (deformedGroup_spec hΓ ν).1 (deformedNativeSurface_actsFreely R hgenus hΓ hp ν) hpY hsmooth
+      (deformedNativeSurface_hasGenus R hgenus hΓ hp ν)
+      (deformedGroup_spec hΓ ν).1 (deformedNativeSurface_actsFreely R hgenus hΓ hp ν) hpY
     TangentSpace 𝓘(ℂ, E) a ≃L[ℂ] TangentSpace 𝓘(ℂ, E) (basePoint RY) :=
-  (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν P F hF hsmooth).trans
-    (deformedBaseTangentHarmonicEquiv R hgenus hΓ hp ν hg P F hF hsmooth).symm
+  (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν P F hF).trans
+    (deformedBaseTangentHarmonicEquiv R hgenus hΓ hp ν hg P F hF).symm
 
 /-- Actual coefficient projection derivatives on both original surfaces are intertwined by this tangent equivalence. -/
 theorem nonzeroTangentToDeformedBaseEquiv_derivative (μ : GammaMeasurableBeltrami.Space Γ) :
-    letI := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-      hΓ hfree hp hsmooth
+    letI := canonicalComplexChartedSpace R hg hgenus
+      hΓ hfree hp
     letI := canonicalComplexChartedSpace RY hg
-      (deformedNativeSurface_hasGenus R hgenus hΓ hp ν) (canonicalHandleGroupPresentation g)
-      (deformedGroup_spec hΓ ν).1 (deformedNativeSurface_actsFreely R hgenus hΓ hp ν) hpY hsmooth
-    nonzeroTangentToDeformedBaseEquiv R hp hg hgenus hΓ hfree ν P F hF hsmooth
+      (deformedNativeSurface_hasGenus R hgenus hΓ hp ν)
+      (deformedGroup_spec hΓ ν).1 (deformedNativeSurface_actsFreely R hgenus hΓ hp ν) hpY
+    nonzeroTangentToDeformedBaseEquiv R hp hg hgenus hΓ hfree ν P F hF
       (mfderiv 𝓘(ℂ, GammaMeasurableBeltrami.Space Γ) 𝓘(ℂ, E)
-        (coefficientProjection R hg hgenus (canonicalHandleGroupPresentation g) hΓ hfree hp)
+        (coefficientProjection R hg hgenus hΓ hfree hp)
           ν.val μ) =
       mfderiv 𝓘(ℂ, GammaMeasurableBeltrami.Space (deformedGroup hΓ ν)) 𝓘(ℂ, E)
         (baseCoefficientProjection RY hg (deformedNativeSurface_hasGenus R hgenus hΓ hp ν)
           (deformedGroup_spec hΓ ν).1 (deformedNativeSurface_actsFreely R hgenus hΓ hp ν) hpY)
         0 (gammaDerivative hΓ ν μ) := by
-  let := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-    hΓ hfree hp hsmooth
+  let := canonicalComplexChartedSpace R hg hgenus
+    hΓ hfree hp
   let := canonicalComplexChartedSpace RY hg
-    (deformedNativeSurface_hasGenus R hgenus hΓ hp ν) (canonicalHandleGroupPresentation g)
-    (deformedGroup_spec hΓ ν).1 (deformedNativeSurface_actsFreely R hgenus hΓ hp ν) hpY hsmooth
-  let e := deformedBaseTangentHarmonicEquiv R hgenus hΓ hp ν hg P F hF hsmooth
+    (deformedNativeSurface_hasGenus R hgenus hΓ hp ν)
+    (deformedGroup_spec hΓ ν).1 (deformedNativeSurface_actsFreely R hgenus hΓ hp ν) hpY
+  let e := deformedBaseTangentHarmonicEquiv R hgenus hΓ hp ν hg P F hF
   dsimp only [nonzeroTangentToDeformedBaseEquiv, ContinuousLinearEquiv.trans_apply]
   apply e.symm_apply_eq.mpr
-  exact (nonzeroTangentHarmonicEquiv_derivative R hp hg hgenus hΓ hfree ν P F hF hsmooth μ).trans
-    (deformedBaseTangentHarmonicEquiv_derivative R hgenus hΓ hp ν hg P F hF hsmooth
+  exact (nonzeroTangentHarmonicEquiv_derivative R hp hg hgenus hΓ hfree ν P F hF μ).trans
+    (deformedBaseTangentHarmonicEquiv_derivative R hgenus hΓ hp ν hg P F hF
       (gammaDerivative hΓ ν μ)).symm
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

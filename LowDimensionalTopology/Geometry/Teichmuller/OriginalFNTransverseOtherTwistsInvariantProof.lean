@@ -6,7 +6,8 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalAngularTransverseLengthPaths
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTransverseLengthBridges
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNThreeBlockData
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNTwistCurve
 
 /-! The selected original transverse length depends only on all cuff
 lengths and its own full real angle. Actual angular paths set the other
@@ -29,19 +30,29 @@ theorem originalFNTransverseOtherTwistsInvariant_proved
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc) (T : OriginalFNThreeBlockData D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ)) :
-    Unproved.Teichmuller.OriginalFNTransverseOtherTwistsInvariant
-      R hg hgenus hA hAlt D₀ T φ Θ := by
+    (∀ (m : MarkedRiemannSurface.{0, 0} R)
+      (N : HyperbolicSurfaceModel m.surface.toRiemannSurface)
+      (D : OriginalFNRealization N inc) (_transport : OriginalFNMarkedTransport D₀ m D)
+      (j : Fin (3 * g - 3)),
+      φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
+        ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j) →
+    (∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j) →
+    ∀ (j : Fin (3 * g - 3)) (t u : nativeFrickeImage hA),
+      (originalFNRealCoordinateMap R hg hgenus hA D₀ Θ t).1 =
+        (originalFNRealCoordinateMap R hg hgenus hA D₀ Θ u).1 →
+      (originalFNRealCoordinateMap R hg hgenus hA D₀ Θ t).2 j =
+        (originalFNRealCoordinateMap R hg hgenus hA D₀ Θ u).2 j →
+      frickeGeodesicLength R hg hgenus hA (T.tau0 j).toLoop t =
+        frickeGeodesicLength R hg hgenus hA (T.tau0 j).toLoop u := by
   classical
-  intro hU hφ hΘ hRigid hRealize j t u hlength hangle
+  intro hφ hΘ j t u hlength hangle
   let := nativeFrickeTopology hA
-  let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-  let L := frickeGeodesicLength R hg hgenus hA hAlt (T.tau0 j).toLoop
+  let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+  let L := frickeGeodesicLength R hg hgenus hA (T.tau0 j).toLoop
   have hfill (s : Finset (Fin (3 * g - 3))) : j ∉ s →
       ∃ y : nativeFrickeImage hA, (F y).1 = (F t).1 ∧
         (∀ k, (F y).2 k = if k ∈ s then (F u).2 k else (F t).2 k) ∧ L y = L t := by
@@ -57,7 +68,7 @@ theorem originalFNTransverseOtherTwistsInvariant_proved
       obtain ⟨y, hylen, hyangles, hyL⟩ := ih (fun hj => hjs (Finset.mem_insert_of_mem hj))
       obtain ⟨z, hz, hzL⟩ :=
         AngularTwist.OriginalFNThreeBlockData.exists_other_real_angle_preserving_tau0_length
-          R hg hgenus hA hAlt D₀ φ Θ hφ hΘ T j k hkj y ((F u).2 k)
+          R hg hgenus hA D₀ φ Θ hφ hΘ T j k hkj y ((F u).2 k)
       refine ⟨z, (congrArg Prod.fst hz).trans hylen, ?_, hzL.trans hyL⟩
       intro l
       have hzl := congrArg (fun v :
@@ -80,8 +91,8 @@ theorem originalFNTransverseOtherTwistsInvariant_proved
     · simpa only [Finset.mem_erase, ne_eq, hkj, not_false_eq_true,
         Finset.mem_univ, and_self, ite_true] using hyangles k
   have hyu : y = u :=
-    (originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA hAlt D₀
-      hU φ Θ hφ hΘ hRigid hRealize).injective (Prod.ext (hylen.trans hlength) hyangle)
+    (originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA D₀
+      φ Θ hφ hΘ).injective (Prod.ext (hylen.trans hlength) hyangle)
   exact hyL.symm.trans (congrArg L hyu)
 
 end LowDimensionalTopology.Geometry.Teichmuller

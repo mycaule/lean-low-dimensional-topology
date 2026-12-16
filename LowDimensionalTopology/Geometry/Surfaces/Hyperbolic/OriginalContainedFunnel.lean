@@ -20,7 +20,7 @@ open Set Topology UniformSpace
 open scoped UpperHalfPlane ENNReal
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Fuchsian
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 set_option backward.isDefEq.respectTransparency false in
 /-- An entire canonical closed funnel contained in the original image

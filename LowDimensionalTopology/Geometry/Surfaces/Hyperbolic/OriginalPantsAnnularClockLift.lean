@@ -9,7 +9,7 @@ public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalPantsA
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.AnalyticHomeomorphMetricTransport
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalPantsCuffProjectionLength
 public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.AnnularMirrorProductCover
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
+public import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
 
 /-! Actual annular clock comparisons for arbitrary original pants, through
 the unchanged own Nielsen extension and its natural ambient projection. -/

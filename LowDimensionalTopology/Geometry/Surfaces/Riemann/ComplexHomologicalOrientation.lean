@@ -6,7 +6,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.SmoothBeltrami
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Smooth
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Smooth
 
 /-! The actual holomorphic transition maps orient the original complex
 surface. Their positive real Jacobians give chart signs one, and the

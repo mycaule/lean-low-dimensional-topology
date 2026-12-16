@@ -50,7 +50,7 @@ theorem IsHyperbolicPairOfPants.exists_annular_monodromy_basis
     (e.symm pantsPlanarBasepoint)
   have hbase : e (pantsOriginalLiftProjection M P z hP u) = pantsPlanarBasepoint := by
     rw [hu, e.apply_symm_apply]
-  let E := TauCeti.FundamentalGroup.homeomorphMulEquivOfEq e hbase
+  let E := _root_.FundamentalGroup.homeomorphMulEquivOfEq e hbase
   let K := (pantsOriginalLiftFundamentalGroupEquiv M P z hP u).trans
     (MulEquiv.inv' (pantsNielsenStabilizer M P z)).symm
   let G := E.symm.trans K
@@ -71,7 +71,7 @@ theorem IsHyperbolicPairOfPants.exists_annular_monodromy_basis
     exact e.apply_symm_apply _
   have hEclass : E (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ)) =
       pantsAnnularInclusionGenerator i := by
-    rw [TauCeti.FundamentalGroup.homeomorphMulEquivOfEq_apply,
+    rw [_root_.FundamentalGroup.homeomorphMulEquivOfEq_apply,
       fundamentalGroup_mapOfEq_fromPath, hloop]
     unfold pantsAnnularInclusionGenerator
     rw [← hγpatch, TauCeti.FundamentalGroup.map_fromPath]

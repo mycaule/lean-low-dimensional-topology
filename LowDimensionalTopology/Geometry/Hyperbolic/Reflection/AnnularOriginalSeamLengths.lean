@@ -279,7 +279,7 @@ theorem annularPair_original_fixed_seams_BV_lengths :
     K12 K23 K31 p12 p21 p23 p32 p31 p13 h12 h21 h23 h32 h31 h13 i (arc i) (harc i).1 (htrace i)
   choose hrect hlength using hBV
   obtain ⟨hclosed, hdisjoint⟩ := annularSixFeet_original_closedCore_fixed_union
-    E r x hE hr hin hout (annularReflectionTorsion E r x hE hr hin hout)
+    E r x hE hr hin hout
     (annularDiscPeripheralWords_boundaryHyperbolic E r x hE hr hin hout)
     (annularPair_originalNielsenSignature E r x hE hr hin hout)
     K12 K23 K31 p12 p21 p23 p32 p31 p13 h12 h21 h23 h32 h31 h13

@@ -66,15 +66,27 @@ theorem originalFNMarkedGluingRealization_of_local_pants_inputs
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hLocal : OriginalFNMarkedLengthsOfLocalPantsInputs R D₀) :
-    Unproved.Teichmuller.OriginalFNMarkedGluingRealization R hg hgenus hA hAlt D₀ φ Θ :=
-  originalFNMarkedGluingRealization_of_lengths R hg hgenus hA hAlt D₀ φ Θ
+    (∀ (m : MarkedRiemannSurface.{0, 0} R)
+      (N : HyperbolicSurfaceModel m.surface.toRiemannSurface)
+      (D : OriginalFNRealization N inc) (_transport : OriginalFNMarkedTransport D₀ m D)
+      (j : Fin (3 * g - 3)),
+      φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
+        ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j) →
+    (∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j) →
+    ∀ (lengths : Fin (3 * g - 3) → Set.Ioi (0 : ℝ))
+      (angles : Fin (3 * g - 3) → ℝ),
+      ∃ (m : MarkedRiemannSurface.{0, 0} R)
+        (N : HyperbolicSurfaceModel m.surface.toRiemannSurface)
+        (D : OriginalFNRealization N inc) (_transport : OriginalFNMarkedTransport D₀ m D),
+        (∀ j, (D.cuff j).length.toReal = (lengths j : ℝ)) ∧
+          Θ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
+            ⟨TeichmullerSpace.mk m, rfl⟩⟩ = angles :=
+  originalFNMarkedGluingRealization_of_lengths R hg hgenus hA D₀ φ Θ
     (originalFNMarkedLengths_of_local_pants_inputs R D₀ (by omega) hLocal)
 
 end LowDimensionalTopology.Geometry.Teichmuller

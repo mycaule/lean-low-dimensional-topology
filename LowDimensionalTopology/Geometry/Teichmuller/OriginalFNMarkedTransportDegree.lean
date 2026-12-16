@@ -5,7 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRealization
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.Defs
 
 /-! The actual map of a marked FN transport has the same homological

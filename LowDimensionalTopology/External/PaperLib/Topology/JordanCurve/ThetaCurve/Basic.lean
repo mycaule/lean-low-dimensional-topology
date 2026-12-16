@@ -5,10 +5,10 @@ Local adaptation: project-local import paths; original mathematical declarations
 See the adjacent LICENSE and source notices for attribution. -/
 module
 
-public import LowDimensionalTopology.External.TauCeti.Topology.JordanCurve.Basic
+public import TauCeti.Topology.JordanCurve.Basic
 
 import LowDimensionalTopology.External.PaperLib.Topology.Path.Arc
-import LowDimensionalTopology.External.TauCeti.Topology.JordanCurve.Separation
+import TauCeti.Topology.JordanCurve.Separation
 
 /-!
 # Topological Theta Curves: Definitions and Point-Set Structure

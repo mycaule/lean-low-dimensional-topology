@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.External.LiZhongQC.DouadyEarle.Extension
-public import LowDimensionalTopology.Statements.Topology.CircleHomeomorphHomotopyDichotomy
+public import LowDimensionalTopology.Geometry.Surfaces.EssentialSimpleFreeClasses
 
 /-!
 # Free homotopy of homeomorphisms of the unit circle
@@ -127,7 +127,9 @@ theorem circleHomeomorph_homotopic_id_or_reversal (e : Circle ≃ₜ Circle) :
 /-- The circle homeomorphism dichotomy with the existing actual-circle and
 free-homotopy conventions. -/
 theorem circleHomeomorphHomotopyDichotomy :
-    LowDimensionalTopology.Unproved.Topology.CircleHomeomorphHomotopyDichotomy :=
+    ∀ e : Circle ≃ₜ Circle,
+      ContinuousMap.Homotopic (ContinuousMap.ofClass e) (ContinuousMap.id Circle) ∨
+        ContinuousMap.Homotopic (ContinuousMap.ofClass e) circleReversal :=
   circleHomeomorph_homotopic_id_or_reversal
 
 end LowDimensionalTopology.Geometry.Auxiliary.Topology

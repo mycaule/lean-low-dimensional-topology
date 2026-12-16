@@ -1,7 +1,7 @@
 module
 public import LowDimensionalTopology.Geometry.Auxiliary.Topology.PlaneAccessibility
 
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.JordanClosed
+public import LeanPool.Schoenflies.JordanClosed
 public import Mathlib.Topology.LocallyFinite
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Analysis.SpecificLimits.Basic

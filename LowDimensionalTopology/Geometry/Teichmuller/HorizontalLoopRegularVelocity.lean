@@ -22,7 +22,7 @@ open scoped ENNReal NNReal
 
 open Metric Auxiliary.RegularArc
 
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {a : ℍ} (C : Path a a)
 
@@ -66,7 +66,6 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : ℍ → X}
 
-
 theorem loop_arc_horizontal {l : ℝ} (hl : 0 < l)
     (hBV : BoundedVariationOn (fun u : ℝ => (C.extend u : ℂ)) (Icc 0 1))
     (hlen : ∀ x ∈ Icc (0 : ℝ) 1, variationOnFromTo
@@ -105,6 +104,5 @@ theorem loop_arc_horizontal {l : ℝ} (hl : 0 < l)
     exact hreg ⟨x, hx₀⟩ hx
   exact ⟨hdf.differentiableAt, hne, hψ,
     regular_horizontal_velocity C hC hx₀ hdf.differentiableAt hne hψ⟩
-
 
 end LowDimensionalTopology.Geometry.Teichmuller.QuadraticArc

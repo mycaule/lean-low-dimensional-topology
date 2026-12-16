@@ -18,7 +18,7 @@ open Set Topology Filter
 open scoped ENNReal
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- All geometric and maximality fields are derived for the literal union of
 new original cuts and the pre-existing whole-model boundary geodesics. -/

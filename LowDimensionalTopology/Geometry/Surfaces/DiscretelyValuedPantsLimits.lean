@@ -99,23 +99,20 @@ end PantsSublinearEstimate
 
 variable (R : ClosedRiemannSurface X) {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
   {e : X ≃ₜ PolygonQuotient g}
-  (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R (Nat.lt_of_succ_le hg) e)
-  (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-    Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-  (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
+  (hA : ∀ m, Nonempty (Geometry.Teichmuller.NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hR hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hR hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hR hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hR hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hR hA
+local notation "B₀" => originalThurstonBoundary R hg hR
 local notation "π₀" => projectivizeNonnegativeSpectrum (X := X)
 local notation "W₁" => closure (range (fun p : Ioi (0 : ℝ) × A₀ =>
-  Subtype.val (weightedIntersectionSpectrum R hg hR hGeom p)))
+  Subtype.val (weightedIntersectionSpectrum R hg hR p)))
 
 namespace PantsSublinearEstimate
 
 variable [Fintype J] [Nonempty J] {a : J → EssentialSimpleFreeClass X}
-  {H : ↥(nativeNonnegativeLengthImage R hg hR hA hAlt) ≃ₜ ((J → Ioi (0 : ℝ)) × (J → ℝ))}
+  {H : ↥(nativeNonnegativeLengthImage R hg hR hA) ≃ₜ ((J → Ioi (0 : ℝ)) × (J → ℝ))}
   (Q : PantsSublinearEstimate _ a H)
 
 /-- Recognizing only discretely valued nonzero remainder limits in the
@@ -125,12 +122,12 @@ theorem remainder_eq_of_discretely_valued_limits (a₀ : A₀)
     (hrecognize : ∀ f : NonzeroNonnegativeSpectrum X,
       π₀ f ∈ C₀ a₀ \ range (I₀ a₀) → WDiscretelyValued f.val → f.val ∈ W₁) :
     C₀ a₀ \ range (I₀ a₀) = B₀ := by
-  apply Q.remainder_eq_of_dense_intersection R hg hR hA hAlt hGeom a₀
+  apply Q.remainder_eq_of_dense_intersection R hg hR hA a₀
     {x : P₁ | RationalPantsParameters x} dense_rational_pants_parameters
   intro x hx
   let f : NonzeroNonnegativeSpectrum X :=
-    ⟨Q.spectrum (pantsVector x), Q.spectrum_ne_zero R hg hR hA hAlt x⟩
-  exact hrecognize f (Q.spectrum_mem_remainder R hg hR hA hAlt a₀ x f rfl)
+    ⟨Q.spectrum (pantsVector x), Q.spectrum_ne_zero R hg hR hA x⟩
+  exact hrecognize f (Q.spectrum_mem_remainder R hg hR hA a₀ x f rfl)
     (Q.discretely_valued_of_rational_parameters hint x hx)
 
 /-- Fixed quarter-integer values on integer parameters are enough for the
@@ -140,7 +137,7 @@ theorem remainder_eq_of_quarter_valued_limits (a₀ : A₀)
     (hrecognize : ∀ f : NonzeroNonnegativeSpectrum X,
       π₀ f ∈ C₀ a₀ \ range (I₀ a₀) → WDiscretelyValued f.val → f.val ∈ W₁) :
     C₀ a₀ \ range (I₀ a₀) = B₀ :=
-  Q.remainder_eq_of_discretely_valued_limits R hg hR hA hAlt hGeom a₀
+  Q.remainder_eq_of_discretely_valued_limits R hg hR hA a₀
     (Q.integer_discretely_valued_of_quarter hint) hrecognize
 
 end PantsSublinearEstimate

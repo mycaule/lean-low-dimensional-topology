@@ -29,7 +29,7 @@ theorem hasFDerivAt_transportedHyperbolicDensity_zero_of_canonicalJets
     HasFDerivAt (fun t : ℂ => transportedHyperbolicDensity R p q t z)
       (0 : ℂ →L[ℝ] ℝ) 0 := by
   exact hasFDerivAt_transportedHyperbolicDensity_zero R p
-    canonicalHarmonicEichlerJets.{u} hp q z
+    hp q z
 
 /-- Both Wirtinger derivatives of the same canonical transported density vanish. -/
 theorem wirtinger_transportedHyperbolicDensity_zero_of_canonicalJets
@@ -39,7 +39,7 @@ theorem wirtinger_transportedHyperbolicDensity_zero_of_canonicalJets
     dz (fun t : ℂ => (transportedHyperbolicDensity R p q t z : ℂ)) 0 = 0 ∧
       dzbar (fun t : ℂ => (transportedHyperbolicDensity R p q t z : ℂ)) 0 = 0 := by
   exact wirtinger_transportedHyperbolicDensity_zero R p
-    canonicalHarmonicEichlerJets.{u} hp q z
+    hp q z
 
 /-- Every actual harmonic coordinate and its conjugate have zero density first partial derivative. -/
 theorem coordinate_wirtinger_density_zero_of_canonicalJets
@@ -49,6 +49,6 @@ theorem coordinate_wirtinger_density_zero_of_canonicalJets
     (j : Fin n) (z : ℍ) :
     dz (fun a : ℂ => (coordinateDensity R p q (Pi.single j a) z : ℂ)) 0 = 0 ∧
       dzbar (fun a : ℂ => (coordinateDensity R p q (Pi.single j a) z : ℂ)) 0 = 0 := by
-  exact coordinate_wirtinger_density_zero R p canonicalHarmonicEichlerJets.{u} hp q j z
+  exact coordinate_wirtinger_density_zero R p hp q j z
 
 end LowDimensionalTopology.Geometry.Teichmuller.HarmonicFirstVariation

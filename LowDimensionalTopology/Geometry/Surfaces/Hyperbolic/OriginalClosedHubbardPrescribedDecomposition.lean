@@ -24,7 +24,7 @@ open Set Topology
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Teichmuller
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- A finite family of actual circles has closed union and hence no
 residual accumulation components in the original carrier. -/

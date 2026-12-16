@@ -21,7 +21,7 @@ open scoped UpperHalfPlane ENNReal
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {S : Type} [TopologicalSpace S] {U : TopologicalSpace.Opens S} {A : RiemannAtlas U}
   (input : OriginalBorderedHyperbolicInput U A)

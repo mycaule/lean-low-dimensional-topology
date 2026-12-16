@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.External.LiZhongQC.Lemmas.HurwitzPowerModel
-public import Mathlib
+public import LowDimensionalTopology.External.AnalysisImports
 public import LowDimensionalTopology.External.LiZhongQC.Ch06.S22_RiemannSurfaces
 public import LowDimensionalTopology.External.Jacobians.CanonicalForms.CanonicalFormDifferential
 public import LowDimensionalTopology.External.Jacobians.Surface.ContMDiffOmegaAnalytic

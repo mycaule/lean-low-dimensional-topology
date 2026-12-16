@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalSmoothMetricAreaMeasure
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHorizontalCoefficientIntegral
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHalfPlaneCoverArea
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticPointwisePairing
@@ -193,8 +194,6 @@ private theorem horizontal_coefficient_apply_halfPlaneCover
 pairing are the same fundamental-region quadratic integral, with factor two. -/
 theorem metricTensorBookL2Pairing_horizontal_fundamental_integral
     (M : HyperbolicSurfaceModel R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R
-      (discCoverAtlasInducedMetric M).metric)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)}
     (hp : letI := R.toRiemannAtlas.toChartedSpace;
       LiZhongQC.IsUniformization Γ M.halfPlaneCover)
@@ -204,14 +203,14 @@ theorem metricTensorBookL2Pairing_horizontal_fundamental_integral
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isRealManifold
     letI : MeasurableSpace X := borel X
-    let μ : Measure X := harea.exists.choose
+    let μ : Measure X := (originalSmoothMetricAreaMeasure R (discCoverAtlasInducedMetric M).metric).exists.choose
     let f : X → ℂ := fun x =>
       let e := chosenChart R.toRiemannSurface x
       Q.val x (e.val x) * conj (S.val x (e.val x)) /
         (((discCoverAtlasInducedMetric M).density e x ^ 2 : ℝ) : ℂ)
     (∫ x, f x ∂μ) =
         WeilPetersson.nativeQuadraticPairing R.toRiemannAtlas M.halfPlaneCover F Q S ∧
-    metricTensorBookL2Pairing R (discCoverAtlasInducedMetric M).metric harea
+    metricTensorBookL2Pairing R (discCoverAtlasInducedMetric M).metric
         ((2 : ℝ) • quadraticDifferentialTensor R Q)
         ((2 : ℝ) • quadraticDifferentialTensor R S) =
       2 * (WeilPetersson.nativeQuadraticPairing
@@ -220,16 +219,16 @@ theorem metricTensorBookL2Pairing_horizontal_fundamental_integral
   let := R.toRiemannAtlas.isRealManifold
   let : MeasurableSpace X := borel X
   let : BorelSpace X := ⟨rfl⟩
-  let μ : Measure X := harea.exists.choose
+  let μ : Measure X := (originalSmoothMetricAreaMeasure R (discCoverAtlasInducedMetric M).metric).exists.choose
   let f : X → ℂ := fun x =>
     let e := chosenChart R.toRiemannSurface x
     Q.val x (e.val x) * conj (S.val x (e.val x)) /
       (((discCoverAtlasInducedMetric M).density e x ^ 2 : ℝ) : ℂ)
   have hcoefficient := metricTensorBookL2Pairing_horizontal_coefficient_integral
-    R (discCoverAtlasInducedMetric M) harea Q S
+    R (discCoverAtlasInducedMetric M) Q S
   have hc : Continuous f := hcoefficient.1
   have hmap : Measure.map M.halfPlaneCover ((volume : Measure ℍ).restrict F) = μ :=
-    (halfPlaneCover_fundamentalRegion_area_eq_selected R M harea hp P hF).2
+    (halfPlaneCover_fundamentalRegion_area_eq_selected R M hp P hF).2
   have hi : (∫ x, f x ∂μ) =
       WeilPetersson.nativeQuadraticPairing R.toRiemannAtlas M.halfPlaneCover F Q S := by
     calc

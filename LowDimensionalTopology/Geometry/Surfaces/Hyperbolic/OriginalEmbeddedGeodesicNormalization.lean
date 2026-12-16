@@ -38,7 +38,7 @@ open Set
 open scoped unitInterval UpperHalfPlane MatrixGroups
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Mobius Teichmuller
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- A genuine loop contained in an embedded circle commutes, in the original
 based fundamental group, with one full traversal of that same circle. -/

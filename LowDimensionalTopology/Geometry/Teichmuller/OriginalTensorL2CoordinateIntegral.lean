@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalSmoothMetricAreaMeasure
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalTensorL2Integrability
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
@@ -27,12 +28,11 @@ with both the original chart source and its target explicitly restricted. -/
 theorem metricTensorPointwisePairing_integral_preferred_chart
     {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (g : SmoothSurfaceMetric R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R g)
     (h k : SmoothSymmetricTwoTensor R) (p : X) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isRealManifold
     letI : MeasurableSpace X := borel X
-    let μ : Measure X := harea.exists.choose
+    let μ : Measure X := (originalSmoothMetricAreaMeasure R g).exists.choose
     let e : OriginalComplexChart R.toRiemannSurface :=
       ⟨chartAt ℂ p, chart_mem_atlas ℂ p⟩
     let B : ℂ → ℂ →L[ℝ] ℂ →L[ℝ] ℝ :=
@@ -47,7 +47,7 @@ theorem metricTensorPointwisePairing_integral_preferred_chart
   let := R.toRiemannAtlas.isRealManifold
   let : MeasurableSpace X := borel X
   let : BorelSpace X := ⟨rfl⟩
-  let μ : Measure X := harea.exists.choose
+  let μ : Measure X := (originalSmoothMetricAreaMeasure R g).exists.choose
   let e : OriginalComplexChart R.toRiemannSurface :=
     ⟨chartAt ℂ p, chart_mem_atlas ℂ p⟩
   let F : X → ℝ := metricTensorPointwisePairing R g h k
@@ -59,7 +59,7 @@ theorem metricTensorPointwisePairing_integral_preferred_chart
   let ν : Measure ℂ :=
     (volume : Measure ℂ).withDensity (fun z => ENNReal.ofReal (rho z))
   have hmap : Measure.map (e.val : X → ℂ) (μ.restrict e.val.source) =
-      ν.restrict e.val.target := harea.exists.choose_spec.2 p
+      ν.restrict e.val.target := (originalSmoothMetricAreaMeasure R g).exists.choose_spec.2 p
   have he : AEMeasurable (e.val : X → ℂ) (μ.restrict e.val.source) :=
     e.val.continuousOn.aemeasurable e.val.open_source.measurableSet
   have hF : Continuous F := continuous_metricTensorPointwisePairing R g h k
@@ -118,12 +118,11 @@ coordinate-area coefficient is lambda = G.density, which is rho_book squared. -/
 theorem metricTensorPointwisePairing_integral_isothermal_preferred_chart
     {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (G : AtlasInducedMetric R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R G.metric)
     (h k : SmoothSymmetricTwoTensor R) (p : X) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isRealManifold
     letI : MeasurableSpace X := borel X
-    let μ : Measure X := harea.exists.choose
+    let μ : Measure X := (originalSmoothMetricAreaMeasure R G.metric).exists.choose
     let e : OriginalComplexChart R.toRiemannSurface :=
       ⟨chartAt ℂ p, chart_mem_atlas ℂ p⟩
     (∫ x in e.val.source, metricTensorPointwisePairing R G.metric h k x ∂μ) =
@@ -133,7 +132,7 @@ theorem metricTensorPointwisePairing_integral_isothermal_preferred_chart
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   let : MeasurableSpace X := borel X
-  let μ : Measure X := harea.exists.choose
+  let μ : Measure X := (originalSmoothMetricAreaMeasure R G.metric).exists.choose
   let e : OriginalComplexChart R.toRiemannSurface :=
     ⟨chartAt ℂ p, chart_mem_atlas ℂ p⟩
   let B : ℂ → ℂ →L[ℝ] ℂ →L[ℝ] ℝ :=
@@ -144,7 +143,7 @@ theorem metricTensorPointwisePairing_integral_isothermal_preferred_chart
       ∫ z in e.val.target,
         metricTensorPointwisePairing R G.metric h k (e.val.symm z) * rho z
           ∂(volume : Measure ℂ) :=
-    metricTensorPointwisePairing_integral_preferred_chart R G.metric harea h k p
+    metricTensorPointwisePairing_integral_preferred_chart R G.metric h k p
   have hreal (a b : ℂ) : inner ℝ a b = a.re * b.re + a.im * b.im := by
     rw [real_inner_eq_re_inner ℂ, RCLike.inner_apply']
     change (conj a * b).re = _

@@ -135,7 +135,6 @@ first variation equal to the full-period relative Petersson coefficient pairing.
 theorem marked_length_hasDerivAt_relative_petersson
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hPresentation : Unproved.HandleGroupPresentation g)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)}
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
     {p : ℍ → X}
@@ -153,7 +152,7 @@ theorem marked_length_hasDerivAt_relative_petersson
         let Θ : ℂ → ℂ := fun z => ∑' u : C, (deriv (m (ρ u)) z / m (ρ u) z) ^ 2
         HasDerivAt
           (fun t : ℝ => markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus α
-            (TeichmullerSpace.coefficientProjection R hg hgenus hPresentation hΓ hfree hp
+            (TeichmullerSpace.coefficientProjection R hg hgenus hΓ hfree hp
               ((t : ℂ) • μ)))
           ((2 / Real.pi) * (LiZhongQC.beltramiPairing F
             (GammaMeasurableBeltrami.planeRepresentative μ.val) Θ).re) 0 := by
@@ -164,7 +163,7 @@ theorem marked_length_hasDerivAt_relative_petersson
   intro ρ hρ F hF
   let Θ : ℂ → ℂ := fun z => ∑' u : C, (deriv (m (ρ u)) z / m (ρ u) z) ^ 2
   obtain ⟨η, hη, _, hd⟩ := exists_marked_length_derivative_same_symmetric_direction
-    (R := R) (hg := hg) (hgenus := hgenus) (hPresentation := hPresentation)
+    (R := R) (hg := hg) (hgenus := hgenus)
     (hΓ := hΓ) (hfree := hfree) (hp := hp) (α := α)
     (A0 := A0) (hA0 := hA0) (hcov := hcov) (s := s) (hs := hs) (hproj := hproj) μ
   have hmirror := (same_symmetric_direction_integral_comparison μ η hη s hs).2.2

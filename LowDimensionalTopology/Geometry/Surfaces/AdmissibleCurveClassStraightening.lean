@@ -1,6 +1,8 @@
 module
 
-public import LowDimensionalTopology.Statements.Surfaces.SimultaneousAdmissibleCurveStraightening
+public import LowDimensionalTopology.Geometry.Teichmuller.PaperLibBaerMulticurveStraightening
+public import LowDimensionalTopology.Geometry.Surfaces.AdmissibleReduction
+public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.Closed
 public import LowDimensionalTopology.Geometry.Surfaces.EssentialSimpleClassHomeomorph
 public import Mathlib.Data.Finset.Image
 public import Mathlib.Logic.Equiv.Set
@@ -10,7 +12,7 @@ public import Mathlib.Logic.Equiv.Set
 
 Postcomposition by an actual homeomorphism retains every member of the
 finite curve family. Class-set invariance produces a matching index
-equivalence. The explicit classical straightening input then corrects the
+equivalence. The proved classical straightening theorem then corrects the
 actual image family by a homeomorphism homotopic to the identity.
 The conclusion is the original geometric-union reducibility predicate.
 -/
@@ -139,7 +141,6 @@ end AdmissibleMulticurve
 reducibility predicate under the independent simultaneous-straightening input. -/
 theorem isReducible_of_preserves_admissibleFreeClasses_of_straightening
     (R : ClosedRiemannSurface X) {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hStraight : LowDimensionalTopology.Unproved.Surfaces.SimultaneousAdmissibleCurveStraightening R g)
     (f : X ≃ₜ X) (C : AdmissibleMulticurve X)
     (hclasses : essentialSimpleFreeClassEquiv f '' C.freeClasses = C.freeClasses) :
     IsReducible f := by
@@ -151,7 +152,8 @@ theorem isReducible_of_preserves_admissibleFreeClasses_of_straightening
   have hmatch (d : D.curves) : d.val.freeClass = (e d).val.freeClass := by
     exact (congrArg Subtype.val (C.freeClassEquiv.apply_symm_apply
       ((Set.equivOfEq hDC) (D.freeClassEquiv d)))).symm
-  obtain ⟨h, hh, hcurves⟩ := hStraight hg hgenus D C e hmatch
+  obtain ⟨h, hh, hcurves⟩ :=
+    (Geometry.Teichmuller.original_simultaneousAdmissibleCurveStraightening R g) hg hgenus D C e hmatch
   have hcarrier : h '' D.carrier = C.carrier :=
     D.image_carrier_of_matching C e h hcurves
   refine ⟨f.trans h, ?_, C, ?_⟩

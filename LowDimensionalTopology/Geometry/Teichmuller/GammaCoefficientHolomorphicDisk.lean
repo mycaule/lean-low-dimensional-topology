@@ -31,11 +31,10 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
 
 local notation "hfree" => LiZhongQC.s27g_actsFreely hp
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "Z" => Fin (3 * g - 3) → ℂ
 local notation "Δ" => extendedUnitDisc
 local notation "G" => gammaBersCoordinates R hg hR hΓ hfree hp
-local notation "W" => weightedLinearBersCoordinates R hg hR hP hΓ hp
+local notation "W" => weightedLinearBersCoordinates R hg hR hΓ hp
 
 theorem norm_disc_smul_lt_one (η : Space Γ) (hη : ‖η‖ ≤ 1) (z : Δ) :
     ‖discFiniteChart z • η‖ < 1 := by
@@ -53,7 +52,7 @@ theorem gammaCoefficientDisk_coordinates (η : Space Γ) (hη : ‖η‖ ≤ 1) 
     G (gammaCoefficientDisk η hη z) = W (BersWeighted.automorphicProjection hΓ
       (discFiniteChart z • η)) := by
   let := R.toRiemannAtlas.toChartedSpace
-  exact coefficientProjectionBall_coordinates R hg hR hP hΓ hfree hp _
+  exact coefficientProjectionBall_coordinates R hg hR hΓ hfree hp _
 
 private theorem finiteChart_holomorphic :
     let := discRiemannSurface.toRiemannAtlas.toChartedSpace

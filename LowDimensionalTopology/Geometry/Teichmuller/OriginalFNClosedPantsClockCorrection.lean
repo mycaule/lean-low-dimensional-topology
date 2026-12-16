@@ -74,7 +74,6 @@ theorem exists_closed_pants_clock_correction
   · intro t y hy
     rw [closedPantsConjugateIsotopy_apply, hfix t (E y) hy, E.symm_apply_apply]
 
-
 /-- The original labelled boundary subset receives its actual circle
 coordinate from the given whole closed-core comparison. -/
 def closedPantsLabelledBoundaryCircleHomeomorph
@@ -121,7 +120,6 @@ end LowDimensionalTopology.Geometry.Surfaces
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
 open Surfaces Hyperbolic TauCeti
-open LowDimensionalTopology.Unproved.Teichmuller
 
 /-- The original reference closed kernel receives its actual half-space
 atlas from the original finite geodesic cut. Its arbitrary recorded model

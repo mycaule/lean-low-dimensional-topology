@@ -71,9 +71,7 @@ theorem markedSpectrum_polygonCircle_eq_native_translation
 /-- The same original circle coordinate retains that exact full length
 on the literal native Fricke coordinate vector of this marked target. -/
 theorem frickeSpectrum_polygonCircle_eq_native_translation
-    (hModels : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ n : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hModels n))
+    (hModels : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (P : NormalizedCanonicalFuchsianModel hg e m)
     (c : EssentialSimpleCircle (PolygonQuotient g))
     (β : Path (boundaryBase g).val (boundaryBase g).val)
@@ -82,10 +80,10 @@ theorem frickeSpectrum_polygonCircle_eq_native_translation
     (hA : P.BasedLoopMatrixAction
       (β.map (e.symm.trans m.marking.toHomeomorph).continuous) A)
     (ht : 4 < (Matrix.trace A.val) ^ 2) :
-    (frickeMarkedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus hModels hAlt
+    (frickeMarkedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus hModels
       ⟨finiteFrickeCoordinates hModels (TeichmullerSpace.mk m), ⟨TeichmullerSpace.mk m, rfl⟩⟩
       (c.mapHomeomorph e.symm).freeClass : ℝ) = hTranslationLength (hSLIsometry A) := by
-  change frickeGeodesicLength R hg hgenus hModels hAlt
+  change frickeGeodesicLength R hg hgenus hModels
     (circleRepresentativeLoop (c.mapHomeomorph e.symm).val) _ = _
   rw [frickeGeodesicLength_coordinates]
   exact markedSpectrum_polygonCircle_eq_native_translation R hg hgenus P c β hβ A hA ht

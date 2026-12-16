@@ -31,8 +31,7 @@ local notation "Q" => CompactGenusModuliSpace g
 local notation "hfree" =>
   @LiZhongQC.s27g_actsFreely X inferInstance R.toRiemannAtlas.toChartedSpace Γ p hp
 local notation "Bers" => TeichmullerSpace.bersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
-
+  hΓ hfree hp
 
 /-- This uses precisely the ambient pullback test in the original definition. -/
 theorem originalModuliHolomorphicGermRing_local_domain (m : Q) :

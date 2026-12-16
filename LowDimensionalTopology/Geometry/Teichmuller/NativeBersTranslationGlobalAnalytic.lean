@@ -4,7 +4,7 @@ public import LowDimensionalTopology.Geometry.Teichmuller.NativeCoefficientTrans
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeBersTranslationGlobalImage
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeNonzeroBersDerivative
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeBersProjectionTopology
-public import LowDimensionalTopology.Geometry.Teichmuller.DeformedNativeTarget
+public import LowDimensionalTopology.Geometry.Teichmuller.DeformedNativeSurface
 public import LowDimensionalTopology.External.LiZhongQC.Lemmas.S34mOsgood
 public import Mathlib.Analysis.Analytic.Linear
 public import Mathlib.Analysis.Calculus.Deriv.Pi
@@ -133,9 +133,9 @@ theorem isOpen_coefficientBersImage (hΓ : LiZhongQC.IsFuchsian Γ) :
     let := R.toRiemannAtlas.toChartedSpace
     exact LiZhongQC.s27g_actsFreely hp
   let W := TeichmullerSpace.weightedLinearBersCoordinates R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hp
+    hΓ hp
   let BC := TeichmullerSpace.bersCoordinates R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp
+    hΓ hfree hp
   have he : coefficientBersImage hΓ = W ⁻¹' range BC := by
     ext φ
     rw [mem_coefficientBersImage_iff_coefficient]
@@ -144,19 +144,19 @@ theorem isOpen_coefficientBersImage (hΓ : LiZhongQC.IsFuchsian Γ) :
     constructor
     · rintro ⟨μ, rfl⟩
       refine ⟨TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp μ, ?_⟩
+        hΓ hfree hp μ, ?_⟩
       exact TeichmullerSpace.coefficientProjectionBall_coordinates R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp μ
+        hΓ hfree hp μ
     · rintro ⟨a, ha⟩
       obtain ⟨μ, hμ⟩ := TeichmullerSpace.coefficientProjectionBall_surjective R hg hgenus hΓ hfree hp a
       refine ⟨μ, W.injective ?_⟩
       have hc := TeichmullerSpace.coefficientProjectionBall_coordinates R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp μ
+        hΓ hfree hp μ
       rw [hμ] at hc
       exact hc.symm.trans ha
   rw [he]
   exact (TeichmullerSpace.isOpen_range_bersCoordinates R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp).preimage W.continuous
+    hΓ hfree hp).preimage W.continuous
 
 include R hp hg hgenus in
 /-- The fixed normalized Bers translation is holomorphic on the whole original domain. -/
@@ -180,7 +180,7 @@ theorem analyticOnNhd_bersTranslation_coefficientBersImage
   let : CompleteSpace (BersWeighted.Automorphic (deformedGroup hΓ ν)) :=
     BersWeighted.automorphic_completeSpace (deformedGroup hΓ ν)
   let e := TeichmullerSpace.weightedLinearBersCoordinates R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hp
+    hΓ hp
   let U := e.symm ⁻¹' coefficientBersImage hΓ
   have hU : IsOpen U := (isOpen_coefficientBersImage R hp hg hgenus hΓ).preimage e.symm.continuous
   have hd : DifferentiableOn ℂ (fun v => bersTranslation hΓ ν (e.symm v)) U := by

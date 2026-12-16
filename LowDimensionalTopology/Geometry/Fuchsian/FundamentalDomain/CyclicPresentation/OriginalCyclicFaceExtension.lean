@@ -2,8 +2,8 @@
 module
 public import LowDimensionalTopology.Geometry.Fuchsian.FundamentalDomain.CyclicPresentation.OriginalCyclicBoundaryParameters
 public import Mathlib.Analysis.Convex.GaugeRescale
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.PolygonCellRadial
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.RepresentativeCarrier
+public import LeanPool.ClassificationOfSurfaces.PolygonCellRadial
+public import LeanPool.ClassificationOfSurfaces.RepresentativeCarrier
 /-!
 # Extending the marked boundary across a face
 

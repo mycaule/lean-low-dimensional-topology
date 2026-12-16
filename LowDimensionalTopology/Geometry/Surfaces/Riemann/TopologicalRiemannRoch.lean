@@ -38,7 +38,7 @@ theorem riemannRoch (R : ClosedRiemannSurface X)
     ∀ D : Jacobians.Divisor X,
       (Jacobians.lDim D : ℤ) - (Jacobians.lDim (K - D) : ℤ) =
         Jacobians.Divisor.deg X D + 1 - (g : ℤ) := by
-  exact R.riemannRoch_of_isCanonicalDivisor hK (R.genusComparison g) hgenus
+  exact R.riemannRoch_of_isCanonicalDivisor hK hgenus
 
 /-- Every actual canonical divisor has degree `2g - 2` and linear-system dimension `g`. -/
 theorem canonicalDivisor_degree_and_dimension (R : ClosedRiemannSurface X)
@@ -50,7 +50,7 @@ theorem canonicalDivisor_degree_and_dimension (R : ClosedRiemannSurface X)
     let := R.toRiemannAtlas.toChartedSpace
     let := R.toRiemannAtlas.isManifold
     Jacobians.Divisor.deg X K = 2 * (g : ℤ) - 2 ∧ Jacobians.lDim K = g := by
-  exact R.degree_of_isCanonicalDivisor hK (R.genusComparison g) hgenus
+  exact R.degree_of_isCanonicalDivisor hK hgenus
 
 /-- Quadratic differentials on the original atlas have complex dimension `3g - 3`
 and real dimension `6g - 6` when the handle genus exceeds one. -/
@@ -58,6 +58,6 @@ theorem holomorphicQuadraticDifferential_finrank (R : ClosedRiemannSurface X) {g
     (hgenus : R.HasGenus g) (hg : 1 < g) :
     Module.finrank ℂ (HolomorphicQuadraticDifferential R.toRiemannAtlas) = 3 * g - 3 ∧
       Module.finrank ℝ (HolomorphicQuadraticDifferential R.toRiemannAtlas) = 6 * g - 6 := by
-  exact R.finrank_holomorphicQuadraticDifferential (R.genusComparison g) hgenus hg
+  exact R.finrank_holomorphicQuadraticDifferential hgenus hg
 
 end LowDimensionalTopology.Geometry.Surfaces.ClosedRiemannSurface

@@ -29,9 +29,8 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
 variable {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
+
 variable (D : OriginalFNRealization M inc)
 
 /-- Actual target lengths and circle phases along a continuous marked
@@ -49,8 +48,8 @@ theorem originalFN_coordinates_of_target_pants_path
     (hΘ : ∀ k, Circle.exp ∘ (fun x => Θ x k) = fun x => φ x k)
     (j : Fin (3 * g - 3)) (a : ℝ) :
     let := nativeFrickeTopology hA
-    let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D Θ
-    let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+    let F := originalFNRealCoordinateMap R hg hgenus hA D Θ
+    let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
     ∀ (δ : C(ℝ, TeichmullerSpace.{0, 0} R)), δ 0 = TeichmullerSpace.basePoint R →
       ∀ (n : ℝ → MarkedRiemannSurface.{0, 0} R)
         (N : ∀ t, HyperbolicSurfaceModel (n t).surface.toRiemannSurface)
@@ -60,25 +59,25 @@ theorem originalFN_coordinates_of_target_pants_path
         (∀ t k, ((E t).cuff k).length = (D.cuff k).length) →
         (∀ t k, (E t).phase k =
           if k = j then D.phase k * Circle.exp (a * t) else D.phase k) →
-        ∀ t, F (nativeFrickeHomeomorph hA hAlt (δ t)) =
+        ∀ t, F (nativeFrickeHomeomorph hA (δ t)) =
           ((F x₀).1, Function.update (F x₀).2 j ((F x₀).2 j + a * t)) := by
   let := nativeFrickeTopology hA
-  let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D Θ
-  let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+  let F := originalFNRealCoordinateMap R hg hgenus hA D Θ
+  let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
   dsimp only
   intro δ hδ₀ n N E u hn hlength hphase
   have hcoordinates := originalFNRealCoordinateMap_analytic_and_coordinates_from_reference
-    R hg hgenus hA hAlt D φ Θ hφ hΘ
-  have hx (t : ℝ) : nativeFrickeHomeomorph hA hAlt (δ t) =
+    R hg hgenus hA D φ Θ hφ hΘ
+  have hx (t : ℝ) : nativeFrickeHomeomorph hA (δ t) =
       ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk (n t)),
         ⟨TeichmullerSpace.mk (n t), rfl⟩⟩ :=
     Subtype.ext (congrArg (finiteFrickeCoordinates hA) (hn t).symm)
   have hlen (t : ℝ) (k : Fin (3 * g - 3)) :
-      ((F (nativeFrickeHomeomorph hA hAlt (δ t))).1 k : ℝ) = ((E t).cuff k).length.toReal := by
+      ((F (nativeFrickeHomeomorph hA (δ t))).1 k : ℝ) = ((E t).cuff k).length.toReal := by
     rw [hx t]
     exact (hcoordinates.2 (n t) (N t) (E t) (u t) k).1
   have hph (t : ℝ) (k : Fin (3 * g - 3)) :
-      φ (nativeFrickeHomeomorph hA hAlt (δ t)) k = (E t).phase k := by
+      φ (nativeFrickeHomeomorph hA (δ t)) k = (E t).phase k := by
     rw [hx t]
     exact hφ (n t) (N t) (E t) (u t) k
   have hbaseLen (k : Fin (3 * g - 3)) : ((F x₀).1 k : ℝ) = (D.cuff k).length.toReal := by
@@ -92,17 +91,17 @@ theorem originalFN_coordinates_of_target_pants_path
     simp only [mul_zero, Circle.exp_zero, mul_one, ite_self] at hp₀
     exact hh.trans hp₀
   let x : C(ℝ, nativeFrickeImage hA) :=
-    ⟨fun t => nativeFrickeHomeomorph hA hAlt (δ t),
-      (nativeFrickeHomeomorph hA hAlt).continuous.comp δ.continuous⟩
-  have hx₀ : x 0 = x₀ := congrArg (nativeFrickeHomeomorph hA hAlt) hδ₀
+    ⟨fun t => nativeFrickeHomeomorph hA (δ t),
+      (nativeFrickeHomeomorph hA).continuous.comp δ.continuous⟩
+  have hx₀ : x 0 = x₀ := congrArg (nativeFrickeHomeomorph hA) hδ₀
   apply originalFNRealCoordinateMap_eq_update_of_circle_path
-    R hg hgenus hA hAlt D φ Θ hΘ x₀ x hx₀ j a
+    R hg hgenus hA D φ Θ hΘ x₀ x hx₀ j a
   · intro t
     funext k
     apply Subtype.ext
     exact (hlen t k).trans ((congrArg ENNReal.toReal (hlength t k)).trans (hbaseLen k).symm)
   · intro t k
-    change φ (nativeFrickeHomeomorph hA hAlt (δ t)) k =
+    change φ (nativeFrickeHomeomorph hA (δ t)) k =
       if k = j then φ x₀ k * Circle.exp (a * t) else φ x₀ k
     rw [hph t k, hbasePhase k]
     exact hphase t k
@@ -130,8 +129,8 @@ theorem OriginalFNRealization.exists_constructed_angular_coordinate_path
     (hQA : realSLMobius (Q * A * Q⁻¹) = realSLMobius (hLogDilationSL s)) :
     let := R.toRiemannAtlas.toChartedSpace
     let := nativeFrickeTopology hA
-    let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D Θ
-    let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+    let F := originalFNRealCoordinateMap R hg hgenus hA D Θ
+    let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
     let lengths₀ := (F x₀).1
     let angles₀ := (F x₀).2
     ∃ (b : Fin 2) (v : C(I, ℍ)) (δ : C(ℝ, TeichmullerSpace.{0, 0} R))
@@ -146,7 +145,7 @@ theorem OriginalFNRealization.exists_constructed_angular_coordinate_path
       (∀ t, LiZhongQC.s27u_liftCoeff (LiZhongQC.adjustProjection M.halfPlaneCover Q) (μ t).marking =ᵐ[
         volume.restrict LiZhongQC.upperHalf] rightCosetCoefficientSum (canonicalBandWidth s hs)
           (Γ.map (MulAut.conj Q).toMonoidHom) s t) ∧
-      ∀ t, F (nativeFrickeHomeomorph hA hAlt (δ t)) =
+      ∀ t, F (nativeFrickeHomeomorph hA (δ t)) =
         (lengths₀, Function.update angles₀ j
           (angles₀ j + (if b = 0 then 1 else -1) * (2 * Real.pi / (D.cuff j).length.toReal) * t)) := by
   classical
@@ -178,7 +177,7 @@ theorem OriginalFNRealization.exists_constructed_angular_coordinate_path
     exact (hnclass t).trans (hδclass t (μ t) (hMF t).2.2.2)
   refine ⟨b, v, δ, μ, hb, hv, hv₀, hneg, hδ₀,
     fun t => hδclass t (μ t) (hMF t).2.2.2, fun t => (hMF t).2.2.2, ?_⟩
-  exact originalFN_coordinates_of_target_pants_path R hg hgenus hA hAlt D
+  exact originalFN_coordinates_of_target_pants_path R hg hgenus hA D
     φ Θ hφ hΘ j a δ hδ₀ n N E u hnδ hlength hphase
 
 end LowDimensionalTopology.Geometry.Teichmuller.AngularTwist

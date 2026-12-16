@@ -145,7 +145,6 @@ include hp in
 /-- Splitting the actual finite-to-completed difference into its two
 integrable errors keeps the original inner value inside the outer input. -/
 theorem canonicalMixedSecondPairingDifference_eq_errors
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     (φ qj qk : HolomorphicQuadraticDifferential R.toRiemannAtlas)
     (e t : ℝ) (he : 0 < e) (he16 : e < 1 / 16) (v : ℍ × ℍ)
     (hi : Integrable (canonicalMixedSecondCutInnerDifference R p φ e t v) flatArea) :
@@ -162,7 +161,7 @@ theorem canonicalMixedSecondPairingDifference_eq_errors
     simpa only [J, canonicalMixedSecondOuterInput, canonicalMixedSecondInnerValue,
       harmonicPlane_eq_coefficient] using
       (canonicalBiparameterKernel_mixed_ordered_principal_values_of_commutator
-        R p hcomm hp φ v.2).2.2.1 v.1
+        R p hp φ v.2).2.2.1 v.1
   let rm : ℝ := 2 * e * v.1.im / (1 + e)
   have hrm : 0 < rm := by dsimp only [rm]; positivity
   have hPlane : IntegrableOn (fun ρ : ℂ => J ρ / (ρ - v.1) ^ 2)
@@ -195,7 +194,6 @@ include hp in
 inner exclusion divided by the square of the fixed outer exclusion, plus
 the outer exclusion. The completed summand is not assumed integrable. -/
 theorem canonicalMixedSecondPairingDifference_l1_bound
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     (φ qj qk : HolomorphicQuadraticDifferential R.toRiemannAtlas)
     (P : Fuchsian.HalfPlaneFuchsianGroup (Γ.map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F) :
@@ -208,7 +206,7 @@ theorem canonicalMixedSecondPairingDifference_l1_bound
   obtain ⟨Ci, hCi, hInner⟩ :=
     canonicalMixedSecondInput_fixed_outer_inner_cut_error_tendsto R p hp φ qj qk P F hF
   obtain ⟨Co, hCo, hOuter⟩ :=
-    canonicalMixedSecondInput_original_conjugate_pairing_error_l1_bound R p hp hcomm φ qj qk P F hF
+    canonicalMixedSecondInput_original_conjugate_pairing_error_l1_bound R p hp φ qj qk P F hF
   refine ⟨Ci, Co, hCi, hCo, ?_⟩
   intro e he he16 t ht ht16
   obtain ⟨hSections, hI, _, hImass⟩ := (hInner e he).1 t ht ht16
@@ -222,7 +220,7 @@ theorem canonicalMixedSecondPairingDifference_l1_bound
     simpa only [canonicalMixedSecondPairingOuterError, canonicalMixedSecondOuterInput,
       canonicalMixedSecondInnerValue, harmonicPlane_eq_coefficient] using (hOuter e he he16).2
   have hEq (v : ℍ × ℍ) :=
-    canonicalMixedSecondPairingDifference_eq_errors R p hp hcomm φ qj qk e t he he16 v (hSections v)
+    canonicalMixedSecondPairingDifference_eq_errors R p hp φ qj qk e t he he16 v (hSections v)
   have hD : Integrable (canonicalMixedSecondPairingDifference R p φ qj qk e t)
       ((flatArea.restrict F).prod flatArea) :=
     (hI.add hO).congr (Eventually.of_forall fun v => (hEq v).symm)

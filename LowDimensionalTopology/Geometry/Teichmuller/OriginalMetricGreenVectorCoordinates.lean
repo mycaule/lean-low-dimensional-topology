@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricGreenLocalization
-public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricTensorGreen
+public import LowDimensionalTopology.Geometry.Teichmuller.MetricDualSmoothVectorField
 
 /-!
 # Native vector coordinates for the original metric Green identity

@@ -16,25 +16,23 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R (Nat.lt_of_succ_le hg) e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 theorem fricke_remainder_abs_coordinate_error
     (a₀ : EssentialSimpleFreeClass X) (f : NonzeroNonnegativeSpectrum X)
     (hf : projectivizeNonnegativeSpectrum f ∈
-      frickeMarkedLengthSpectrumProjectiveClosure R hg hR hA hAlt a₀ \
-        range (frickeProjectiveMarkedLengthSpectrum R hg hR hA hAlt a₀))
+      frickeMarkedLengthSpectrumProjectiveClosure R hg hR hA a₀ \
+        range (frickeProjectiveMarkedLengthSpectrum R hg hR hA a₀))
     (a b c : EssentialSimpleFreeClass X) (u v C : ℝ)
     (hbound : ∀ t : nativeFrickeImage hA,
-      |(frickeMarkedLengthSpectrum R hg hR hA hAlt t a : ℝ) -
-          u * (frickeMarkedLengthSpectrum R hg hR hA hAlt t b : ℝ)| ≤
-        (frickeMarkedLengthSpectrum R hg hR hA hAlt t c : ℝ) +
-          v * (frickeMarkedLengthSpectrum R hg hR hA hAlt t b : ℝ) + C) :
+      |(frickeMarkedLengthSpectrum R hg hR hA t a : ℝ) -
+          u * (frickeMarkedLengthSpectrum R hg hR hA t b : ℝ)| ≤
+        (frickeMarkedLengthSpectrum R hg hR hA t c : ℝ) +
+          v * (frickeMarkedLengthSpectrum R hg hR hA t b : ℝ) + C) :
     |(f.val a : ℝ) - u * (f.val b : ℝ)| ≤ (f.val c : ℝ) + v * (f.val b : ℝ) := by
-  obtain ⟨l, hn, hzero, ht⟩ := exists_fricke_remainder_scaled_limit R hg hR hA hAlt a₀ f hf
+  obtain ⟨l, hn, hzero, ht⟩ := exists_fricke_remainder_scaled_limit R hg hR hA a₀ f hf
   let : l.NeBot := hn
-  let L := frickeMarkedLengthSpectrum R hg hR hA hAlt
+  let L := frickeMarkedLengthSpectrum R hg hR hA
   have hscaled (z : Ioi (0 : ℝ) × nativeFrickeImage hA) :
       |z.1.val * (L z.2 a : ℝ) - u * (z.1.val * (L z.2 b : ℝ))| ≤
         z.1.val * (L z.2 c : ℝ) + v * (z.1.val * (L z.2 b : ℝ)) + C * z.1.val := by

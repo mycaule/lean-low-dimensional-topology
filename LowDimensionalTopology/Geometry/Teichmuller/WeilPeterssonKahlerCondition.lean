@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonLocalCoefficientSmoothnessProof
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonChristoffelTorsion
 public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.LinearAlgebra.StdBasis
@@ -26,36 +27,34 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3*g-3)
 local notation "E" => I → ℂ
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
 local notation "Ω" => nativeWeilPeterssonFundamentalRealCoordinateForm
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "H" => nativeWeilPeterssonLocalCoefficient
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "Dz" => nativeWeilPeterssonCoordinateDz (g := g)
 
 /-- On the genuine native chart target, the actual fundamental form is
 closed exactly when its holomorphic coefficient slots are symmetric. -/
 theorem nativeWeilPeterssonCoordinateForm_closed_iff_coefficientDz_symm
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
     (t : E) (ht : t ∈ (chart (basePoint R)).target) :
     extDerivWithin Ω (chart (basePoint R)).target t = 0 ↔
       ∀ j k l : I, Dz (H j k) l t = Dz (H l k) j t := by
   constructor
   · intro hc j k l
     exact nativeWeilPeterssonCoefficientDz_symm_of_closed
-      R hp hg hgenus hΓ hfree hsmooth hWP t ht hc j l k
+      R hp hg hgenus hΓ hfree t ht hc j l k
   · intro hsym
     have hd : DifferentiableAt ℝ Ω t :=
       ((contDiffOn_nativeWeilPeterssonFundamentalRealCoordinateForm_of_localSmoothness
-        R hp hg hgenus hΓ hfree hsmooth hWP (basePoint R)).contDiffAt
+        R hp hg hgenus hΓ hfree (basePoint R)).contDiffAt
           ((chart (basePoint R)).open_target.mem_nhds ht)).differentiableAt (by simp)
     have hh (j k : I) : DifferentiableAt ℝ (H j k) t :=
-      ((hWP (basePoint R) j k).contDiffAt
+      (((TeichmullerSpace.nativeWeilPeterssonLocalCoefficientSmoothness
+        R hp hg hgenus hΓ hfree) (basePoint R) j k).contDiffAt
         ((chart (basePoint R)).open_target.mem_nhds ht)).differentiableAt (by simp)
     let D := fderiv ℝ Ω t
     let A (j k l : I) := fderiv ℝ (H j k) t (Pi.single l 1)
@@ -91,7 +90,7 @@ theorem nativeWeilPeterssonCoordinateForm_closed_iff_coefficientDz_symm
         fderiv ℝ (H k j) t v = conj (fderiv ℝ (H j k) t v) := by
       have hfun : H k j = fun x => conj (H j k x) :=
         funext fun x => (nativeWeilPeterssonLocalCoefficient_conj
-          R hp hg hgenus hΓ hfree hsmooth (basePoint R) j k x).symm
+          R hp hg hgenus hΓ hfree (basePoint R) j k x).symm
       rw [hfun]
       simpa only [Function.comp_def, ContinuousLinearMap.comp_apply,
         ContinuousLinearEquiv.coe_coe, Complex.conjCLE_apply] using

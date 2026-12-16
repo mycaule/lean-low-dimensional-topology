@@ -9,8 +9,8 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.KleinBigon
 
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.SeamCollar
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Basic
-import LowDimensionalTopology.External.TauCeti.Topology.JordanCurve.Interval
+import TauCeti.Analysis.Complex.PlaneSeparation.Basic
+import TauCeti.Topology.JordanCurve.Interval
 
 /-!
 # Polygonal Arc Shortcutting, Periodic Extensions, and Annular Core-Curve Winding

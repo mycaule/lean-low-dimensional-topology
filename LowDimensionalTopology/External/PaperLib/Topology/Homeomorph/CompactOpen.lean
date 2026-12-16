@@ -9,7 +9,7 @@ public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.MetricSpace.Bounded
-public import LowDimensionalTopology.External.TauCeti.Topology.Homeomorph.Congr
+public import TauCeti.Topology.Homeomorph.Congr
 
 import Mathlib.Topology.WithTopology
 

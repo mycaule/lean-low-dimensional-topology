@@ -149,7 +149,7 @@ theorem HyperbolicSurfaceModel.preimage_modelConvexCore
     (congrArg (fun w : Q => w ∈ C) (M.homeomorph.apply_symm_apply (π z))).to_iff
   exact hmem.trans (Set.ext_iff.mp he z)
 
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- Every prescribed closed geodesic boundary curve lies in the same
 original model's closed core. No core identity is assumed. -/

@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import LowDimensionalTopology.External.AnalysisImports
 public import LowDimensionalTopology.External.LiZhongQC.Lemmas.HurwitzLocalLinearization
 public import LowDimensionalTopology.External.LiZhongQC.Lemmas.HurwitzSurfaceIdentity
 

@@ -50,11 +50,10 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
 /-- The full source integral is the finite coordinate contraction of the
 same basis integrals; both integrations use their original given order. -/
@@ -76,7 +75,7 @@ theorem nativeWeilPeterssonSourceFour_integral_coordinate_expansion
       (μ ν P F hF (Pi.single k 1)) (μ ν P F hF (Pi.single l 1))
       (μ ν P F hF (Pi.single m 1))
   have hi (j k l m : I) := nativeWeilPetersson_four_integrable
-    R hp hg hgenus hΓ hfree hsmooth ν P F hF
+    R hp hg hgenus hΓ hfree ν P F hF
     (Pi.single j 1) (Pi.single k 1) (Pi.single l 1) (Pi.single m 1)
   have hrow (ζ : ℍ) :
       (∫ z : ℍ, SourceKernel.four (μ ν P F hF u) (μ ν P F hF v)
@@ -88,7 +87,7 @@ theorem nativeWeilPeterssonSourceFour_integral_coordinate_expansion
           A j k l m ζ z * u j * conj (v k) * w l * conj (s m) ∂flatArea := by
         apply integral_congr_ae
         exact Eventually.of_forall fun z => nativeWeilPeterssonSourceFour_coordinate_expansion
-          R hp hg hgenus hΓ hfree hsmooth ν P F hF u v w s ζ z
+          R hp hg hgenus hΓ hfree ν P F hF u v w s ζ z
       _ = ∑ j : I, ∑ k : I, ∑ l : I, ∑ m : I,
           ∫ z : ℍ, A j k l m ζ z * u j * conj (v k) * w l * conj (s m) ∂flatArea :=
         source_integral_four_sum _ flatArea (fun j k l m =>

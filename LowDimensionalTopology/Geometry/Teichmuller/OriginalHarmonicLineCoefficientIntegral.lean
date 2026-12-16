@@ -102,7 +102,7 @@ local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
 local notation "q" => nativeWeilPeterssonHarmonicFrame R hp hg hgenus hΓ
 local notation "L" => weightedLinearBersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hp
+  hΓ hp
 local notation "N" => nativeWeilPeterssonHarmonicParameter
   (Γ := Γ) (p := p) (g := g) R hp hg hgenus hΓ
 local notation "Y" => deformedNativeSurface (Γ := Γ) (p := p) (g := g) R hgenus hΓ hp
@@ -148,7 +148,6 @@ theorem nativeWeilPeterssonPulledQuadratic_line_eq_riesz
     (isOpen_lt continuous_norm continuous_const).mem_nhds (by simpa using hε)
   filter_upwards [hball, hspatial] with s ht hsε
   refine ⟨ht, ?_⟩
-
   intro P F hF z
   let ν : Ball Γ := N (s • v) ht
   let κ := gammaDerivative hΓ ν (μ j)
@@ -250,11 +249,10 @@ theorem nativeWeilPeterssonPulledQuadratic_line_eq_riesz
     _ = _ := by rw [← hcv', ← hR]
 
 variable (hfree : ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "ψ" => nativeWeilPeterssonPulledQuadratic R hp hg hgenus hΓ
 local notation "h" => nativeWeilPeterssonLocalCoefficient
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 
 /-- Along every actual original complex line, the first WP coefficient
 integral is absolutely convergent and equals the unchanged native metric. -/
@@ -303,7 +301,7 @@ theorem nativeWeilPeterssonLocalCoefficient_line_mixed_integral
     simpa only [map_mul, map_pow, Complex.conj_ofReal, Complex.conj_conj, hμz] using hc
   have hcoef : h j k (s • v) =
       NativePetersson.pairing (Y ν) Pt (pY ν) (hpY ν) Ft hFt κj Qk :=
-    (nativeWeilPeterssonLocalCoefficient_harmonicFamily R hp hg hgenus hΓ hfree hsmooth
+    (nativeWeilPeterssonLocalCoefficient_harmonicFamily R hp hg hgenus hΓ hfree
       (s • v) ht Pt Ft hFt j k).2
   let G₁ : ℂ → ℂ := fun w => planeRepresentative κj.val w * φk w
   have hi₁ : IntegrableOn G₁ (UpperHalfPlane.coe '' Ft) := by

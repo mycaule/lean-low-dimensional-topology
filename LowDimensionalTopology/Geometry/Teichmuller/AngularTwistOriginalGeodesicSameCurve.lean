@@ -32,9 +32,8 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
 variable {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
+
 variable (D₀ : OriginalFNRealization M inc)
 
 set_option maxHeartbeats 800000 in
@@ -42,7 +41,6 @@ set_option maxHeartbeats 800000 in
 coefficient retain one signed physical-length curve and one original harmonic
 direction. The covering matrix is unchanged throughout. -/
 theorem given_originalGeodesic_same_signed_curve_original_series
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -52,10 +50,6 @@ theorem given_originalGeodesic_same_signed_curve_original_series
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun x => Θ x j) = fun x => φ x j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
     {Γ : Subgroup Deck}
     (hp : let := R.toRiemannAtlas.toChartedSpace
       LiZhongQC.IsUniformization Γ M.halfPlaneCover)
@@ -65,11 +59,6 @@ theorem given_originalGeodesic_same_signed_curve_original_series
     (hcov : LiZhongQC.Covers M.halfPlaneCover A q.toLoop)
     (hQA : Hyperbolic.realSLMobius (Q * A * Q⁻¹) =
       Hyperbolic.realSLMobius (Fuchsian.hLogDilationSL s))
-    (hGeom : Unproved.Teichmuller.OriginalSignedAngularTwistMarkingRealization
-      R hg hgenus hA hAlt D₀ φ Θ hφ hΘ
-      (originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA hAlt D₀
-        hU φ Θ hφ hΘ hRigid hRealize)
-      hp j A Q s hs hAΓ (by simpa only [hC] using hcov) hQA)
     (ν : GammaMeasurableBeltrami.Space (Γ.map (MulAut.conj Q).toMonoidHom))
     (hν : (ν.val : ℍ → ℂ) =ᵐ[volume]
       (fun z : ℍ => rightCosetInfinitesimalSum (canonicalBandWidth s hs)
@@ -99,19 +88,18 @@ theorem given_originalGeodesic_same_signed_curve_original_series
     let hΓ := LiZhongQC.utm_x_isFuchsian hp
     let hΓQ : LiZhongQC.IsFuchsian ΓQ := LiZhongQC.utm_x_isFuchsian hpQ
     let hfree := LiZhongQC.s27g_actsFreely hp
-    let hP := canonicalHandleGroupPresentation g
     let θ := canonicalBandWidth s hs
     let CQ := Quotient (QuotientGroup.rightRel (projectiveDilationSubgroup ΓQ s))
     let mQ : ΓQ → ℂ → ℂ := fun δ => LiZhongQC.h36p_m δ.val
-    let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-    let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+    let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+    let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
     let lengths₀ := (F x₀).1
     let angles₀ := (F x₀).2
     let πOriginal := TeichmullerSpace.coefficientProjectionBall
-      R hg hgenus hP hΓ hfree hp
+      R hg hgenus hΓ hfree hp
     let BCOriginal := TeichmullerSpace.bersCoordinates
-      R hg hgenus hP hΓ hfree hp
-    let WOriginal := TeichmullerSpace.weightedLinearBersCoordinates R hg hgenus hP hΓ hp
+      R hg hgenus hΓ hfree hp
+    let WOriginal := TeichmullerSpace.weightedLinearBersCoordinates R hg hgenus hΓ hp
     let coefficientIso := coefficientRealMobiusIsometry Γ Q
     let U := BersWeighted.automorphicRealMobiusIsometry Γ Q
     let νOriginal := coefficientIso ν
@@ -130,7 +118,7 @@ theorem given_originalGeodesic_same_signed_curve_original_series
     ∃ (hNontrivial : Hyperbolic.realSLMobius A ≠ 1)
       (hTrace : 4 < (Matrix.trace A.val) ^ 2),
       ∃ γ : C(ℝ, TeichmullerSpace.{0, 0} R),
-        (∀ ξ : ℝ, F (nativeFrickeHomeomorph hA hAlt (γ ξ)) =
+        (∀ ξ : ℝ, F (nativeFrickeHomeomorph hA (γ ξ)) =
           (lengths₀, Function.update angles₀ j ξ)) ∧
         ∃ (b : Fin 2) (v : C(I, ℍ)),
           (∀ u : I, pQ (v u) =
@@ -214,7 +202,6 @@ theorem given_originalGeodesic_same_signed_curve_original_series
   let hΓ := LiZhongQC.utm_x_isFuchsian hp
   let hΓQ : LiZhongQC.IsFuchsian ΓQ := LiZhongQC.utm_x_isFuchsian hpQ
   let hfree := LiZhongQC.s27g_actsFreely hp
-  let hP := canonicalHandleGroupPresentation g
   let coefficientIso := coefficientRealMobiusIsometry Γ Q
   let U := BersWeighted.automorphicRealMobiusIsometry Γ Q
   let νOriginal := coefficientIso ν
@@ -246,12 +233,12 @@ theorem given_originalGeodesic_same_signed_curve_original_series
   have hLength : (D₀.cuff j).length.toReal = q.length.toReal :=
     congrArg (fun c : OriginalClosedGeodesic M => c.length.toReal) hC
   have hJoin := given_originalSignedAngularTwist_same_bers_harmonic_series
-    R hg hgenus hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hp j A Q s hs
-    hAΓ hcovD hQA hGeom ν hν μP hμP hsep
+    R hg hgenus hA D₀ φ Θ hφ hΘ hp j A Q s hs
+    hAΓ hcovD hQA ν hν μP hμP hsep
   obtain ⟨γ, hγ, b, v, hv, haxis, hleft, m, μG, hmclass, hmcoeff, hsame,
     hclass, hzero, hderiv, hnative, horigin, hcoord, hBcurve, hLower, _hNormalizedHarmonic⟩ := hJoin
-  let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-  let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+  let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+  let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
   let angles₀ := (F x₀).2
   let sideSign : ℝ := if b = 0 then 1 else -1
   let ξ : ℝ → ℝ := fun t => angles₀ j + sideSign * (2 * Real.pi / q.length.toReal) * t
@@ -260,11 +247,11 @@ theorem given_originalGeodesic_same_signed_curve_original_series
     dsimp only [ξ]
     rw [hLength]
   let μOriginal : ℝ → Ball Γ := fun t => coefficientRealMobiusBallEquiv Γ Q (μG t)
-  let πOriginal := TeichmullerSpace.coefficientProjectionBall R hg hgenus hP hΓ hfree hp
-  let BCOriginal := TeichmullerSpace.bersCoordinates R hg hgenus hP hΓ hfree hp
-  let WOriginal := TeichmullerSpace.weightedLinearBersCoordinates R hg hgenus hP hΓ hp
-  let WQ := TeichmullerSpace.weightedLinearBersCoordinates R hg hgenus hP hΓQ hpQ
-  let BCQ := TeichmullerSpace.bersCoordinates R hg hgenus hP hΓQ
+  let πOriginal := TeichmullerSpace.coefficientProjectionBall R hg hgenus hΓ hfree hp
+  let BCOriginal := TeichmullerSpace.bersCoordinates R hg hgenus hΓ hfree hp
+  let WOriginal := TeichmullerSpace.weightedLinearBersCoordinates R hg hgenus hΓ hp
+  let WQ := TeichmullerSpace.weightedLinearBersCoordinates R hg hgenus hΓQ hpQ
+  let BCQ := TeichmullerSpace.bersCoordinates R hg hgenus hΓQ
     (LiZhongQC.s27g_actsFreely hpQ) hpQ
   have hmclassOriginal (t : ℝ) :
       Quot.mk (LiZhongQC.MarkedRS.Equiv (S₀ := X)) (m t) =
@@ -292,7 +279,7 @@ theorem given_originalGeodesic_same_signed_curve_original_series
     have h := TeichmullerSpace.coefficientProjectionBall_realMobius_conjugate
       R hg hgenus hΓ hp Q (μOriginal t)
     have he : πOriginal (μOriginal t) =
-        TeichmullerSpace.coefficientProjectionBall R hg hgenus hP hΓQ
+        TeichmullerSpace.coefficientProjectionBall R hg hgenus hΓQ
           (LiZhongQC.s27g_actsFreely hpQ) hpQ (μG t) := by
       have hball : (coefficientRealMobiusBallEquiv Γ Q).symm (μOriginal t) = μG t :=
         (coefficientRealMobiusBallEquiv Γ Q).symm_apply_apply (μG t)
@@ -303,7 +290,7 @@ theorem given_originalGeodesic_same_signed_curve_original_series
       BersWeighted.automorphicProjection hΓ (μOriginal t).val := by
     rw [← hOriginalPoint t]
     dsimp only [BCOriginal, πOriginal]
-    rw [TeichmullerSpace.coefficientProjectionBall_coordinates R hg hgenus hP hΓ hfree hp]
+    rw [TeichmullerSpace.coefficientProjectionBall_coordinates R hg hgenus hΓ hfree hp]
     exact WOriginal.symm_apply_apply _
   have hCov := givenAngularInfinitesimal_originalGamma_bers_series
     Γ hΓ A hAΓ hNontrivial hTrace Q s hs hQA ν hν hsep

@@ -74,7 +74,11 @@ theorem originalGeodesic_exists_small_intrinsic_twist_collar
         realSLMobius (Fuchsian.hLogDilationSL s)),
       let pQ := LiZhongQC.adjustProjection M.halfPlaneCover Q
       let θ := canonicalBandWidth s hs
-      ∀ _hDistance : Unproved.Teichmuller.OriginalGeodesicIntrinsicLiftDistance q Q,
+      ∀ _hDistance :
+        let pQ := LiZhongQC.adjustProjection M.halfPlaneCover Q
+        ∀ z : ℍ, q.distanceToTrace (pQ z) =
+          ⨅ w : {w : ℍ // pQ w ∈ Set.range q.curve},
+            ENNReal.ofReal (dist z w.val),
         ∃ a : ℝ, 0 < a ∧ hypercyclicWidthAngle a = (θ : ℝ) ∧
           q.tubularNeighborhood a = pQ '' hypercyclicStrip (θ : ℝ) ∧
           hypercyclicStrip (θ : ℝ) =
@@ -235,7 +239,7 @@ theorem originalGeodesic_exists_small_intrinsic_twist_collar
   obtain ⟨a, ha, hwidth⟩ := exists_hypercyclic_width θ.property.1 θ.property.2
   have hImage : q.tubularNeighborhood a = pQ '' S := by
     rw [givenOriginalGeodesic_metricTube_eq_normalizedAngularImage R q hp A Q s hs
-      hAΓ hcov hQA hDistance a ha, hwidth]
+      hAΓ hcov hQA a ha, hwidth]
   refine ⟨a, ha, hwidth, hImage, ?_, ?_⟩
   · rw [hImage]
     exact hcomponent

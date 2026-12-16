@@ -2,7 +2,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Quasiconformal.CircularHilbertAnalyticSquare
 public import LowDimensionalTopology.Geometry.Quasiconformal.CircularHilbertSmoothLpExtension
-public import LowDimensionalTopology.Statements.Quasiconformal.RealDirectionalHilbert
+public import LowDimensionalTopology.Geometry.Quasiconformal.CircularHilbertExtension
 
 /-!
 # The factorization in the original planar Lp
@@ -26,7 +26,20 @@ namespace LowDimensionalTopology.Geometry.Quasiconformal
 /-- Every given bounded circular extension satisfies the factorization on
 the original compact smooth test classes, in the same planar Lp. -/
 theorem circularHilbertFactorization :
-    LowDimensionalTopology.Unproved.Quasiconformal.CircularHilbertFactorization := by
+    ∀ (p : ℝ) (hp : 2 ≤ p),
+      let : Fact (1 ≤ ENNReal.ofReal p) :=
+        ⟨by
+          rw [← ENNReal.ofReal_one]
+          exact ENNReal.ofReal_le_ofReal (le_trans (by norm_num : (1 : ℝ) ≤ 2) hp)⟩
+      ∀ S : Lp ℂ (ENNReal.ofReal p) (volume : Measure ℂ) →L[ℂ]
+          Lp ℂ (ENNReal.ofReal p) (volume : Measure ℂ),
+        IsCircularHilbertLpExtension p S →
+        ∀ (φ : ℂ → ℂ)
+            (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ)
+            (hcompact : HasCompactSupport φ),
+          let f : Lp ℂ (ENNReal.ofReal p) (volume : Measure ℂ) :=
+            (hφ.continuous.memLp_of_hasCompactSupport hcompact).toLp φ
+          hilbertLp (lt_of_lt_of_le (by norm_num : (1 : ℝ) < 2) hp) f = -S (S f) := by
   intro p hp
   let : Fact (1 ≤ ENNReal.ofReal p) :=
     ⟨by

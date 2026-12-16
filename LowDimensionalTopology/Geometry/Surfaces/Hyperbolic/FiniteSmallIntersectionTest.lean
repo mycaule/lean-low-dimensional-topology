@@ -7,8 +7,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.SimpleLiftDisplacementFiniteness
 public import LowDimensionalTopology.Geometry.Surfaces.IntersectionSpectra
-
-public import LowDimensionalTopology.Statements.Surfaces.WeightedIntersectionClosureSmallValues
+public import LowDimensionalTopology.Geometry.Surfaces.WeightedIntersectionClosure
 
 /-! Pass finite tests on simple intersections to all limit spectra in the product topology. -/
 
@@ -22,15 +21,16 @@ open Hyperbolic Teichmuller Mobius
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
 local notation "C₀" => EssentialSimpleCircle X
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hR hGeom
+local notation "ι" => geometricIntersectionNumber R hg hR
 
 theorem weighted_small_values_of_finite_tests (F : Finset (C₀))
     (h : ∀ K : ℕ, 0 < K → ∃ S : Set (A₀), S.Finite ∧
       ∀ a : A₀, ∃ b ∈ S, ∃ r ∈ F, K * ι a b ≤ 3 * ι a r.freeClass) :
-    Unproved.Surfaces.WeightedIntersectionClosureSmallValues R hg hR hGeom := by
+    ∀ (f : NonnegativeSpectrum X),
+      f ∈ nonzeroWeightedIntersectionSpectrumClosure R hg hR →
+        ∀ ε : ℝ, 0 < ε → ∃ a : EssentialSimpleFreeClass X, (f a : ℝ) < ε := by
   intro f hf ε hε
   obtain ⟨B, hB⟩ := (F.finite_toSet.image (fun r => (f r.freeClass : ℝ))).bddAbove
   obtain ⟨K, hK⟩ := exists_nat_gt (max 0 (3 * B / ε))

@@ -22,39 +22,32 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 local notation "P₀" => ProjectiveNonnegativeSpectrum X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hgenus hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA
+local notation "B₀" => originalThurstonBoundary R hg hgenus
 local notation "V₀" => NonzeroNonnegativeSpectrum X
 local notation "W₀" => Ioi (0 : ℝ)
 local notation "π₀" => projectivizeNonnegativeSpectrum (X := X)
-local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA
 
 local notation "J₀" => Fin (3 * g - 3)
 local notation "L₁" => J₀ → EssentialSimpleCircle X
 
-local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus hGeom
+local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus
 local notation "K₀" => (fun a₀ => C₀ a₀ \ range (I₀ a₀))
 
-
 local notation "N₀" => NonnegativeSpectrum X
-local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA hAlt
-local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA hAlt
+local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA
+local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA
 
 local notation "M₁" => ClosedHyperbolicSurface.model (ClosedRiemannSurface.hyperbolicOfGenusGeTwo R hg hgenus)
 local notation "P₁" => (J₀ → Ioi (0 : ℝ)) × (J₀ → ℝ)
-
 
 set_option quotPrecheck false in
 local notation "T₁" => TeichmullerSpace.{0,0} R
@@ -75,7 +68,7 @@ theorem exists_disjoint_simple_representatives (S : Set A₀)
       intro h
       exact hn ((he a).symm.trans (((c a).freeClass_eq_of_range_eq (c b)
         ((hc a).trans (h.trans (hc b).symm))).trans (he b)))
-    have hi := (q a).intersection_ncard_eq_geometricIntersectionNumber R hg hgenus hGeom (q b)
+    have hi := (q a).intersection_ncard_eq_geometricIntersectionNumber R hg hgenus (q b)
       (hq a) (hq b) hne (c a) (c b) (hc a) (hc b)
     rw [he,he,hS ha hb hn] at hi
     rw [hc,hc]
@@ -95,7 +88,7 @@ theorem exists_disjoint_simple_representatives (S : Set A₀)
 
 theorem finite_disjoint_simple_classes (S : Set A₀)
     (hS : S.Pairwise (fun a b => ι a b = 0)) : S.Finite := by
-  obtain ⟨c,he,hC,_⟩ := exists_disjoint_simple_representatives R hg hgenus hGeom S hS
+  obtain ⟨c,he,hC,_⟩ := exists_disjoint_simple_representatives R hg hgenus S hS
   exact Set.Finite.of_finite_image (original_isMulticurve_finite R hg hgenus hC)
     (fun a _ b _ h => (he a).symm.trans ((congrArg EssentialSimpleCircle.freeClass h).trans (he b)))
 
@@ -121,7 +114,7 @@ theorem exists_maximal_disjoint_zero_classes (f : N₀) :
   obtain ⟨U,_,hu⟩ := zorn_subset_nonempty {U | P U} hchain ∅
     (show P ∅ by simp [P])
   have hU : P U := hu.1
-  have hf := finite_disjoint_simple_classes R hg hgenus hGeom U hU.2
+  have hf := finite_disjoint_simple_classes R hg hgenus U hU.2
   refine ⟨hf.toFinset,?_,?_,?_⟩
   · simpa only [hf.mem_toFinset] using hU.1
   · simpa only [hf.coe_toFinset] using hU.2

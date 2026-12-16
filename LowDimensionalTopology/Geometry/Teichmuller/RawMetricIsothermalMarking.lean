@@ -57,22 +57,21 @@ private theorem patch_chart_symm_contMDiffAt {g : SmoothSurfaceMetric R}
 /-- The unchanged original point is sent to its actual homeomorphic copy by
 a real smooth map for the original and new atlases. -/
 theorem rawMetricIsothermalUp_contMDiff (R : RiemannSurface X)
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
     (g : SmoothSurfaceMetric R) :
     let := R.toRiemannAtlas.toChartedSpace
-    let := (rawMetricIsothermalSurface R hreg g).toRiemannAtlas.toChartedSpace
+    let := (rawMetricIsothermalSurface R g).toRiemannAtlas.toChartedSpace
     ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (ULift.up : X → ULift.{0} X) := by
-  let S := rawMetricIsothermalSurface R hreg g
+  let S := rawMetricIsothermalSurface R g
   let := R.toRiemannAtlas.toChartedSpace
   let := S.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   let := S.toRiemannAtlas.isRealManifold
   dsimp only
   intro x
-  let P := RawMetricIsothermalPatch.atPoint hreg g x
+  let P := RawMetricIsothermalPatch.atPoint g x
   let E := P.liftedChart
-  have hx : x ∈ P.chart.source := RawMetricIsothermalPatch.atPoint_mem_source hreg g x
-  have hmem : E ∈ S.charts := rawMetricIsothermalAtlas_chart_mem R hreg g x
+  have hx : x ∈ P.chart.source := RawMetricIsothermalPatch.atPoint_mem_source g x
+  have hmem : E ∈ S.charts := rawMetricIsothermalAtlas_chart_mem R g x
   have ht : P.chart x ∈ E.target := P.chart.map_source hx
   have hInv : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞
       (E.symm : ℂ → ULift.{0} X) (P.chart x) :=
@@ -85,22 +84,21 @@ theorem rawMetricIsothermalUp_contMDiff (R : RiemannSurface X)
 /-- The actual inverse homeomorphism is real smooth, using the same local
 inverse coordinate maps, rather than an assumed atlas compatibility. -/
 theorem rawMetricIsothermalDown_contMDiff (R : RiemannSurface X)
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
     (g : SmoothSurfaceMetric R) :
     let := R.toRiemannAtlas.toChartedSpace
-    let := (rawMetricIsothermalSurface R hreg g).toRiemannAtlas.toChartedSpace
+    let := (rawMetricIsothermalSurface R g).toRiemannAtlas.toChartedSpace
     ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (ULift.down : ULift.{0} X → X) := by
-  let S := rawMetricIsothermalSurface R hreg g
+  let S := rawMetricIsothermalSurface R g
   let := R.toRiemannAtlas.toChartedSpace
   let := S.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   let := S.toRiemannAtlas.isRealManifold
   dsimp only
   intro y
-  let P := RawMetricIsothermalPatch.atPoint hreg g y.down
+  let P := RawMetricIsothermalPatch.atPoint g y.down
   let E := P.liftedChart
-  have hy : y ∈ E.source := RawMetricIsothermalPatch.atPoint_mem_source hreg g y.down
-  have hmem : E ∈ S.charts := rawMetricIsothermalAtlas_chart_mem R hreg g y.down
+  have hy : y ∈ E.source := RawMetricIsothermalPatch.atPoint_mem_source g y.down
+  have hmem : E ∈ S.charts := rawMetricIsothermalAtlas_chart_mem R g y.down
   have ht : E y ∈ P.chart.target := E.map_source hy
   have hE : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (E : ULift.{0} X → ℂ) y :=
     contMDiffAt_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas hmem) hy
@@ -112,35 +110,32 @@ theorem rawMetricIsothermalDown_contMDiff (R : RiemannSurface X)
 
 /-- The actual ULift homeomorphism, with its two real smoothness proofs. -/
 def rawMetricIsothermalMarking (R : RiemannSurface X)
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
     (g : SmoothSurfaceMetric R) :
-    SmoothSurfaceEquiv R (rawMetricIsothermalSurface R hreg g) := by
+    SmoothSurfaceEquiv R (rawMetricIsothermalSurface R g) := by
   let := R.toRiemannAtlas.toChartedSpace
-  let := (rawMetricIsothermalSurface R hreg g).toRiemannAtlas.toChartedSpace
+  let := (rawMetricIsothermalSurface R g).toRiemannAtlas.toChartedSpace
   exact
     { toEquiv := (Homeomorph.ulift : ULift.{0} X ≃ₜ X).symm.toEquiv
-      contMDiff_toFun := rawMetricIsothermalUp_contMDiff R hreg g
-      contMDiff_invFun := rawMetricIsothermalDown_contMDiff R hreg g }
+      contMDiff_toFun := rawMetricIsothermalUp_contMDiff R g
+      contMDiff_invFun := rawMetricIsothermalDown_contMDiff R g }
 
 @[simp]
 theorem rawMetricIsothermalMarking_toHomeomorph (R : RiemannSurface X)
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
     (g : SmoothSurfaceMetric R) :
-    (rawMetricIsothermalMarking R hreg g).toHomeomorph =
+    (rawMetricIsothermalMarking R g).toHomeomorph =
       (Homeomorph.ulift : ULift.{0} X ≃ₜ X).symm := rfl
 
 /-- Every old source chart and every actual new chart see a positive real
 Jacobian. The sign is proved from the actual plane solution and the original
 holomorphic transition, without supplying an orientation premise. -/
 theorem rawMetricIsothermalMarking_preservesComplexOrientation (R : RiemannSurface X)
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
     (g : SmoothSurfaceMetric R) :
     PreservesComplexOrientation R.toRiemannAtlas
-      (rawMetricIsothermalSurface R hreg g).toRiemannAtlas
-      (rawMetricIsothermalMarking R hreg g).toHomeomorph := by
+      (rawMetricIsothermalSurface R g).toRiemannAtlas
+      (rawMetricIsothermalMarking R g).toHomeomorph := by
   intro d hd c hc z hz
-  obtain ⟨j, rfl⟩ := (rawMetricIsothermalAtlas_mem_iff R hreg g c).mp hc
-  let P := RawMetricIsothermalPatch.atPoint hreg g j
+  obtain ⟨j, rfl⟩ := (rawMetricIsothermalAtlas_mem_iff R g c).mp hc
+  let P := RawMetricIsothermalPatch.atPoint g j
   let T : OpenPartialHomeomorph ℂ ℂ := d.symm.trans P.oldChart.val
   have hC := hz.2
   change d.symm z ∈ P.chart.source at hC
@@ -174,19 +169,17 @@ theorem rawMetricIsothermalMarking_preservesComplexOrientation (R : RiemannSurfa
 /-- An original closed reference and every one of its raw smooth metrics
 produce the actual positively oriented smooth marked target. -/
 def rawMetricMarkedRiemannSurface (R : ClosedRiemannSurface X)
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
     (g : SmoothSurfaceMetric R.toRiemannSurface) : MarkedRiemannSurface.{u, u} R where
   carrier := ULift.{0} X
   topology := inferInstance
-  surface := rawMetricIsothermalClosedSurface R hreg g
-  marking := rawMetricIsothermalMarking R.toRiemannSurface hreg g
+  surface := rawMetricIsothermalClosedSurface R g
+  marking := rawMetricIsothermalMarking R.toRiemannSurface g
   orientation_preserving :=
-    rawMetricIsothermalMarking_preservesComplexOrientation R.toRiemannSurface hreg g
+    rawMetricIsothermalMarking_preservesComplexOrientation R.toRiemannSurface g
 
 @[simp]
 theorem rawMetricMarkedRiemannSurface_marking_apply (R : ClosedRiemannSurface X)
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
     (g : SmoothSurfaceMetric R.toRiemannSurface) (x : X) :
-    (rawMetricMarkedRiemannSurface R hreg g).marking.toHomeomorph x = ULift.up x := rfl
+    (rawMetricMarkedRiemannSurface R g).marking.toHomeomorph x = ULift.up x := rfl
 
 end LowDimensionalTopology.Geometry.Teichmuller

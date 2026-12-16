@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonLocalCoefficientSmoothnessProof
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHarmonicMixedCoefficientSource
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonCoefficientMatrix
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
@@ -89,30 +90,30 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (hΓ : IsFuchsian Γ)
-    (hfree : ActsFreely Γ) (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
+    (hfree : ActsFreely Γ)
 
 local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
 local notation "q" => nativeWeilPeterssonHarmonicFrame R hp hg hgenus hΓ
 local notation "h" => nativeWeilPeterssonLocalCoefficient
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree (basePoint R)
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
 
 /-- Conjugation of the original mixed line Hessian exchanges the two actual
 coefficient slots. Its real second-derivative interchange uses the existing
 local smoothness input explicitly. -/
 theorem nativeWeilPeterssonLocalCoefficient_line_mixed_conj
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth) (j k : I) (v : E) :
+    (j k : I) (v : E) :
     conj (dz (fun s : ℂ => dzbar (fun u : ℂ => h j k (u • v)) s) 0) =
       dz (fun s : ℂ => dzbar (fun u : ℂ => h k j (u • v)) s) 0 := by
   let := canonicalComplexChartedSpace R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+    hΓ hfree hp
   have h0 : (0 : E) ∈ (chart (basePoint R)).target := by
     have ht := (chart (basePoint R)).map_source (mem_chart_source E (basePoint R))
     simpa only [nativeWeilPeterssonCoordinateChart_coe, bersCoordinates_basePoint] using ht
   have hF : ContDiffAt ℝ ∞ (h j k) 0 :=
-    (hWP (basePoint R) j k).contDiffAt ((chart (basePoint R)).open_target.mem_nhds h0)
+    ((TeichmullerSpace.nativeWeilPeterssonLocalCoefficientSmoothness
+      R hp hg hgenus hΓ hfree) (basePoint R) j k).contDiffAt ((chart (basePoint R)).open_target.mem_nhds h0)
   have hline : ContDiffAt ℝ 2 (fun s : ℂ => h j k (s • v)) 0 := by
     have hlin : ContDiffAt ℝ 2 (fun s : ℂ => s • v) 0 :=
       (contDiff_id.smul_const v).contDiffAt
@@ -122,7 +123,7 @@ theorem nativeWeilPeterssonLocalCoefficient_line_mixed_conj
   have heq : (fun u : ℂ => h k j (u • v)) = fun u : ℂ => conj (h j k (u • v)) := by
     funext u
     exact (nativeWeilPeterssonLocalCoefficient_conj
-      R hp hg hgenus hΓ hfree hsmooth (basePoint R) j k (u • v)).symm
+      R hp hg hgenus hΓ hfree (basePoint R) j k (u • v)).symm
   rw [heq]
   exact scalar_mixed_conjugate_of_contDiffAt hline
 
@@ -130,9 +131,6 @@ theorem nativeWeilPeterssonLocalCoefficient_line_mixed_conj
 at the conjugated coefficient variable. The raw three-term kernel is kept
 conjugated with its arguments interchanged, retaining its nested PV order. -/
 theorem nativeWeilPeterssonLocalCoefficient_line_mixed_conjugate_integral
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     (P₀ : Fuchsian.HalfPlaneFuchsianGroup (Γ.map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P₀ F)
     (hcompact : IsCompact (closure F)) (j k : I) (v : E) :
@@ -154,7 +152,7 @@ theorem nativeWeilPeterssonLocalCoefficient_line_mixed_conjugate_integral
     conj (canonicalMixedKernelThreeTerms R p Q ξ η)
   obtain ⟨hinner, houter, hmetric⟩ :=
     nativeWeilPeterssonLocalCoefficient_line_mixed_three_term_integral
-      R hp hg hgenus hΓ hfree hsmooth hcomm P₀ F hF hcompact k j v
+      R hp hg hgenus hΓ hfree P₀ F hF hcompact k j v
   have hTU (ξ η : ℍ) : T ξ η = conj (U ξ η) := by
     simp only [T, U, map_mul, Complex.conj_conj]
   have hinnerEq (ξ : ℍ) :
@@ -184,7 +182,7 @@ theorem nativeWeilPeterssonLocalCoefficient_line_mixed_conjugate_integral
     dz (fun s : ℂ => dzbar (fun u : ℂ => h j k (u • v)) s) 0 =
         conj (dz (fun s : ℂ => dzbar (fun u : ℂ => h k j (u • v)) s) 0) :=
       (nativeWeilPeterssonLocalCoefficient_line_mixed_conj
-        R hp hg hgenus hΓ hfree hsmooth hWP k j v).symm
+        R hp hg hgenus hΓ hfree k j v).symm
     _ = conj ((24 / (Real.pi : ℂ) ^ 3) * ∫ ξ in F, harmonicPlane R p (q k) ξ *
           (∫ η : ℍ, U ξ η ∂flatArea) ∂flatArea) := congrArg conj hmetric
     _ = (24 / (Real.pi : ℂ) ^ 3) * ∫ ξ in F, conj (harmonicPlane R p (q k) ξ) *

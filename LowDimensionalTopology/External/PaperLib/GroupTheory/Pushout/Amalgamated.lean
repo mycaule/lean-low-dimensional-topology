@@ -6,7 +6,7 @@ See the adjacent LICENSE and source notices for attribution. -/
 module
 
 public import LowDimensionalTopology.External.PaperLib.GroupTheory.Pushout.Basic
-public import LowDimensionalTopology.External.TauCeti.GroupTheory.PushoutI.DehnTwist
+public import TauCeti.GroupTheory.PushoutI.DehnTwist
 
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 

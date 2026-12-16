@@ -1,8 +1,8 @@
 module
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.Basic
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph
+public import TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
+public import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
+public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph
 public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 
@@ -109,8 +109,8 @@ theorem fundamentalGroup_map_basepoint_natural (v : C(Y, Z)) {a b : Y}
     FundamentalGroup.map v b (FundamentalGroup.fundamentalGroupMulEquivOfPath C gamma) =
       FundamentalGroup.fundamentalGroupMulEquivOfPath (C.map v.continuous)
         (FundamentalGroup.map v a gamma) := by
-  rw [← TauCeti.FundamentalGroup.mapOfEq_rfl (x := b) v,
-    ← TauCeti.FundamentalGroup.mapOfEq_rfl (x := a) v]
+  rw [← _root_.FundamentalGroup.mapOfEq_rfl (x := b) v,
+    ← _root_.FundamentalGroup.mapOfEq_rfl (x := a) v]
   rcases gamma with ⟨gamma⟩
   induction gamma using Path.Homotopic.Quotient.ind with
   | mk gamma =>

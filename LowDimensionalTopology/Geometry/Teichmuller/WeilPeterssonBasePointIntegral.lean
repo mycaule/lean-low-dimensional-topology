@@ -76,7 +76,6 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     (P : Fuchsian.HalfPlaneFuchsianGroup (Γ.map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
 
@@ -86,9 +85,9 @@ local notation "p₀" => deformedTargetCover R hgenus hΓ hp ν₀
 local notation "hp₀" => deformedNativeSurface_uniformization R hgenus hΓ hp ν₀
 local notation "TI" => 𝓘(ℂ, Fin (3*g-3) → ℂ)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "β" => baseCoefficientProjection R hg hgenus hΓ hfree hp
-local notation "BH" => baseTangentHarmonicEquiv R hg hgenus hΓ hfree hp hsmooth P F hF
+local notation "BH" => baseTangentHarmonicEquiv R hg hgenus hΓ hfree hp P F hF
 
 private theorem harmonicProjection_zeroCoefficient_ambient
     (P₀ : Fuchsian.HalfPlaneFuchsianGroup
@@ -114,7 +113,7 @@ theorem nonzeroTangentHarmonicEquiv_zeroCoefficient_ambient
     (hF₀ : Fuchsian.IsHalfPlaneFundamentalRegion P₀ F) :
     letI := C
     ∀ v : TangentSpace TI (basePoint R),
-      (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν₀ P₀ F hF₀ hsmooth v).val.val =
+      (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν₀ P₀ F hF₀ v).val.val =
         (BH v).val.val := by
   let := C
   have hd (v : TangentSpace TI (basePoint R)) :
@@ -124,13 +123,13 @@ theorem nonzeroTangentHarmonicEquiv_zeroCoefficient_ambient
     apply Subtype.ext
     exact (mem_harmonicSubmodule_iff R P p hp F hF (BH v).val).mp (BH v).property
   have hh (v : TangentSpace TI (basePoint R)) :
-      (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν₀ P₀ F hF₀ hsmooth v).val.val =
+      (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν₀ P₀ F hF₀ v).val.val =
         (BH v).val.val := by
     have h := congrArg (fun η : Harmonic R₀ P₀ p₀ hp₀ F hF₀ => η.val.val)
       (nonzeroTangentHarmonicEquiv_derivative R hp hg hgenus hΓ hfree ν₀
-        P₀ F hF₀ hsmooth (BH v).val)
+        P₀ F hF₀ (BH v).val)
     change
-      (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν₀ P₀ F hF₀ hsmooth
+      (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν₀ P₀ F hF₀
         (mfderiv 𝓘(ℂ, GammaMeasurableBeltrami.Space Γ) TI β 0 (BH v).val)).val.val =
       (harmonicProjection R₀ P₀ p₀ hp₀ F hF₀ (gammaDerivative hΓ ν₀ (BH v).val)).val at h
     rw [hd] at h
@@ -145,7 +144,7 @@ of its original harmonic tangent representatives in every genuine region. -/
 theorem nativeWeilPeterssonCore_basePoint_integral :
     letI := C
     ∀ v w : TangentSpace TI (basePoint R),
-      (nativeWeilPeterssonCore R hp hg hgenus hΓ hfree hsmooth (basePoint R)).inner w v =
+      (nativeWeilPeterssonCore R hp hg hgenus hΓ hfree (basePoint R)).inner w v =
         WeilPetersson.beltramiPairing F (BH v).val.val (BH w).val.val := by
   let := C
   have hgroup := deformedGroup_zeroCoefficient_projective hΓ
@@ -157,22 +156,22 @@ theorem nativeWeilPeterssonCore_basePoint_integral :
     halfPlaneRegion_of_group_eq hgroup P₀ P hF
   intro v w
   have hi :
-      (nativeWeilPeterssonCore R hp hg hgenus hΓ hfree hsmooth (basePoint R)).inner w v =
+      (nativeWeilPeterssonCore R hp hg hgenus hΓ hfree (basePoint R)).inner w v =
         WeilPetersson.beltramiPairing F
-          (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν₀ P₀ F hF₀ hsmooth v).val.val
-          (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν₀ P₀ F hF₀ hsmooth w).val.val := by
+          (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν₀ P₀ F hF₀ v).val.val
+          (nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree ν₀ P₀ F hF₀ w).val.val := by
     have hzero : β ((ν₀).val) = basePoint R := by
       change β 0 = basePoint R
       exact baseCoefficientProjection_zero R hg hgenus hΓ hfree hp
     have hpoint := congrArg (fun a : TeichmullerSpace.{0, 0} R =>
-      (nativeWeilPeterssonCore R hp hg hgenus hΓ hfree hsmooth a).inner w v) hzero
+      (nativeWeilPeterssonCore R hp hg hgenus hΓ hfree a).inner w v) hzero
     exact hpoint.symm.trans
-      (nativeWeilPeterssonCore_integral R hp hg hgenus hΓ hfree hsmooth ν₀ P₀ F hF₀ v w)
+      (nativeWeilPeterssonCore_integral R hp hg hgenus hΓ hfree ν₀ P₀ F hF₀ v w)
   exact hi.trans (congrArg₂
     (fun μ ν : Ambient => WeilPetersson.beltramiPairing F μ ν)
     (nonzeroTangentHarmonicEquiv_zeroCoefficient_ambient
-      R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ v)
+      R hp hg hgenus hΓ hfree P F hF P₀ hF₀ v)
     (nonzeroTangentHarmonicEquiv_zeroCoefficient_ambient
-      R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ w))
+      R hp hg hgenus hΓ hfree P F hF P₀ hF₀ w))
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

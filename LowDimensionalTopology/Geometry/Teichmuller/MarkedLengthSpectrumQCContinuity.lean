@@ -72,7 +72,7 @@ theorem markedLengthSpectrum_canonical_continuous_of_genus
     (TeichmullerSpace.beltramiTopology R) _
     (markedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus)
   rw [TeichmullerSpace.beltramiTopology_eq_fromQC R hg hgenus
-    (canonicalHandleGroupPresentation g)]
+   ]
   let mT := TeichmullerSpace.qcMetricSpace R hg hgenus
   let : MetricSpace (TeichmullerSpace.{0, 0} R) := mT
   let : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=

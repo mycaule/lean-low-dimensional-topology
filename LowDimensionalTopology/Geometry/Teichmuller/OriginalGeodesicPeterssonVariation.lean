@@ -58,7 +58,7 @@ theorem originalClosedGeodesic_exists_petersson_variation
             HasDerivAt
               (fun t : ℝ => markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus q.toLoop
                 (TeichmullerSpace.coefficientProjection R hg hgenus
-                  (canonicalHandleGroupPresentation g) hΓ (LiZhongQC.s27g_actsFreely hp) hp
+                  hΓ (LiZhongQC.s27g_actsFreely hp) hp
                   ((t : ℂ) • μ)))
               ((2 / Real.pi) * (LiZhongQC.beltramiPairing F (planeRepresentative μ.val) Θ).re) 0 := by
   let := R.toRiemannAtlas.toChartedSpace

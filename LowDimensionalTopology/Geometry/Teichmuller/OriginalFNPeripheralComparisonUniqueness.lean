@@ -6,7 +6,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNFixedWordConjugacy
-public import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.Commute
+public import TauCeti.LinearAlgebra.Matrix.Commute
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 
 /-! The actual simultaneous peripheral comparison is unique and therefore

@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalQuasiconformalSmoothing
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonCoordinateExpressions
 public import LowDimensionalTopology.External.LiZhongQC.Ch02.S11_IntegralOperators
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
@@ -100,22 +101,20 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3*g-3) → ℂ
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
 local notation "TH" => nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree
-local notation "L" => nativeWeilPeterssonLoweredCurvatureExpression R hp hg hgenus hΓ hfree hsmooth
+local notation "L" => nativeWeilPeterssonLoweredCurvatureExpression R hp hg hgenus hΓ hfree
 
 /-- The actual original harmonic coefficient of the inverse Bers tangent vector. -/
 def nativeWeilPeterssonSourceDirection (ν : Ball Γ)
     (P : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν).map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F) (v : E) : ℍ → ℂ := by
   let := C
-  exact fun z => (TH ν P F hF hsmooth ((K (β ν.val)).symm v)).val.val z
+  exact fun z => (TH ν P F hF ((K (β ν.val)).symm v)).val.val z
 
 /-- Full four-direction contraction of the unchanged actual lowered expression. -/
 def nativeWeilPeterssonLoweredContraction (a : TeichmullerSpace.{0,0} R)

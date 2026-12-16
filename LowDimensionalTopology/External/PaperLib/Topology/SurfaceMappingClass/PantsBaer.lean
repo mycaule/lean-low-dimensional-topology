@@ -6,9 +6,9 @@ See the adjacent LICENSE and source notices for attribution. -/
 module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.SeamStraightening
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Isotopy.Alexander
+public import TauCeti.Topology.Homotopy.Isotopy.Alexander
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
 
 /-!
 # Pair-of-Pants Equivariant Baer Theorem

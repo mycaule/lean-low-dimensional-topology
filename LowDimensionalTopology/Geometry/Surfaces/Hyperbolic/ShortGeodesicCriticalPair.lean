@@ -1,7 +1,7 @@
 module
 
-public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.ShortGeodesicCriticalTraces
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.SharpShortOriginalClosedGeodesics
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.ShortGeodesicCriticalTraces
 
 /-!
 # The critical pair and the sharp original short-geodesic cutoff
@@ -54,7 +54,16 @@ open Fuchsian
 /-- Two distinct intersecting simple original geodesics on one whole quotient,
 with exactly the original critical lengths and the original period circles. -/
 theorem shortGeodesicCriticalPair :
-    LowDimensionalTopology.Unproved.Surfaces.ShortGeodesicCriticalPair := by
+    ∃ (X : Type) (t : TopologicalSpace X),
+      letI : TopologicalSpace X := t
+      ∃ (R : RiemannSurface X) (M : HyperbolicSurfaceModel R)
+        (q r : OriginalClosedGeodesic M),
+        Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X) ∧
+        Function.Injective (r.periodic.lift : AddCircle (1 : ℝ) → X) ∧
+        Set.range q.curve ≠ Set.range r.curve ∧
+        ¬ Disjoint (Set.range q.curve) (Set.range r.curve) ∧
+        q.length.toReal = shortClosedGeodesicCutoff ∧
+        r.length.toReal = shortClosedGeodesicCutoff := by
   obtain ⟨q, hqcov, hqinj, hqtrace⟩ := torusCritical_original_geodesic_exists false
   obtain ⟨r, hrcov, hrinj, hrtrace⟩ := torusCritical_original_geodesic_exists true
   refine ⟨MobiusDomainQuotient torusExampleData.cayleyData.domain, inferInstance,
@@ -69,10 +78,31 @@ theorem shortGeodesicCriticalPair :
     · exact mem_image_of_mem _ (torusCritical_center_mem_axis false)
     · exact mem_image_of_mem _ (torusCritical_center_mem_axis true)
 
+/-- The strict cutoff is the largest universal one, conditional on
+the independently geometric fixed critical pair. -/
+theorem isGreatest_shortClosedGeodesicCutoff_of_criticalPair :
+    IsGreatest {δ : ℝ | 0 < δ ∧ IsUniversalSimpleGeodesicCutoff δ} shortClosedGeodesicCutoff := by
+  refine ⟨⟨shortClosedGeodesicCutoff_pos, ?_⟩, ?_⟩
+  · intro X t R M q r _hq _hr hneq hq hr
+    exact (q.trace_eq_or_disjoint_of_length_lt_shortCutoff r hq hr).resolve_left hneq
+  · intro δ hδ
+    by_contra hle
+    have hgt : shortClosedGeodesicCutoff < δ := lt_of_not_ge hle
+    obtain ⟨X, t, h⟩ := shortGeodesicCriticalPair
+    let : TopologicalSpace X := t
+    obtain ⟨R, M, q, r, hq, hr, hneq, hcross, hql, hrl⟩ := h
+    have hqδ : q.length.toReal < δ := by
+      rw [hql]
+      exact hgt
+    have hrδ : r.length.toReal < δ := by
+      rw [hrl]
+      exact hgt
+    exact hcross (hδ.2 X R M q r hq hr hneq hqδ hrδ)
+
 /-- The critical constant is the largest universal strict cutoff for the
 unchanged simple original closed-geodesic contract. -/
 theorem isGreatest_shortClosedGeodesicCutoff :
     IsGreatest {δ : ℝ | 0 < δ ∧ IsUniversalSimpleGeodesicCutoff δ} shortClosedGeodesicCutoff :=
-  isGreatest_shortClosedGeodesicCutoff_of_criticalPair shortGeodesicCriticalPair
+  isGreatest_shortClosedGeodesicCutoff_of_criticalPair
 
 end LowDimensionalTopology.Geometry.Surfaces

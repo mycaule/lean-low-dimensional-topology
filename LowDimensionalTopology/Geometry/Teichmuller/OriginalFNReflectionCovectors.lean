@@ -37,12 +37,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (hΓ : LiZhongQC.IsFuchsian Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc) (J : X ≃ₜ X)
     (hJ : @LiZhongQC.IsAnticonformalInvolution X inferInstance
       R.toRiemannAtlas.toChartedSpace J)
@@ -57,15 +54,14 @@ local notation "RI" => 𝓘(ℝ, E)
 local notation "FI" => 𝓘(ℝ, F)
 local notation "hfree" => closedUniformization_deckActsFreely R hp
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   («I» := RI) (n := ω)
   (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 local notation "rN" => originalNativeTeichmullerReflection R hg hgenus J hJ
 
 variable
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0,0} R)
@@ -74,25 +70,17 @@ variable
       (j : Fin (3 * g - 3)), φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D₁.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
 
-local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
-local notation "Compat" => Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-  R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
+local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
+
 local notation "b" => (fun a : I ⊕ I => match a with
   | Sum.inl j => (Pi.single j (1 : ℝ), (0 : I → ℝ))
   | Sum.inr j => ((0 : I → ℝ), Pi.single j (1 : ℝ)))
 
-include φ Θ hφ hΘ in
+include hJcuffs hJpants φ Θ hφ hΘ in
 /-- The lower actual phase geometry determines the genuine FN covectors and the
 reflection action on the same actual inverse-differential coordinate frame. -/
-theorem exists_originalFNReflection_native_covectors_and_frame
-    (hCompat : Compat)
-    (hGeom : Unproved.Teichmuller.OriginalFNMarkedReflectionPhaseGeometry
-      R hg hgenus hA hAlt D₀ J hJ hJcuffs hJpants) :
+theorem exists_originalFNReflection_native_covectors_and_frame :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := C
     letI : IsManifold RI ω T := realManifold
@@ -113,12 +101,12 @@ theorem exists_originalFNReflection_native_covectors_and_frame
   let := C
   let : IsManifold RI ω T := realManifold
   obtain ⟨n, hn⟩ := originalFNReflection_real_value_law
-    R hp hg hgenus hΓ hsmooth hA hAlt D₀ J hJ hJcuffs hJpants hU φ Θ hφ hΘ hGeom
+    R hp hg hgenus hΓ hA D₀ J hJ hJcuffs hJpants φ Θ hφ hΘ
   obtain ⟨hFN, hinv, frame, hpb, _hvalue, hunit⟩ :=
-    exists_same_originalFN_native_coordinate_frame R hp hg hgenus hΓ hfree hsmooth
-      hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat
+    exists_same_originalFN_native_coordinate_frame R hp hg hgenus hΓ hfree
+      hA D₀ φ Θ hφ hΘ
   have hr := originalNativeTeichmullerReflection_real_mdifferentiable
-    R hp hg hgenus hΓ hsmooth J hJ
+    R hp hg hgenus hΓ J hJ
   let S := originalFNReflectionCoordinateOperator g n
   have hglobal : FN ∘ rN = (S : F → F) ∘ FN := by
     funext q

@@ -14,23 +14,23 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Action
-public import LowDimensionalTopology.External.TauCeti.Topology.Algebra.Matrix.ProjectiveSpecialLinearGroup
+public import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Action
+public import TauCeti.Topology.Algebra.Matrix.ProjectiveSpecialLinearGroup
 import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
 import Mathlib.GroupTheory.FreeGroup.Reduce
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Fuchsian.Jorgensen
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Fuchsian.ProperAction
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
-import LowDimensionalTopology.External.TauCeti.GroupTheory.FreeGroup.PingPong
-import LowDimensionalTopology.External.TauCeti.GroupTheory.GroupAction.ConjAct
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ConjAct
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Dilation
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
-import LowDimensionalTopology.External.TauCeti.Topology.Algebra.ConstMulAction
-import LowDimensionalTopology.External.TauCeti.Topology.Algebra.Matrix.SpecialLinearGroup
-import LowDimensionalTopology.External.TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
+import TauCeti.Analysis.Complex.Fuchsian.Jorgensen
+import TauCeti.Analysis.Complex.Fuchsian.ProperAction
+import TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
+import TauCeti.GroupTheory.FreeGroup.PingPong
+import TauCeti.GroupTheory.GroupAction.ConjAct
+import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
+import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ConjAct
+import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Dilation
+import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import TauCeti.Topology.Algebra.ConstMulAction
+import TauCeti.Topology.Algebra.Matrix.SpecialLinearGroup
+import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
 
 /-!
 # Two-generator free subgroups of torsion-free Fuchsian groups

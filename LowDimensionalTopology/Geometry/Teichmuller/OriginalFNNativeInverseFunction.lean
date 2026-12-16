@@ -6,7 +6,10 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNNativeForwardAnalytic
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNNativeSmoothInverse
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNNativeCoordinates
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonLocalCoefficients
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNAnalyticRealCoordinates
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
@@ -28,14 +31,10 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3*g-3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3*g-3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0,0} R)
@@ -45,22 +44,16 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
 
 local notation "T" => TeichmullerSpace R
 local notation "E" => Fin (3*g-3) → ℂ
 local notation "F" => (Fin (3*g-3) → ℝ) × (Fin (3*g-3) → ℝ)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "c" => nativeWeilPeterssonCoordinateChart
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
-local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
+  R hp hg hgenus hΓ hfree (basePoint R)
+local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
 local notation "K" => FN ∘ OpenPartialHomeomorph.symm c
-local notation "Compat" => Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-  R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
 
 private theorem originalFN_forward_real_finrank (n : ℕ) :
     Module.finrank ℝ (Fin n → ℂ) =
@@ -70,15 +63,22 @@ private theorem originalFN_forward_real_finrank (n : ℕ) :
     Module.finrank_prod, Module.finrank_self, mul_one]
   omega
 
+include hφ hΘ in
 /-- The original smooth-inverse obligation follows from surjectivity of
 the derivative of its literal forward map at every actual Bers coordinate.
 No FN inverse regularity is used in constructing these local inverses. -/
 theorem sameOriginalFN_native_smoothInverse_of_fderiv_surjective
-    (hSurj : ∀ z ∈ (c).target, Function.Surjective (fderiv ℝ K z)) : Compat := by
+    (hSurj : ∀ z ∈ (c).target, Function.Surjective (fderiv ℝ K z)) :
+    let := C
+    ∀ z ∈ (c).target, ∃ f : OpenPartialHomeomorph E F,
+      z ∈ f.source ∧ f.source ⊆ (c).target ∧
+      (∀ y ∈ f.source, f y = K y) ∧
+      ContDiffOn ℝ ∞ (f : E → F) f.source ∧
+      ContDiffOn ℝ ∞ (f.symm : F → E) f.target := by
   let := C
   have hK : ContDiffOn ℝ ∞ K (c).target :=
-    sameOriginalFN_native_chart_contDiffOn R hp hg hgenus hΓ hfree hsmooth
-      hA hAlt D₀ hU φ Θ hφ hΘ
+    sameOriginalFN_native_chart_contDiffOn R hp hg hgenus hΓ hfree
+      hA D₀ φ Θ hφ hΘ
   have hbij (z : E) (hz : z ∈ (c).target) :
       Function.Bijective (fderiv ℝ K z) :=
     ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank

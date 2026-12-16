@@ -18,7 +18,7 @@ set_option autoImplicit false
 open Set Filter Topology
 open scoped ComplexConjugate ComplexOrder ContDiff Matrix.Norms.Elementwise
 
-namespace LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+namespace LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract
 open Geometry.Teichmuller.HolomorphicNormalCoordinates
 
 theorem antiHolSlot_fderiv_eq_dbar {n : ℕ} (f : E n → ℂ) (l : Fin n) (x : E n) :
@@ -224,4 +224,4 @@ theorem realCurvature_eq_mixed (x : E n) (hx : x ∈ domain)
 
 end Kahler
 
-end LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+end LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract

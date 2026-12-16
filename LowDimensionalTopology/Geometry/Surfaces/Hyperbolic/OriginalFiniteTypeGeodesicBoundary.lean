@@ -12,7 +12,7 @@ set_option autoImplicit false
 open Set Topology
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Fuchsian
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {S : Type} [TopologicalSpace S] {U : TopologicalSpace.Opens S} {A : RiemannAtlas U}
   (input : OriginalGeodesicBoundaryInput U A)

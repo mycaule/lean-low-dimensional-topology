@@ -1,7 +1,10 @@
 /- Released under Apache 2.0 license as described in the file LICENSE. -/
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.QuadraticFlatProofGaps
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticSegments
+public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticGlobalMinimizer
+public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticUpperHalfDistance
+public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticL1Norm
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandleGenusBridge
 public import LowDimensionalTopology.External.LiZhongQC.Lemmas.UniformizedUniqueness
 
@@ -25,14 +28,22 @@ set_option autoImplicit false
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
 
-open Surfaces
+open Surfaces LiZhongQC
 
 universe u
 
 /-- The existing original-atlas theorem proves the entire source-scoped
 mean-stretch obligation, with the single quadratic area integral. -/
 theorem quadraticMeanHorizontalStretch :
-    LowDimensionalTopology.Unproved.Teichmuller.QuadraticMeanHorizontalStretch.{u} := by
+    ∀ (X : Type u) [TopologicalSpace X] (R : ClosedRiemannSurface X) (g : ℕ),
+      2 ≤ g → R.HasGenus g →
+      ∀ q : HolomorphicQuadraticDifferential R.toRiemannAtlas, q ≠ 0 →
+      letI := R.toRiemannAtlas.toChartedSpace
+      ∀ h : X ≃ₜ X, IsQCRS h →
+        ContinuousMap.Homotopic (h : C(X, X)) (ContinuousMap.id X) →
+        QuadraticL1.coefficientIntegral R q ≤
+          surfaceIntegral (q : X → ℂ → ℂ) fun x z =>
+            ENNReal.ofReal (lambdaStretch (q : X → ℂ → ℂ) (q : X → ℂ → ℂ) h x z) := by
   intro X inst R g hg hgenus q hq
   let := R.t2Space
   let := R.connectedSpace

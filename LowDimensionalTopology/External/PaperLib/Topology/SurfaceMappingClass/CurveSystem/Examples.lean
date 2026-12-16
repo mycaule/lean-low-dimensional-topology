@@ -6,11 +6,11 @@ See the adjacent LICENSE and source notices for attribution. -/
 module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.CurveSystem.PantsGraph
-public import LowDimensionalTopology.External.TauCeti.Topology.Circle.MatrixAction
+public import TauCeti.Topology.Circle.MatrixAction
 
-import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Sphere.SimplyConnected
-import LowDimensionalTopology.External.TauCeti.Topology.Circle.Degree
-import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.AmbientIsotopyConj
+import TauCeti.AlgebraicTopology.Sphere.SimplyConnected
+import TauCeti.Topology.Circle.Degree
+import TauCeti.Topology.Homotopy.AmbientIsotopyConj
 
 /-!
 # Curve-System and Pants-Graph Base Cases and Sharpness Counterexamples

@@ -6,7 +6,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.ClosedExistence
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.ClosedPantsOriginalEuler
-public import LowDimensionalTopology.External.TauCeti.Topology.CWComplex.Classical.Sphere.Basic
+public import TauCeti.Topology.CWComplex.Classical.Sphere.Basic
 @[expose] public section
 noncomputable section
 set_option autoImplicit false

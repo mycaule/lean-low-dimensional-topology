@@ -24,7 +24,7 @@ theorem annularPair_originalNielsenSignature (E r x : ℝ)
       (annularPairReflectionDiscGroup_nonElementary E r x hE hr hin)
       (annularPairReflectionDiscGroup_fg E r x hE hr hin hout) 0 [] 0 3 :=
   annularPair_hasNielsenSignature_of_boundaryRecognition
-    annularPairBoundaryRecognition E r x hE hr hin hout
+    E r x hE hr hin hout
 
 /-- The original Nielsen kernel itself is a pants region in its own
 original quotient, and its actual closed core is compact. -/
@@ -36,7 +36,7 @@ theorem annularPair_originalCore_isPants_and_compact (E r x : ℝ)
     IsHyperbolicPairOfPants (threeBoundaryQuotientModel P hno) (threeBoundaryOpenCore P hNE) ∧
       IsCompact (threeBoundaryClosedCore P hNE) :=
   annularPair_originalCore_isPants_and_closedCore_compact
-    annularPairBoundaryRecognition E r x hE hr hin hout
+    E r x hE hr hin hout
 
 /-- Arbitrary three positive lengths occur on the three actual original
 boundary components of the same constructed pants, with the original full
@@ -63,7 +63,7 @@ theorem exists_prescribed_original_annular_pants_unconditional
         range (fun i => range (q i).curve) =
           {T | ∃ z ∈ frontier (threeBoundaryOpenCore P hNE),
             connectedComponentIn (frontier (threeBoundaryOpenCore P hNE)) z = T} :=
-  exists_prescribed_original_annular_pants annularPairBoundaryRecognition
+  exists_prescribed_original_annular_pants
     a1 a2 a3 ha1 ha2 ha3
 
 end LowDimensionalTopology.Geometry.Hyperbolic

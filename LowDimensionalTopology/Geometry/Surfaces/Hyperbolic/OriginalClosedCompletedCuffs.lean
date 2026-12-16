@@ -22,7 +22,7 @@ open scoped ENNReal
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Teichmuller
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- Construct all cuff maps on the very same original metric completed
 piece and its actual three-ended core model. Every retained boundary point

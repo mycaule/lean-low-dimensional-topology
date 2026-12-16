@@ -1,6 +1,8 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.CanonicalHarmonicEichlerJets
+public import LowDimensionalTopology.Geometry.Teichmuller.TransportedHyperbolicDensity
+public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalHarmonicEichlerJets
+public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalHarmonicFirstJets
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Calculus.FDeriv.Pow
 public import Mathlib.Analysis.Calculus.Deriv.Inv
@@ -27,20 +29,14 @@ open Surfaces LiZhongQC
 universe u
 variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X) (p : ℍ → X)
 
-/-- The source's literal density, with both actual spatial Wirtinger slots. -/
-def transportedHyperbolicDensity
-    (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (t : ℂ) (z : ℍ) : ℝ :=
-  jacobian (canonicalFamily R p q t) z / (canonicalFamily R p q t z).im ^ 2
-
 /-- Both complex parameter directions of every original harmonic deformation have zero first variation. -/
 theorem hasFDerivAt_transportedHyperbolicDensity_zero
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{u})
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)}
     (hp : letI := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (z : ℍ) :
     HasFDerivAt (fun t : ℂ => transportedHyperbolicDensity R p q t z)
       (0 : ℂ →L[ℝ] ℝ) 0 := by
-  obtain ⟨ψ, _, _, _, _, _, _, _, hψ⟩ := hjets X R Γ p hp q
+  obtain ⟨ψ, _, _, _, _, _, _, _, hψ⟩ := HarmonicFirstVariation.canonicalHarmonicEichlerJets X R Γ p hp q
   obtain ⟨hpoint, hdz, hdzbar⟩ := hψ z
   have hzero := canonicalFamily_zero R p q
   have hv : canonicalFamily R p q 0 z = (z : ℂ) := congrFun hzero z
@@ -70,14 +66,13 @@ theorem hasFDerivAt_transportedHyperbolicDensity_zero
 
 /-- The literal complex and conjugate-coordinate derivatives in the full source statement. -/
 theorem wirtinger_transportedHyperbolicDensity_zero
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{u})
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)}
     (hp : letI := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (z : ℍ) :
     dz (fun t : ℂ => (transportedHyperbolicDensity R p q t z : ℂ)) 0 = 0 ∧
       dzbar (fun t : ℂ => (transportedHyperbolicDensity R p q t z : ℂ)) 0 = 0 := by
   have h := Complex.ofRealCLM.hasFDerivAt.comp 0
-    (hasFDerivAt_transportedHyperbolicDensity_zero R p hjets hp q z)
+    (hasFDerivAt_transportedHyperbolicDensity_zero R p hp q z)
   have hd : fderiv ℝ
       (fun t : ℂ => (transportedHyperbolicDensity R p q t z : ℂ)) 0 = 0 := by
     simpa [Function.comp_def] using h.fderiv
@@ -91,7 +86,6 @@ def coordinateDensity {n : ℕ}
 
 /-- Every actual book coordinate and its conjugate have zero first partial derivative. -/
 theorem coordinate_wirtinger_density_zero
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{u})
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)}
     (hp : letI := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
     {n : ℕ} (q : Fin n → HolomorphicQuadraticDifferential R.toRiemannAtlas)
@@ -99,6 +93,6 @@ theorem coordinate_wirtinger_density_zero
     dz (fun a : ℂ => (coordinateDensity R p q (Pi.single j a) z : ℂ)) 0 = 0 ∧
       dzbar (fun a : ℂ => (coordinateDensity R p q (Pi.single j a) z : ℂ)) 0 = 0 := by
   simpa only [coordinateDensity, coordinateFamily_axis, transportedHyperbolicDensity] using
-    wirtinger_transportedHyperbolicDensity_zero R p hjets hp (q j) z
+    wirtinger_transportedHyperbolicDensity_zero R p hp (q j) z
 
 end LowDimensionalTopology.Geometry.Teichmuller.HarmonicFirstVariation

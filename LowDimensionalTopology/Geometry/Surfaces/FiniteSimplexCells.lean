@@ -8,8 +8,8 @@ public import Mathlib.Analysis.Convex.GaugeRescale
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Topology.CWComplex.Classical.Finite
-public import LowDimensionalTopology.External.TauCeti.Topology.CWComplex.Classical.FiniteCWType
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Triangulation
+public import TauCeti.Topology.CWComplex.Classical.FiniteCWType
+public import LeanPool.ClassificationOfSurfaces.Triangulation
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.FunProp

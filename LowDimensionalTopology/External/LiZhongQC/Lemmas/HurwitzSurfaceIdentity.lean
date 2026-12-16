@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import LowDimensionalTopology.External.AnalysisImports
 public import LowDimensionalTopology.External.Jacobians.Surface.ContMDiffOmegaAnalytic
 
 set_option autoImplicit false

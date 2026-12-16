@@ -1,5 +1,9 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNUnitCurve
+import all LowDimensionalTopology.Geometry.Teichmuller.OriginalFNUnitCurve
+
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNNativeSmoothInverseProof
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNNativeFrame
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNTwistCurve
 public import Mathlib.Analysis.Calculus.Deriv.Add
@@ -31,12 +35,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
 
 local notation "T" => TeichmullerSpace R
@@ -45,18 +46,17 @@ local notation "F" => (Fin (3*g-3) → ℝ) × (Fin (3*g-3) → ℝ)
 local notation "RI" => 𝓘(ℝ, E)
 local notation "FI" => 𝓘(ℝ, F)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "c" => nativeWeilPeterssonCoordinateChart
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   (I := RI) (n := ω)
   (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 
 variable
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3*g-3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3*g-3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0,0} R)
@@ -66,108 +66,23 @@ variable
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m,rfl⟩⟩ j = D₁.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
 
-local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
+local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
 local notation "K" => FN ∘ OpenPartialHomeomorph.symm c
-local notation "Compat" => Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-  R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
 
+local notation "H" => sameOriginalFNPointwiseEquiv R hg hgenus hA D₀
+  φ Θ hφ hΘ
 
-local notation "Fpos" => (Fin (3*g-3) → Set.Ioi (0 : ℝ)) × (Fin (3*g-3) → ℝ)
-
-/-- The existing original FN homeomorphism, used only as a pointwise equivalence. -/
-def sameOriginalFNPointwiseEquiv : T ≃ Fpos := by
-  let := nativeFrickeTopology hA
-  let F₀ := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-  exact ((nativeFrickeHomeomorph hA hAlt).trans
-    ((originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA hAlt D₀
-      hU φ Θ hφ hΘ hRigid hRealize).homeomorph F₀)).toEquiv
-
-local notation "H" => sameOriginalFNPointwiseEquiv R hg hgenus hA hAlt D₀
-  hU φ Θ hφ hΘ hRigid hRealize
-
-private def fnLengthRescale (v : Fpos) : F :=
-  ((fun j => (v.1 j : ℝ)), fun j => (v.1 j : ℝ) / (2 * Real.pi) * v.2 j)
-
-private theorem fnLengthRescale_injective : Function.Injective (fnLengthRescale (g := g)) := by
-  intro a b hab
-  have hl : a.1 = b.1 := by
-    funext j
-    exact Subtype.ext (congrFun (congrArg Prod.fst hab) j)
-  apply Prod.ext hl
-  funext j
-  have ht := congrFun (congrArg Prod.snd hab) j
-  change (a.1 j : ℝ) / (2 * Real.pi) * a.2 j =
-    (b.1 j : ℝ) / (2 * Real.pi) * b.2 j at ht
-  rw [← hl] at ht
-  exact mul_left_cancel₀
-    (div_ne_zero (ne_of_gt (a.1 j).property) (mul_ne_zero (by norm_num) Real.pi_ne_zero)) ht
-
-private theorem nativeFN_eq_rescale_pointwise (q : T) :
-    FN q = fnLengthRescale (H q) := by
-  rw [originalFNNativeRescaledCoordinateMap_eq_original R hg hgenus hA hAlt D₀ Θ q]
-  rfl
-
-include hU φ hφ hΘ hRigid hRealize in
-/-- Equality of all literal native lengths and rescaled twists fixes the same marked point. -/
-theorem sameOriginalFN_native_injective : Function.Injective FN := by
-  intro q r hqr
-  apply (H).injective
-  apply fnLengthRescale_injective
-  simpa only [← nativeFN_eq_rescale_pointwise R hg hgenus hA hAlt D₀
-    hU φ Θ hφ hΘ hRigid hRealize] using hqr
-
-/-- The seam-side sign for the same inverse-coordinate twisting parameter. -/
-def originalFNUnitSideSign (side : Fin 2) : ℝ := if side = 0 then 1 else -1
-
-/-- The actual inverse-coordinate curve, parameterized by signed cuff length. -/
-def sameOriginalFNUnitCurve (a : T) (j : Fin (3*g-3)) (side : Fin 2) (t : ℝ) : T :=
-  (H).symm ((H a).1, Function.update (H a).2 j
-    ((H a).2 j + originalFNUnitSideSign side * (2 * Real.pi / ((H a).1 j : ℝ)) * t))
-
-local notation "sigma" => sameOriginalFNUnitCurve R hg hgenus hA hAlt D₀
-  hU φ Θ hφ hΘ hRigid hRealize
+local notation "sigma" => sameOriginalFNUnitCurve R hg hgenus hA D₀
+  φ Θ hφ hΘ
 local notation "unitTwist" => (fun j : Fin (3*g-3) =>
   ((0 : Fin (3*g-3) → ℝ), Pi.single (M := fun _ => ℝ) j (1 : ℝ)))
 
-/-- The same unit curve starts at its original marked point and has its exact
-affine native length/twist coordinate line for all real parameters. -/
-theorem sameOriginalFN_unitCurve_native_coordinates
-    (a : T) (j : Fin (3*g-3)) (side : Fin 2) :
-    sigma a j side 0 = a ∧
-      ∀ t : ℝ, FN (sigma a j side t) =
-        FN a + (originalFNUnitSideSign side * t) • unitTwist j := by
-  classical
-  have horigin : sigma a j side 0 = a := by
-    apply (H).injective
-    simp only [sameOriginalFNUnitCurve, mul_zero, add_zero, (H).apply_symm_apply,
-      Function.update_eq_self]
-  refine ⟨horigin, ?_⟩
-  intro t
-  rw [nativeFN_eq_rescale_pointwise R hg hgenus hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize,
-    nativeFN_eq_rescale_pointwise R hg hgenus hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize]
-  rw [sameOriginalFNUnitCurve, (H).apply_symm_apply]
-  apply Prod.ext
-  · funext k
-    simp only [fnLengthRescale, Prod.fst_add, Prod.smul_fst,
-      smul_zero, add_zero]
-  · funext k
-    by_cases hkj : k = j
-    · subst k
-      simp only [fnLengthRescale, Function.update_self, Prod.snd_add, Prod.smul_snd,
-        Pi.add_apply, Pi.smul_apply, Pi.single_eq_same, smul_eq_mul, mul_one]
-      field_simp [ne_of_gt ((H a).1 j).property, Real.pi_ne_zero]
-    · simp only [fnLengthRescale, Function.update_of_ne hkj, Prod.snd_add,
-        Prod.smul_snd, Pi.add_apply, Pi.smul_apply, Pi.single_eq_of_ne hkj,
-        smul_eq_mul, mul_zero, add_zero]
+local notation "Fpos" => (Fin (3*g-3) → Set.Ioi (0 : ℝ)) × (Fin (3*g-3) → ℝ)
 
 /-- The same literal unit curve is natively smooth and its actual native
 velocity is the signed pullback of the unit twist-coordinate direction. -/
-theorem sameOriginalFN_unitCurve_native_twistDerivative (hCompat : Compat) :
+theorem sameOriginalFN_unitCurve_native_twistDerivative :
     letI := C
     letI : IsManifold RI ω T := realManifold
     ∀ (a : T) (j : Fin (3*g-3)) (side : Fin 2),
@@ -183,15 +98,16 @@ theorem sameOriginalFN_unitCurve_native_twistDerivative (hCompat : Compat) :
   let : IsManifold RI ω T := realManifold
   dsimp only
   intro a j side
-  have hcoord := sameOriginalFN_unitCurve_native_coordinates R hg hgenus hA hAlt D₀
-    hU φ Θ hφ hΘ hRigid hRealize a j side
+  have hcoord := sameOriginalFN_unitCurve_native_coordinates R hg hgenus hA D₀
+    φ Θ hφ hΘ a j side
   let sign := originalFNUnitSideSign side
   let line : ℝ → F := fun t => FN a + (sign * t) • unitTwist j
   have hline : ContDiff ℝ ∞ line :=
     contDiff_const.add ((contDiff_const.mul contDiff_id).smul contDiff_const)
   have hline0 : line 0 = FN a := by simp only [line, mul_zero, zero_smul, add_zero]
   have hca : c a ∈ (c).target := (c).map_source (mem_chart_source E a)
-  rcases hCompat (c a) hca with ⟨f, hfa, hsource, hfK, hf, hfinv⟩
+  rcases (TeichmullerSpace.originalFNNativeSmoothInverse_proved
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ) (c a) hca with ⟨f, hfa, hsource, hfK, hf, hfinv⟩
   have hleft : (c).symm (c a) = a := (c).left_inv (mem_chart_source E a)
   have hfvalue : f (c a) = FN a := by
     rw [hfK (c a) hfa]
@@ -208,8 +124,8 @@ theorem sameOriginalFN_unitCurve_native_twistDerivative (hCompat : Compat) :
   have hnear : sigma a j side =ᶠ[𝓝 (0 : ℝ)]
       (fun t : ℝ => (c).symm (f.symm (line t))) := by
     filter_upwards [hnearTarget] with t ht
-    apply sameOriginalFN_native_injective R hg hgenus hA hAlt D₀
-      hU φ Θ hφ hΘ hRigid hRealize
+    apply sameOriginalFN_native_injective R hg hgenus hA D₀
+      φ Θ hφ hΘ
     rw [hcoord.2 t]
     change line t = K (f.symm (line t))
     rw [← hfK (f.symm (line t)) (f.map_target ht), f.right_inv ht]
@@ -234,8 +150,8 @@ theorem sameOriginalFN_unitCurve_native_twistDerivative (hCompat : Compat) :
     exact (hfK y hy).symm
   have hK : ContDiffAt ℝ ∞ K (c a) :=
     (hf.contDiffAt (f.open_source.mem_nhds hfa)).congr_of_eventuallyEq hKnear
-  rcases exists_same_originalFN_native_coordinate_frame R hp hg hgenus hΓ hfree hsmooth
-      hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat with
+  rcases exists_same_originalFN_native_coordinate_frame R hp hg hgenus hΓ hfree
+      hA D₀ φ Θ hφ hΘ with
     ⟨hFN, hInvertible, frame, hframe, hinverse, hunit⟩
   have hFN_eq : FN = K ∘ c := by
     funext q
@@ -248,7 +164,7 @@ theorem sameOriginalFN_unitCurve_native_twistDerivative (hCompat : Compat) :
         (trivializationAt E (TangentSpace RI) (basePoint R)).continuousLinearMapAt ℝ a =
           (D a).toContinuousLinearMap :=
       nativeWeilPeterssonRealTangentCoordinateEquiv_trivialization
-        R hp hg hgenus hΓ hfree hsmooth (basePoint R) a
+        R hp hg hgenus hΓ hfree (basePoint R) a
     have ht := TangentBundle.continuousLinearMapAt_trivializationAt (I := RI)
       (show a ∈ (chartAt E (basePoint R)).source from mem_chart_source E a)
     exact ht.symm.trans htriv

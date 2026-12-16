@@ -42,9 +42,8 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {Γ : Subgroup Deck} (hΓ : LiZhongQC.IsFuchsian Γ) {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
 
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "hfree" => LiZhongQC.s27g_actsFreely hp
-local notation "Q" => sourceGammaEquiv R hg hgenus hP hΓ hfree hp
+local notation "Q" => sourceGammaEquiv R hg hgenus hΓ hfree hp
 local notation "Z" => Fin (3*g-3) → ℂ
 
 /-- The actual ALL-QC surface quotient group acts on the original group space,
@@ -79,7 +78,7 @@ theorem gammaModularRepresentation_mk :
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   intro f
-  let S := sourceEquiv R hg hgenus hP
+  let S := sourceEquiv R hg hgenus
   let T := SourceReferenceChange.quotientMap f.val f.property
   apply Equiv.ext
   intro a
@@ -102,12 +101,12 @@ theorem gammaModularRepresentation_distance :
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   intro γ a b
-  exact (sourceGammaEquiv_distance R hg hgenus hP hΓ hfree hp _ _).trans
+  exact (sourceGammaEquiv_distance R hg hgenus hΓ hfree hp _ _).trans
     ((congrArg₂ LiZhongQC.teichDistance
       (gammaModularRepresentation_source R hg hgenus hΓ hp γ a)
       (gammaModularRepresentation_source R hg hgenus hΓ hp γ b)).trans
       ((SourceQCModular.teichDistance_smul γ (Q a) (Q b)).trans
-        (sourceGammaEquiv_distance R hg hgenus hP hΓ hfree hp a b).symm))
+        (sourceGammaEquiv_distance R hg hgenus hΓ hfree hp a b).symm))
 
 /-- All genuine QC modular classes act biholomorphically and isometrically on
 the original group Teichmuller space with its original QC metric and Bers atlas. -/

@@ -8,7 +8,7 @@ module
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.ConnectedCubicGraph
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import LowDimensionalTopology.External.TauCeti.Topology.JordanCurve.Separation
+import TauCeti.Topology.JordanCurve.Separation
 
 /-!
 # Two Distinct Complementary Faces Across Every Edge

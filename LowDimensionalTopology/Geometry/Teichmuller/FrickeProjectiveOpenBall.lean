@@ -24,10 +24,7 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 private theorem open_range_in_closure {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
     [T2Space Z] [LocallyCompactSpace Y] (f : Y → Z) (hf : IsEmbedding f) :
@@ -47,30 +44,30 @@ private theorem open_range_in_closure {Y Z : Type*} [TopologicalSpace Y] [Topolo
 /-- The projectivization into the full cone, with zeros allowed on its boundary,
 is an embedding of the actual Fricke space. -/
 theorem isEmbedding_frickeProjectiveMarkedLengthSpectrum (a₀ : EssentialSimpleFreeClass X) :
-    IsEmbedding (frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt a₀) := by
+    IsEmbedding (frickeProjectiveMarkedLengthSpectrum R hg hgenus hA a₀) := by
   let := nativeFrickeTopology hA
-  exact isEmbedding_on_positive_rays (frickeMarkedLengthSpectrum R hg hgenus hA hAlt)
-    (fun t => nonzeroMarkedLengthSpectrum R hg hgenus a₀ ((nativeFrickeHomeomorph hA hAlt).symm t))
-    (fun _ => rfl) (frickeMarkedLengthSpectrum_properEmbedding_proved R hg hgenus hA hAlt).1.continuous
-    (nativeProjectiveMarkedLengthEmbedding_proved R hg hgenus hA hAlt)
+  exact isEmbedding_on_positive_rays (frickeMarkedLengthSpectrum R hg hgenus hA)
+    (fun t => nonzeroMarkedLengthSpectrum R hg hgenus a₀ ((nativeFrickeHomeomorph hA).symm t))
+    (fun _ => rfl) (frickeMarkedLengthSpectrum_properEmbedding_proved R hg hgenus hA).1.continuous
+    (nativeProjectiveMarkedLengthEmbedding_proved R hg hgenus hA)
 
 /-- The marked-length part is open in the compactification. -/
 theorem isOpen_frickeProjectiveMarkedLengthSpectrum (a₀ : EssentialSimpleFreeClass X) :
-    IsOpen ((Subtype.val : frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt a₀ →
+    IsOpen ((Subtype.val : frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA a₀ →
       ProjectiveNonnegativeSpectrum X) ⁻¹'
-        range (frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt a₀)) := by
-  have ho := (nativeFrickeImage_domain R (Nat.lt_of_succ_le hg) hgenus hA hAlt).1
+        range (frickeProjectiveMarkedLengthSpectrum R hg hgenus hA a₀)) := by
+  have ho := (nativeFrickeImage_domain R (Nat.lt_of_succ_le hg) hgenus hA).1
   let : LocallyCompactSpace (nativeFrickeImage hA) := ho.locallyCompactSpace
   exact open_range_in_closure _
-    (isEmbedding_frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt a₀)
+    (isEmbedding_frickeProjectiveMarkedLengthSpectrum R hg hgenus hA a₀)
 
 theorem frickeProjectiveMarkedLengthSpectrum_open_ball (a₀ : EssentialSimpleFreeClass X) :
-    Nonempty (range (frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt a₀) ≃ₜ
+    Nonempty (range (frickeProjectiveMarkedLengthSpectrum R hg hgenus hA a₀) ≃ₜ
       ball (0 : EuclideanSpace ℝ (Fin (6 * g - 6))) 1) := by
-  obtain ⟨H⟩ := (nativeFrickeImage_domain R (Nat.lt_of_succ_le hg) hgenus hA hAlt).2.2.2
+  obtain ⟨H⟩ := (nativeFrickeImage_domain R (Nat.lt_of_succ_le hg) hgenus hA).2.2.2
   let e₀ : EuclideanSpace ℝ (Fin (6 * g - 6)) ≃L[ℝ] (Fin (6 * g - 6) → ℝ) :=
     PiLp.continuousLinearEquiv _ _ _
-  let e₁ := (isEmbedding_frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt a₀).toHomeomorph
+  let e₁ := (isEmbedding_frickeProjectiveMarkedLengthSpectrum R hg hgenus hA a₀).toHomeomorph
   exact ⟨e₁.symm.trans (H.trans (e₀.symm.toHomeomorph.trans Homeomorph.unitBall))⟩
 
 end LowDimensionalTopology.Geometry.Teichmuller

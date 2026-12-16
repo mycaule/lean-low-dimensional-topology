@@ -12,7 +12,7 @@ smooth bump whose entire closed support lies inside that domain. The resulting
 actual compact coefficient agrees with the original one on an inner open set
 and has a strict uniform bound. Smoothness off the original domain follows
 from local equality to zero, without a global smoothness assumption.
-The explicit regularity input then supplies a genuine plane homeomorphism
+The smooth global solution theorem then supplies a genuine plane homeomorphism
 whose original-coefficient equation holds pointwise on that inner open set.
 -/
 
@@ -91,12 +91,11 @@ theorem exists_smooth_compact_beltrami_cutoff
   exact ⟨Metric.ball z₀ (ε / 4), ν, Metric.isOpen_ball,
     Metric.mem_ball_self (by positivity), hVU, hνs, hνc, hνU, hEq, hνbound⟩
 
-/-- Under the explicit elliptic regularity input, an actual coefficient smooth
-only on its open domain has a genuine smooth plane homeomorphism solving its
-original equation throughout an open neighborhood of the given point.
+/-- An actual coefficient smooth only on its open domain has a smooth
+plane homeomorphism solving its original equation throughout an open
+neighborhood of the given point.
 The same homeomorphism has a smooth inverse and positive Jacobian everywhere. -/
-theorem exists_smooth_local_beltrami_homeomorph_of_regularity
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
+theorem exists_smooth_local_beltrami_homeomorph
     {μ : ℂ → ℂ} {U : Set ℂ} {z₀ : ℂ} (hU : IsOpen U) (hz₀ : z₀ ∈ U)
     (hμ : ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) μ U) (hsmall : ‖μ z₀‖ < 1) :
     ∃ (V : Set ℂ) (e : ℂ ≃ₜ ℂ),
@@ -109,7 +108,7 @@ theorem exists_smooth_local_beltrami_homeomorph_of_regularity
     exists_smooth_compact_beltrami_cutoff hU hz₀ hμ hsmall
   have hk : (1 + ‖μ z₀‖) / 2 < 1 := by linarith
   obtain ⟨e, he, hei, hPDE, hJ⟩ :=
-    exists_smooth_beltrami_homeomorph_of_regularity hreg hk hνs hνc hνbound
+    exists_smooth_beltrami_homeomorph hk hνs hνc hνbound
   refine ⟨V, e, hV, hzV, hVU, he, hei, ?_, hJ⟩
   intro z hz
   simpa only [hνeq hz] using hPDE z

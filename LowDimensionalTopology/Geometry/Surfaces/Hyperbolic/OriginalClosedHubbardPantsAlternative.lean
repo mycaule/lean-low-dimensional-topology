@@ -26,7 +26,7 @@ open scoped ENNReal
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Mobius Fuchsian Teichmuller
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Every actual piece of a closed maximal cut has a genuine completion

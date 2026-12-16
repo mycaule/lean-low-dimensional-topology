@@ -6,7 +6,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.ClosedSurfaceFiniteDiscAvoidance
-public import LowDimensionalTopology.External.LeanPool.GraphMinor.Surface.SphereDisc
+public import LeanPool.GraphMinor.Surface.SphereDisc
 
 /-!
 # An actual separating circle between at least four genuine spherical caps

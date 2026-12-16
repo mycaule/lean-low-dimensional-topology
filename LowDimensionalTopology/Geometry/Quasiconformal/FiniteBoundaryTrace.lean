@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Statements.Quasiconformal.FiniteBoundaryGreen
+public import LowDimensionalTopology.Geometry.Quasiconformal.PiecewiseJordanBoundary
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 
@@ -20,8 +20,6 @@ open Set MeasureTheory Filter Topology Complex
 open scoped MeasureTheory
 
 namespace LowDimensionalTopology.Geometry.Quasiconformal
-
-open LowDimensionalTopology.Unproved.Quasiconformal
 
 theorem jordanLoop_piece_lt (γ : PiecewiseC1JordanLoop) (i : Fin γ.pieceCount) :
     γ.partition i.castSucc < γ.partition i.succ :=

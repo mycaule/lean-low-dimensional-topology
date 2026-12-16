@@ -1,6 +1,6 @@
 module
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.JordanClosed
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.AccessibleJoin
+public import LeanPool.Schoenflies.JordanClosed
+public import LeanPool.Schoenflies.AccessibleJoin
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle

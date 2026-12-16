@@ -1,7 +1,7 @@
 module
 public import LowDimensionalTopology.Geometry.Surfaces.Covering.UniversalCover
 public import Mathlib.Geometry.Manifold.ContMDiff.Defs
-public import LowDimensionalTopology.External.LeanPool.Rado.Main
+public import LeanPool.Rado.Main
 @[expose] public section
 noncomputable section
 open Set Topology

@@ -9,16 +9,16 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicAxes
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicCuffs
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicRealization
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Orientation
-public import LowDimensionalTopology.External.TauCeti.GroupTheory.SurfaceGroup.Basic
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Orientation
+public import TauCeti.GroupTheory.SurfaceGroup.Basic
 
 import LowDimensionalTopology.External.PaperLib.NumberTheory.ArithmeticHyperbolic.QuaternionTrace
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.EquivariantNonLinking
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicHexagon
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicPants
 import Mathlib.Analysis.SpecialFunctions.Arcosh
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Between
-import LowDimensionalTopology.External.TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Between
+import TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Basic
 
 /-!
 # Fuchsian Surface Representations and Teichmüller Space

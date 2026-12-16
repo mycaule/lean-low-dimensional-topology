@@ -90,7 +90,7 @@ theorem exists_angular_native_class_path
   let : Countable Γ := (LiZhongQC.h36p_countable hΓ).to_subtype
   obtain ⟨μ, hzero, hμ⟩ := exists_continuous_angular_ball_curve θ Γ s hΓ hsep
   let β := TeichmullerSpace.coefficientProjectionBall R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp
+    hΓ hfree hp
   have hβc : Continuous β :=
     TeichmullerSpace.continuous_coefficientProjectionBall_fromQC R hg hgenus hΓ hfree hp
   refine ⟨⟨fun t => β (μ t), hβc.comp μ.continuous⟩, ?_, ?_⟩
@@ -100,10 +100,10 @@ theorem exists_angular_native_class_path
     simpa only [TeichmullerSpace.coefficientProjection, dite_eq_left (by simp :
       ‖(0 : GammaMeasurableBeltrami.Space Γ)‖ < 1)] using
       TeichmullerSpace.coefficientProjection_zero R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp
+        hΓ hfree hp
   · intro t m hm
     exact (TeichmullerSpace.coefficientProjectionBall_realization R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓ hfree hp (μ t) m
+      hΓ hfree hp (μ t) m
       (hm.trans (hμ t).symm)).symm
 
 /-- The same actual angular marked-class path is continuous in the book's
@@ -114,7 +114,7 @@ theorem exists_angular_fricke_class_path
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     (θ : Width) (s : ℝ)

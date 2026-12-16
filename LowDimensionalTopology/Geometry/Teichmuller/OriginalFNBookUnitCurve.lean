@@ -111,12 +111,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
 
 local notation "T" => TeichmullerSpace R
@@ -125,18 +122,17 @@ local notation "F" => (Fin (3 * g - 3) → ℝ) × (Fin (3 * g - 3) → ℝ)
 local notation "RI" => 𝓘(ℝ, E)
 local notation "FI" => 𝓘(ℝ, F)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "c" => nativeWeilPeterssonCoordinateChart
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   (I := RI) (n := ω)
   (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 
 variable
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -146,26 +142,21 @@ variable
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D₁.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
 
-local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
-local notation "Compat" => Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-  R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
-local notation "sigma" => sameOriginalFNUnitCurve R hg hgenus hA hAlt D₀
-  hU φ Θ hφ hΘ hRigid hRealize
+local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
+
+local notation "sigma" => sameOriginalFNUnitCurve R hg hgenus hA D₀
+  φ Θ hφ hΘ
 local notation "unitTwist" => (fun j : Fin (3 * g - 3) =>
   ((0 : Fin (3 * g - 3) → ℝ), Pi.single (M := fun _ => ℝ) j (1 : ℝ)))
 
 /-- The actual native length and book-rescaled twist coordinates, obtained
 from the same original FN formula and the actual book full real branch. -/
 def originalFNBookNativeCoordinateMap (left : Fin (3 * g - 3) → Fin 2) : T → F :=
-  originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀
+  originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀
     (originalFNBookAngle hA Θ left)
 
-local notation "BookFN" => originalFNBookNativeCoordinateMap R hg hgenus hA hAlt D₀ Θ
+local notation "BookFN" => originalFNBookNativeCoordinateMap R hg hgenus hA D₀ Θ
 
 /-- The book native map is exactly the fixed correction of the raw native map. -/
 theorem originalFNBookNativeCoordinateMap_eq (left : Fin (3 * g - 3) → Fin 2) :
@@ -174,12 +165,13 @@ theorem originalFNBookNativeCoordinateMap_eq (left : Fin (3 * g - 3) → Fin 2) 
   apply Prod.ext
   · rfl
   · funext j
-    exact originalFNBookTwistCoordinate_eq R hg hgenus hA hAlt D₀ Θ left
+    exact originalFNBookTwistCoordinate_eq R hg hgenus hA D₀ Θ left
       ⟨finiteFrickeCoordinates hA q, ⟨q, rfl⟩⟩ j
 
+include hφ hΘ in
 /-- The literal book coordinate pullback of a unit twist is the signed raw
 pullback. The derivative and its inverse come from the SAME existing FN map. -/
-theorem sameOriginalFN_book_twistVector_eq (hCompat : Compat)
+theorem sameOriginalFN_book_twistVector_eq
     (left : Fin (3 * g - 3) → Fin 2) :
     letI := C
     letI : IsManifold RI ω T := realManifold
@@ -193,9 +185,9 @@ theorem sameOriginalFN_book_twistVector_eq (hCompat : Compat)
   dsimp only
   intro j a
   let S := originalFNBookCoordinateSignEquiv left
-  have heq := originalFNBookNativeCoordinateMap_eq R hg hgenus hA hAlt D₀ Θ left
+  have heq := originalFNBookNativeCoordinateMap_eq R hg hgenus hA D₀ Θ left
   have hreg := sameOriginalFN_native_regular_and_isInvertible
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ
   have hS : MDifferentiableAt FI FI S (FN a) :=
     (S.toContinuousLinearMap.contMDiffAt (n := ∞)).mdifferentiableAt (by simp)
   have hchain : mfderiv RI FI (BookFN left) a =
@@ -221,7 +213,7 @@ theorem sameOriginalFN_book_twistVector_eq (hCompat : Compat)
 
 /-- The SAME inverse-FN unit curve has book twist speed +1 and actual
 native velocity the literal book unit pullback, at every original marked point. -/
-theorem sameOriginalFN_unitCurve_book_coordinates_and_twistDerivative (hCompat : Compat)
+theorem sameOriginalFN_unitCurve_book_coordinates_and_twistDerivative
     (left : Fin (3 * g - 3) → Fin 2) :
     letI := C
     letI : IsManifold RI ω T := realManifold
@@ -238,7 +230,7 @@ theorem sameOriginalFN_unitCurve_book_coordinates_and_twistDerivative (hCompat :
   dsimp only
   intro a j
   have hraw := sameOriginalFN_unitCurve_native_twistDerivative
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat a j (left j)
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ a j (left j)
   refine ⟨hraw.1, ?_, hraw.2.2.1, ?_⟩
   · intro t
     have hunit : originalFNBookCoordinateSignEquiv left (unitTwist j) =
@@ -254,14 +246,12 @@ theorem sameOriginalFN_unitCurve_book_coordinates_and_twistDerivative (hCompat :
       rw [mul_right_comm, originalFNBookSideSign_sq, one_mul]
     simp only [smul_smul, hsign, Function.comp_apply]
   · rw [sameOriginalFN_book_twistVector_eq
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat]
+      R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ]
     simpa only [originalFNUnitSideSign, originalFNBookSideSign] using hraw.2.2.2
 
 /-- The concrete left-germ transport input is consumed by actual book phases,
 full branches, and the SAME original native inverse-FN curves and coordinate basis. -/
-theorem exists_sameOriginalFN_book_coordinates_and_unit_curves
-    (hBook : Unproved.Teichmuller.OriginalFNBookLeftCopyTransport D₀)
-    (hCompat : Compat) :
+theorem exists_sameOriginalFN_book_coordinates_and_unit_curves :
     letI := C
     letI : IsManifold RI ω T := realManifold
     ∃ left : Fin (3 * g - 3) → Fin 2,
@@ -286,9 +276,9 @@ theorem exists_sameOriginalFN_book_coordinates_and_unit_curves
   let : IsManifold RI ω T := realManifold
   dsimp only
   obtain ⟨left, href, htarget, _htwist⟩ := exists_originalFN_book_coordinates
-    R hg hgenus hA hAlt D₀ hBook φ Θ hφ hΘ
+    R hg hgenus hA D₀ φ Θ hφ hΘ
   exact ⟨left, href, htarget,
     sameOriginalFN_unitCurve_book_coordinates_and_twistDerivative
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat left⟩
+      R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left⟩
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

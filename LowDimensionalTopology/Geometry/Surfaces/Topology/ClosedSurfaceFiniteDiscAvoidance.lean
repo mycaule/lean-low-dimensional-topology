@@ -5,7 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
-public import LowDimensionalTopology.External.LeanPool.GraphMinor.Surface.DiscMatch
+public import LeanPool.GraphMinor.Surface.DiscMatch
 public import LowDimensionalTopology.Geometry.Surfaces.EssentialSimpleClassHomeomorph
 
 /-! Finite genuine closed discs can be moved away from any prescribed

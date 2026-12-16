@@ -6,7 +6,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 
 public import LowDimensionalTopology.Geometry.Auxiliary.Analysis.OpenIsotopyLocalWinding
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Isotopy.Basic
+public import TauCeti.Topology.Homotopy.Isotopy.Basic
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 
 /-! Actual upper-half-plane ambient isotopies preserve positive local

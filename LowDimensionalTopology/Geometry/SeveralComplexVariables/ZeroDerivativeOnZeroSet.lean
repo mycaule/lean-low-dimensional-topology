@@ -1,6 +1,8 @@
 module
 
-public import LowDimensionalTopology.Statements.SeveralComplexVariables.HolomorphicZeroSetDisk
+public import LowDimensionalTopology.Geometry.SeveralComplexVariables.HolomorphicZeroSetDiskUnconditional
+public import Mathlib.Analysis.Analytic.Constructions
+public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.MeanValue
@@ -27,7 +29,6 @@ namespace LowDimensionalTopology.Geometry.SeveralComplexVariables
 scalar analytic zero set cannot be injective on the original domain,
 conditional only on the independent scalar zero-set disk principle. -/
 theorem not_injOn_of_fderiv_zero_on_zero_set
-    (hDisk : LowDimensionalTopology.Unproved.SeveralComplexVariables.HolomorphicZeroSetContainsDisk)
     {n : ℕ} (hn : 2 ≤ n) {D : Set (Fin n → ℂ)}
     (hD : IsOpen D) (hDc : IsPreconnected D)
     {g : (Fin n → ℂ) → ℂ} (hg : AnalyticOnNhd ℂ g D)
@@ -36,7 +37,7 @@ theorem not_injOn_of_fderiv_zero_on_zero_set
     (hDF : ∀ z ∈ D, g z = 0 → fderiv ℂ F z = 0) :
     ¬Set.InjOn F D := by
   intro hInj
-  obtain ⟨γ, hγ, hγInj, hγMaps⟩ := hDisk n hn D hD hDc g hg hzero hproper
+  obtain ⟨γ, hγ, hγInj, hγMaps⟩ := holomorphicZeroSetContainsDisk n hn D hD hDc g hg hzero hproper
   have hcomp : DifferentiableOn ℂ (F ∘ γ) (Metric.ball (0 : ℂ) 1) := by
     intro z hz
     exact (((hF (γ z) (hγMaps hz).1).differentiableAt).comp z

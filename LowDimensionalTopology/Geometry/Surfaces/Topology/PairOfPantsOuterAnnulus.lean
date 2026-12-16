@@ -5,7 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.PairOfPantsOuterPeripheral
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
+public import TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
 
 /-!
 # The actual outer annulus and its peripheral inclusion subgroup

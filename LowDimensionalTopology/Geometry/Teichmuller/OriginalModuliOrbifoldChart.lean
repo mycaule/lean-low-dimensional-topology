@@ -31,18 +31,15 @@ local notation "Q" => CompactGenusModuliSpace g
 local notation "hfree" =>
   @LiZhongQC.s27g_actsFreely X inferInstance R.toRiemannAtlas.toChartedSpace Γ p hp
 local notation "Bers" => TeichmullerSpace.bersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
-
+  hΓ hfree hp
 
 open TeichmullerSpace
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "G" => gammaBersCoordinates R hg hgenus hΓ hfree hp
 local notation "D" => Set.range Bers
-local notation "B" => (Equiv.ofInjective Bers (bersCoordinates_injective R hg hgenus hP hΓ hfree hp))
+local notation "B" => (Equiv.ofInjective Bers (bersCoordinates_injective R hg hgenus hΓ hfree hp))
 
 local notation "ρ" => originalModuliBersAction R hg hgenus hΓ hp
 local notation "π" => originalModuliAmbientProjection R hg hgenus hΓ hp
-
 
 /-- In a centered local chart, the analytic test uses just this one open set. -/
 theorem originalModuli_pullback_in_chart

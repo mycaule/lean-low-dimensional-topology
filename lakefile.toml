@@ -2,6 +2,24 @@ name = "low_dimensional_topology"
 version = "0.1.0"
 defaultTargets = ["LowDimensionalTopology"]
 
+# Only modules imported by this library are build targets.
+[[require]]
+name = "Stacks"
+git = "https://github.com/AxiomMath/Stacks"
+rev = "ea58435651f8d008abd1b5ec5e534e75a56957bb"
+
+[[require]]
+name = "lean-pool"
+git = "https://github.com/LeanPool/lean-pool"
+rev = "v4.36.0"
+
+# Match lean-pool's official TauCeti pin on Lean and Mathlib v4.36.0.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "aa3cfad1274c06cff25f2b58848498b3c3f68d0f"
+
+# Keep Mathlib last so the release tag overrides transitive requirements.
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

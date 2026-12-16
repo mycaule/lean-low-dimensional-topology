@@ -30,7 +30,13 @@ theorem originalFNBookLeftCopyTransport_proved
     {X : Type} [TopologicalSpace X] {R : ClosedRiemannSurface X} {g : ℕ}
     {M : HyperbolicSurfaceModel R.toRiemannSurface}
     {inc : OriginalFNCuffIncidence g} (D₀ : OriginalFNRealization M inc) :
-    Unproved.Teichmuller.OriginalFNBookLeftCopyTransport D₀ := by
+    ∃ left : Fin (3 * g - 3) → Fin 2,
+      (∀ j, OriginalFNCopyLeftGerm D₀ j (left j)) ∧
+      ∀ (m : MarkedRiemannSurface.{0, 0} R)
+        (N : HyperbolicSurfaceModel m.surface.toRiemannSurface)
+        (D : OriginalFNRealization N inc),
+        OriginalFNMarkedTransport D₀ m D →
+        ∀ j, OriginalFNCopyLeftGerm D j (left j) := by
   obtain ⟨left, hleft⟩ := D₀.exists_copyLeftLabels
   refine ⟨left, hleft, ?_⟩
   intro m N D t j

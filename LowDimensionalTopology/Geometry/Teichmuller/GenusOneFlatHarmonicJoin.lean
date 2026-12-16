@@ -7,8 +7,8 @@ public import LowDimensionalTopology.Geometry.Teichmuller.GenusOneUnitAreaFlatQu
 # The actual period derivative and the original flat harmonic relation
 
 The actual infinitesimal tensor has the conjugate-quadratic relation on the
-original torus cover. Under the explicit dz-descent premise the quadratic is
-an actual global holomorphic tensor, and the density comes from the original
+original torus cover. The proved dz-descent theorem gives an actual global
+holomorphic quadratic tensor, and the density comes from the original
 native unit-area flat quadratic metric.
 -/
 
@@ -36,9 +36,9 @@ theorem torusCover_periodTangentBeltrami_flatHarmonic (τ : ℍ) (u z : ℂ) :
   exact tangentBeltrami_eq_flatHarmonicCoverCoefficient τ u
 
 /-- The flat harmonic expression uses a genuine global native quadratic and
-the actual original flat metric density, with the existing descent premise. -/
+the actual original flat metric density, using the proved descent theorem. -/
 theorem periodTangentBeltrami_descendedQuadratic_coverRelation (τ : ℍ)
-    (hDz : Unproved.Teichmuller.NormalizedTorusDzDescent τ) (u : ℂ) :
+    (u : ℂ) :
     letI := (normalizedTorusModel τ).surface.toRiemannAtlas.toChartedSpace
     ∃ q : HolomorphicQuadraticDifferential
         (normalizedTorusModel τ).surface.toRiemannAtlas,
@@ -51,11 +51,11 @@ theorem periodTangentBeltrami_descendedQuadratic_coverRelation (τ : ℍ)
               ((normalizedTorusModel τ).projection z)) *
             deriv ((chartAt ℂ ((normalizedTorusModel τ).projection z)) ∘
               (normalizedTorusModel τ).projection) z ^ 2) /
-            ((descendedFlatCoverDensity τ hDz z : ℝ) : ℂ) := by
+            ((descendedFlatCoverDensity τ z : ℝ) : ℂ) := by
   let := (normalizedTorusModel τ).surface.toRiemannAtlas.toChartedSpace
-  refine ⟨descendedFlatQuadratic τ hDz (flatHarmonicQuadraticCoverCoefficient τ u), ?_⟩
+  refine ⟨descendedFlatQuadratic τ (flatHarmonicQuadraticCoverCoefficient τ u), ?_⟩
   intro z
-  have hq := descendedFlatQuadratic_cover τ hDz
+  have hq := descendedFlatQuadratic_cover τ
     (flatHarmonicQuadraticCoverCoefficient τ u)
     ((normalizedTorusModel τ).projection z) z
     (mem_chart_source ℂ ((normalizedTorusModel τ).projection z))

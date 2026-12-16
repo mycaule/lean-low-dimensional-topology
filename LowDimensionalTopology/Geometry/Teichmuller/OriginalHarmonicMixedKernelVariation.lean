@@ -242,7 +242,6 @@ L2 input derivative plus the ordinary reflected cross-kernel correction.
 The identity holds almost everywhere on the original upper half-plane.
 Its scalar mixed derivative exists independently of the Lp representatives. -/
 theorem canonicalBiparameterKernel_mixed_hilbert_correction_of_commutator
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     {Γ : Subgroup Deck}
     (hp : let := S.toRiemannAtlas.toChartedSpace; IsUniformization Γ pS)
     (q : HolomorphicQuadraticDifferential S.toRiemannAtlas) (z : ℍ) :
@@ -299,7 +298,7 @@ theorem canonicalBiparameterKernel_mixed_hilbert_correction_of_commutator
   refine ⟨J, hJ, hJm, hcanonical, ?_⟩
   filter_upwards [hcore] with x hx
   obtain ⟨εA, hεA, hA⟩ :=
-    canonicalBiparameterKernel_active_first_variation_of_commutator S pS hcomm hp q z x
+    canonicalBiparameterKernel_active_first_variation_of_commutator S pS hp q z x
   obtain ⟨_, _, _, _, hPi, hPd⟩ :=
     actual_passive_regular_pairing_cross_kernel_derivative S pS hp q z x
   let R := canonicalPassiveRegularKernelInput S pS q x
@@ -354,7 +353,6 @@ theorem canonicalBiparameterKernel_mixed_hilbert_correction_of_commutator
   exact ⟨hPi, hL.congr_deriv hD⟩
 
 private theorem actual_cross_kernel_passive_first_at_zero
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     {Γ : Subgroup Deck}
     (hp : let := S.toRiemannAtlas.toChartedSpace; IsUniformization Γ pS)
     (q : HolomorphicQuadraticDifferential S.toRiemannAtlas) (z x : ℍ) :
@@ -365,7 +363,7 @@ private theorem actual_cross_kernel_passive_first_at_zero
           canonicalBiparameterFamily S pS q 0 t (conj (z : ℂ))) ^ 2)
       (conj (hilbertHSmooth (canonicalPassiveWeightedKernelInput S pS q x 0) z)) 0 := by
   obtain ⟨εA, hεA, hA⟩ :=
-    canonicalBiparameterKernel_active_first_variation_of_commutator S pS hcomm hp q x z
+    canonicalBiparameterKernel_active_first_variation_of_commutator S pS hp q x z
   have hF0 : canonicalBiparameterFamily S pS q 0 0 = id := by
     simpa only [map_zero] using
       (canonicalBiparameterFamily_diagonal S pS q 0).trans (canonicalFamily_zero S pS q)
@@ -444,7 +442,6 @@ radial representative is the actual derivative of the passive kernel.
 The resulting outer input belongs to planar L2 and feeds the actual mixed
 kernel derivative almost everywhere on the original upper half-plane. -/
 theorem canonicalBiparameterKernel_mixed_reflected_inner_of_commutator
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     {Γ : Subgroup Deck}
     (hp : let := S.toRiemannAtlas.toChartedSpace; IsUniformization Γ pS)
     (q : HolomorphicQuadraticDifferential S.toRiemannAtlas) (z : ℍ) :
@@ -466,14 +463,14 @@ theorem canonicalBiparameterKernel_mixed_reflected_inner_of_commutator
           (hilbertH J₂ x - (1 / Real.pi : ℂ) * ∫ η : ℂ, W 0 η * B₁ x η) 0 := by
   dsimp only
   obtain ⟨J, hJ, _, hcanonical, hC⟩ :=
-    canonicalBiparameterKernel_mixed_hilbert_correction_of_commutator S pS hcomm hp q z
+    canonicalBiparameterKernel_mixed_hilbert_correction_of_commutator S pS hp q z
   let J₂ := SourceKernel.upperExtension (fun η : ℍ => harmonicPlane S pS q η *
     conj (hilbertHSmooth (canonicalPassiveWeightedKernelInput S pS q η 0) z))
   have hJJ₂ : J =ᵐ[(volume : Measure ℂ)] J₂ := by
     filter_upwards [hcanonical] with η hη
     rw [hη.2]
     by_cases hηU : 0 < η.im
-    · have hd := (actual_cross_kernel_passive_first_at_zero S pS hcomm hp q z
+    · have hd := (actual_cross_kernel_passive_first_at_zero S pS hp q z
         (⟨η, hηU⟩ : ℍ)).deriv
       simp only [J₂, SourceKernel.upperExtension, hηU, dite_true]
       rw [hd]
@@ -564,7 +561,6 @@ private theorem actual_passive_cross_derivative_holomorphic
 
 /-- The actual reflected inner input is smooth on the original upper half-plane. -/
 theorem actual_reflected_inner_input_spatial_smooth
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     {Γ : Subgroup Deck}
     (hp : let := S.toRiemannAtlas.toChartedSpace; IsUniformization Γ pS)
     (q : HolomorphicQuadraticDifferential S.toRiemannAtlas) (z : ℍ) :
@@ -589,7 +585,7 @@ theorem actual_reflected_inner_input_spatial_smooth
     (him.pow 2).contDiffOn.mul (Complex.conjCLE.contDiff.comp_contDiffOn hQ)
   apply (hμ.mul hΨ).congr
   intro y hy
-  have he := (actual_cross_kernel_passive_first_at_zero S pS hcomm hp q z
+  have he := (actual_cross_kernel_passive_first_at_zero S pS hp q z
     (⟨y, hy⟩ : ℍ)).deriv
   simp only [SourceKernel.upperExtension, show 0 < y.im from hy, dite_true]
   rw [← he]
@@ -599,7 +595,6 @@ radial limit. Both principal values exist for the actual smooth L2 input,
 and the actual mixed kernel derivative has this ordered representative
 almost everywhere on the original upper half-plane. -/
 theorem canonicalBiparameterKernel_mixed_ordered_principal_values_of_commutator
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     {Γ : Subgroup Deck}
     (hp : let := S.toRiemannAtlas.toChartedSpace; IsUniformization Γ pS)
     (q : HolomorphicQuadraticDifferential S.toRiemannAtlas) (z : ℍ) :
@@ -624,10 +619,10 @@ theorem canonicalBiparameterKernel_mixed_ordered_principal_values_of_commutator
           (hilbertHSmooth J₂ x - (1 / Real.pi : ℂ) * ∫ η : ℂ, W 0 η * B₁ x η) 0 := by
   dsimp only
   obtain ⟨hJ₂, hC⟩ :=
-    canonicalBiparameterKernel_mixed_reflected_inner_of_commutator S pS hcomm hp q z
+    canonicalBiparameterKernel_mixed_reflected_inner_of_commutator S pS hp q z
   let J₂ := SourceKernel.upperExtension (fun η : ℍ => harmonicPlane S pS q η *
     conj (hilbertHSmooth (canonicalPassiveWeightedKernelInput S pS q η 0) z))
-  have hJs := actual_reflected_inner_input_spatial_smooth S pS hcomm hp q z
+  have hJs := actual_reflected_inner_input_spatial_smooth S pS hp q z
   have houter (x : ℍ) : SourceKernel.PrincipalValueExists J₂ x :=
     SourceKernel.principalValueExists_of_memLp_contDiffOn_upper J₂ hJ₂ (hJs.of_le (by simp)) x
   have hinner (η : ℍ) : SourceKernel.PrincipalValueExists
@@ -651,7 +646,6 @@ the ordinary cross term, the ordered inner-then-outer principal value, and
 the product of the two independent principal values. The derivative order
 here is passive after active; no singular integration orders are exchanged. -/
 theorem canonicalBiparameterKernelIntegrand_mixed_three_terms_of_commutator
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     {Γ : Subgroup Deck}
     (hp : let := S.toRiemannAtlas.toChartedSpace; IsUniformization Γ pS)
     (q qtest : HolomorphicQuadraticDifferential S.toRiemannAtlas) (z : ℍ) :
@@ -685,7 +679,7 @@ theorem canonicalBiparameterKernelIntegrand_mixed_three_terms_of_commutator
           (B₁ x + B₂ x + B₃ x)) 0 := by
   dsimp only
   obtain ⟨_, hinner, houter, hC⟩ :=
-    canonicalBiparameterKernel_mixed_ordered_principal_values_of_commutator S pS hcomm hp q z
+    canonicalBiparameterKernel_mixed_ordered_principal_values_of_commutator S pS hp q z
   obtain ⟨εH, hεH, hhol⟩ := actual_cross_kernel_separately_holomorphic S pS hp q
   let a : ℂ := conj (z : ℂ)
   let K := fun (s t : ℂ) (x : ℍ) =>
@@ -756,7 +750,7 @@ theorem canonicalBiparameterKernelIntegrand_mixed_three_terms_of_commutator
     field_simp [hpi]
     ring
   obtain ⟨εA, hεA, hA⟩ :=
-    canonicalBiparameterKernel_active_first_variation_of_commutator S pS hcomm hp q z x
+    canonicalBiparameterKernel_active_first_variation_of_commutator S pS hp q z x
   have hR0 : canonicalPassiveRegularKernelInput S pS q x 0 = 0 := by
     funext η
     by_cases hη : η ∈ upperHalf
@@ -769,7 +763,7 @@ theorem canonicalBiparameterKernelIntegrand_mixed_three_terms_of_commutator
       integral_zero, sub_zero, one_mul] using h
   have hK0 : K 0 0 x = k := by simp only [K, k, hF0, hdz0, id_eq, one_mul]
   have hQ : HasDerivAt (fun t : ℂ => K 0 t x) (Q x) 0 :=
-    actual_cross_kernel_passive_first_at_zero S pS hcomm hp q z x
+    actual_cross_kernel_passive_first_at_zero S pS hp q z x
   have hG := ((hQ.fun_mul hmixed).const_mul (2 : ℂ)).mul_const
     (conj (harmonicPlane S pS qtest z))
   have heq : (fun t : ℂ => deriv (fun s : ℂ =>
@@ -792,6 +786,5 @@ theorem canonicalBiparameterKernelIntegrand_mixed_three_terms_of_commutator
         (-(Real.pi : ℂ) * P x) * (-(Real.pi : ℂ) * Q x))
   field_simp [hpi]
   ring
-
 
 end LowDimensionalTopology.Geometry.Teichmuller.HarmonicFirstVariation

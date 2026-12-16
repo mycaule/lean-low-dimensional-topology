@@ -24,7 +24,7 @@ Every statement in this file is proved: it contains no `sorry`.
 -/
 module
 
-public import Mathlib
+public import LowDimensionalTopology.External.AnalysisImports
 
 set_option autoImplicit true
 set_option relaxedAutoImplicit true

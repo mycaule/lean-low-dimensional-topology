@@ -22,27 +22,25 @@ open Hyperbolic Teichmuller Mobius
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
 local notation "C₀" => EssentialSimpleCircle X
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hR hGeom
-
+local notation "ι" => geometricIntersectionNumber R hg hR
 
 /-- A nonzero spectrum with eventual twist positivity sees a curve crossing
 every prescribed class. When the known partner misses the next class, twist
 the preceding class about the partner. This preserves their intersection. -/
 theorem hasPositiveCrossingPartners_of_dehnGrowth
     (f : NonzeroNonnegativeSpectrum X)
-    (hgrowth : PositiveBoundaryDehnGrowth R hg hR hGeom f) :
-    HasPositiveCrossingPartners R hg hR hGeom f := by
+    (hgrowth : PositiveBoundaryDehnGrowth R hg hR f) :
+    HasPositiveCrossingPartners R hg hR f := by
   let := R.t2Space
   let M := (R.hyperbolicOfGenusGeTwo hg hR).model
-  apply simple_class_crossing_induction R hg hR hGeom M
+  apply simple_class_crossing_induction R hg hR M
     (fun a => ∃ c : A₀, 0 < (f.val c : ℝ) ∧ 0 < ι c a)
   · obtain ⟨c, hc⟩ : ∃ c, 0 < (f.val c : ℝ) := by
       by_contra! h
       exact f.property (funext fun c => NNReal.eq (le_antisymm (h c) (f.val c).property))
-    obtain ⟨a, ha⟩ := exists_geometricIntersectionNumber_pos R hg hR hGeom c
+    obtain ⟨a, ha⟩ := exists_geometricIntersectionNumber_pos R hg hR c
     exact ⟨a, c, hc, ha⟩
   rintro a b ⟨c, hfc, hca⟩ hab
   rcases Nat.eq_zero_or_pos (ι c b) with hcb | hcb
@@ -56,8 +54,8 @@ theorem hasPositiveCrossingPartners_of_dehnGrowth
     let T := dehnAmbientHomeomorph A hA ho ^ N
     refine ⟨essentialSimpleFreeClassEquiv T a, hN N le_rfl, ?_⟩
     have hb : essentialSimpleFreeClassEquiv T b = b :=
-      zeroIntersectionDehnClassesFixed R hg hR hGeom p A hA ho t ht hcore b hcb N
-    have h := geometricIntersectionNumber_homeomorph R R hg hR hR hGeom hGeom T a b
+      zeroIntersectionDehnClassesFixed R hg hR p A hA ho t ht hcore b hcb N
+    have h := geometricIntersectionNumber_homeomorph R R hg hR hR T a b
     rw [hb] at h
     rwa [h]
   · exact ⟨c, hfc, hcb⟩

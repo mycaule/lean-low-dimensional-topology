@@ -1,6 +1,7 @@
 /- Released under Apache 2.0 license as described in the file LICENSE. -/
 module
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.PolygonalQuotient
+public import LeanPool.ClassificationOfSurfaces.PolygonalQuotient
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Tactic
 @[expose] public section
 noncomputable section

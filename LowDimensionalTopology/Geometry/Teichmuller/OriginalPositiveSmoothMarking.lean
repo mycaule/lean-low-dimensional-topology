@@ -7,7 +7,8 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHandleReflection
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalDEBoundaryPositive
-public import LowDimensionalTopology.Statements.Teichmuller.PositiveSmoothMarkability
+public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.Closed
+public import LowDimensionalTopology.Geometry.Teichmuller.Marking
 
 /-! Positive smooth markings between the original higher-genus closed
 surfaces. An arbitrary actual handle homeomorphism supplies its Nielsen

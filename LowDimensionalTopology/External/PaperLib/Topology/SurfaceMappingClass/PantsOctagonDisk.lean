@@ -12,7 +12,7 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PantsCollarShift
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PlanarSchoenflies
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Disk
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Disk
 
 /-!
 # Fundamental Octagon Disk, Filled Hull, and Frontier for Pairs of Pants

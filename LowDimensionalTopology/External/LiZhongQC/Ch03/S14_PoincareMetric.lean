@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
 public import LowDimensionalTopology.External.LiZhongQC.Ch01.S05_ExtremalProblems
 public import LowDimensionalTopology.External.LiZhongQC.Lemmas.DiscAutomorphism
 public import LowDimensionalTopology.External.LiZhongQC.Lemmas.WeierstrassValues

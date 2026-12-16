@@ -17,7 +17,7 @@ set_option autoImplicit false
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Teichmuller
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- Every maximal actual geodesic multicurve on the unchanged closed
 hyperbolic model has the full original Hubbard decomposition body. -/

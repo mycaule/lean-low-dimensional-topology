@@ -12,7 +12,7 @@ public import Mathlib.Topology.Algebra.Ring.Real
 
 import LowDimensionalTopology.External.PaperLib.Topology.Homeomorph.Gluing
 import Mathlib.Dynamics.FixedPoints.Topology
-import LowDimensionalTopology.External.TauCeti.GroupTheory.GroupAction.FixingSubgroup
+import TauCeti.GroupTheory.GroupAction.FixingSubgroup
 
 /-!
 # Topological Supports, Pointwise Fixing Subgroups, and Compactly Supported Homeomorphisms

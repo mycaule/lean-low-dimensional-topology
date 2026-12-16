@@ -22,15 +22,10 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 /-- One common length parameter suffices for convergence in the actual quotient
 of the whole nonnegative cone, including the coordinates that go to zero. -/
@@ -40,11 +35,11 @@ theorem tendsto_projectiveMarkedLengthSpectrum_of_div
       (fun t : ℝ => (markedLengthSpectrum R hg hgenus (T t) b : ℝ) / t)
       atTop (𝓝 (ι a b : ℝ))) :
     Tendsto (fun t => projectiveMarkedLengthSpectrum R hg hgenus a₀ (T t)) atTop
-      (𝓝 (projectiveIntersectionSpectrum R hg hgenus hGeom a)) := by
+      (𝓝 (projectiveIntersectionSpectrum R hg hgenus a)) := by
   let f := fun t => nonzeroMarkedLengthSpectrum R hg hgenus a₀ (T t)
   let c : ℝ → Ioi (0 : ℝ) := fun t => ⟨(max t 1)⁻¹, inv_pos.mpr (lt_max_of_lt_right zero_lt_one)⟩
   let u := fun t => scaleNonzeroNonnegativeSpectrumPositive (c t) (f t)
-  have hu : Tendsto u atTop (𝓝 (intersectionSpectrum R hg hgenus hGeom a)) := by
+  have hu : Tendsto u atTop (𝓝 (intersectionSpectrum R hg hgenus a)) := by
     refine tendsto_subtype_rng.mpr (tendsto_pi_nhds.mpr ?_)
     intro b
     apply tendsto_subtype_rng.mpr
@@ -64,14 +59,14 @@ theorem originalThurstonBoundary_subset_of_length_limits
     (h : ∀ a : A₀, ∃ T : ℝ → TeichmullerSpace.{0, 0} R, ∀ b : A₀, Tendsto
       (fun t : ℝ => (markedLengthSpectrum R hg hgenus (T t) b : ℝ) / t)
       atTop (𝓝 (ι a b : ℝ))) :
-    originalThurstonBoundary R hg hgenus hGeom ⊆
-      frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt a₀ := by
+    originalThurstonBoundary R hg hgenus ⊆
+      frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA a₀ := by
   rw [frickeMarkedLengthSpectrumProjectiveClosure_eq]
   refine closure_minimal ?_ isClosed_closure
   rintro _ ⟨a, rfl⟩
   obtain ⟨T, hT⟩ := h a
   apply mem_closure_of_tendsto
-    (tendsto_projectiveMarkedLengthSpectrum_of_div R hg hgenus hGeom a₀ a T hT)
+    (tendsto_projectiveMarkedLengthSpectrum_of_div R hg hgenus a₀ a T hT)
   exact Eventually.of_forall fun t => mem_range_self (T t)
 
 end LowDimensionalTopology.Geometry.Teichmuller

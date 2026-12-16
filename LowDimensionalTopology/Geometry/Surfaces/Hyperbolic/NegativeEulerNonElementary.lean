@@ -1,6 +1,6 @@
 module
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Sphere
+public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
+public import TauCeti.AlgebraicTopology.Singular.Sphere
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.AbelianRiemannClassification
 import all LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.AbelianRiemannClassification
 public import LowDimensionalTopology.Geometry.Fuchsian.Elementary.CyclicOrbitCircles

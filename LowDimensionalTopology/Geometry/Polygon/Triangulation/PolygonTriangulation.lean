@@ -5,7 +5,7 @@ module
 public import LowDimensionalTopology.Geometry.Hyperbolic.Convexity.ClosedHull
 public import LowDimensionalTopology.Geometry.Hyperbolic.ModelMaps.PoincareKlein.Ambient
 public import LowDimensionalTopology.Geometry.Polygon.Angle.PolygonCornerAngles
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.PolygonalPolyhedron
+public import LeanPool.ClassificationOfSurfaces.Moise.PolygonalPolyhedron
 public import LowDimensionalTopology.Geometry.Hyperbolic.Area.TriangleAreaFinite
 /-! # Genuine finite native triangulations and finite positive polygon density area
 

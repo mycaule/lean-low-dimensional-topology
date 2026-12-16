@@ -29,7 +29,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 local notation "I" => Fin (3*g-3)
 local notation "E" => I → ℂ
 local notation "L" => weightedLinearBersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hp
+  hΓ hp
 
 include R hp hg hgenus hΓ
 
@@ -89,8 +89,8 @@ theorem nativeWeilPeterssonHarmonicFrame_sum (t : E) :
 has exactly its original Bers coordinates, not only the same tangent map. -/
 theorem nativeWeilPeterssonHarmonicFrame_coordinates
     (hfree : ActsFreely Γ) (t : E) (ht : ‖(L).symm t‖ < 1 / 2) :
-    bersCoordinates R hg hgenus (canonicalHandleGroupPresentation g) hΓ hfree hp
-      (coefficientProjection R hg hgenus (canonicalHandleGroupPresentation g) hΓ hfree hp
+    bersCoordinates R hg hgenus hΓ hfree hp
+      (coefficientProjection R hg hgenus hΓ hfree hp
         (∑ j, t j • NativeHarmonicBeltrami.ofQuadratic R p hp (q j))) = t := by
   rw [nativeWeilPeterssonHarmonicFrame_sum, coefficientProjection_coordinates,
     BersWeighted.automorphicProjection_ahlforsWeill hΓ _ ht]
@@ -125,11 +125,11 @@ def nativeWeilPeterssonDensityCorrection (F : Set ℍ) (j k l : I) (a : ℂ) : �
 
 /-- The reciprocal-density derivative vanishes along each harmonic coordinate axis. -/
 theorem hasFDerivAt_nativeWeilPeterssonInverseDensity_zero
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0}) (l : I) (z : ℍ) :
+    (l : I) (z : ℍ) :
     HasFDerivAt (fun s : ℂ =>
       ((coordinateDensity R p q (Pi.single l s) z)⁻¹ : ℂ))
       (0 : ℂ →L[ℝ] ℂ) 0 := by
-  have h := hasFDerivAt_transportedHyperbolicDensity_zero R p hjets hp (q l) z
+  have h := hasFDerivAt_transportedHyperbolicDensity_zero R p hp (q l) z
   have hv : transportedHyperbolicDensity R p (q l) 0 z = (z.im ^ 2)⁻¹ := by
     norm_num [transportedHyperbolicDensity, canonicalFamily_zero, jacobian, dz, dzbar,
       fderiv_id, div_eq_mul_inv]

@@ -26,7 +26,7 @@ local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "hfree" =>
   @s27g_actsFreely X inferInstance R.toRiemannAtlas.toChartedSpace Γ p hp
 local notation "Bers" => bersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
+  hΓ hfree hp
 local notation "A" => originalModuliBersAction R hg hgenus hΓ hp
 
 /-- A finite subgroup fixing an original Bers point admits actual holomorphic
@@ -43,7 +43,7 @@ theorem originalModuliBersAction_finite_linearization
   let := Fintype.ofFinite Δ
   exact FiniteAnalytic.exists_invariant_analytic_linearization
     ((A).comp Δ.subtype) (range Bers)
-    (isOpen_range_bersCoordinates R hg hgenus (canonicalHandleGroupPresentation g) hΓ hfree hp)
+    (isOpen_range_bersCoordinates R hg hgenus hΓ hfree hp)
     z hz hfixed (fun χ x hx => analyticAt_originalModuliBersAction R hg hgenus hΓ hp χ x hx)
 
 end LowDimensionalTopology.Geometry.Teichmuller

@@ -15,7 +15,7 @@ open Set
 open scoped Topology
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open LiZhongQC
 
 /-- Adjacent increasing original side clocks meet at the original cut,
 except at the one cyclic closing vertex. -/

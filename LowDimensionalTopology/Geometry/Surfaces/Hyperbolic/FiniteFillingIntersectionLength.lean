@@ -21,7 +21,6 @@ length. No chamber bound or length comparison is assumed. -/
 theorem exists_finite_geodesic_intersection_length_bound
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (M : HyperbolicSurfaceModel R.toRiemannSurface) :
     ∃ F : Finset (EssentialSimpleCircle X),
       (∀ b ∈ F, ∃ r : OriginalClosedGeodesic M,
@@ -30,11 +29,11 @@ theorem exists_finite_geodesic_intersection_length_bound
         Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X) →
         ∀ c : EssentialSimpleCircle X, range c.val = range q.curve →
           q.length.toReal ≤ K *
-            ((∑ b ∈ F, geometricIntersectionNumber R hg hR hGeom c.freeClass b.freeClass : ℕ) : ℝ) := by
+            ((∑ b ∈ F, geometricIntersectionNumber R hg hR c.freeClass b.freeClass : ℕ) : ℝ) := by
   classical
   let := R.compactSpace
   let := R.t2Space
-  obtain ⟨S, hS⟩ := exists_finite_intersection_filling_system R hg hR hGeom
+  obtain ⟨S, hS⟩ := exists_finite_intersection_filling_system R hg hR
   choose c hc using fun b : S => Quotient.exists_rep b.val
   choose q hcfree hq using fun b : S => simpleClosedGeodesicRepresentatives R g M hg hR (c b)
   choose d hdtrace hdfree using fun b : S => (q b).exists_essentialSimpleCircle (hq b)
@@ -50,7 +49,7 @@ theorem exists_finite_geodesic_intersection_length_bound
     obtain ⟨a, _ha, rfl⟩ := Finset.mem_image.mp hb
     exact ⟨q a, hq a, (hdtrace a).symm⟩
   have hfill : ∀ a : EssentialSimpleFreeClass X, ∃ b ∈ F,
-      0 < geometricIntersectionNumber R hg hR hGeom a b.freeClass := by
+      0 < geometricIntersectionNumber R hg hR a b.freeClass := by
     intro a
     obtain ⟨b, hb, hpos⟩ := hS a
     let j : S := ⟨b, hb⟩
@@ -71,7 +70,7 @@ theorem exists_finite_geodesic_intersection_length_bound
       exact ha hxa (mem_sUnion.mpr
         ⟨range b.val, Finset.mem_image.mpr ⟨b, hb, rfl⟩, hxb⟩)
     have hfinite : (range a.val ∩ range b.val).Finite := hdis.symm ▸ finite_empty
-    have hle := geometricIntersectionNumber_le R hg hR hGeom
+    have hle := geometricIntersectionNumber_le R hg hR
       a.freeClass b.freeClass a b rfl rfl hfinite
     rw [hdis, ncard_empty] at hle
     exact (Nat.not_lt_of_ge hle) hpos
@@ -83,6 +82,6 @@ theorem exists_finite_geodesic_intersection_length_bound
   have hboundF : UniformLiftComplementBound M
       (⋃ b ∈ (F : Set (EssentialSimpleCircle X)), range b.val) D := hZ ▸ hbound
   exact ⟨F, hgeoF, exists_intersection_length_bound_of_uniform_lift_complement_bound
-    R hg hR hGeom M F hgeoF hfill D hD hboundF⟩
+    R hg hR M F hgeoF hfill D hD hboundF⟩
 
 end LowDimensionalTopology.Geometry.Surfaces

@@ -32,9 +32,7 @@ theorem OriginalFNRealization.exists_analytic_global_word_lifts_of_coordinates
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -48,10 +46,10 @@ theorem OriginalFNRealization.exists_analytic_global_word_lifts_of_coordinates
     (m n : MarkedRiemannSurface.{0, 0} R)
     (P : NormalizedCanonicalFuchsianModel hg e m) (Q : NormalizedCanonicalFuchsianModel hg e n)
     (hcoord :
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
           ⟨TeichmullerSpace.mk m, rfl⟩⟩ =
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk n),
           ⟨TeichmullerSpace.mk n, rfl⟩⟩) :
     ∃ G : m.carrier ≃ₜ n.carrier,
@@ -66,15 +64,15 @@ theorem OriginalFNRealization.exists_analytic_global_word_lifts_of_coordinates
         (C c)⁻¹) = realSLMobius (FreeGroup.lift (fun z => Q.matrices ((edgeLabelEquiv g).symm z)) (v c))) ∧
       ∀ c u, G (P.model.halfPlaneCover u) = Q.model.halfPlaneCover (C c • u) := by
   obtain ⟨D, E, tD, tE, F, hF, hK, _hclosed, hlabel, _hiso⟩ :=
-    D₀.exists_piecewise_analytic_comparisons_of_real_coordinates R hg hgenus hA hAlt Θ m n hcoord
-  have hmatch := D₀.copyCuffTraceComparisons_eq_of_real_coordinates R hg hgenus hA hAlt
+    D₀.exists_piecewise_analytic_comparisons_of_real_coordinates R hg hgenus hA Θ m n hcoord
+  have hmatch := D₀.copyCuffTraceComparisons_eq_of_real_coordinates R hg hgenus hA
     φ Θ hφ hΘ m n (chosenCanonicalModel hA m).model (chosenCanonicalModel hA n).model
     D E tD tE F hF hK hlabel hcoord
   obtain ⟨G, hG, hsquare, _hcomponent, _hcuff⟩ :=
     D.exists_analytic_homeomorph_of_matched_pants E F hF hK hlabel hmatch
   refine ⟨G, hG, ?_⟩
   intro j
-  exact D₀.exists_actual_global_word_lifts_of_coordinates R hg hgenus hA hAlt φ Θ hφ hΘ
+  exact D₀.exists_actual_global_word_lifts_of_coordinates R hg hgenus hA φ Θ hφ hΘ
     m n P Q (chosenCanonicalModel hA m).model (chosenCanonicalModel hA n).model
     D E tD tE F hF hK hlabel G hG
     (fun a x hx => hsquare a ⟨x, subset_closure hx⟩) hcoord j

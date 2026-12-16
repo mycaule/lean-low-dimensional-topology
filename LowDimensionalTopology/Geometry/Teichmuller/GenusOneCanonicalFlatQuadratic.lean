@@ -25,11 +25,11 @@ open Surfaces
 /-- The original-atlas tensor `c dz²`, using the proved plane-differential descent. -/
 def canonicalFlatQuadratic (τ : ℍ) (c : ℂ) :
     HolomorphicQuadraticDifferential (normalizedTorusModel τ).surface.toRiemannAtlas :=
-  descendedFlatQuadratic τ (normalizedTorusDzDescent τ) c
+  descendedFlatQuadratic τ c
 
 /-- The cover density of the canonical original-atlas unit-area quadratic. -/
 def canonicalFlatCoverDensity (τ : ℍ) (z : ℂ) : ℝ :=
-  descendedFlatCoverDensity τ (normalizedTorusDzDescent τ) z
+  descendedFlatCoverDensity τ z
 
 /-- The canonical original quadratic pulls back to the literal constant `c`. -/
 theorem canonicalFlatQuadratic_cover (τ : ℍ) (c : ℂ) :
@@ -39,12 +39,12 @@ theorem canonicalFlatQuadratic_cover (τ : ℍ) (c : ℂ) :
       (canonicalFlatQuadratic τ c : ComplexTorusCarrier → ℂ → ℂ) x
           ((chartAt ℂ x) ((normalizedTorusModel τ).projection z)) *
         deriv ((chartAt ℂ x) ∘ (normalizedTorusModel τ).projection) z ^ 2 = c :=
-  descendedFlatQuadratic_cover τ (normalizedTorusDzDescent τ) c
+  descendedFlatQuadratic_cover τ c
 
 /-- The actual pulled-back density is the normalized positive flat density. -/
 theorem canonicalFlatCoverDensity_eq (τ : ℍ) (z : ℂ) :
     canonicalFlatCoverDensity τ z = τ.im⁻¹ :=
-  descendedFlatCoverDensity_eq τ (normalizedTorusDzDescent τ) z
+  descendedFlatCoverDensity_eq τ z
 
 /-- The actual original-atlas unit-area quadratic is everywhere nondegenerate,
 has the stated flat cover line element, and has literal period-domain area one. -/
@@ -65,8 +65,8 @@ theorem canonicalUnitFlatQuadratic_source (τ : ℍ) :
       (∫ z in normalizedTorusFlatDomain τ, canonicalFlatCoverDensity τ z
         ∂(volume : Measure ℂ)) = 1 := by
   let := (normalizedTorusModel τ).surface.toRiemannAtlas.toChartedSpace
-  have h := descendedUnitFlatQuadratic_source τ (normalizedTorusDzDescent τ)
-  exact ⟨h.1, descendedUnitFlatQuadratic_lineElement_pos τ (normalizedTorusDzDescent τ),
+  have h := descendedUnitFlatQuadratic_source τ
+  exact ⟨h.1, descendedUnitFlatQuadratic_lineElement_pos τ,
     h.2.1, h.2.2⟩
 
 /-- The actual period-direction tensor has a genuine global harmonic quadratic
@@ -85,6 +85,6 @@ theorem periodTangentBeltrami_canonicalQuadratic_coverRelation (τ : ℍ) (u : �
             deriv ((chartAt ℂ ((normalizedTorusModel τ).projection z)) ∘
               (normalizedTorusModel τ).projection) z ^ 2) /
             ((canonicalFlatCoverDensity τ z : ℝ) : ℂ) :=
-  periodTangentBeltrami_descendedQuadratic_coverRelation τ (normalizedTorusDzDescent τ) u
+  periodTangentBeltrami_descendedQuadratic_coverRelation τ u
 
 end LowDimensionalTopology.Geometry.Teichmuller.GenusOne

@@ -31,7 +31,6 @@ open Set
 namespace LowDimensionalTopology.Geometry.Teichmuller
 
 open Surfaces Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
   {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)

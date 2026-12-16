@@ -30,9 +30,7 @@ theorem OriginalFNRealization.exists_analytic_homeomorph_of_real_coordinates
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -45,17 +43,17 @@ theorem OriginalFNRealization.exists_analytic_homeomorph_of_real_coordinates
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
     (m n : MarkedRiemannSurface.{0, 0} R)
     (hcoord :
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
           ⟨TeichmullerSpace.mk m, rfl⟩⟩ =
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk n),
           ⟨TeichmullerSpace.mk n, rfl⟩⟩) :
     ∃ k : m.carrier ≃ₜ n.carrier,
       RiemannAnalyticMap m.surface.toRiemannAtlas n.surface.toRiemannAtlas k := by
   obtain ⟨D, E, tD, tE, F, hF, hK, _hclosed, hlabel, _hiso⟩ :=
-    D₀.exists_piecewise_analytic_comparisons_of_real_coordinates R hg hgenus hA hAlt Θ m n hcoord
-  have hmatch := D₀.copyCuffTraceComparisons_eq_of_real_coordinates R hg hgenus hA hAlt
+    D₀.exists_piecewise_analytic_comparisons_of_real_coordinates R hg hgenus hA Θ m n hcoord
+  have hmatch := D₀.copyCuffTraceComparisons_eq_of_real_coordinates R hg hgenus hA
     φ Θ hφ hΘ m n (chosenCanonicalModel hA m).model (chosenCanonicalModel hA n).model
     D E tD tE F hF hK hlabel hcoord
   obtain ⟨k, hk, _hsquare, _hcomponents, _hcuffs⟩ :=
@@ -70,9 +68,7 @@ theorem OriginalFNRealization.exists_native_isometry_of_real_coordinates
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -85,10 +81,10 @@ theorem OriginalFNRealization.exists_native_isometry_of_real_coordinates
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
     (m n : MarkedRiemannSurface.{0, 0} R)
     (hcoord :
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
           ⟨TeichmullerSpace.mk m, rfl⟩⟩ =
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk n),
           ⟨TeichmullerSpace.mk n, rfl⟩⟩) :
     let N := (chosenCanonicalModel hA m).model
@@ -98,8 +94,8 @@ theorem OriginalFNRealization.exists_native_isometry_of_real_coordinates
       (∀ z, P.halfPlaneCover (A • z) = k (N.halfPlaneCover z)) ∧
       ∀ x y, P.distance (k x) (k y) = N.distance x y := by
   obtain ⟨D, E, tD, tE, F, hF, hK, _hclosed, hlabel, _hiso⟩ :=
-    D₀.exists_piecewise_analytic_comparisons_of_real_coordinates R hg hgenus hA hAlt Θ m n hcoord
-  have hmatch := D₀.copyCuffTraceComparisons_eq_of_real_coordinates R hg hgenus hA hAlt
+    D₀.exists_piecewise_analytic_comparisons_of_real_coordinates R hg hgenus hA Θ m n hcoord
+  have hmatch := D₀.copyCuffTraceComparisons_eq_of_real_coordinates R hg hgenus hA
     φ Θ hφ hΘ m n (chosenCanonicalModel hA m).model (chosenCanonicalModel hA n).model
     D E tD tE F hF hK hlabel hcoord
   obtain ⟨k, A, hk, hcover, hdist, _hsquare, _hcomponents, _hcuffs⟩ :=

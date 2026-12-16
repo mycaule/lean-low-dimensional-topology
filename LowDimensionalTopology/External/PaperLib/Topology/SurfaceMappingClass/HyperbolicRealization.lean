@@ -6,30 +6,30 @@ See the adjacent LICENSE and source notices for attribution. -/
 module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.RegularPolygon
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Homological
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.SurfaceGenus
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Fuchsian.FundamentalPolygon
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Fuchsian.Polygon.EulerCharacteristic
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Fuchsian.ProperAction
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Manifold
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Presentation
-public import LowDimensionalTopology.External.TauCeti.Geometry.Manifold.Instances.Quotient
-public import LowDimensionalTopology.External.TauCeti.GroupTheory.SurfaceGroup.Basic
-public import LowDimensionalTopology.External.TauCeti.Topology.Algebra.ConstMulAction
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Homological
+public import TauCeti.AlgebraicTopology.Singular.SurfaceGenus
+public import TauCeti.Analysis.Complex.Fuchsian.FundamentalPolygon
+public import TauCeti.Analysis.Complex.Fuchsian.Polygon.EulerCharacteristic
+public import TauCeti.Analysis.Complex.Fuchsian.ProperAction
+public import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Manifold
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Presentation
+public import TauCeti.Geometry.Manifold.Instances.Quotient
+public import TauCeti.GroupTheory.SurfaceGroup.Basic
+public import TauCeti.Topology.Algebra.ConstMulAction
 
 import LowDimensionalTopology.External.PaperLib.AlgebraicTopology.Singular.CoveringVolume.LocalTransfer
 import LowDimensionalTopology.External.PaperLib.AlgebraicTopology.Singular.CoveringVolume.Multiplicity
 import LowDimensionalTopology.External.PaperLib.AlgebraicTopology.Singular.CoveringVolume.Pullback
 import Mathlib.Topology.Homotopy.Lifting
-import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Surface
-import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.LocalHomology.RegularValue
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.CycleOrder
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Elliptic
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.HorodiscChart
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Vertex.Stabilizer
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.SmulDeriv
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
+import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Surface
+import TauCeti.AlgebraicTopology.Singular.LocalHomology.RegularValue
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.CycleOrder
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Elliptic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.HorodiscChart
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Vertex.Stabilizer
+import TauCeti.Analysis.Complex.UpperHalfPlane.SmulDeriv
+import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
 
 /-!
 # Explicit Hyperbolic Realizations of Closed Orientable Surfaces of Genus `g ≥ 2`

@@ -76,7 +76,7 @@ models. Phase independence and real analyticity remain separate claims. -/
 def originalFNGeometricFamily
     (D₀ : OriginalFNRealization M inc) (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
     OriginalFNGeometricFamily hA D₀ :=
   fun m => Classical.choice
     (D₀.exists_marked_realization hg hgenus m (chosenCanonicalModel hA m).model)
@@ -86,7 +86,7 @@ original reference realization and original canonical-model premises. -/
 theorem OriginalFNRealization.nonempty_geometricFamily
     (D₀ : OriginalFNRealization M inc) (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
     Nonempty (OriginalFNGeometricFamily hA D₀) :=
   ⟨originalFNGeometricFamily D₀ hg hgenus hA⟩
 

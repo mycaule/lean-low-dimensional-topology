@@ -1,6 +1,8 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalGeodesicIntrinsicLiftDistance
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalGeodesicIntrinsicLiftDistance
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.TubularGeodesicNeighborhood
+public import LowDimensionalTopology.External.LiZhongQC.Ch11.S36_Hamilton
 public import LowDimensionalTopology.Geometry.Hyperbolic.Metric.HypercycleDistance
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalSimpleClosedGeodesic
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalClosedLengthSpectrum
@@ -38,8 +40,7 @@ theorem givenOriginalGeodesic_metricTube_eq_normalizedAngularImage
     (A Q : Deck) (s : ℝ) (hs : 0 < s)
     (hAΓ : A ∈ Γ)
     (hcov : LiZhongQC.Covers M.halfPlaneCover A q.toLoop)
-    (hQA : realSLMobius (Q * A * Q⁻¹) = realSLMobius (Fuchsian.hLogDilationSL s))
-    (hDistance : Unproved.Teichmuller.OriginalGeodesicIntrinsicLiftDistance q Q) :
+    (hQA : realSLMobius (Q * A * Q⁻¹) = realSLMobius (Fuchsian.hLogDilationSL s)) :
     ∀ a : ℝ, 0 < a →
       q.tubularNeighborhood a =
         LiZhongQC.adjustProjection M.halfPlaneCover Q ''
@@ -99,7 +100,7 @@ theorem givenOriginalGeodesic_metricTube_eq_normalizedAngularImage
     have hnear :
         (⨅ w : {w : ℍ // pQ w ∈ Set.range q.curve}, ENNReal.ofReal (dist z w.val)) <
           ENNReal.ofReal a := by
-      rw [← hDistance z]
+      rw [← (Geometry.Surfaces.originalGeodesicIntrinsicLiftDistance q Q) z]
       change q.distanceToTrace (pQ z) < ENNReal.ofReal a
       rw [hz]
       exact hx
@@ -125,7 +126,7 @@ theorem givenOriginalGeodesic_metricTube_eq_normalizedAngularImage
     exact (LiZhongQC.s30a_p_smul hpQ (ΓQ.inv_mem hδ) z).trans hz
   · rintro ⟨z, hz, rfl⟩
     change q.distanceToTrace (pQ z) < ENNReal.ofReal a
-    rw [hDistance z]
+    rw [(Geometry.Surfaces.originalGeodesicIntrinsicLiftDistance q Q) z]
     let foot := (HalfPlaneLine.vertical 0).orthogonalFoot z
     have hfoot : foot ∈ (HalfPlaneLine.vertical 0).carrier :=
       (HalfPlaneLine.vertical 0).orthogonalFoot_mem z

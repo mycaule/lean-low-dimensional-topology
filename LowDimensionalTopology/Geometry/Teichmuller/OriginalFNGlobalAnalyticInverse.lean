@@ -28,9 +28,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3*g-3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3*g-3) → ℝ))
@@ -46,10 +44,9 @@ local notation "T" => TeichmullerSpace R
 local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
 local notation "F" => (I → ℝ) × (I → ℝ)
-local notation "hsmooth" => (quasiconformalSmoothing_proved)
 local notation "c" => nativeWeilPeterssonCoordinateChart
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
-local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
+  R hp hg hgenus hΓ hfree (basePoint R)
+local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
 local notation "K" => FN ∘ OpenPartialHomeomorph.symm c
 
 include hφ hΘ in
@@ -57,17 +54,14 @@ include hφ hΘ in
 domain of positive cuff lengths, with every real twist allowed. -/
 theorem originalFNNativeRescaledCoordinateMap_bijOn :
     BijOn FN univ {v : F | ∀ j, 0 < v.1 j} := by
-  have hU := originalFNTwistPhaseAnalytic_proved D₀ hg hgenus hA hAlt
-  have hRigid := originalFNMarkedCoordinateRigidity_proved R hg hgenus hA hAlt D₀ φ Θ
-  have hRealize := originalFNMarkedGluingRealization_proved R hg hgenus hA hAlt D₀ φ Θ
-  let H := sameOriginalFNPointwiseEquiv R hg hgenus hA hAlt D₀
-    hU φ Θ hφ hΘ hRigid hRealize
+  let H := sameOriginalFNPointwiseEquiv R hg hgenus hA D₀
+    φ Θ hφ hΘ
   have hval (x : T) : FN x =
       ((fun j => ((H x).1 j : ℝ)), fun j => ((H x).1 j : ℝ) / (2 * Real.pi) * (H x).2 j) := by
     rw [originalFNNativeRescaledCoordinateMap_eq_original]
     rfl
-  refine ⟨?_, (sameOriginalFN_native_injective R hg hgenus hA hAlt D₀
-    hU φ Θ hφ hΘ hRigid hRealize).injOn, ?_⟩
+  refine ⟨?_, (sameOriginalFN_native_injective R hg hgenus hA D₀
+    φ Θ hφ hΘ).injOn, ?_⟩
   · intro x _
     rw [hval]
     exact fun j => ((H x).1 j).property
@@ -89,16 +83,13 @@ theorem originalFNNativeRescaledCoordinateMap_global_analytic :
       f.source = (c).target ∧ f.target = {v : F | ∀ j, 0 < v.1 j} ∧ (f : E → F) = K ∧
       AnalyticOnNhd ℝ (f : E → F) f.source ∧
       AnalyticOnNhd ℝ (f.symm : F → E) f.target := by
-  have hU := originalFNTwistPhaseAnalytic_proved D₀ hg hgenus hA hAlt
-  have hRigid := originalFNMarkedCoordinateRigidity_proved R hg hgenus hA hAlt D₀ φ Θ
-  have hRealize := originalFNMarkedGluingRealization_proved R hg hgenus hA hAlt D₀ φ Θ
   obtain ⟨left, hl⟩ := D₀.exists_copyLeftLabels
-  have hvel := sameOriginalFN_exists_twist_velocity R hp hg hgenus hΓ hfree hsmooth
-    hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left hl
+  have hvel := sameOriginalFN_exists_twist_velocity R hp hg hgenus hΓ hfree
+    hA D₀ φ Θ hφ hΘ left hl
   have hsurj := sameOriginalFN_native_fderiv_surjective_of_twist_velocity
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left hvel
-  have ha := sameOriginalFN_native_chart_analyticOnNhd R hp hg hgenus hΓ hfree hsmooth
-    hA hAlt D₀ hU φ Θ hφ hΘ
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left hvel
+  have ha := sameOriginalFN_native_chart_analyticOnNhd R hp hg hgenus hΓ hfree
+    hA D₀ φ Θ hφ hΘ
   have hd : Module.finrank ℝ E = Module.finrank ℝ F := by
     simp only [Module.finrank_pi_fintype, Complex.finrank_real_complex,
       Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul,
@@ -106,9 +97,9 @@ theorem originalFNNativeRescaledCoordinateMap_global_analytic :
     omega
   have hc : (c).source = univ := by
     let := canonicalComplexChartedSpace R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+      hΓ hfree hp
     exact eq_univ_of_forall (fun x => mem_chart_source E x)
-  have hb := originalFNNativeRescaledCoordinateMap_bijOn R hg hgenus hA hAlt D₀ φ Θ hφ hΘ
+  have hb := originalFNNativeRescaledCoordinateMap_bijOn R hg hgenus hA D₀ φ Θ hφ hΘ
   have hb' := (c).symm.bijOn
   rw [OpenPartialHomeomorph.symm_target, hc] at hb'
   obtain ⟨f, hu, hv, hf, hi⟩ := exists_analytic_openPartialHomeomorph_of_bijOn

@@ -23,18 +23,16 @@ the lengths and all twists. -/
 theorem givenPants_signed_integral_spectral_shift
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g) {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R (Nat.lt_of_succ_le hg) e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (Geometry.Teichmuller.NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
     (D₀ : OriginalFNRealization M inc) (L : Fin (3 * g - 3) → EssentialSimpleCircle X)
     (htrace : ∀ j, range (D₀.cuff j).curve = range (L j).val)
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
-    (H : nativeNonnegativeLengthImage R hg hR hA hAlt ≃ₜ
+    (H : nativeNonnegativeLengthImage R hg hR hA ≃ₜ
       ((Fin (3 * g - 3) → Ioi (0 : ℝ)) × (Fin (3 * g - 3) → ℝ)))
     (hlen : ∀ x j, ((H x).1 j : ℝ) = (x.val (L j).freeClass : ℝ))
     (htwist : ∀ x j, (H x).2 j = (x.val (L j).freeClass : ℝ) / (2 * Real.pi) *
-      Θ ((nativeNonnegativeLengthHomeomorph R hg hR hA hAlt).symm x) j)
+      Θ ((nativeNonnegativeLengthHomeomorph R hg hR hA).symm x) j)
     (hphase : ∀ (m : MarkedRiemannSurface.{0, 0} R)
       (N : HyperbolicSurfaceModel m.surface.toRiemannSurface) (D : OriginalFNRealization N inc)
       (_transport : OriginalFNMarkedTransport D₀ m D) (j : Fin (3 * g - 3)),
@@ -58,17 +56,17 @@ theorem givenPants_signed_integral_spectral_shift
         D.phase k := hphase m N D u k
   have hΘ (k : Fin (3 * g - 3)) : Circle.exp ∘ (fun t => Θ t k) = fun t => φ t k := rfl
   obtain ⟨f, ε, hε, hglobal⟩ := D₀.exists_signed_integral_self_marking
-    R (Nat.lt_of_succ_le hg) hR hA hAlt φ Θ hφ hΘ j
+    R (Nat.lt_of_succ_le hg) hR hA φ Θ hφ hΘ j
   let P := originalFNSelfMarkingAction R (Nat.lt_of_succ_le hg) hR f.smooth f.orientation_preserving
-  let A := nativeFrickeHomeomorph hA hAlt
-  let S := nativeNonnegativeLengthHomeomorph R hg hR hA hAlt
+  let A := nativeFrickeHomeomorph hA
+  let S := nativeNonnegativeLengthHomeomorph R hg hR hA
   let E := A.trans S
-  let F := originalFNRealCoordinateMap R (Nat.lt_of_succ_le hg) hR hA hAlt D₀ Θ
+  let F := originalFNRealCoordinateMap R (Nat.lt_of_succ_le hg) hR hA D₀ Θ
   have hlenF (q : TeichmullerSpace.{0, 0} R) : (H (E q)).1 = (F (A q)).1 := by
     funext k
     apply Subtype.ext
     rw [hlen]
-    exact frickeMarkedLengthSpectrum_geodesic_circle_eq R hg hR hA hAlt
+    exact frickeMarkedLengthSpectrum_geodesic_circle_eq R hg hR hA
       (D₀.cuff k) (D₀.simple k) (L k) (htrace k).symm (A q)
   have hT (q : TeichmullerSpace.{0, 0} R) (k : Fin (3 * g - 3)) :
       (H (E q)).2 k = ((H (E q)).1 k : ℝ) / (2 * Real.pi) * Θ (A q) k := by

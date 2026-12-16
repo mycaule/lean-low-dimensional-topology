@@ -27,7 +27,7 @@
 -/
 module
 
-public import Mathlib
+public import LowDimensionalTopology.External.AnalysisImports
 public import LowDimensionalTopology.External.Jacobians.Dbar.DbarDisk
 
 set_option autoImplicit false

@@ -56,7 +56,6 @@ intersection at most the actual second-half crossings plus one. -/
 theorem geometricIntersectionNumber_le_of_shared_lift
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
     {M : HyperbolicSurfaceModel R.toRiemannSurface}
     (q : OriginalClosedGeodesic M)
     (hq : Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X))
@@ -67,7 +66,7 @@ theorem geometricIntersectionNumber_le_of_shared_lift
     (S : Set X) (hS : S.Finite)
     (hsecond : ∀ t : I, 1 / 2 < (t : ℝ) →
       M.halfPlaneCover (F t) ∈ range q.curve → M.halfPlaneCover (F t) ∈ S) :
-    geometricIntersectionNumber R hg hgenus hGeom a.freeClass c.freeClass ≤ S.ncard + 1 := by
+    geometricIntersectionNumber R hg hgenus a.freeClass c.freeClass ≤ S.ncard + 1 := by
   let := R.compactSpace
   let := R.t2Space
   let := R.toRiemannAtlas.toChartedSpace
@@ -106,9 +105,9 @@ theorem geometricIntersectionNumber_le_of_shared_lift
       · exact Or.inr (hsecond u (lt_of_not_ge hhalf) hqt))
   apply ENat.natCast_le_natCast.mp
   calc
-    (geometricIntersectionNumber R hg hgenus hGeom a.freeClass c.freeClass : ℕ∞) =
+    (geometricIntersectionNumber R hg hgenus a.freeClass c.freeClass : ℕ∞) =
         geometricIntersectionNumberENat a.freeClass c.freeClass :=
-      natCast_geometricIntersectionNumber R hg hgenus hGeom _ _
+      natCast_geometricIntersectionNumber R hg hgenus _ _
     _ ≤ (range a.val ∩ range d.val).encard :=
       geometricIntersectionNumberENat_le _ _ a d rfl hdc
     _ = (range q.curve ∩ range r.curve).encard := by rw [ha, hdrange]

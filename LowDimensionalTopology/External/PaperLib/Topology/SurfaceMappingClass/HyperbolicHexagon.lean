@@ -5,10 +5,10 @@ Local adaptation: project-local import paths; original mathematical declarations
 See the adjacent LICENSE and source notices for attribution. -/
 module
 
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Reflection
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Reflection
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Orientation
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Orientation
+import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
 
 /-!
 # Hyperbolic Geodesic Orthogonality, Common Perpendiculars, and Inward Triples

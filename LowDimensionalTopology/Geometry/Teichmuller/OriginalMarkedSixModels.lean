@@ -32,12 +32,7 @@ theorem original_marked_six_models_homeomorphic
     (D : OriginalOrientedCanonicalCut B.surface g
       (lt_trans Nat.zero_lt_one hg) B.point)
     (hD : D.family = B.classes)
-    (hGeom : Unproved.Teichmuller.OriginalCanonicalCutQCPositiveTransport
-      B.surface hg B.point D)
-    (hRealize : Unproved.Teichmuller.OriginalGeneratorPrescribedPositiveSmoothRealization hg B)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable B.surface hg D.polygon)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} B.surface,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m)) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := B.surface) hg D.polygon m)) :
     let mQ : PseudoMetricSpace (GeneralQC.ClosedSpace B.surface) :=
       GeneralQC.pseudoMetricSpace
         (GeneralQC.Surface.ofRiemannSurface B.surface.toRiemannSurface)
@@ -49,14 +44,13 @@ theorem original_marked_six_models_homeomorphic
       mT.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
     letI : TopologicalSpace (OriginalGeneratorTeichmullerSpace g) :=
       TopologicalSpace.induced
-        (originalCanonicalFrickeCoordinates hg B D hD hGeom hRealize hA) inferInstance
+        (originalCanonicalFrickeCoordinates hg B D hD hA) inferInstance
     let I :=
       (GeneralQC.closedSourceEquiv B.surface).trans
         (TeichmullerSpace.qcEquiv B.surface hg B.genus).symm
     let C := originalGeneratorComparison hg B
-      (originalCanonicalFamilyMarkingTransport_of_qcCutPositiveTransport hg B D hD hGeom)
-    let Phi := originalQCGeneratorComparison hg B D hD hGeom
-    let F := originalCanonicalFrickeMap hg B D hD hGeom hRealize hA
+    let Phi := originalQCGeneratorComparison hg B D hD
+    let F := originalCanonicalFrickeMap hg B D hD hA
     ∃ (Hqn : GeneralQC.ClosedSpace B.surface ≃ₜ TeichmullerSpace.{0, 0} B.surface)
       (Hno : TeichmullerSpace.{0, 0} B.surface ≃ₜ OriginalGeneratorTeichmullerSpace g)
       (Hof : OriginalGeneratorTeichmullerSpace g ≃ₜ originalCanonicalFrickeImage hg),
@@ -75,17 +69,17 @@ theorem original_marked_six_models_homeomorphic
   let : MetricSpace (TeichmullerSpace.{0, 0} B.surface) := mT
   let : TopologicalSpace (TeichmullerSpace.{0, 0} B.surface) :=
     mT.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
-  let f := originalCanonicalFrickeCoordinates hg B D hD hGeom hRealize hA
+  let f := originalCanonicalFrickeCoordinates hg B D hD hA
   let : TopologicalSpace (OriginalGeneratorTeichmullerSpace g) :=
     TopologicalSpace.induced f inferInstance
   let E := GeneralQC.closedSourceEquiv B.surface
   let Q := TeichmullerSpace.qcEquiv B.surface hg B.genus
   let I := E.trans Q.symm
   let hTransport := originalCanonicalFamilyMarkingTransport_of_qcCutPositiveTransport
-    hg B D hD hGeom
-  let C := originalGeneratorComparison hg B hTransport
-  let Phi := originalQCGeneratorComparison hg B D hD hGeom
-  let F := originalCanonicalFrickeMap hg B D hD hGeom hRealize hA
+    hg B D hD
+  let C := originalGeneratorComparison hg B
+  let Phi := originalQCGeneratorComparison hg B D hD
+  let F := originalCanonicalFrickeMap hg B D hD hA
   change ∃ (Hqn : GeneralQC.ClosedSpace B.surface ≃ₜ TeichmullerSpace.{0, 0} B.surface)
       (Hno : TeichmullerSpace.{0, 0} B.surface ≃ₜ OriginalGeneratorTeichmullerSpace g)
       (Hof : OriginalGeneratorTeichmullerSpace g ≃ₜ originalCanonicalFrickeImage hg),
@@ -106,10 +100,10 @@ theorem original_marked_six_models_homeomorphic
       isometry_toFun := hI }
   let Hqn := J.toHomeomorph
   have hC : IsHomeomorph C :=
-    originalGeneratorComparison_fricke_isHomeomorph hg B D hD hGeom hRealize hA hAlt
+    originalGeneratorComparison_fricke_isHomeomorph hg B D hD hA
   let Hno := IsHomeomorph.homeomorph C hC
   have hFb : Function.Bijective F :=
-    originalCanonicalFrickeMap_bijective hg B D hD hGeom hRealize hA hAlt
+    originalCanonicalFrickeMap_bijective hg B D hD hA
   have hfi : Function.Injective f := by
     intro p q hpq
     apply hFb.1
@@ -126,16 +120,16 @@ theorem original_marked_six_models_homeomorphic
     apply hfi
     calc
       f (C (I z)) = finiteFrickeCoordinates hA (I z) :=
-        originalCanonicalFrickeCoordinates_comparison hg B D hD hGeom hRealize hA (I z)
+        originalCanonicalFrickeCoordinates_comparison hg B D hD hA (I z)
       _ = f (Phi z) :=
-        (originalQCFrickeCoordinates_eq_native hg B D hD hGeom hRealize hA z).symm
+        (originalQCFrickeCoordinates_eq_native hg B D hD hA z).symm
   refine ⟨Hqn, Hno, Hof, fun _ => rfl, fun _ => rfl, fun _ => rfl, ?_, ?_⟩
   · intro z
     change C (I z) = Phi z
     exact hPhi z
-  · obtain ⟨H⟩ := (nativeFrickeImage_domain B.surface hg B.genus hA hAlt).2.2.2
+  · obtain ⟨H⟩ := (nativeFrickeImage_domain B.surface hg B.genus hA).2.2.2
     have hImage : originalCanonicalFrickeImage hg = nativeFrickeImage hA :=
-      originalCanonicalFrickeImage_eq_nativeFrickeImage hg B D hD hGeom hRealize hA
+      originalCanonicalFrickeImage_eq_nativeFrickeImage hg B D hD hA
     exact ⟨(Homeomorph.setCongr hImage).trans H⟩
 
 end LowDimensionalTopology.Geometry.Teichmuller

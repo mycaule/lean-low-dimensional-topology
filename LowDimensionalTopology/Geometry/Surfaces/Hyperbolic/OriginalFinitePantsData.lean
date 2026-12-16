@@ -20,9 +20,8 @@ set_option autoImplicit false
 namespace LowDimensionalTopology.Geometry.Surfaces
 
 open Set Fuchsian MeasureTheory
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 open scoped Topology UpperHalfPlane Manifold ContDiff ENNReal unitInterval
-
 
 variable {S : Type} [tS : TopologicalSpace S]
 variable {U : TopologicalSpace.Opens S} {A : RiemannAtlas U}

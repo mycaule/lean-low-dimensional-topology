@@ -27,14 +27,14 @@ def closedGammaHomeomorph :
   letI := R.toRiemannAtlas.toChartedSpace
   letI := pseudoMetricSpace.{u,u} (Surface.ofRiemannSurface R.toRiemannSurface)
   letI := gammaQCMetricSpace R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
-  let S := sourceGammaEquiv R hg hgenus (canonicalHandleGroupPresentation g) hΓ
+  let S := sourceGammaEquiv R hg hgenus hΓ
     (LiZhongQC.s27g_actsFreely hp) hp
   let E := (closedSourceEquiv R).trans S.symm
   have hE : Isometry (E : ClosedSpace R → LiZhongQC.TeichGamma Γ) := by
     apply isometry_iff_dist_eq.mpr
     intro a b
     rw [gammaQCMetricSpace_dist R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp]
-    have hS := sourceGammaEquiv_distance R hg hgenus (canonicalHandleGroupPresentation g)
+    have hS := sourceGammaEquiv_distance R hg hgenus
       hΓ (LiZhongQC.s27g_actsFreely hp) hp (E a) (E b)
     change LiZhongQC.teichDistanceGamma (E a) (E b) =
       LiZhongQC.teichDistance (S (E a)) (S (E b)) at hS

@@ -1,6 +1,8 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.NormalizedTorusDzDescent
+public import LowDimensionalTopology.Geometry.Surfaces.Euclidean.NormalizedTorusDzDescent
+public import LowDimensionalTopology.Geometry.Surfaces.Euclidean.NormalizedTorusModel
+public import LowDimensionalTopology.Geometry.Surfaces.Riemann.HolomorphicQuadraticDifferential
 public import LowDimensionalTopology.Geometry.Surfaces.Euclidean.NormalizedTorusFlatArea
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Tactic.Ring
@@ -23,31 +25,31 @@ open scoped UpperHalfPlane
 
 namespace LowDimensionalTopology.Geometry.Teichmuller.GenusOne
 open Surfaces
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- Choose the actual one-differential only from the explicit descent premise. -/
-def descendedDz (τ : ℍ) (h : NormalizedTorusDzDescent τ) :
+def descendedDz (τ : ℍ) :
     letI := (normalizedTorusModel τ).surface.toRiemannAtlas.toChartedSpace
     ↥(LiZhongQC.diffFamilySubmodule ComplexTorusCarrier 1 0) :=
-  Classical.choose h
+  Classical.choose (Geometry.Surfaces.normalizedTorusDzDescent τ)
 
 /-- Actual holomorphicity and literal cover pullback of the chosen one-differential. -/
-theorem descendedDz_spec (τ : ℍ) (h : NormalizedTorusDzDescent τ) :
+theorem descendedDz_spec (τ : ℍ) :
     letI := (normalizedTorusModel τ).surface.toRiemannAtlas.toChartedSpace
     (∀ x : ComplexTorusCarrier,
-      DifferentiableOn ℂ ((descendedDz τ h).val x) (chartAt ℂ x).target) ∧
+      DifferentiableOn ℂ ((descendedDz τ).val x) (chartAt ℂ x).target) ∧
     ∀ (x : ComplexTorusCarrier) (z : ℂ),
       (normalizedTorusModel τ).projection z ∈ (chartAt ℂ x).source →
-        (descendedDz τ h).val x ((chartAt ℂ x) ((normalizedTorusModel τ).projection z)) *
+        (descendedDz τ).val x ((chartAt ℂ x) ((normalizedTorusModel τ).projection z)) *
           deriv ((chartAt ℂ x) ∘ (normalizedTorusModel τ).projection) z = 1 :=
-  Classical.choose_spec h
+  Classical.choose_spec (Geometry.Surfaces.normalizedTorusDzDescent τ)
 
 /-- The actual holomorphic quadratic tensor c dz² in the original torus atlas.
 Its quadratic gluing law is derived by squaring the actual one-form law. -/
-def descendedFlatQuadratic (τ : ℍ) (h : NormalizedTorusDzDescent τ) (c : ℂ) :
+def descendedFlatQuadratic (τ : ℍ) (c : ℂ) :
     HolomorphicQuadraticDifferential (normalizedTorusModel τ).surface.toRiemannAtlas := by
   letI := (normalizedTorusModel τ).surface.toRiemannAtlas.toChartedSpace
-  let η := descendedDz τ h
+  let η := descendedDz τ
   have hη : LiZhongQC.IsDiffFamily 1 0 η.val := η.property
   refine ⟨fun x z => c * (η.val x z) ^ 2, ?_⟩
   refine ⟨⟨?_, ?_⟩, ?_⟩
@@ -61,87 +63,87 @@ def descendedFlatQuadratic (τ : ℍ) (h : NormalizedTorusDzDescent τ) (c : ℂ
     simp only [zpow_ofNat, pow_zero, mul_one]
     ring
   · intro x
-    exact (((descendedDz_spec τ h).1 x).pow 2).const_mul c
+    exact (((descendedDz_spec τ).1 x).pow 2).const_mul c
 
 /-- The genuine quadratic tensor has constant plane-cover coefficient c.
 The original chart derivative is retained and need not equal one. -/
-theorem descendedFlatQuadratic_cover (τ : ℍ) (h : NormalizedTorusDzDescent τ) (c : ℂ) :
+theorem descendedFlatQuadratic_cover (τ : ℍ) (c : ℂ) :
     letI := (normalizedTorusModel τ).surface.toRiemannAtlas.toChartedSpace
     ∀ (x : ComplexTorusCarrier) (z : ℂ),
       (normalizedTorusModel τ).projection z ∈ (chartAt ℂ x).source →
-      (descendedFlatQuadratic τ h c : ComplexTorusCarrier → ℂ → ℂ) x
+      (descendedFlatQuadratic τ c : ComplexTorusCarrier → ℂ → ℂ) x
           ((chartAt ℂ x) ((normalizedTorusModel τ).projection z)) *
         deriv ((chartAt ℂ x) ∘ (normalizedTorusModel τ).projection) z ^ 2 = c := by
   let := (normalizedTorusModel τ).surface.toRiemannAtlas.toChartedSpace
   intro x z hz
-  have hdz := (descendedDz_spec τ h).2 x z hz
-  change c * ((descendedDz τ h).val x
+  have hdz := (descendedDz_spec τ).2 x z hz
+  change c * ((descendedDz τ).val x
       ((chartAt ℂ x) ((normalizedTorusModel τ).projection z))) ^ 2 *
       deriv ((chartAt ℂ x) ∘ (normalizedTorusModel τ).projection) z ^ 2 = c
   calc
-    _ = c * ((descendedDz τ h).val x
+    _ = c * ((descendedDz τ).val x
         ((chartAt ℂ x) ((normalizedTorusModel τ).projection z)) *
       deriv ((chartAt ℂ x) ∘ (normalizedTorusModel τ).projection) z) ^ 2 := by ring
     _ = c := by rw [hdz]; ring
 
 /-- The norm of the actual quadratic pullback is its scalar cover density. -/
-theorem descendedFlatQuadratic_cover_norm (τ : ℍ) (h : NormalizedTorusDzDescent τ) (c : ℂ) :
+theorem descendedFlatQuadratic_cover_norm (τ : ℍ) (c : ℂ) :
     letI := (normalizedTorusModel τ).surface.toRiemannAtlas.toChartedSpace
     ∀ (x : ComplexTorusCarrier) (z : ℂ),
       (normalizedTorusModel τ).projection z ∈ (chartAt ℂ x).source →
-      ‖(descendedFlatQuadratic τ h c : ComplexTorusCarrier → ℂ → ℂ) x
+      ‖(descendedFlatQuadratic τ c : ComplexTorusCarrier → ℂ → ℂ) x
           ((chartAt ℂ x) ((normalizedTorusModel τ).projection z))‖ *
         ‖deriv ((chartAt ℂ x) ∘ (normalizedTorusModel τ).projection) z‖ ^ 2 = ‖c‖ := by
   let := (normalizedTorusModel τ).surface.toRiemannAtlas.toChartedSpace
   intro x z hz
   simpa only [norm_mul, norm_pow] using
-    congrArg norm (descendedFlatQuadratic_cover τ h c x z hz)
+    congrArg norm (descendedFlatQuadratic_cover τ c x z hz)
 
 /-- The normalized absolute quadratic metric pulls back to y⁻¹|dz|².
 This is an equality of the actual original quadratic line element on the cover. -/
-theorem descendedFlatQuadratic_unit_lineElement (τ : ℍ) (h : NormalizedTorusDzDescent τ) :
+theorem descendedFlatQuadratic_unit_lineElement (τ : ℍ) :
     letI := (normalizedTorusModel τ).surface.toRiemannAtlas.toChartedSpace
     ∀ (x : ComplexTorusCarrier) (z v : ℂ),
       (normalizedTorusModel τ).projection z ∈ (chartAt ℂ x).source →
-      ‖(descendedFlatQuadratic τ h ((τ.im⁻¹ : ℝ) : ℂ) : ComplexTorusCarrier → ℂ → ℂ) x
+      ‖(descendedFlatQuadratic τ ((τ.im⁻¹ : ℝ) : ℂ) : ComplexTorusCarrier → ℂ → ℂ) x
           ((chartAt ℂ x) ((normalizedTorusModel τ).projection z))‖ *
         ‖deriv ((chartAt ℂ x) ∘ (normalizedTorusModel τ).projection) z * v‖ ^ 2 =
           ‖v‖ ^ 2 / τ.im := by
   let := (normalizedTorusModel τ).surface.toRiemannAtlas.toChartedSpace
   intro x z v hz
-  have hd : ‖(descendedFlatQuadratic τ h ((τ.im⁻¹ : ℝ) : ℂ) :
+  have hd : ‖(descendedFlatQuadratic τ ((τ.im⁻¹ : ℝ) : ℂ) :
       ComplexTorusCarrier → ℂ → ℂ) x
       ((chartAt ℂ x) ((normalizedTorusModel τ).projection z))‖ *
       ‖deriv ((chartAt ℂ x) ∘ (normalizedTorusModel τ).projection) z‖ ^ 2 = τ.im⁻¹ := by
     simpa only [Complex.norm_of_nonneg (inv_nonneg.mpr τ.im_pos.le)] using
-      descendedFlatQuadratic_cover_norm τ h ((τ.im⁻¹ : ℝ) : ℂ) x z hz
+      descendedFlatQuadratic_cover_norm τ ((τ.im⁻¹ : ℝ) : ℂ) x z hz
   rw [norm_mul, mul_pow, ← mul_assoc, hd]
   ring
 
 /-- The actual absolute quadratic cover density, using the original preferred
 chart at the image point. Its independence and constant value are proved next. -/
-def descendedFlatCoverDensity (τ : ℍ) (h : NormalizedTorusDzDescent τ) (z : ℂ) : ℝ :=
+def descendedFlatCoverDensity (τ : ℍ) (z : ℂ) : ℝ :=
   letI := (normalizedTorusModel τ).surface.toRiemannAtlas.toChartedSpace
   let x := (normalizedTorusModel τ).projection z
-  ‖(descendedFlatQuadratic τ h ((τ.im⁻¹ : ℝ) : ℂ) : ComplexTorusCarrier → ℂ → ℂ) x
+  ‖(descendedFlatQuadratic τ ((τ.im⁻¹ : ℝ) : ℂ) : ComplexTorusCarrier → ℂ → ℂ) x
       ((chartAt ℂ x) x)‖ *
     ‖deriv ((chartAt ℂ x) ∘ (normalizedTorusModel τ).projection) z‖ ^ 2
 
-theorem descendedFlatCoverDensity_eq (τ : ℍ) (h : NormalizedTorusDzDescent τ) (z : ℂ) :
-    descendedFlatCoverDensity τ h z = τ.im⁻¹ := by
+theorem descendedFlatCoverDensity_eq (τ : ℍ) (z : ℂ) :
+    descendedFlatCoverDensity τ z = τ.im⁻¹ := by
   let := (normalizedTorusModel τ).surface.toRiemannAtlas.toChartedSpace
   simpa only [descendedFlatCoverDensity,
     Complex.norm_of_nonneg (inv_nonneg.mpr τ.im_pos.le)] using
-      descendedFlatQuadratic_cover_norm τ h ((τ.im⁻¹ : ℝ) : ℂ)
+      descendedFlatQuadratic_cover_norm τ ((τ.im⁻¹ : ℝ) : ℂ)
         ((normalizedTorusModel τ).projection z) z
         (mem_chart_source ℂ ((normalizedTorusModel τ).projection z))
 
 /-- The literal integral of the actual pulled-back quadratic density over the
 existing half-open period domain is one. No native metric-volume identity is assumed. -/
-theorem integral_descendedFlatCoverDensity (τ : ℍ) (h : NormalizedTorusDzDescent τ) :
-    (∫ z in normalizedTorusFlatDomain τ, descendedFlatCoverDensity τ h z
+theorem integral_descendedFlatCoverDensity (τ : ℍ) :
+    (∫ z in normalizedTorusFlatDomain τ, descendedFlatCoverDensity τ z
       ∂(volume : Measure ℂ)) = 1 := by
-  have hf : descendedFlatCoverDensity τ h =
+  have hf : descendedFlatCoverDensity τ =
       fun _ : ℂ => normalizedTorusFlatDensity τ ^ 2 := by
     funext z
     rw [descendedFlatCoverDensity_eq, normalizedTorusFlatDensity_sq]

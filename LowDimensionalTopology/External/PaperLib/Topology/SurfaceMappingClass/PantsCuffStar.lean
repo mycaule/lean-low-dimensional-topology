@@ -7,7 +7,7 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PantsTileHomeo
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Segment
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Segment
 
 /-!
 # Cuff-Axis Star Geometry for Hyperbolic Pants Decompositions

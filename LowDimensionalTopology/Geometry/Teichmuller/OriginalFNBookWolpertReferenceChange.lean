@@ -32,7 +32,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : letI := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0}) (ν : Ball Γ)
+    (ν : Ball Γ)
 
 local notation "Y" => deformedNativeSurface R hgenus hΓ hp ν
 local notation "hY" => deformedNativeSurface_hasGenus R hgenus hΓ hp ν
@@ -42,11 +42,10 @@ local notation "hΔ" => And.left (deformedGroup_spec hΓ ν)
 local notation "hfY" => deformedNativeSurface_actsFreely R hgenus hΓ hp ν
 local notation "hpY" => deformedNativeSurface_uniformization R hgenus hΓ hp ν
 local notation "Aν" => deformedReferenceChangeEquiv R hp hg hgenus hΓ ν
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "T" => TeichmullerSpace R
 local notation "T₁" => TeichmullerSpace Y
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "C₁" => canonicalComplexChartedSpace Y hg hY hP hΔ hfY hpY hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "C₁" => canonicalComplexChartedSpace Y hg hY hΔ hfY hpY
 
 variable
     (F : SmoothSurfaceEquiv R.toRiemannSurface
@@ -76,9 +75,8 @@ variable {e : X ≃ₜ PolygonQuotient g}
         (surface := deformedNativeSurface R hgenus hΓ hp ν)
         (marking := F) (orientation_preserving := hF) : MarkedRiemannSurface R)
       (N := N) D₁)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hA₁ : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable
-      (deformedNativeSurface R hgenus hΓ hp ν) hg e₁)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
+    (hA₁ : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := (deformedNativeSurface R hgenus hΓ hp ν)) hg e₁ m))
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (φ₁ : C(nativeFrickeImage hA₁, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -98,115 +96,47 @@ variable {e : X ≃ₜ PolygonQuotient g}
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
     (hΘ₁ : ∀ j, Circle.exp ∘ (fun t => Θ₁ t j) = fun t => φ₁ t j)
 
-variable
-    (hAlt : ∀ k : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA k))
-    (hAlt₁ : ∀ k : MarkedRiemannSurface.{0, 0}
-      (deformedNativeSurface R hgenus hΓ hp ν),
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA₁ k))
-
 local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
 local notation "FNModel" => (I → ℝ) × (I → ℝ)
 local notation "RI" => 𝓘(ℝ, E)
 local notation "FI" => 𝓘(ℝ, FNModel)
 
-variable
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
-    (hU₁ : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic
-      (deformedNativeSurface R hgenus hΓ hp ν) hg
-      (deformedNativeSurface_hasGenus R hgenus hΓ hp ν) hA₁ hAlt₁ D₁)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRigid₁ : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      (deformedNativeSurface R hgenus hΓ hp ν) hg
-      (deformedNativeSurface_hasGenus R hgenus hΓ hp ν) hA₁ hAlt₁ D₁ φ₁ Θ₁)
-    (hRealize₁ : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      (deformedNativeSurface R hgenus hΓ hp ν) hg
-      (deformedNativeSurface_hasGenus R hgenus hΓ hp ν) hA₁ hAlt₁ D₁ φ₁ Θ₁)
-    (hBook : Unproved.Teichmuller.OriginalFNBookLeftCopyTransport D₀)
+local notation "left" => Classical.choose (originalFNBookLeftCopyTransport_proved D₀)
+local notation "Nbook" => originalFNBookNativeCoordinateMap R hg hgenus hA D₀ Θ left
+local notation "Nbook₁" => originalFNBookNativeCoordinateMap Y hg hY hA₁ D₁ Θ₁ left
 
-local notation "left" => Classical.choose hBook
-local notation "Nbook" => originalFNBookNativeCoordinateMap R hg hgenus hA hAlt D₀ Θ left
-local notation "Nbook₁" => originalFNBookNativeCoordinateMap Y hg hY hA₁ hAlt₁ D₁ Θ₁ left
-local notation "Compat" => Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-  R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
-local notation "Compat₁" => Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-  Y hpY hg hY hΔ hfY hsmooth hA₁ hAlt₁ D₁ hU₁ φ₁ Θ₁ hφ₁ hΘ₁ hRigid₁ hRealize₁
 local notation "omega" => nativeWeilPeterssonRealFundamentalForm
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "omega₁" => nativeWeilPeterssonRealFundamentalForm
-  Y hpY hg hY hΔ hfY hsmooth
+  Y hpY hg hY hΔ hfY
 local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "D₁t" => nativeWeilPeterssonRealTangentCoordinateEquiv
-  Y hpY hg hY hΔ hfY hsmooth
-local notation "BC" => bersCoordinates R hg hgenus hP hΓ hfree hp
+  Y hpY hg hY hΔ hfY
+local notation "BC" => bersCoordinates R hg hgenus hΓ hfree hp
 local notation "f" => deformedReferenceWeilPeterssonCoordinateMap R hp hg hgenus hΓ ν
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   («I» := RI) (n := ω)
-  (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hP hΓ hfree hp hsmooth)
+  (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hΓ hfree hp)
 local notation "realManifold₁" => Topology.IsOpenEmbedding.isManifold_singleton
   («I» := RI) (n := ω)
-  (canonicalBersCoordinates_isOpenEmbedding Y hg hY hP hΔ hfY hpY hsmooth)
+  (canonicalBersCoordinates_isOpenEmbedding Y hg hY hΔ hfY hpY)
 
-
-local notation "sigma₁" => sameOriginalFNUnitCurve Y hg hY hA₁ hAlt₁ D₁
-  hU₁ φ₁ Θ₁ hφ₁ hΘ₁ hRigid₁ hRealize₁
-local notation "W₁" => sameOriginalFNSignedTwistField Y hpY hg hY hΔ hfY hsmooth
-  hA₁ hAlt₁ D₁ hU₁ φ₁ Θ₁ hφ₁ hΘ₁ hRigid₁ hRealize₁
-
-
-include hmark t₀₁ in
+include hmark t₀₁ hφ hΘ in
 /-- The actual compatible target's produced formula, actual WP reference
 pullback and derived cuff shear give Wolpert on the original reference.
 The target geometric family is extracted from its existing phase input. -/
 theorem originalFN_book_Wolpert_via_matching_deformed_reference
-    (hCompat : Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize)
-    (hCompat₁ : Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-      Y hpY hg hY hΔ hfY hsmooth hA₁ hAlt₁ D₁ hU₁ φ₁ Θ₁ hφ₁ hΘ₁ hRigid₁ hRealize₁)
     (hRebase₁ : Unproved.Teichmuller.OriginalFNSameCurveDeformedReferenceMarking
-      Y hpY hg hY hΔ hfY hA₁ hAlt₁ D₁ hU₁ φ₁ Θ₁ hφ₁ hΘ₁ hRigid₁ hRealize₁ left)
+      Y hpY hg hY hΔ hfY hA₁ D₁ φ₁ Θ₁ hφ₁ hΘ₁ left)
     (J : (deformedTargetSource R hgenus hΓ hp ν).carrier ≃ₜ
       (deformedTargetSource R hgenus hΓ hp ν).carrier)
     (hJ : @LiZhongQC.IsAnticonformalInvolution
       (deformedTargetSource R hgenus hΓ hp ν).carrier inferInstance
       (Y).toRiemannAtlas.toChartedSpace J)
     (hJcuffs : ∀ j, J '' range (D₁.cuff j).curve = range (D₁.cuff j).curve)
-    (hJpants : ∀ a, J '' (D₁.component a).val = (D₁.component a).val)
-    (hGeom₁ : Unproved.Teichmuller.OriginalFNMarkedReflectionPhaseGeometry
-      Y hg hY hA₁ hAlt₁ D₁ J hJ hJcuffs hJpants)
-    (hWPReflection₁ : Unproved.Teichmuller.OriginalTeichmullerReflectionWPIsometry
-      Y hpY hg hY hΔ J hJ hsmooth)
-    (hWPForm₁ : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      Y hpY hg hY hΔ hfY hsmooth)
-    (hFrickeBers₁ : Unproved.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
-      Y hg hY hΔ hfY hpY hsmooth hA₁)
-    (hvariation₁ : ∀ μ : Ball Δ,
-      Unproved.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
-        (deformedNativeSurface Y hY hΔ hpY μ)
-        (deformedNativeSurface_uniformization Y hY hΔ hpY μ) hg
-        (deformedNativeSurface_hasGenus Y hY hΔ hpY μ)
-        (deformedGroup_spec hΔ μ).1
-        (deformedNativeSurface_actsFreely Y hY hΔ hpY μ) hsmooth)
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0})
-
-    (hCartan₁ : letI := C₁
-      letI : IsManifold RI ω T₁ := realManifold₁
-      ∀ (k : I) (U V : FormInterior.SmoothVectorField RI (M := T₁)),
-        let data := sameOriginalFN_unitCurve_localFlowData
-          Y hpY hg hY hΔ hfY hsmooth hA₁ hAlt₁ D₁ hU₁ φ₁ Θ₁ hφ₁ hΘ₁ hRigid₁ hRealize₁
-            hCompat₁ k (left k)
-        Unproved.Teichmuller.OriginalWeilPeterssonFormCartanAlong
-          Y hpY hg hY hΔ hfY hsmooth hWPForm₁ ⊤ 1 (by norm_num)
-          (fun t a => sameOriginalFNUnitCurve Y hg hY hA₁ hAlt₁ D₁
-            hU₁ φ₁ Θ₁ hφ₁ hΘ₁ hRigid₁ hRealize₁ a k (left k) t)
-          (sameOriginalFNSignedTwistField Y hpY hg hY hΔ hfY hsmooth
-            hA₁ hAlt₁ D₁ hU₁ φ₁ Θ₁ hφ₁ hΘ₁ hRigid₁ hRealize₁ hCompat₁ k (left k)) U V
-          data.1 data.2.1 data.2.2.1 data.2.2.2) :
+    (hJpants : ∀ a, J '' (D₁.component a).val = (D₁.component a).val) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := C
     letI := C₁
@@ -222,15 +152,14 @@ theorem originalFN_book_Wolpert_via_matching_deformed_reference
   let := C₁
   let : IsManifold RI ω T := realManifold
   let : IsManifold RI ω T₁ := realManifold₁
-  have hLeft := originalFN_same_bookLeft_under_reference_transport D₀ mν D₁ t₀₁ hBook
+  have hLeft := originalFN_same_bookLeft_under_reference_transport D₀ mν D₁ t₀₁
   have hTarget := sameOriginalFN_book_core_for_left
-    Y hpY hg hY hΔ hsmooth hA₁ hAlt₁ D₁ J hJ hJcuffs hJpants
-    hU₁ φ₁ Θ₁ hφ₁ hΘ₁ hRigid₁ hRealize₁ left
-    hWPForm₁ hFrickeBers₁ hvariation₁ hjets hCompat₁ hRebase₁ hGeom₁ hWPReflection₁ hCartan₁ hLeft
+    Y hpY hg hY hΔ hA₁ D₁ J hJ hJcuffs hJpants
+    φ₁ Θ₁ hφ₁ hΘ₁ left
+    hRebase₁ hLeft
   obtain ⟨n, hn⟩ := exists_originalFN_deformed_reference_book_covector_shear
-    R hp hg hgenus hΓ hfree hsmooth ν F hF hmark D₀ D₁ t₀₁ hA hA₁
-    φ φ₁ Θ Θ₁ hφ hφ₁ hΘ hΘ₁ hAlt hAlt₁
-    hU hU₁ hRigid hRigid₁ hRealize hRealize₁ hCompat hCompat₁ hBook
+    R hp hg hgenus hΓ hfree ν F hF hmark D₀ D₁ t₀₁ hA hA₁
+    φ φ₁ Θ Θ₁ hφ hφ₁ hΘ hΘ₁
   intro q v w
   let P : TangentSpace RI q → TangentSpace RI (Aν q) :=
     fun z => (D₁t (Aν q)).symm (fderiv ℝ f (BC q) (D q z))
@@ -238,7 +167,7 @@ theorem originalFN_book_Wolpert_via_matching_deformed_reference
     omega q ![v, w] = omega₁ (Aν q) ![P v, P w] := by
       simpa only [P] using
         nativeWeilPeterssonRealForm_deformedReference_allPoints_coordinates
-          R hp hg hgenus hΓ hfree hsmooth ν q v w
+          R hp hg hgenus hΓ hfree ν q v w
     _ = ∑ j,
         ((mvfderiv RI Nbook₁ (Aν q) (P v)).2 j *
             (mvfderiv RI Nbook₁ (Aν q) (P w)).1 j -
@@ -261,54 +190,20 @@ local notation "L" => (fun (j : I) (q : T) => VectorField.mpullback RI FI Nbook
   (fun y : FNModel =>
     (ContinuousLinearEquiv.symm (NormedSpace.fromTangentSpace (𝕜 := ℝ) y)) (b (Sum.inl j))) q)
 
-include hmark t₀₁ in
+include hmark t₀₁ hφ hΘ in
 /-- The English corollary for each SAME actual cuff of the compatible
 decomposition on the original reference: its actual book length pullback
 contracts to minus the differential of its actual book twist coordinate. -/
 theorem originalFN_book_length_contraction_via_matching_deformed_reference
-    (hCompat : Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize)
-    (hCompat₁ : Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-      Y hpY hg hY hΔ hfY hsmooth hA₁ hAlt₁ D₁ hU₁ φ₁ Θ₁ hφ₁ hΘ₁ hRigid₁ hRealize₁)
     (hRebase₁ : Unproved.Teichmuller.OriginalFNSameCurveDeformedReferenceMarking
-      Y hpY hg hY hΔ hfY hA₁ hAlt₁ D₁ hU₁ φ₁ Θ₁ hφ₁ hΘ₁ hRigid₁ hRealize₁ left)
+      Y hpY hg hY hΔ hfY hA₁ D₁ φ₁ Θ₁ hφ₁ hΘ₁ left)
     (J : (deformedTargetSource R hgenus hΓ hp ν).carrier ≃ₜ
       (deformedTargetSource R hgenus hΓ hp ν).carrier)
     (hJ : @LiZhongQC.IsAnticonformalInvolution
       (deformedTargetSource R hgenus hΓ hp ν).carrier inferInstance
       (Y).toRiemannAtlas.toChartedSpace J)
     (hJcuffs : ∀ j, J '' range (D₁.cuff j).curve = range (D₁.cuff j).curve)
-    (hJpants : ∀ a, J '' (D₁.component a).val = (D₁.component a).val)
-    (hGeom₁ : Unproved.Teichmuller.OriginalFNMarkedReflectionPhaseGeometry
-      Y hg hY hA₁ hAlt₁ D₁ J hJ hJcuffs hJpants)
-    (hWPReflection₁ : Unproved.Teichmuller.OriginalTeichmullerReflectionWPIsometry
-      Y hpY hg hY hΔ J hJ hsmooth)
-    (hWPForm₁ : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      Y hpY hg hY hΔ hfY hsmooth)
-    (hFrickeBers₁ : Unproved.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
-      Y hg hY hΔ hfY hpY hsmooth hA₁)
-    (hvariation₁ : ∀ μ : Ball Δ,
-      Unproved.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
-        (deformedNativeSurface Y hY hΔ hpY μ)
-        (deformedNativeSurface_uniformization Y hY hΔ hpY μ) hg
-        (deformedNativeSurface_hasGenus Y hY hΔ hpY μ)
-        (deformedGroup_spec hΔ μ).1
-        (deformedNativeSurface_actsFreely Y hY hΔ hpY μ) hsmooth)
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0})
-
-    (hCartan₁ : letI := C₁
-      letI : IsManifold RI ω T₁ := realManifold₁
-      ∀ (k : I) (U V : FormInterior.SmoothVectorField RI (M := T₁)),
-        let data := sameOriginalFN_unitCurve_localFlowData
-          Y hpY hg hY hΔ hfY hsmooth hA₁ hAlt₁ D₁ hU₁ φ₁ Θ₁ hφ₁ hΘ₁ hRigid₁ hRealize₁
-            hCompat₁ k (left k)
-        Unproved.Teichmuller.OriginalWeilPeterssonFormCartanAlong
-          Y hpY hg hY hΔ hfY hsmooth hWPForm₁ ⊤ 1 (by norm_num)
-          (fun t a => sameOriginalFNUnitCurve Y hg hY hA₁ hAlt₁ D₁
-            hU₁ φ₁ Θ₁ hφ₁ hΘ₁ hRigid₁ hRealize₁ a k (left k) t)
-          (sameOriginalFNSignedTwistField Y hpY hg hY hΔ hfY hsmooth
-            hA₁ hAlt₁ D₁ hU₁ φ₁ Θ₁ hφ₁ hΘ₁ hRigid₁ hRealize₁ hCompat₁ k (left k)) U V
-          data.1 data.2.1 data.2.2.1 data.2.2.2) :
+    (hJpants : ∀ a, J '' (D₁.component a).val = (D₁.component a).val) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := C
     letI := C₁
@@ -324,12 +219,11 @@ theorem originalFN_book_length_contraction_via_matching_deformed_reference
   let : IsManifold RI ω T := realManifold
   let : IsManifold RI ω T₁ := realManifold₁
   have hWolpert := originalFN_book_Wolpert_via_matching_deformed_reference
-    R hp hg hgenus hΓ hfree hsmooth ν F hF hmark D₀ D₁ t₀₁ hA hA₁
-    φ φ₁ Θ Θ₁ hφ hφ₁ hΘ hΘ₁ hAlt hAlt₁ hU hU₁ hRigid hRealize hRigid₁ hRealize₁ hBook
-    hCompat hCompat₁ hRebase₁ J hJ hJcuffs hJpants hGeom₁ hWPReflection₁
-    hWPForm₁ hFrickeBers₁ hvariation₁ hjets hCartan₁
+    R hp hg hgenus hΓ hfree ν F hF hmark D₀ D₁ t₀₁ hA hA₁
+    φ φ₁ Θ Θ₁ hφ hφ₁ hΘ hΘ₁
+    hRebase₁ J hJ hJcuffs hJpants
   have hbook := sameOriginalFN_book_tangent_expansion
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat left
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left
   let P (j : I) : FNModel →L[ℝ] ℝ := (ContinuousLinearMap.proj j).comp
     (ContinuousLinearMap.snd ℝ (I → ℝ) (I → ℝ))
   have htauDeriv (q : T) (j : I) (z : TangentSpace RI q) :

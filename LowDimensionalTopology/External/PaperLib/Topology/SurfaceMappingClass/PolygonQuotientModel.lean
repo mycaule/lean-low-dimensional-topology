@@ -7,12 +7,12 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicRealization
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PolygonDisk
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Identification
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Identification
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Disk
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
-import LowDimensionalTopology.External.TauCeti.Topology.Circle.AddCircle
-import LowDimensionalTopology.External.TauCeti.Topology.Homeomorph.Quotient
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Disk
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
+import TauCeti.Topology.Circle.AddCircle
+import TauCeti.Topology.Homeomorph.Quotient
 
 /-!
 # Polygonal Disk Boundary Homeomorphism and `PolygonQuotient` Model

@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNTwistPhaseAnalytic
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNReferenceTwistShear
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNBookUnitCurve
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeRealTangentTrivialization
@@ -32,7 +33,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : letI := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0}) (ν : Ball Γ)
+    (ν : Ball Γ)
 
 local notation "Y" => deformedNativeSurface R hgenus hΓ hp ν
 local notation "hY" => deformedNativeSurface_hasGenus R hgenus hΓ hp ν
@@ -42,11 +43,10 @@ local notation "hΔ" => And.left (deformedGroup_spec hΓ ν)
 local notation "hfY" => deformedNativeSurface_actsFreely R hgenus hΓ hp ν
 local notation "hpY" => deformedNativeSurface_uniformization R hgenus hΓ hp ν
 local notation "Aν" => deformedReferenceChangeEquiv R hp hg hgenus hΓ ν
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "T" => TeichmullerSpace R
 local notation "T₁" => TeichmullerSpace Y
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "C₁" => canonicalComplexChartedSpace Y hg hY hP hΔ hfY hpY hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "C₁" => canonicalComplexChartedSpace Y hg hY hΔ hfY hpY
 
 variable
     (F : SmoothSurfaceEquiv R.toRiemannSurface
@@ -76,9 +76,8 @@ variable {e : X ≃ₜ PolygonQuotient g}
         (surface := deformedNativeSurface R hgenus hΓ hp ν)
         (marking := F) (orientation_preserving := hF) : MarkedRiemannSurface R)
       (N := N) D₁)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hA₁ : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable
-      (deformedNativeSurface R hgenus hΓ hp ν) hg e₁)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
+    (hA₁ : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := (deformedNativeSurface R hgenus hΓ hp ν)) hg e₁ m))
     (A₁ : OriginalFNGeometricFamily hA₁ D₁)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (φ₁ : C(nativeFrickeImage hA₁, Fin (3 * g - 3) → Circle))
@@ -104,12 +103,12 @@ local notation "E" => I → ℂ
 local notation "V" => (I → ℝ) × (I → ℝ)
 local notation "RI" => 𝓘(ℝ, E)
 local notation "VI" => 𝓘(ℝ, V)
-local notation "BC" => bersCoordinates R hg hgenus hP hΓ hfree hp
-local notation "BC₁" => bersCoordinates Y hg hY hP hΔ hfY hpY
-local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
-local notation "DY" => nativeWeilPeterssonRealTangentCoordinateEquiv Y hpY hg hY hΔ hfY hsmooth
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
-local notation "chart₁" => nativeWeilPeterssonCoordinateChart Y hpY hg hY hΔ hfY hsmooth
+local notation "BC" => bersCoordinates R hg hgenus hΓ hfree hp
+local notation "BC₁" => bersCoordinates Y hg hY hΔ hfY hpY
+local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv R hp hg hgenus hΓ hfree
+local notation "DY" => nativeWeilPeterssonRealTangentCoordinateEquiv Y hpY hg hY hΔ hfY
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
+local notation "chart₁" => nativeWeilPeterssonCoordinateChart Y hpY hg hY hΔ hfY
 local notation "f" => deformedReferenceWeilPeterssonCoordinateMap R hp hg hgenus hΓ ν
 
 private theorem actualFN_chart_differential
@@ -121,7 +120,7 @@ private theorem actualFN_chart_differential
   let := C
   let : IsManifold RI ω T := Topology.IsOpenEmbedding.isManifold_singleton
     («I» := RI) (n := ω)
-    (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hP hΓ hfree hp hsmooth)
+    (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hΓ hfree hp)
   let c := chart (basePoint R)
   have hs : a ∈ c.source := mem_chart_source E a
   have ht : BC a ∈ c.target := c.map_source hs
@@ -129,10 +128,10 @@ private theorem actualFN_chart_differential
   have hDsymm : (D a).symm.toContinuousLinearMap = mfderiv RI RI c.symm (BC a) := by
     have hcoord : (c : T → E) a = BC a :=
       congrFun (nativeWeilPeterssonCoordinateChart_coe
-        R hp hg hgenus hΓ hfree hsmooth (basePoint R)) a
+        R hp hg hgenus hΓ hfree (basePoint R)) a
     rw [← hcoord]
     rw [← nativeWeilPeterssonRealTangentCoordinateEquiv_symmL
-      R hp hg hgenus hΓ hfree hsmooth (basePoint R) a]
+      R hp hg hgenus hΓ hfree (basePoint R) a]
     have h := TangentBundle.symmL_trivializationAt («I» := RI)
       (x₀ := basePoint R) (x := a) hs
     simpa only [c, nativeWeilPeterssonCoordinateChart, extChartAt_coe_symm, extChartAt_coe,
@@ -160,42 +159,13 @@ private def actualFNReferenceShear (n : I → ℤ) : V →L[ℝ] V :=
     (n j : ℝ) • (ContinuousLinearMap.proj j : (I → ℝ) →L[ℝ] ℝ)
   P.prod (Q + B.comp P)
 
-variable
-    (hAlt : ∀ k : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA k))
-    (hAlt₁ : ∀ k : MarkedRiemannSurface.{0, 0}
-      (deformedNativeSurface R hgenus hΓ hp ν),
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA₁ k))
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
-    (hU₁ : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic
-      (deformedNativeSurface R hgenus hΓ hp ν) hg
-      (deformedNativeSurface_hasGenus R hgenus hΓ hp ν) hA₁ hAlt₁ D₁)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity R hg hgenus hA hAlt D₀ φ Θ)
-    (hRigid₁ : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      (deformedNativeSurface R hgenus hΓ hp ν) hg
-      (deformedNativeSurface_hasGenus R hgenus hΓ hp ν) hA₁ hAlt₁ D₁ φ₁ Θ₁)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize₁ : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      (deformedNativeSurface R hgenus hΓ hp ν) hg
-      (deformedNativeSurface_hasGenus R hgenus hΓ hp ν) hA₁ hAlt₁ D₁ φ₁ Θ₁)
-    (hCompat : Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize)
-    (hCompat₁ : Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-      (deformedNativeSurface R hgenus hΓ hp ν)
-      (deformedNativeSurface_uniformization R hgenus hΓ hp ν) hg
-      (deformedNativeSurface_hasGenus R hgenus hΓ hp ν)
-      (And.left (deformedGroup_spec hΓ ν))
-      (deformedNativeSurface_actsFreely R hgenus hΓ hp ν)
-      hsmooth hA₁ hAlt₁ D₁ hU₁ φ₁ Θ₁ hφ₁ hΘ₁ hRigid₁ hRealize₁)
-    (hBook : Unproved.Teichmuller.OriginalFNBookLeftCopyTransport D₀)
+local notation "left" => Classical.choose (originalFNBookLeftCopyTransport_proved D₀)
+local notation "Nraw" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
+local notation "Nraw₁" => originalFNNativeRescaledCoordinateMap Y hg hY hA₁ D₁ Θ₁
+local notation "Nbook" => originalFNBookNativeCoordinateMap R hg hgenus hA D₀ Θ left
+local notation "Nbook₁" => originalFNBookNativeCoordinateMap Y hg hY hA₁ D₁ Θ₁ left
 
-local notation "left" => Classical.choose hBook
-local notation "Nraw" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
-local notation "Nraw₁" => originalFNNativeRescaledCoordinateMap Y hg hY hA₁ hAlt₁ D₁ Θ₁
-local notation "Nbook" => originalFNBookNativeCoordinateMap R hg hgenus hA hAlt D₀ Θ left
-local notation "Nbook₁" => originalFNBookNativeCoordinateMap Y hg hY hA₁ hAlt₁ D₁ Θ₁ left
-
-include hmark t₀₁ hCompat hCompat₁ in
+include hmark t₀₁ hφ hφ₁ hΘ hΘ₁ in
 /-- The actual fixed reference derivative has the derived integer covector
 shear on the SAME geometrically specified book-left coordinates, for every
 original point and original real tangent vector. -/
@@ -213,22 +183,24 @@ theorem exists_originalFN_deformed_reference_book_covector_shear :
   let := C₁
   let : IsManifold RI ω T := Topology.IsOpenEmbedding.isManifold_singleton
     («I» := RI) (n := ω)
-    (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hP hΓ hfree hp hsmooth)
+    (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hΓ hfree hp)
   let : IsManifold RI ω T₁ := Topology.IsOpenEmbedding.isManifold_singleton
     («I» := RI) (n := ω)
-    (canonicalBersCoordinates_isOpenEmbedding Y hg hY hP hΔ hfY hpY hsmooth)
+    (canonicalBersCoordinates_isOpenEmbedding Y hg hY hΔ hfY hpY)
   obtain ⟨n, hn⟩ := originalFN_deformed_reference_native_twist_shear
-    R hp hg hgenus hΓ hfree hsmooth ν F hF hmark
-      D₀ D₁ t₀₁ hA hA₁ (Classical.choose hU₁) φ φ₁ Θ Θ₁ hφ hφ₁ hΘ hΘ₁ hAlt hAlt₁
+    R hp hg hgenus hΓ hfree ν F hF hmark
+      D₀ D₁ t₀₁ hA hA₁
+      (Classical.choose (originalFNTwistPhaseAnalytic_proved D₁ hg hY hA₁))
+      φ φ₁ Θ Θ₁ hφ hφ₁ hΘ hΘ₁
   let nb : I → ℤ := fun j => if left j = 0 then n j else -n j
   let S := actualFNReferenceShear (g := g) nb
   let Sign := originalFNBookCoordinateSignEquiv left
-  have heq := originalFNBookNativeCoordinateMap_eq R hg hgenus hA hAlt D₀ Θ left
-  have heq₁ := originalFNBookNativeCoordinateMap_eq Y hg hY hA₁ hAlt₁ D₁ Θ₁ left
+  have heq := originalFNBookNativeCoordinateMap_eq R hg hgenus hA D₀ Θ left
+  have heq₁ := originalFNBookNativeCoordinateMap_eq Y hg hY hA₁ D₁ Θ₁ left
   have hreg := sameOriginalFN_native_regular_and_isInvertible
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ
   have hreg₁ := sameOriginalFN_native_regular_and_isInvertible
-    Y hpY hg hY hΔ hfY hsmooth hA₁ hAlt₁ D₁ hU₁ φ₁ Θ₁ hφ₁ hΘ₁ hRigid₁ hRealize₁ hCompat₁
+    Y hpY hg hY hΔ hfY hA₁ D₁ φ₁ Θ₁ hφ₁ hΘ₁
   have hsmoothBook : ContMDiff RI VI ∞ Nbook := by
     rw [heq]
     exact Sign.toContinuousLinearMap.contMDiff.comp hreg.1
@@ -258,7 +230,7 @@ theorem exists_originalFN_deformed_reference_book_covector_shear :
     have hinv : c₁.symm (BC₁ (Aν (c.symm z))) = Aν (c.symm z) := by
       have hcoord₁ : (c₁ : T₁ → E) (Aν (c.symm z)) = BC₁ (Aν (c.symm z)) :=
         congrFun (nativeWeilPeterssonCoordinateChart_coe
-          Y hpY hg hY hΔ hfY hsmooth (basePoint Y)) (Aν (c.symm z))
+          Y hpY hg hY hΔ hfY (basePoint Y)) (Aν (c.symm z))
       rw [← hcoord₁]
       exact c₁.left_inv (mem_chart_source E (Aν (c.symm z)))
     change Nbook₁ (c₁.symm (f z)) = S (Nbook (c.symm z))
@@ -268,13 +240,13 @@ theorem exists_originalFN_deformed_reference_book_covector_shear :
   have hx : BC q ∈ c.target := c.map_source (mem_chart_source E q)
   have hpoint : f (BC q) = BC₁ (Aν q) :=
     deformedReferenceWeilPeterssonCoordinateMap_point R hp hg hgenus hΓ hfree ν q
-  have hdata := actualFN_chart_differential R hp hg hgenus hΓ hfree hsmooth
+  have hdata := actualFN_chart_differential R hp hg hgenus hΓ hfree
     Nbook q ((hsmoothBook q).mdifferentiableAt (by simp))
-  have hdata₁ := actualFN_chart_differential Y hpY hg hY hΔ hfY hsmooth
+  have hdata₁ := actualFN_chart_differential Y hpY hg hY hΔ hfY
     Nbook₁ (Aν q) ((hsmoothBook₁ (Aν q)).mdifferentiableAt (by simp))
   have hf : DifferentiableAt ℝ f (BC q) :=
     ((deformedReferenceWeilPeterssonCoordinateMap_analytic
-      R hp hg hgenus hΓ hfree hsmooth ν).1 (BC q) hx).differentiableAt.restrictScalars ℝ
+      R hp hg hgenus hΓ hfree ν).1 (BC q) hx).differentiableAt.restrictScalars ℝ
   have hG₁ : DifferentiableAt ℝ G₁ (f (BC q)) := by
     rw [hpoint]
     exact hdata₁.1

@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalSmoothMetricAreaMeasure
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricGreenFlux
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricGreenIntegral
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricGreenPartition
@@ -28,12 +29,11 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 /-- A single subordinate original-chart weight satisfies the integrated
 product rule for the actual metric area and native flux vector field. -/
 theorem integral_chart_balance_eq_zero (g : SmoothSurfaceMetric R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R g)
     (F : X → ℝ) (hF : Continuous F) (p : X) :
     let := R.toRiemannAtlas.toChartedSpace
     let := R.toRiemannAtlas.isRealManifold
     letI : MeasurableSpace X := borel X
-    let μ : Measure X := harea.exists.choose
+    let μ : Measure X := (originalSmoothMetricAreaMeasure R g).exists.choose
     let e : OriginalComplexChart R.toRiemannSurface :=
       ⟨chartAt ℂ p, chart_mem_atlas ℂ p⟩
     ∀ (W : FormInterior.SmoothVectorField 𝓘(ℝ, ℂ) (M := X))
@@ -50,7 +50,7 @@ theorem integral_chart_balance_eq_zero (g : SmoothSurfaceMetric R.toRiemannSurfa
   let : MeasurableSpace X := borel X
   let : BorelSpace X := ⟨rfl⟩
   let : CompactSpace X := R.compactSpace
-  let μ : Measure X := harea.exists.choose
+  let μ : Measure X := (originalSmoothMetricAreaMeasure R g).exists.choose
   let e : OriginalComplexChart R.toRiemannSurface :=
     ⟨chartAt ℂ p, chart_mem_atlas ℂ p⟩
   dsimp only
@@ -120,7 +120,7 @@ theorem integral_chart_balance_eq_zero (g : SmoothSurfaceMetric R.toRiemannSurfa
     (∫ x, H x ∂μ) = ∫ x in e.val.source, H x ∂μ :=
       (setIntegral_eq_integral_of_forall_compl_eq_zero hHzero).symm
     _ = ∫ z in e.val.target, H (e.val.symm z) * ρ z :=
-      scalar_integral_preferred_chart R g harea H hH p
+      scalar_integral_preferred_chart R g H hH p
     _ = ∫ z in e.val.target,
         2 * ∑ j : Fin 2, fderiv ℝ (ψ j) z (Complex.basisOneI j) :=
       setIntegral_congr_fun e.val.open_target.measurableSet hlocal
@@ -131,12 +131,11 @@ theorem integral_chart_balance_eq_zero (g : SmoothSurfaceMetric R.toRiemannSurfa
 /-- An actual native flux with the displayed original Gram-density divergence
 has zero total integral on the closed original surface. -/
 theorem integral_eq_zero_of_coordinate_flux (g : SmoothSurfaceMetric R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R g)
     (F : X → ℝ) (hF : Continuous F) :
     let := R.toRiemannAtlas.toChartedSpace
     let := R.toRiemannAtlas.isRealManifold
     letI : MeasurableSpace X := borel X
-    let μ : Measure X := harea.exists.choose
+    let μ : Measure X := (originalSmoothMetricAreaMeasure R g).exists.choose
     ∀ (W : FormInterior.SmoothVectorField 𝓘(ℝ, ℂ) (M := X))
       (_ : ∀ (e : OriginalComplexChart R.toRiemannSurface) (z : ℂ), z ∈ e.val.target →
         metricAreaDensity g e z * F (e.val.symm z) =
@@ -150,8 +149,8 @@ theorem integral_eq_zero_of_coordinate_flux (g : SmoothSurfaceMetric R.toRiemann
   let : MeasurableSpace X := borel X
   let : BorelSpace X := ⟨rfl⟩
   let : CompactSpace X := R.compactSpace
-  let μ : Measure X := harea.exists.choose
-  let : IsFiniteMeasure μ := harea.exists.choose_spec.1
+  let μ : Measure X := (originalSmoothMetricAreaMeasure R g).exists.choose
+  let : IsFiniteMeasure μ := (originalSmoothMetricAreaMeasure R g).exists.choose_spec.1
   dsimp only
   intro W hflux
   obtain ⟨P, s, hsub, _, hsum⟩ := exists_finite_chart_partition R
@@ -166,7 +165,7 @@ theorem integral_eq_zero_of_coordinate_flux (g : SmoothSurfaceMetric R.toRiemann
       (hH i).continuousOn (μ := μ)
     simpa only [IntegrableOn, Measure.restrict_univ] using hi
   have hzero (i : X) : (∫ x, H i x ∂μ) = 0 :=
-    integral_chart_balance_eq_zero R g harea F hF i W
+    integral_chart_balance_eq_zero R g F hF i W
       (hflux ⟨chartAt ℂ i, chart_mem_atlas ℂ i⟩) (P i) (hPi i) (hsub i)
   have hpoint (x : X) : ∑ i ∈ s, H i x = F x := by
     have hd := sum_scalarDirectional_eq_zero R.toRiemannSurface s (fun i => P i)

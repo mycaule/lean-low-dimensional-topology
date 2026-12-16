@@ -5,8 +5,8 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 public import LowDimensionalTopology.Geometry.Surfaces.FiniteSimplexCells
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFiniteTypePantsEquivalence
+public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.InteriorGeodesicMulticurve
 
 /-! A genuine finite surface triangulation has no cells above dimension two.
 The existing cellular-to-singular comparison therefore gives the exact Euler

@@ -3,7 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 public import LowDimensionalTopology.Geometry.Polygon.Triangulation.PolygonTriangulation
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.FreeTriangle
+public import LeanPool.ClassificationOfSurfaces.Moise.FreeTriangle
 /-! # Genuine native polygon density area and derived mesh additivity
 
 Every boundary and overlap is handled in the actual hyperbolic density measure.

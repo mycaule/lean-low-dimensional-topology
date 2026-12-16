@@ -138,7 +138,6 @@ condition in a genuine isothermal chart. Trace zero is assumed on a
 neighbourhood, so the opposite-diagonal identity can be differentiated there. -/
 theorem metricTensorDivergence_local_isothermal_cr
     (G : AtlasInducedMetric R.toRiemannSurface)
-    (hdiv : Unproved.Teichmuller.OriginalSmoothMetricTensorDivergence.{u})
     (h : SmoothSymmetricTwoTensor R)
     (e : OriginalComplexChart R.toRiemannSurface) (z : ℂ) (hz : z ∈ e.val.target) :
     letI := R.toRiemannAtlas.toChartedSpace
@@ -151,7 +150,7 @@ theorem metricTensorDivergence_local_isothermal_cr
     let b : ℂ → ℝ := fun w =>
       symmetricTensorGramInChart R h e (e.val.symm w) 1 Complex.I
     let delta : RealSurfaceTangent R.toRiemannSurface x →L[ℝ] ℝ :=
-      (metricTensorDivergence R G.metric hdiv h).toFun x
+      (metricTensorDivergence R G.metric h).toFun x
     (∀ᶠ w in 𝓝 z, metricTensorTrace R G.metric h (e.val.symm w) = 0) →
       delta (D.symm 1) =
         (fderiv ℝ a z 1 + fderiv ℝ b z Complex.I) / rho ∧
@@ -182,7 +181,7 @@ theorem metricTensorDivergence_local_isothermal_cr
   let a : ℂ → ℝ := fun w => H w 0 0
   let b : ℂ → ℝ := fun w => H w 0 1
   let delta : RealSurfaceTangent R.toRiemannSurface x →L[ℝ] ℝ :=
-    (metricTensorDivergence R G.metric hdiv h).toFun x
+    (metricTensorDivergence R G.metric h).toFun x
   dsimp only
   intro htrace
   change delta (D.symm 1) =
@@ -268,7 +267,7 @@ theorem metricTensorDivergence_local_isothermal_cr
       - (1 / 2 : ℝ) * (∑ k : Fin 2, ∑ l : Fin 2, ∑ j : Fin 2,
         (M z)⁻¹ k l * A z l j * fderiv ℝ (fun w => M w j k) z (β i)) := by
     simpa only [Complex.coe_basisOneI] using
-      metricTensorDivergence_coordinates R G.metric hdiv h e z hz i
+      metricTensorDivergence_coordinates R G.metric h e z hz i
   have h0 : delta (D.symm 1) =
       (fderiv ℝ a z 1 + fderiv ℝ b z Complex.I) / r z := by
     have hs := hdelta 0

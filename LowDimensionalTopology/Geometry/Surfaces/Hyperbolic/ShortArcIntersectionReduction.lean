@@ -19,10 +19,9 @@ open Hyperbolic Teichmuller Mobius
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
 local notation "C₀" => EssentialSimpleCircle X
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hR hGeom
+local notation "ι" => geometricIntersectionNumber R hg hR
 variable (M : HyperbolicSurfaceModel R.toRiemannSurface)
 local notation "G₀" => OriginalClosedGeodesic M
 
@@ -47,11 +46,13 @@ theorem weighted_small_values_of_short_arcs (F : Finset (C₀))
         ∃ a ∈ shortSimpleClasses R M
           (2 * K * q.length.toReal / (range q.curve ∩ range r.curve).ncard + r.length.toReal),
           K * ι c.freeClass a ≤ 3 * (range q.curve ∩ range r.curve).ncard) :
-    Unproved.Surfaces.WeightedIntersectionClosureSmallValues R hg hR hGeom := by
+    ∀ (f : NonnegativeSpectrum X),
+      f ∈ nonzeroWeightedIntersectionSpectrumClosure R hg hR →
+        ∀ ε : ℝ, 0 < ε → ∃ a : EssentialSimpleFreeClass X, (f a : ℝ) < ε := by
   let := R.t2Space
   obtain ⟨C, B, hC, hB, hmax⟩ :=
-    exists_maximal_filling_intersection R hg hR hGeom M F hgeo D hD hbound
-  apply weighted_small_values_of_finite_tests R hg hR hGeom F
+    exists_maximal_filling_intersection R hg hR M F hgeo D hD hbound
+  apply weighted_small_values_of_finite_tests R hg hR F
   intro K hK
   let T : ℝ := 2 * K * C + B
   refine ⟨shortSimpleClasses R M T, shortSimpleClasses_finite R M T, ?_⟩
@@ -72,7 +73,7 @@ theorem weighted_small_values_of_short_arcs (F : Finset (C₀))
     have hcb := c.freeClass_eq_of_range_eq b (hc.trans (h.trans he))
     simp [N, hcb, geometricIntersectionNumber_self] at hpos
   have heN : (range q.curve ∩ range r.curve).ncard = N :=
-    q.intersection_ncard_eq_geometricIntersectionNumber R hg hR hGeom r hq hr hne c b hc he.symm
+    q.intersection_ncard_eq_geometricIntersectionNumber R hg hR r hq hr hne c b hc he.symm
   have ha := harcs q r hq hr hne c hc K hK (heN.symm ▸ not_le.mp hn)
   rw [heN] at ha
   obtain ⟨d, hd, hd'⟩ := ha

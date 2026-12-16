@@ -23,31 +23,26 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 local notation "P₀" => ProjectiveNonnegativeSpectrum X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hgenus hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA
+local notation "B₀" => originalThurstonBoundary R hg hgenus
 local notation "V₀" => NonzeroNonnegativeSpectrum X
 local notation "W₀" => Ioi (0 : ℝ)
 local notation "π₀" => projectivizeNonnegativeSpectrum (X := X)
-local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA
 
 variable {κ : Type*} [Fintype κ] [Nonempty κ] (L : κ → EssentialSimpleCircle X)
-local notation "D₁" => nativeNonnegativeLengthImage R hg hgenus hA hAlt
-local notation "U₁" => pantsIntersectionSpectrumDomain R hg hgenus hGeom L
-local notation "D₀" => nativePantsThickProjectiveDomain R hg hgenus hA hAlt L
-local notation "W₁" => nativePantsBoundaryDomain R hg hgenus L hGeom
-local notation "T₀" => nativePantsThickFrickeDomain R hg hgenus hA hAlt L
+local notation "D₁" => nativeNonnegativeLengthImage R hg hgenus hA
+local notation "U₁" => pantsIntersectionSpectrumDomain R hg hgenus L
+local notation "D₀" => nativePantsThickProjectiveDomain R hg hgenus hA L
+local notation "W₁" => nativePantsBoundaryDomain R hg hgenus L
+local notation "T₀" => nativePantsThickFrickeDomain R hg hgenus hA L
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The local comparison law in the original projective quotient.
@@ -57,16 +52,16 @@ theorem nativePantsProjectiveInteriorChart_tendsto_iff (q : D₁ ≃ₜ U₁)
     (hb : ∀ b : A₀, ∃ C : ℝ, ∀ x : D₁, (∀ j, 1 < (x.val (L j).freeClass : ℝ)) →
       ((q x).val b : ℝ) ≤ x.val b ∧ (x.val b : ℝ) ≤ (q x).val b + C)
     (a₀ : A₀) (w : W₁) (l : Filter (D₀ a₀)) :
-    let e := nativePantsProjectiveInteriorChart R hg hgenus hA hAlt L hGeom q hq a₀
+    let e := nativePantsProjectiveInteriorChart R hg hgenus hA L q hq a₀
     Tendsto (fun x => x.val) l (𝓝 w.val) ↔
       Tendsto (fun x => (e x).1.val) l (𝓝 w.val) ∧
       Tendsto (fun x => (e x).2.val) l (𝓝 (0 : ℝ)) := by
   let := nativeFrickeTopology hA
-  let f := fun y => nonzeroMarkedLengthSpectrum R hg hgenus a₀ ((nativeFrickeHomeomorph hA hAlt).symm y)
+  let f := fun y => nonzeroMarkedLengthSpectrum R hg hgenus a₀ ((nativeFrickeHomeomorph hA).symm y)
   let a := fun j => (L j).freeClass
-  let e := nativePantsProjectiveInteriorChart R hg hgenus hA hAlt L hGeom q hq a₀
+  let e := nativePantsProjectiveInteriorChart R hg hgenus hA L q hq a₀
   choose u hu he using fun x : D₀ a₀ => (show ∃ y ∈ T₀, I₀ a₀ y = x.val from x.property)
-  let d := fun x => nativeNonnegativeLengthHomeomorph R hg hgenus hA hAlt (u x)
+  let d := fun x => nativeNonnegativeLengthHomeomorph R hg hgenus hA (u x)
   let v : D₀ a₀ → NonzeroNonnegativeSpectrum X := fun x =>
     ⟨(q (d x)).val, (q (d x)).property.1.2⟩
   have hval (x : D₀ a₀) : (⟨I₀ a₀ (u x), ⟨_, hu x, rfl⟩⟩ : D₀ a₀) = x := Subtype.ext (he x)
@@ -74,21 +69,21 @@ theorem nativePantsProjectiveInteriorChart_tendsto_iff (q : D₁ ≃ₜ U₁)
   have h₁ : (fun x => (e x).1.val) = fun x => π₀ (v x) := by
     funext x
     exact (congrArg (fun y => (e y).1.val) (hval x).symm).trans
-      (nativePantsProjectiveInteriorChart_fst_image R hg hgenus hA hAlt L hGeom q hq a₀ (u x) (hu x))
+      (nativePantsProjectiveInteriorChart_fst_image R hg hgenus hA L q hq a₀ (u x) (hu x))
   have h₂ : (fun x => (e x).2.val) = fun x =>
       (testMin Finset.univ Finset.univ_nonempty a (f (u x)).val)⁻¹ := by
     funext x
     exact (congrArg (fun y => (e y).2.val) (hval x).symm).trans
-      (nativePantsProjectiveInteriorChart_snd_image R hg hgenus hA hAlt L hGeom q hq a₀ (u x) (hu x))
+      (nativePantsProjectiveInteriorChart_snd_image R hg hgenus hA L q hq a₀ (u x) (hu x))
   have hdis := frickeProjectiveMarkedLengthSpectrum_disjoint_originalThurstonBoundary
-    R hg hgenus hA hAlt hGeom a₀
+    R hg hgenus hA a₀
   have hn : w.val ∉ range (π₀ ∘ f) := fun h => disjoint_left.mp hdis h w.property.1
-  obtain ⟨K, hk⟩ := exists_finite_intersection_filling_system R hg hgenus hGeom
+  obtain ⟨K, hk⟩ := exists_finite_intersection_filling_system R hg hgenus
   dsimp only
   rw [hp, h₁, h₂]
   refine projective_collar_tendsto_iff Finset.univ Finset.univ_nonempty a f K
-    (isCompact_fricke_filling_length_sublevel R hg hgenus hA hAlt hGeom K hk)
-    (isEmbedding_frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt a₀).continuous
+    (isCompact_fricke_filling_length_sublevel R hg hgenus hA K hk)
+    (isEmbedding_frickeProjectiveMarkedLengthSpectrum R hg hgenus hA a₀).continuous
     ⟨w.val, w.property.2⟩ hn u (fun x j _ => (L₀ (u x) (a j)).property)
     v (fun x j _ => (q (d x)).property.2 j) ?_ ?_ l
   · intro x

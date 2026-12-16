@@ -79,7 +79,7 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
 
 local notation "hfree" => LiZhongQC.s27g_actsFreely hp
-local notation "Q" => sourceGammaEquiv R hg hgenus (canonicalHandleGroupPresentation g) hΓ hfree hp
+local notation "Q" => sourceGammaEquiv R hg hgenus hΓ hfree hp
 local notation "G" => QCNormalizerModular.ModularGroup hp
 local notation "T" => LiZhongQC.TeichGamma Γ
 local notation "ρ" => upperModularRepresentation R hg hgenus hΓ hp
@@ -106,12 +106,12 @@ theorem upperModular_finite_ball_transporter :
   apply (hfin.preimage E.injective.injOn).subset
   rintro γ ⟨b, hb, hγb⟩
   refine ⟨Q b, ?_, ?_⟩
-  · rw [← sourceGammaEquiv_distance R hg hgenus (canonicalHandleGroupPresentation g) hΓ hfree hp]
+  · rw [← sourceGammaEquiv_distance R hg hgenus hΓ hfree hp]
     exact hb
   · have he : Q (ρ γ b) = E γ • Q b :=
       gammaModularRepresentation_source R hg hgenus hΓ hp (E γ) b
     rw [← he, ← sourceGammaEquiv_distance R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓ hfree hp]
+      hΓ hfree hp]
     exact hγb
 
 include hg hgenus hΓ in

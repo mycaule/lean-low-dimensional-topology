@@ -19,7 +19,7 @@ namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Mobius
 
 open Fuchsian MeasureTheory
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {S : Type} [TopologicalSpace S] {U : TopologicalSpace.Opens S} {A : RiemannAtlas U}
   (input : OriginalGeodesicBoundaryInput U A)
@@ -121,6 +121,5 @@ theorem OriginalGeodesicBoundaryInput.stabilizerInclusion_range_eq_core_of_compl
     · exact hno
   rw [← input.stabilizerRegion_image, hc, ← input.stabilizerModel.preimage_modelConvexCore hNE]
   exact input.stabilizerModel.discCover_surjective.image_preimage _
-
 
 end LowDimensionalTopology.Geometry.Surfaces

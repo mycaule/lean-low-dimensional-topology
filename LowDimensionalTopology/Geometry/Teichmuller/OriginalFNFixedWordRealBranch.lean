@@ -42,7 +42,6 @@ private structure FixedWordFrame
   diag : E⁻¹.val * W * E.val = !![p, 0; 0, m]
   word_eq : ∀ (n : MarkedRiemannSurface.{0, 0} R)
     (P : NormalizedCanonicalFuchsianModel hg e n),
-    Unproved.Teichmuller.CanonicalLastPairAxisAlternation P →
     flattenFirstBookData P.firstBookCoordinates = x →
     ∃ (q : ℝ) (r : Fin 2 → ℝ), q ≠ 0 ∧ (∀ s, r s ≠ 0) ∧
       W = q • (FreeGroup.lift (fun s => P.matrices ((edgeLabelEquiv g).symm s)) w).val ∧
@@ -61,7 +60,6 @@ private theorem FixedWordFrame.angle_eq_height
     {w : FreeGroup (StandardLabels g)} {v : Fin 2 → FreeGroup (StandardLabels g)}
     {x : Fin (6 * g - 6) → ℝ} (F : FixedWordFrame R hg e w v x)
     {n : MarkedRiemannSurface.{0, 0} R} (P : NormalizedCanonicalFuchsianModel hg e n)
-    (hP : Unproved.Teichmuller.CanonicalLastPairAxisAlternation P)
     (hx : flattenFirstBookData P.firstBookCoordinates = x)
     (S : Matrix.SpecialLinearGroup (Fin 2) ℝ)
     (B : Fin 2 → Matrix.SpecialLinearGroup (Fin 2) ℝ)
@@ -76,7 +74,7 @@ private theorem FixedWordFrame.angle_eq_height
     ∃ (q : ℝ), q ≠ 0 ∧ F.W = q • S.val ∧
       F.angle = 2 * Real.pi / Real.log (F.p / F.m) *
         (Real.log (F.E⁻¹ • u 1).im - Real.log (F.E⁻¹ • u 0).im) := by
-  obtain ⟨q, r, hq, hr, hW, hV⟩ := F.word_eq n P hP hx
+  obtain ⟨q, r, hq, hr, hW, hV⟩ := F.word_eq n P hx
   rw [← hSdef] at hW
   have hVs (s : Fin 2) : F.V s = r s • (B s).val := by rw [hBdef]; exact hV s
   have hh (s : Fin 2) := raw_parameter_commonFoot_height S (B s) F.E hS htS (hB s) (htB s)
@@ -90,7 +88,6 @@ private theorem FixedWordFrame.angle_eq
     {w : FreeGroup (StandardLabels g)} {v : Fin 2 → FreeGroup (StandardLabels g)}
     {x : Fin (6 * g - 6) → ℝ} (F G : FixedWordFrame R hg e w v x)
     {n : MarkedRiemannSurface.{0, 0} R} (P : NormalizedCanonicalFuchsianModel hg e n)
-    (hP : Unproved.Teichmuller.CanonicalLastPairAxisAlternation P)
     (hx : flattenFirstBookData P.firstBookCoordinates = x)
     {inc : OriginalFNCuffIncidence g} (D : OriginalFNRealization P.model inc) (j : Fin (3 * g - 3))
     (hS : realSLMobius (FreeGroup.lift (fun s => P.matrices ((edgeLabelEquiv g).symm s)) w) ≠ 1)
@@ -111,9 +108,9 @@ private theorem FixedWordFrame.angle_eq
   choose hB htB u z N _hu _hne ho hbo hne using hfeet
   have hbo' (s : Fin 2) : (hHyperbolicAxis (B s) (hB s) (htB s)).Orthogonal (N s) :=
     ⟨z s, hbo s⟩
-  obtain ⟨qF, hqF, hWF, hF⟩ := F.angle_eq_height P hP hx S B rfl (fun _ => rfl)
+  obtain ⟨qF, hqF, hWF, hF⟩ := F.angle_eq_height P hx S B rfl (fun _ => rfl)
     hS htS hB htB u N ho hbo' hne
-  obtain ⟨qG, hqG, hWG, hG⟩ := G.angle_eq_height P hP hx S B rfl (fun _ => rfl)
+  obtain ⟨qG, hqG, hWG, hG⟩ := G.angle_eq_height P hx S B rfl (fun _ => rfl)
     hS htS hB htB u N ho hbo' hne
   let := n.surface.toRiemannAtlas.toChartedSpace
   obtain ⟨Γ, hΓ, hp⟩ := P.model.exists_halfPlaneCover_uniformization
@@ -132,15 +129,13 @@ positive raw normalizer gives exactly that real value. -/
 theorem OriginalFNRealization.exists_fixed_word_real_twist
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
     (D₀ : OriginalFNRealization M inc) (hgenus : R.HasGenus g)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ n : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA n))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (j : Fin (3 * g - 3)) :
     ∃ (w : FreeGroup (StandardLabels g)) (v : Fin 2 → FreeGroup (StandardLabels g))
       (ψ : (Fin (6 * g - 6) → ℝ) → ℝ),
       AnalyticOnNhd ℝ ψ (nativeFrickeImage hA) ∧
       (∀ x : nativeFrickeImage hA,
-        Circle.exp (ψ x) = originalFNGeometricPhase D₀ hg hgenus hA hAlt x j) ∧
+        Circle.exp (ψ x) = originalFNGeometricPhase D₀ hg hgenus hA x j) ∧
       ∀ (n : MarkedRiemannSurface.{0, 0} R) (P : NormalizedCanonicalFuchsianModel hg e n)
         (E : Matrix.SpecialLinearGroup (Fin 2) ℝ) (q p m : ℝ),
         q ≠ 0 → 0 < m → m < p →
@@ -154,7 +149,7 @@ theorem OriginalFNRealization.exists_fixed_word_real_twist
               Real.log (Real.sqrt (-C 0 0 1 / C 0 1 0))) := by
   classical
   obtain ⟨w, v, hgeometry⟩ := D₀.exists_fixed_selected_foot_words hg hgenus e j
-  have hopen := (nativeFrickeImage_domain R hg hgenus hA hAlt).1
+  have hopen := (nativeFrickeImage_domain R hg hgenus hA).1
   have hframe (x : Fin (6 * g - 6) → ℝ) (hx : x ∈ nativeFrickeImage hA) :
       Nonempty (FixedWordFrame R hg e w v x) := by
     have hxkeep := hx
@@ -165,7 +160,7 @@ theorem OriginalFNRealization.exists_fixed_word_real_twist
       (finiteFrickeCoordinates_eq_model hA P).symm.trans ht
     obtain ⟨D, _tD, _hS, htS, _hcov, _hfeet⟩ := hgeometry n P
     obtain ⟨ε, W, E, hε, _hW, _hE, _hC, _hL, hnear⟩ :=
-      exists_canonicalLocal_analytic_all_word_parameters P (hAlt n) w htS
+      exists_canonicalLocal_analytic_all_word_parameters P w htS
     have hn := hnear.self_of_nhds
     refine ⟨⟨ε • W x w, fun s => W x (v s), E x,
       rawHyperbolicEigenPlus (ε • W x w), rawHyperbolicEigenMinus (ε • W x w),
@@ -173,8 +168,8 @@ theorem OriginalFNRealization.exists_fixed_word_real_twist
     · simpa only [hc] using hn.1
     · simpa only [hc] using hn.2.1
     · simpa only [hc] using hn.2.2.1
-    · intro k Q hQ hQc
-      have hraw := hn.2.2.2 k Q hQ (hQc.trans hc.symm)
+    · intro k Q hQc
+      have hraw := hn.2.2.2 k Q (hQc.trans hc.symm)
       obtain ⟨q, hq, hW⟩ := hraw w
       choose r hr hV using fun s => hraw (v s)
       refine ⟨ε * q, r, mul_ne_zero ?_ hq, hr, ?_, ?_⟩
@@ -192,12 +187,11 @@ theorem OriginalFNRealization.exists_fixed_word_real_twist
     have hc : flattenFirstBookData P.firstBookCoordinates = x :=
       (finiteFrickeCoordinates_eq_model hA P).symm.trans ht
     obtain ⟨D, _tD, hS, htS, hcov, hfeet⟩ := hgeometry n P
-    exact (dite_eq_left hx).trans ((frame x hx).angle_eq F P (hAlt n) hc D j hS htS hcov hfeet)
+    exact (dite_eq_left hx).trans ((frame x hx).angle_eq F P hc D j hS htS hcov hfeet)
   have hlocal (n : MarkedRiemannSurface.{0, 0} R) (P : NormalizedCanonicalFuchsianModel hg e n)
-      (hP : Unproved.Teichmuller.CanonicalLastPairAxisAlternation P)
       (htS : 4 < (Matrix.trace
         (FreeGroup.lift (fun s => P.matrices ((edgeLabelEquiv g).symm s)) w).val) ^ 2) :=
-    exists_canonicalLocal_analytic_all_word_parameters P hP w htS
+    exists_canonicalLocal_analytic_all_word_parameters P w htS
   refine ⟨w, v, ψ, ?_, ?_, ?_⟩
   · intro x hx
     have hxkeep := hx
@@ -207,7 +201,8 @@ theorem OriginalFNRealization.exists_fixed_word_real_twist
     let a := flattenFirstBookData P.firstBookCoordinates
     have ha : a = x := (finiteFrickeCoordinates_eq_model hA P).symm.trans ht
     obtain ⟨D, _tD, _hS, htS, _hcov, _hfeet⟩ := hgeometry n P
-    obtain ⟨ε, W, E, hε, _hW, _hE, hC, hL, hnear⟩ := hlocal n P (hAlt n) htS
+    obtain ⟨ε, W, E, hε, _hW, _hE, hC, hL, hnear⟩ :=
+      hlocal n P htS
     let L := fun y => rawHyperbolicLogPeriod (ε • W y w)
     let C := fun s y => (E y)⁻¹.val * W y (v s) * (E y).val
     let y := fun s x => Real.sqrt (-C s x 0 1 / C s x 1 0)
@@ -218,7 +213,6 @@ theorem OriginalFNRealization.exists_fixed_word_real_twist
           (E z)⁻¹.val * (ε • W z w) * (E z).val =
             !![rawHyperbolicEigenPlus (ε • W z w), 0; 0, rawHyperbolicEigenMinus (ε • W z w)] ∧
           ∀ (k : MarkedRiemannSurface.{0, 0} R) (Q : NormalizedCanonicalFuchsianModel hg e k),
-            Unproved.Teichmuller.CanonicalLastPairAxisAlternation Q →
             flattenFirstBookData Q.firstBookCoordinates = z →
             ∀ u : FreeGroup (StandardLabels g), ∃ r : ℝ, r ≠ 0 ∧ W z u = r •
               (FreeGroup.lift (fun s => Q.matrices ((edgeLabelEquiv g).symm s)) u).val) :
@@ -228,9 +222,9 @@ theorem OriginalFNRealization.exists_fixed_word_real_twist
         ⟨ε • W z w, fun s => W z (v s), E z,
           rawHyperbolicEigenPlus (ε • W z w), rawHyperbolicEigenMinus (ε • W z w),
           hn.1, hn.2.1, hn.2.2.1, by
-            intro k Q hQ hc
-            obtain ⟨q, hq, hraw⟩ := hn.2.2.2 k Q hQ hc w
-            choose r hr hv using fun s => hn.2.2.2 k Q hQ hc (v s)
+            intro k Q hc
+            obtain ⟨q, hq, hraw⟩ := hn.2.2.2 k Q hc w
+            choose r hr hv using fun s => hn.2.2.2 k Q hc (v s)
             refine ⟨ε * q, r, mul_ne_zero ?_ hq, hr, ?_, hv⟩
             · rcases hε with rfl | rfl <;> norm_num
             · rw [hraw, smul_smul]⟩
@@ -244,7 +238,7 @@ theorem OriginalFNRealization.exists_fixed_word_real_twist
       let S := FreeGroup.lift (fun s => Q.matrices ((edgeLabelEquiv g).symm s)) w
       let B := fun s : Fin 2 => FreeGroup.lift (fun i => Q.matrices ((edgeLabelEquiv g).symm i)) (v s)
       choose hB htB u r N _hu _hne ho hbo hne using hfeet
-      obtain ⟨q, r, hq, hr, hW, hV⟩ := F.word_eq k Q (hAlt k) hc
+      obtain ⟨q, r, hq, hr, hW, hV⟩ := F.word_eq k Q hc
       have hheight (s : Fin 2) := raw_parameter_commonFoot_height S (B s) (E z) hS htS
         (hB s) (htB s) (u s) (N s) (ho s) ⟨_, hbo s⟩ (hne s)
         F.W (F.V s) q (r s) F.p F.m hq hW (hr s) (hV s) F.hm F.hgap F.diag
@@ -278,16 +272,16 @@ theorem OriginalFNRealization.exists_fixed_word_real_twist
     let S := FreeGroup.lift (fun s => P.matrices ((edgeLabelEquiv g).symm s)) w
     let B := fun s : Fin 2 => FreeGroup.lift (fun z => P.matrices ((edgeLabelEquiv g).symm z)) (v s)
     choose hB htB u z N hu _hne ho hbo hne using hfeet
-    obtain ⟨q, r, hq, hr, hW, hV⟩ := F.word_eq n P (hAlt n) hc
+    obtain ⟨q, r, hq, hr, hW, hV⟩ := F.word_eq n P hc
     let := n.surface.toRiemannAtlas.toChartedSpace
     obtain ⟨Γ, hΓ, hp⟩ := P.model.exists_halfPlaneCover_uniformization
     have hSΓ : S ∈ Γ := (hΓ S).mpr (canonicalWord_preserves_halfPlaneCover P w)
     have hphase := (original_cuff_phase_eq_raw_neighbor_formula (D.cuff j) (D.simple j) hp S F.E
       hSΓ hS htS hcov B hB htB (fun s => D.foot (j, s)) u N hu ho
       (fun s => ⟨z s, hbo s⟩) hne F.W F.V q r F.p F.m hq hW hr hV F.hm F.hgap F.diag).2.2
-    have hgeometric := originalFNGeometricPhase_coordinates D₀ hg hgenus hA hAlt n P.model D tD j
+    have hgeometric := originalFNGeometricPhase_coordinates D₀ hg hgenus hA n P.model D tD j
     have hfinite : finiteFrickeCoordinates hA (TeichmullerSpace.mk n) = x.val := ht
-    have hgeo : originalFNGeometricPhase D₀ hg hgenus hA hAlt x j = D.phase j := by
+    have hgeo : originalFNGeometricPhase D₀ hg hgenus hA x j = D.phase j := by
       simpa only [hfinite] using hgeometric
     exact (congrArg Circle.exp (hψ x.val x.property F)).trans (hphase.symm.trans hgeo.symm)
   · intro n P E q p m hq hm hgap hdiag
@@ -301,9 +295,7 @@ theorem OriginalFNRealization.exists_fixed_word_real_twist
     choose hB htB u z N _hu _hne ho hbo hne using hfeet
     -- The frame matching is valid at every actual canonical model with
     -- these coordinates, irrespective of its chosen representative.
-    have hP : Unproved.Teichmuller.CanonicalLastPairAxisAlternation P := by
-      exact P.canonicalLastPairAxisAlternation
-    obtain ⟨qF, hqF, hWF, hF⟩ := F.angle_eq_height P hP rfl S B rfl (fun _ => rfl)
+    obtain ⟨qF, hqF, hWF, hF⟩ := F.angle_eq_height P rfl S B rfl (fun _ => rfl)
       hS htS hB htB u N ho (fun s => ⟨z s, hbo s⟩) hne
     have hh (s : Fin 2) := raw_parameter_commonFoot_height S (B s) E hS htS (hB s) (htB s)
       (u s) (N s) (ho s) ⟨z s, hbo s⟩ (hne s) (q • S.val) (B s).val q 1 p m

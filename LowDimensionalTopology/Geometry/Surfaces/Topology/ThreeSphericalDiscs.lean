@@ -15,8 +15,6 @@ original sphere. Complements remove the full closed images.
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 
-open LowDimensionalTopology.Unproved.Surfaces
-
 /-- Restrict the proved ambient homeomorphism to the complements of the three
 full closed disc images. -/
 noncomputable def threeSphericalDiscComplementsHomeomorph

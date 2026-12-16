@@ -2,7 +2,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.NormalizedCanonicalFuchsianModel
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalGeneratorMarkedSurface
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
+public import TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
 
 /-!
 # A supplied original normalized model along one common path

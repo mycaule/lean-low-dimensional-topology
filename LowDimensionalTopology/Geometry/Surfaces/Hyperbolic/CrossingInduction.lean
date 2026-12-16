@@ -20,10 +20,9 @@ open Hyperbolic Teichmuller Mobius
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
 local notation "C₀" => EssentialSimpleCircle X
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hR hGeom
+local notation "ι" => geometricIntersectionNumber R hg hR
 
 /-- Any property preserved by crossing propagates to every simple free class.
 The induction uses a finite connected graph of actual geodesic traces. -/
@@ -33,7 +32,7 @@ theorem simple_class_crossing_induction (M : HyperbolicSurfaceModel R.toRiemannS
   classical
   let := R.t2Space
   let := R.compactSpace
-  obtain ⟨L, hgeo, _, _, _, hfill⟩ := exists_finite_geodesic_filling_graph R hg hR hGeom M
+  obtain ⟨L, hgeo, _, _, _, hfill⟩ := exists_finite_geodesic_filling_graph R hg hR M
   have hno := not_essential_circle_subset_filling_complement R hg hR M L hgeo hfill
   rw [← Set.sUnion_eq_biUnion] at hno
   have hpre := M.preconnected_filling_graph R L hgeo hno
@@ -46,7 +45,7 @@ theorem simple_class_crossing_induction (M : HyperbolicSurfaceModel R.toRiemannS
       rw [hqC, hqC]
       exact fun h => hne (Subtype.ext h)
     rw [show ι (a C) (a D) = _ from
-      ((q C).intersection_ncard_eq_geometricIntersectionNumber R hg hR hGeom (q D)
+      ((q C).intersection_ncard_eq_geometricIntersectionNumber R hg hR (q D)
         (hq C) (hq D) hn (c C) (c D) (hc C) (hc D)).symm]
     exact (Set.ncard_pos ((q C).finite_inter_of_trace_ne _ hn)).mpr (by rwa [hqC, hqC])
   have hpart (b : A₀) : ∃ C : L, 0 < ι b (a C) := by
@@ -57,7 +56,7 @@ theorem simple_class_crossing_induction (M : HyperbolicSurfaceModel R.toRiemannS
     have hne : range r.curve ≠ range (q C).curve := by rwa [he]
     refine ⟨C, ?_⟩
     unfold a
-    rw [← r.intersection_ncard_eq_geometricIntersectionNumber R hg hR hGeom (q C)
+    rw [← r.intersection_ncard_eq_geometricIntersectionNumber R hg hR (q C)
       hr (hq C) hne d (c C) hd (hc C)]
     exact (Set.ncard_pos (r.finite_inter_of_trace_ne _ hne)).mpr (by rwa [he])
   let K (p : L → Prop) := ⋃ C : L, ⋃ _ : p C, C.val

@@ -25,7 +25,6 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (hΓ : IsFuchsian Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     (J : X ≃ₜ X)
     (hJ : @IsAnticonformalInvolution X inferInstance R.toRiemannAtlas.toChartedSpace J)
 
@@ -35,14 +34,14 @@ local notation "T" => TeichmullerSpace R
 local notation "TG" => TeichGamma Γ
 local notation "hfree" => closedUniformization_deckActsFreely R hp
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "mΓ" => gammaQCMetricSpace R hg hgenus hΓ hfree hp
 local notation "CG" => gammaBersChartedSpace R hg hgenus hΓ hfree hp
-local notation "D" => canonicalGammaDiffeomorph R hp hg hgenus hΓ hfree hsmooth
+local notation "D" => canonicalGammaDiffeomorph R hp hg hgenus hΓ hfree
 local notation "rN" => originalNativeTeichmullerReflection R hg hgenus J hJ
 local notation "nativeForm" => nativeWeilPeterssonRealFundamentalForm
-  R hp hg hgenus hΓ hfree hsmooth
-local notation "groupForm" => gammaWeilPeterssonRealFundamentalForm R hp hg hgenus hΓ hsmooth
+  R hp hg hgenus hΓ hfree
+local notation "groupForm" => gammaWeilPeterssonRealFundamentalForm R hp hg hgenus hΓ
 
 /-- The same original native reflection has a genuine real derivative at every point. -/
 theorem originalNativeTeichmullerReflection_real_mdifferentiable :
@@ -60,8 +59,8 @@ theorem originalNativeTeichmullerReflection_real_mdifferentiable :
     apply (D).injective
     change D (rN q) = D ((D).symm (rΓ (D q)))
     rw [(D).apply_symm_apply]
-    exact originalNativeTeichmullerReflection_gamma_square R hg hgenus J hJ hΓ hp hsmooth q
-  have hD := canonicalGammaDiffeomorph_real_contMDiff_bothDirections R hp hg hgenus hΓ hsmooth
+    exact originalNativeTeichmullerReflection_gamma_square R hg hgenus J hJ hΓ hp q
+  have hD := canonicalGammaDiffeomorph_real_contMDiff_bothDirections R hp hg hgenus hΓ
   have hr (a : TG) : MDifferentiableAt RI RI rΓ a :=
     (originalTeichmullerReflection_real_derivative R hg hgenus hΓ hp J hJ a).1
   rw [hconj]
@@ -70,9 +69,7 @@ theorem originalNativeTeichmullerReflection_real_mdifferentiable :
     ((hr (D q)).comp q (hD.1.mdifferentiableAt (by decide)))
 
 /-- The concrete original metric assertion reverses the full actual native real WP form. -/
-theorem originalNativeTeichmullerReflection_antiSymplectic
-    (hWP : Unproved.Teichmuller.OriginalTeichmullerReflectionWPIsometry
-      R hp hg hgenus hΓ J hJ hsmooth) :
+theorem originalNativeTeichmullerReflection_antiSymplectic :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := C
     ∀ q : T, (nativeForm (rN q)).compContinuousLinearMap (mfderiv RI RI rN q) =
@@ -88,8 +85,8 @@ theorem originalNativeTeichmullerReflection_antiSymplectic
     apply (D).injective
     change D (rN q) = D ((D).symm (rΓ (D q)))
     rw [(D).apply_symm_apply]
-    exact originalNativeTeichmullerReflection_gamma_square R hg hgenus J hJ hΓ hp hsmooth q
-  have hD := canonicalGammaDiffeomorph_real_contMDiff_bothDirections R hp hg hgenus hΓ hsmooth
+    exact originalNativeTeichmullerReflection_gamma_square R hg hgenus J hJ hΓ hp q
+  have hD := canonicalGammaDiffeomorph_real_contMDiff_bothDirections R hp hg hgenus hΓ
   have hr (a : TG) : MDifferentiableAt RI RI rΓ a :=
     (originalTeichmullerReflection_real_derivative R hg hgenus hΓ hp J hJ a).1
   intro q
@@ -122,19 +119,19 @@ theorem originalNativeTeichmullerReflection_antiSymplectic
       congrArg (fun A : TangentSpace RI (rΓ (D q)) [⋀^Fin 2]→L[ℝ] ℝ =>
         A (fun i => mfderiv RI RI rΓ (D q) (mfderiv RI RI D q (v i))))
         (gammaWeilPeterssonRealFundamentalForm_eq_native_pullback
-          R hp hg hgenus hΓ hsmooth (rΓ (D q)))
+          R hp hg hgenus hΓ (rΓ (D q)))
     _ = -(groupForm (D q) (fun i => mfderiv RI RI D q (v i))) :=
       congrArg (fun A : TangentSpace RI (D q) [⋀^Fin 2]→L[ℝ] ℝ =>
         A (fun i => mfderiv RI RI D q (v i)))
         (originalTeichmullerReflection_antiSymplectic
-          R hg hgenus hΓ hp J hJ hsmooth hWP (D q))
+          R hg hgenus hΓ hp J hJ (D q))
     _ = -(nativeForm ((D).symm (D q)) (fun i =>
         mfderiv RI RI (D).symm (D q) (mfderiv RI RI D q (v i)))) :=
       congrArg Neg.neg (congrArg
         (fun A : TangentSpace RI (D q) [⋀^Fin 2]→L[ℝ] ℝ =>
           A (fun i => mfderiv RI RI D q (v i)))
         (gammaWeilPeterssonRealFundamentalForm_eq_native_pullback
-          R hp hg hgenus hΓ hsmooth (D q))).symm
+          R hp hg hgenus hΓ (D q))).symm
     _ = -(nativeForm q v) := by
       rw [(D).symm_apply_apply]
       exact congrArg Neg.neg (congrArg (nativeForm q) (funext fun i => hinverse (v i)))

@@ -7,9 +7,9 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.CategoryTheory.Equivalence.OuterAut
 public import Mathlib.GroupTheory.Abelianization.Defs
-public import LowDimensionalTopology.External.TauCeti.GroupTheory.QuotientGroup.MulAut
+public import TauCeti.GroupTheory.QuotientGroup.MulAut
 
-import LowDimensionalTopology.External.TauCeti.Algebra.Group.Subgroup.Conjugates
+import TauCeti.Algebra.Group.Subgroup.Conjugates
 
 /-!
 # Outer Automorphisms, Characteristic Quotients, Outer Isomorphism Torsors, and Mapping Classes

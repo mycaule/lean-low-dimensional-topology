@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Quasiconformal.CircularHilbertSmoothLpPrincipalValue
-public import LowDimensionalTopology.Statements.Quasiconformal.RealDirectionalHilbert
+public import LowDimensionalTopology.Geometry.Quasiconformal.CircularHilbertExtension
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
 /-!
@@ -29,7 +29,7 @@ theorem isCircularHilbertLpExtension_eq_radial_smoothLp {p : ℝ}
     [Fact (1 ≤ ENNReal.ofReal p)] (hp : 1 < p)
     {S : Lp ℂ (ENNReal.ofReal p) (volume : Measure ℂ) →L[ℂ]
       Lp ℂ (ENNReal.ofReal p) (volume : Measure ℂ)}
-    (hS : LowDimensionalTopology.Unproved.Quasiconformal.IsCircularHilbertLpExtension p S)
+    (hS : LowDimensionalTopology.Geometry.Quasiconformal.IsCircularHilbertLpExtension p S)
     {φ : ℂ → ℂ}
     (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ)
     (hmem : MemLp φ (ENNReal.ofReal p) (volume : Measure ℂ)) :

@@ -19,7 +19,7 @@ open scoped Manifold ContDiff
 namespace LowDimensionalTopology.Geometry.Teichmuller.NativeMinimizers
 
 open Surfaces LiZhongQC
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 
@@ -68,7 +68,7 @@ private theorem isOfFinOrder_mk_of_homotopic_periodic_homeomorph
 homeomorphism admits a jointly minimizing structure under cyclic Nielsen realization. -/
 theorem exists_minimalComplexStructure_of_homotopic_positive_periodic_of_nielsen
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hNielsen : FiniteCyclicNielsenRealization R) (f : X ≃ₜ X)
+    (f : X ≃ₜ X)
     (hf : letI := R.toRiemannAtlas.toChartedSpace
       letI := R.toRiemannAtlas.isManifold
       IsOrientationPreservingRS f)
@@ -85,7 +85,7 @@ theorem exists_minimalComplexStructure_of_homotopic_positive_periodic_of_nielsen
   have hfinite : IsOfFinOrder (SourceQCModular.mk a) :=
     isOfFinOrder_mk_of_homotopic_periodic_homeomorph R a h (ha.symm.trans hfh) horder
   have helliptic : IsElliptic R (SourceQCModular.mk a) :=
-    (isElliptic_iff_isOfFinOrder_of_nielsen R hNielsen hg hgenus (SourceQCModular.mk a)).mpr
+    (isElliptic_iff_isOfFinOrder_of_nielsen R hg hgenus (SourceQCModular.mk a)).mpr
       hfinite
   exact hexists.mpr (Or.inl helliptic)
 

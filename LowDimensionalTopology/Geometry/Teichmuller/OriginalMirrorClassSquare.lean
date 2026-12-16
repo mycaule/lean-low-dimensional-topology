@@ -45,10 +45,10 @@ theorem originalMirror_classOf_normalizedLift (μ : BeltramiGamma Γ) (m : Close
   let := R.t2Space
   let := R.connectedSpace
   let := R.compactSpace
-  let E := sourceGammaEquiv R hg hgenus (canonicalHandleGroupPresentation g)
+  let E := sourceGammaEquiv R hg hgenus
     hΓ (s27g_actsFreely hp) hp
   have hspec := Classical.choose_spec (teichGamma_equiv_teichSpace hg
-    (R.sourceHasGenus hgenus (canonicalHandleGroupPresentation g))
+    (R.sourceHasGenus hgenus)
     hΓ (s27g_actsFreely hp) hp)
   have hclass : E (Quotient.mk _ μ) = Quot.mk _ (toClosedMarked R m) :=
     (hspec μ (toClosedMarked R m)).2 ⟨Γ', p', F, G, hp', hN, hG⟩

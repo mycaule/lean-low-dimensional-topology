@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.GenusOnePeriodInverse
 public import LowDimensionalTopology.Geometry.Teichmuller.GenusOneNativeRealForm
 public import LowDimensionalTopology.Geometry.Teichmuller.SmoothFormInterior
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
@@ -16,9 +17,9 @@ open scoped UpperHalfPlane Manifold ContDiff ComplexConjugate
 
 namespace LowDimensionalTopology.Geometry.Teichmuller.GenusOne
 open Surfaces
-variable (τ₀ : ℍ) (hperiod : Unproved.Teichmuller.OriginalGenusOnePeriodCoordinates τ₀)
+variable (τ₀ : ℍ)
 local notation "RI" => 𝓘(ℝ, ℂ)
-local notation "C" => nativePeriodChartedSpace τ₀ hperiod
+local notation "C" => nativePeriodChartedSpace τ₀
 local notation "Gm" => ℂ →L[ℝ] ℂ →L[ℝ] ℝ
 local notation "Am" => ℂ [⋀^Fin 2]→L[ℝ] ℝ
 
@@ -26,22 +27,22 @@ local notation "Am" => ℂ [⋀^Fin 2]→L[ℝ] ℝ
 theorem contMDiff_nativePeriodRealTensor_and_fundamentalForm :
     letI := C
     letI : IsManifold RI ω (TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀)) :=
-      (nativePeriodChart τ₀ hperiod).isManifold_singleton
-      (nativePeriodChart_source τ₀ hperiod)
+      (nativePeriodChart τ₀).isManifold_singleton
+      (nativePeriodChart_source τ₀)
     ContMDiff RI (ModelWithCorners.prod RI 𝓘(ℝ, Gm)) ∞
       (fun q : TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀) =>
-        TotalSpace.mk' Gm q (nativePeriodRealTensor τ₀ hperiod q)) ∧
+        TotalSpace.mk' Gm q (nativePeriodRealTensor τ₀ q)) ∧
     ContMDiff RI (ModelWithCorners.prod RI 𝓘(ℝ, Am)) ∞
       (fun q : TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀) =>
-        TotalSpace.mk' Am q (nativePeriodFundamentalForm τ₀ hperiod q)) := by
+        TotalSpace.mk' Am q (nativePeriodFundamentalForm τ₀ q)) := by
   let := C
   let T := TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀)
-  let : IsManifold RI ω T := (nativePeriodChart τ₀ hperiod).isManifold_singleton
-    (nativePeriodChart_source τ₀ hperiod)
-  let E : ℍ ≃ₜ T := Classical.choose hperiod
+  let : IsManifold RI ω T := (nativePeriodChart τ₀).isManifold_singleton
+    (nativePeriodChart_source τ₀)
+  let E : ℍ ≃ₜ T := Classical.choose (GenusOne.originalGenusOnePeriodCoordinates τ₀)
   let K (q : T) : TangentSpace RI q ≃L[ℝ] ℂ :=
     ((mdifferentiable_chart (I := RI) q).mfderiv (mem_chart_source ℂ q)).trans
-      (NormedSpace.fromTangentSpace (𝕜 := ℝ) (nativePeriodChart τ₀ hperiod q))
+      (NormedSpace.fromTangentSpace (𝕜 := ℝ) (nativePeriodChart τ₀ q))
   have hchart : ContMDiff RI RI ∞ (((↑) : ℍ → ℂ) ∘ E.symm) := by
     intro q
     change ContMDiffAt RI RI ∞ (extChartAt RI q) q
@@ -97,7 +98,7 @@ theorem contMDiff_nativePeriodRealTensor_and_fundamentalForm :
     exact he.trans ((K q).apply_symm_apply v).symm
   have hg (a q : T) : ((trivializationAt Gm
       (fun y : T => TangentSpace RI y →L[ℝ] TangentSpace RI y →L[ℝ] ℝ) a)
-      ⟨q, nativePeriodRealTensor τ₀ hperiod q⟩).2 = parameterTensor (E.symm q) := by
+      ⟨q, nativePeriodRealTensor τ₀ q⟩).2 = parameterTensor (E.symm q) := by
     let e := trivializationAt ℂ (TangentSpace RI) a
     have hq : q ∈ e.baseSet := mem_chart_source ℂ q
     have hv (v : ℂ) : e.symm q v = (K q).symm v :=
@@ -106,7 +107,7 @@ theorem contMDiff_nativePeriodRealTensor_and_fundamentalForm :
     rw [hom_trivializationAt_apply]
     ext u v
     change ContinuousLinearMap.inCoordinates ℂ (TangentSpace RI) (ℂ →L[ℝ] ℝ)
-      (fun y : T => TangentSpace RI y →L[ℝ] ℝ) a q a q (nativePeriodRealTensor τ₀ hperiod q) u v = _
+      (fun y : T => TangentSpace RI y →L[ℝ] ℝ) a q a q (nativePeriodRealTensor τ₀ q) u v = _
     rw [inCoordinates_apply_eq₂ hq hq (Set.mem_univ q)]
     simp only [Bundle.Trivial.fiberBundle_trivializationAt', Bundle.Trivial.linearMapAt_trivialization,
       LinearMap.id_apply]
@@ -115,7 +116,7 @@ theorem contMDiff_nativePeriodRealTensor_and_fundamentalForm :
     simp only [ContinuousLinearEquiv.apply_symm_apply]
   have ha (a q : T) : ((trivializationAt Am
       (fun y : T => TangentSpace RI y [⋀^Fin 2]→L[ℝ] ℝ) a)
-      ⟨q, nativePeriodFundamentalForm τ₀ hperiod q⟩).2 = parameterTensor (E.symm q) 1 1 • ε := by
+      ⟨q, nativePeriodFundamentalForm τ₀ q⟩).2 = parameterTensor (E.symm q) 1 1 • ε := by
     rw [FormInterior.form_trivialization, hs]
     ext v
     have hv : v = ![v 0,v 1] := by ext i; fin_cases i <;> rfl

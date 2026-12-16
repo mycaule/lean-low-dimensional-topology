@@ -8,7 +8,7 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 
 import LowDimensionalTopology.External.PaperLib.LowDimTopology.MappingClassGroup.BridgeCurve
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.DiskChordGeometry
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
 
 /-!
 # Filling Systems of Simple Closed Curves and Transverse Axis Intersections

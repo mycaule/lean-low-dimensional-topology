@@ -7,7 +7,6 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.MarkedFillingLengthTransport
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeFrickeMarkedSpectrumClosureAction
-public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.FillingLengthBound
 public import LowDimensionalTopology.Geometry.Surfaces.ProjectiveSpectrumCompactness
 
 /-! Compactness of the entire projective marked length closure in its prescribed topology. -/
@@ -24,20 +23,12 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-theorem fillingLengthBoundInGenus_proved (g : ℕ) (hg : 2 ≤ g) :
-    FillingLengthBoundInGenus g hg := by
-  intro Y _ S hS hGeom M
-  exact filling_length_le S hg hS hGeom M
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 theorem isCompact_markedLengthSpectrumProjectiveClosure (a₀ : EssentialSimpleFreeClass X) :
     IsCompact (markedLengthSpectrumProjectiveClosure R hg hgenus a₀) := by
   obtain ⟨F, hF⟩ := exists_markedLengthSpectrum_finite_domination_of_geometric_bound
-    R hg hgenus (fillingLengthBoundInGenus_proved g hg)
+    R hg hgenus
   apply compact_projective_closure_of_testMass F id
     (nonzeroMarkedLengthSpectrum R hg hgenus a₀)
   intro a
@@ -45,7 +36,7 @@ theorem isCompact_markedLengthSpectrumProjectiveClosure (a₀ : EssentialSimpleF
   exact ⟨C, h⟩
 
 theorem isCompact_frickeMarkedLengthSpectrumProjectiveClosure (a₀ : EssentialSimpleFreeClass X) :
-    IsCompact (frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt a₀) := by
+    IsCompact (frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA a₀) := by
   rw [frickeMarkedLengthSpectrumProjectiveClosure_eq]
   exact isCompact_markedLengthSpectrumProjectiveClosure R hg hgenus a₀
 

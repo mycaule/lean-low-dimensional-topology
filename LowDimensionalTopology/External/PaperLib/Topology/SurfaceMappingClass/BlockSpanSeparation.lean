@@ -9,7 +9,7 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.BoundaryOrientation
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicCollar
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.FilledHull
+import TauCeti.Analysis.Normed.Module.FilledHull
 
 /-!
 # Opposite Half-Plane Separation for Standard Block-Span Curves

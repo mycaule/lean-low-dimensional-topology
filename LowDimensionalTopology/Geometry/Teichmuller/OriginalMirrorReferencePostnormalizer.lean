@@ -50,7 +50,7 @@ theorem givenReferenceChangedBall_normalizedComposition
   let := R1.toRiemannAtlas.isManifold
   let μnew := givenReferenceChangedBall hp hp1 hΓ e w hw ρ M hM μ
   obtain ⟨m, _, hm, _⟩ := exists_coefficientProjectionBall_realization R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ (LiZhongQC.s27g_actsFreely hp) hp μ
+    hΓ (LiZhongQC.s27g_actsFreely hp) hp μ
   obtain ⟨F, hF, hpS, hN, _, _⟩ :=
     LiZhongQC.s27u_uniformization_transport hp m.marking m.qc
   obtain ⟨k, hk0, hk1, hmbound⟩ := LiZhongQC.s27v_liftCoeff_bound hp m

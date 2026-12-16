@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonRealCoefficients
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonCoordinatePairing
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Analysis.Complex.Order
 public import Mathlib.Tactic.Linarith
@@ -31,24 +31,22 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3*g-3)
 local notation "E" => I → ℂ
 local notation "TI" => 𝓘(ℂ, E)
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "H" => nativeWeilPeterssonCore R hp hg hgenus hΓ hfree hsmooth
-local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
-local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree hsmooth
-local notation "realPair" => nativeWeilPeterssonRealCoordinatePairing R hp hg hgenus hΓ hfree hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "H" => nativeWeilPeterssonCore R hp hg hgenus hΓ hfree
+local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
+local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree
+local notation "realPair" => nativeWeilPeterssonRealCoordinatePairing R hp hg hgenus hΓ hfree
 
 /-- The actual coefficient matrix, with the source's first-linear convention. -/
 def nativeWeilPeterssonCoefficientMatrix (a : TeichmullerSpace.{0,0} R) (t : E) :
     Matrix I I ℂ := fun j k => coeff a j k t
 
-local notation "M" => nativeWeilPeterssonCoefficientMatrix R hp hg hgenus hΓ hfree hsmooth
+local notation "M" => nativeWeilPeterssonCoefficientMatrix R hp hg hgenus hΓ hfree
 
 /-- Conjugation exchanges the two original coordinate coefficients. -/
 theorem nativeWeilPeterssonLocalCoefficient_conj
@@ -64,7 +62,7 @@ theorem nativeWeilPeterssonCoefficientMatrix_isHermitian
     (a : TeichmullerSpace.{0,0} R) (t : E) : (M a t).IsHermitian := by
   apply Matrix.IsHermitian.ext
   intro j k
-  exact nativeWeilPeterssonLocalCoefficient_conj R hp hg hgenus hΓ hfree hsmooth a k j t
+  exact nativeWeilPeterssonLocalCoefficient_conj R hp hg hgenus hΓ hfree a k j t
 
 private theorem realCoordinatePairing_self_pos
     (a : TeichmullerSpace.{0,0} R) (v t : E) (hv : v ≠ 0) :
@@ -98,7 +96,7 @@ actual coordinate vector; no analytic regularity input is assumed. -/
 theorem nativeWeilPeterssonCoefficientQuadratic_pos
     (a : TeichmullerSpace.{0,0} R) (v t : E) (hv : v ≠ 0) :
     0 < (∑ j, ∑ k, v j * conj (v k) * coeff a j k t).re := by
-  have hpos := realCoordinatePairing_self_pos R hp hg hgenus hΓ hfree hsmooth a v t hv
+  have hpos := realCoordinatePairing_self_pos R hp hg hgenus hΓ hfree a v t hv
   rw [nativeWeilPeterssonRealCoordinatePairing_eq_sum] at hpos
   linarith
 
@@ -107,7 +105,7 @@ theorem nativeWeilPeterssonCoefficientMatrix_posDef
     (a : TeichmullerSpace.{0,0} R) (t : E) : (M a t).PosDef := by
   classical
   have hM := nativeWeilPeterssonCoefficientMatrix_isHermitian
-    R hp hg hgenus hΓ hfree hsmooth a t
+    R hp hg hgenus hΓ hfree a t
   refine Matrix.PosDef.of_dotProduct_mulVec_pos hM ?_
   intro v hv
   have hconj : (fun j => conj (v j)) ≠ 0 := by
@@ -117,7 +115,7 @@ theorem nativeWeilPeterssonCoefficientMatrix_posDef
     have h := congrArg conj (congrFun hzero j)
     simpa using h
   have hpos := nativeWeilPeterssonCoefficientQuadratic_pos
-    R hp hg hgenus hΓ hfree hsmooth a (fun j => conj (v j)) t hconj
+    R hp hg hgenus hΓ hfree a (fun j => conj (v j)) t hconj
   have hsum : star v ⬝ᵥ ((M a t) *ᵥ v) =
       ∑ j, ∑ k, conj (v j) * conj (conj (v k)) * coeff a j k t := by
     simp only [dotProduct, Matrix.mulVec, Pi.star_apply, RCLike.star_def,
@@ -137,19 +135,19 @@ theorem nativeWeilPeterssonCoefficientMatrix_posDef
 theorem nativeWeilPeterssonCoefficientMatrix_det_ne_zero
     (a : TeichmullerSpace.{0,0} R) (t : E) : (M a t).det ≠ 0 := by
   exact ((Matrix.isUnit_iff_isUnit_det _).mp
-    (nativeWeilPeterssonCoefficientMatrix_posDef R hp hg hgenus hΓ hfree hsmooth a t).isUnit).ne_zero
+    (nativeWeilPeterssonCoefficientMatrix_posDef R hp hg hgenus hΓ hfree a t).isUnit).ne_zero
 
 /-- The actual inverse coefficient matrix is positive definite as well. -/
 theorem nativeWeilPeterssonCoefficientMatrix_inverse_posDef
     (a : TeichmullerSpace.{0,0} R) (t : E) : (M a t)⁻¹.PosDef :=
-  (nativeWeilPeterssonCoefficientMatrix_posDef R hp hg hgenus hΓ hfree hsmooth a t).inv
+  (nativeWeilPeterssonCoefficientMatrix_posDef R hp hg hgenus hΓ hfree a t).inv
 
 /-- Both inverse identities hold for the unchanged coefficient matrix. -/
 theorem nativeWeilPeterssonCoefficientMatrix_inverse_identities
     (a : TeichmullerSpace.{0,0} R) (t : E) :
     (M a t)⁻¹ * M a t = 1 ∧ M a t * (M a t)⁻¹ = 1 := by
   have hdet : IsUnit (M a t).det := isUnit_iff_ne_zero.mpr
-    (nativeWeilPeterssonCoefficientMatrix_det_ne_zero R hp hg hgenus hΓ hfree hsmooth a t)
+    (nativeWeilPeterssonCoefficientMatrix_det_ne_zero R hp hg hgenus hΓ hfree a t)
   exact ⟨Matrix.nonsing_inv_mul _ hdet, Matrix.mul_nonsing_inv _ hdet⟩
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

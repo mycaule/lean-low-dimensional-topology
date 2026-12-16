@@ -31,18 +31,29 @@ theorem originalFNMarkedReflectionPhaseGeometry_proved
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc) (J : X ≃ₜ X)
     (hJ : @LiZhongQC.IsAnticonformalInvolution X inferInstance
       R.toRiemannAtlas.toChartedSpace J)
     (hJcuffs : ∀ j, J '' range (D₀.cuff j).curve = range (D₀.cuff j).curve)
     (hJpants : ∀ a, J '' (D₀.component a).val = (D₀.component a).val) :
-    Unproved.Teichmuller.OriginalFNMarkedReflectionPhaseGeometry
-      R hg hgenus hA hAlt D₀ J hJ hJcuffs hJpants := by
+    ∀ A : OriginalFNGeometricFamily hA D₀,
+      (∀ m n : MarkedRiemannSurface.{0,0} R, MarkedRiemannSurface.Equivalent m n →
+        ∀ j, (A m).1.phase j = (A n).1.phase j) →
+      (∀ (m : MarkedRiemannSurface.{0,0} R)
+        (N : HyperbolicSurfaceModel m.surface.toRiemannSurface)
+        (D : OriginalFNRealization N inc) (_transport : OriginalFNMarkedTransport D₀ m D),
+        ∀ j, (A m).1.phase j = D.phase j) →
+      let rN := originalNativeTeichmullerReflection R hg hgenus J hJ
+      ∀ (q : TeichmullerSpace.{0,0} R) (j : Fin (3 * g - 3)),
+        markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus (D₀.cuff j).toLoop (rN q) =
+          markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus (D₀.cuff j).toLoop q ∧
+        (originalFNFamilyPhase hA D₀ A
+          ⟨finiteFrickeCoordinates hA (rN q), ⟨rN q, rfl⟩⟩ j) ^ 2 =
+          ((originalFNFamilyPhase hA D₀ A
+            ⟨finiteFrickeCoordinates hA q, ⟨q, rfl⟩⟩ j) ^ 2)⁻¹ := by
   apply originalFNMarkedReflectionPhaseGeometry_of_marked_mirror_realizations
-    R hg hgenus hA hAlt D₀ J hJ hJcuffs hJpants
+    R hg hgenus hA D₀ J hJ hJcuffs hJpants
   intro m N D t
   exact originalFN_exists_marked_mirror_realization R hg hgenus hA D₀ J hJ hJcuffs hJpants m N D t
 

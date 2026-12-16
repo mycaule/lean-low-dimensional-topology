@@ -6,11 +6,11 @@ See the adjacent LICENSE and source notices for attribution. -/
 module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.JordanCurve.ThetaCurve.Basic
-public import LowDimensionalTopology.External.TauCeti.Topology.FilledHull
+public import TauCeti.Topology.FilledHull
 
 import LowDimensionalTopology.External.PaperLib.Topology.JordanCurve.Enclosure
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
-import LowDimensionalTopology.External.TauCeti.Topology.ConnectedComponents
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Topology.ConnectedComponents
 
 /-!
 # Connected-Component Open Covers and the Planar Crosscut Domain-Splitting Theorem

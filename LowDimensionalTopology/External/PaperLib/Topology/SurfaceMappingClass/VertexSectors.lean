@@ -7,7 +7,7 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.EdgeTwoFaces
 
-import LowDimensionalTopology.External.TauCeti.Topology.JordanCurve.Separation
+import TauCeti.Topology.JordanCurve.Separation
 
 /-!
 # Vertex Sector Decomposition and Degree-2 Face Boundaries

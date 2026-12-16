@@ -51,7 +51,7 @@ theorem marked_length_hasDerivAt_general_endpoint_petersson
         HasDerivAt
           (fun t : ℝ => markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus α
             (TeichmullerSpace.coefficientProjection R hg hgenus
-              (canonicalHandleGroupPresentation g) hΓ (LiZhongQC.s27g_actsFreely hp) hp
+              hΓ (LiZhongQC.s27g_actsFreely hp) hp
               ((t : ℂ) • μ)))
           ((2 / Real.pi) * (LiZhongQC.beltramiPairing F
             (planeRepresentative μ.val) Θ).re) 0 := by
@@ -106,11 +106,11 @@ theorem marked_length_hasDerivAt_general_endpoint_petersson
   have hd : HasDerivAt
       (fun t : ℝ => markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus α
         (TeichmullerSpace.coefficientProjection R hg hgenus
-          (canonicalHandleGroupPresentation g) hΓQ (LiZhongQC.s27g_actsFreely hpQ) hpQ
+          hΓQ (LiZhongQC.s27g_actsFreely hpQ) hpQ
           ((t : ℂ) • μQ)))
       ((2 / Real.pi) * (LiZhongQC.beltramiPairing FQ (planeRepresentative μQ.val) ΘQ).re) 0 :=
     marked_length_hasDerivAt_relative_petersson R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓQ (LiZhongQC.s27g_actsFreely hpQ) hpQ α
+      hΓQ (LiZhongQC.s27g_actsFreely hpQ) hpQ α
       (Q * A * Q⁻¹) hAQ hcovQ s hs hQA μQ ρQ hρQ FQ hFQ
   rw [← hpair] at hd
   have hcurve := TeichmullerSpace.coefficientProjection_realScalar_realMobius_germ

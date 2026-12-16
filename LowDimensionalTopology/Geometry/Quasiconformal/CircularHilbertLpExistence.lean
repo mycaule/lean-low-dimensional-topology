@@ -20,12 +20,9 @@ open scoped ENNReal ContDiff
 
 namespace LowDimensionalTopology.Geometry.Quasiconformal
 
-open LowDimensionalTopology.Unproved.Quasiconformal
-
 /-- A real-line Riesz family supplies actual circular Lp extensions whose
 test outputs are represented by genuine radial principal values. -/
-theorem exists_radialCircularHilbertLp
-    (hRiesz : RieszRealHilbertEstimate) :
+theorem exists_radialCircularHilbertLp :
     ∃ A : ℝ → ℝ, ContinuousOn A (Ici 2) ∧ A 2 = 1 ∧ RealHilbertEstimate A ∧
       ∀ (p : ℝ) (hp : 2 ≤ p),
         let : Fact (1 ≤ ENNReal.ofReal p) :=
@@ -51,6 +48,6 @@ theorem exists_radialCircularHilbertLp
               Tendsto (circularHilbertTruncation φ ζ) (𝓝[>] (0 : ℝ))
                 (𝓝 ((S ((hφ.continuous.memLp_of_hasCompactSupport hcφ).toLp φ) :
                   ℂ → ℂ) ζ)) := by
-  exact exists_radialCircularHilbertLp_of_realRiesz hRiesz circularHilbertPrincipalValue
+  exact exists_radialCircularHilbertLp_of_realRiesz
 
 end LowDimensionalTopology.Geometry.Quasiconformal

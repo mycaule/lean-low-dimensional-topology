@@ -34,16 +34,15 @@ local notation "Cd" => threeBoundaryOpenCore (HalfPlaneFuchsianGroup.cayleyData 
   (annularPairReflectionDiscGroup_nonElementary E r x hE hr hin)
 
 /-- Every fixed point in the actual native core image has an original mirror
-lift in the same literal Nielsen lift, under the explicit torsion premise. -/
-theorem annularPairQuotientReflection_fixed_iff_core_mirror_projection_of_torsion
-    (hTorsion : Unproved.Hyperbolic.AnnularReflectionTorsion E r x hE hr hin hout)
+lift in the same literal Nielsen lift. -/
+theorem annularPairQuotientReflection_fixed_iff_core_mirror_projection
     (q : orbitQuotient G ℍ) (hq : q ∈ C) :
     J q = q ↔ ∃ i : Fin 3, ∃ z ∈ K ∩ (S i).carrier, π z = q := by
   constructor
   · intro hf
     obtain ⟨i, z, hz, hp⟩ :=
-      (annularPairQuotientReflection_fixed_iff_mirror_projection_of_torsion
-        E r x hE hr hin hout hTorsion q).mp hf
+      (annularPairQuotientReflection_fixed_iff_mirror_projection
+        E r x hE hr hin hout q).mp hf
     obtain ⟨w, hw, hpw⟩ := hq
     have he : π z = π w := hp.trans hpw.symm
     obtain ⟨g, hg⟩ := (Quotient.exact he : MulAction.orbitRel G ℍ z w)
@@ -52,30 +51,28 @@ theorem annularPairQuotientReflection_fixed_iff_core_mirror_projection_of_torsio
     have hgw : g • w = z := hg
     exact ⟨i, g • w, ⟨hzK, hgw.symm ▸ hz⟩, (congrArg π hgw).trans hp⟩
   · rintro ⟨i, z, hz, hp⟩
-    exact (annularPairQuotientReflection_fixed_iff_mirror_projection_of_torsion
-      E r x hE hr hin hout hTorsion q).mpr ⟨i, z, hz.2, hp⟩
+    exact (annularPairQuotientReflection_fixed_iff_mirror_projection
+      E r x hE hr hin hout q).mpr ⟨i, z, hz.2, hp⟩
 
 /-- The unchanged native core reflection has exactly the original clipped
-mirror projections as fixed points, with the same explicit torsion premise. -/
-theorem annularPairCoreReflection_fixed_iff_mirror_projection_of_torsion
-    (hTorsion : Unproved.Hyperbolic.AnnularReflectionTorsion E r x hE hr hin hout)
+mirror projections as fixed points. -/
+theorem annularPairCoreReflection_fixed_iff_mirror_projection
     (q : C) :
     annularPairCoreReflection E r x hE hr hin hout q = q ↔
       ∃ i : Fin 3, ∃ z ∈ K ∩ (S i).carrier, π z = q.val := by
   constructor
   · intro hf
-    exact (annularPairQuotientReflection_fixed_iff_core_mirror_projection_of_torsion
-      E r x hE hr hin hout hTorsion q.val q.property).mp (congrArg Subtype.val hf)
+    exact (annularPairQuotientReflection_fixed_iff_core_mirror_projection
+      E r x hE hr hin hout q.val q.property).mp (congrArg Subtype.val hf)
   · intro hf
     apply Subtype.ext
     change J q.val = q.val
-    exact (annularPairQuotientReflection_fixed_iff_core_mirror_projection_of_torsion
-      E r x hE hr hin hout hTorsion q.val q.property).mpr hf
+    exact (annularPairQuotientReflection_fixed_iff_core_mirror_projection
+      E r x hE hr hin hout q.val q.property).mpr hf
 
 /-- The same actual disc-core reflection has exactly the Cayley projections
-of the same clipped original mirrors as fixed points, under the torsion input. -/
-theorem annularPairDiscCoreReflection_fixed_iff_mirror_projection_of_torsion
-    (hTorsion : Unproved.Hyperbolic.AnnularReflectionTorsion E r x hE hr hin hout)
+of the same clipped original mirrors as fixed points. -/
+theorem annularPairDiscCoreReflection_fixed_iff_mirror_projection
     (q : Cd) :
     annularPairDiscCoreReflection E r x hE hr hin hout q = q ↔
       ∃ i : Fin 3, ∃ z ∈ K ∩ (S i).carrier,
@@ -101,8 +98,8 @@ theorem annularPairDiscCoreReflection_fixed_iff_mirror_projection_of_torsion
   constructor
   · intro hf
     obtain ⟨i, z, hz, hp⟩ :=
-      (annularPairCoreReflection_fixed_iff_mirror_projection_of_torsion
-        E r x hE hr hin hout hTorsion (H.symm q)).mp (hfix.mp hf)
+      (annularPairCoreReflection_fixed_iff_mirror_projection
+        E r x hE hr hin hout (H.symm q)).mp (hfix.mp hf)
     refine ⟨i, z, hz, ?_⟩
     calc
       mobiusDomainProjection (P).cayleyData.domain ((P).cayleyCoordinate z) = Φ (π z) :=
@@ -111,8 +108,8 @@ theorem annularPairDiscCoreReflection_fixed_iff_mirror_projection_of_torsion
       _ = q.val := hΦq
   · rintro ⟨i, z, hz, hp⟩
     apply hfix.mpr
-    apply (annularPairCoreReflection_fixed_iff_mirror_projection_of_torsion
-      E r x hE hr hin hout hTorsion (H.symm q)).mpr
+    apply (annularPairCoreReflection_fixed_iff_mirror_projection
+      E r x hE hr hin hout (H.symm q)).mpr
     refine ⟨i, z, hz, ?_⟩
     apply Φ.injective
     calc

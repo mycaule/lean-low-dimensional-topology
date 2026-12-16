@@ -31,16 +31,13 @@ local notation "Q" => CompactGenusModuliSpace g
 local notation "hfree" =>
   @LiZhongQC.s27g_actsFreely X inferInstance R.toRiemannAtlas.toChartedSpace Γ p hp
 local notation "Bers" => TeichmullerSpace.bersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
-
+  hΓ hfree hp
 
 open TeichmullerSpace
 local notation "G" => gammaBersCoordinates R hg hgenus hΓ hfree hp
 local notation "D" => Set.range Bers
 
 local notation "π" => originalModuliAmbientProjection R hg hgenus hΓ hp
-
-
 
 def originalModuliRegularLocus : Set Q :=
   {m | ∃ T : Set E, T ⊆ D ∧ IsOpen T ∧ InjOn π T ∧ m ∈ π '' T}
@@ -73,7 +70,7 @@ theorem dense_originalModuliRegularLocus :
   have hz : Bers a ∈ D := ⟨a, rfl⟩
   have hW : U ∩ D ∩ π ⁻¹' S ∈ 𝓝 (Bers a) :=
     inter_mem (inter_mem hU ((TeichmullerSpace.isOpen_range_bersCoordinates R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓ hfree hp).mem_nhds hz))
+      hΓ hfree hp).mem_nhds hz))
         ((continuousAt_originalModuliAmbientProjection R hg hgenus hΓ hp _ hz).preimage_mem_nhds
           (hS.mem_nhds hm))
   obtain ⟨V, hv, ho, hx⟩ := mem_nhds_iff.mp hW

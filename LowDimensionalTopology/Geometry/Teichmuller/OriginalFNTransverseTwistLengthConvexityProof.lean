@@ -6,7 +6,9 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalAngularTransverseTargetMinimum
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTransverseTwistLengthConvexity
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNTwistCurve
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Topology.Maps.Proper.Basic
 
 /-! Transverse marked length along every prescribed real twist line.
 The complete period is arbitrary and the signed coordinate speed may
@@ -62,20 +64,46 @@ theorem originalFNTransverseTwistLengthConvexity_proved
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ)) :
-    Unproved.Teichmuller.OriginalFNTransverseTwistLengthConvexity
-      R hg hgenus hA hAlt D₀ φ Θ := by
+    letI := nativeFrickeTopology hA
+    (∀ (m : MarkedRiemannSurface.{0, 0} R)
+      (N : HyperbolicSurfaceModel m.surface.toRiemannSurface)
+      (D : OriginalFNRealization N inc) (_transport : OriginalFNMarkedTransport D₀ m D)
+      (j : Fin (3 * g - 3)),
+      φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
+        ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j) →
+    (∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j) →
+    ∀ (t₀ : nativeFrickeImage hA) (j : Fin (3 * g - 3))
+      (τ : OriginalClosedGeodesic M),
+      Function.Injective (τ.periodic.lift : AddCircle (1 : ℝ) → X) →
+      Set.range τ.curve ⊆
+        (D₀.component ((inc.copy (j, 0)).1)).val ∪
+          Set.range (D₀.cuff j).curve ∪
+            (D₀.component ((inc.copy (j, 1)).1)).val →
+      Set.range τ.curve ≠ Set.range (D₀.cuff j).curve →
+      (Set.range τ.curve ∩ Set.range (D₀.cuff j).curve).Nonempty →
+      ∀ γ : C(ℝ, TeichmullerSpace.{0, 0} R),
+        (∀ s : ℝ,
+          originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+            (nativeFrickeHomeomorph hA (γ s)) =
+              ((originalFNRealCoordinateMap R hg hgenus hA D₀ Θ t₀).1,
+                Function.update
+                  (originalFNRealCoordinateMap R hg hgenus hA D₀ Θ t₀).2 j
+                  ((originalFNRealCoordinateMap R hg hgenus hA D₀ Θ t₀).2 j + s))) →
+        let f : ℝ → ℝ := fun s =>
+          frickeGeodesicLength R hg hgenus hA τ.toLoop
+            (nativeFrickeHomeomorph hA (γ s))
+        StrictConvexOn ℝ Set.univ f ∧ IsProperMap f ∧
+          ∃! s : ℝ, ∀ r : ℝ, f s ≤ f r := by
   classical
   let := nativeFrickeTopology hA
-  intro hU hφ hΘ hRigid hRealize x j τ hτ _hsupport hne hinter γ hγ
-  let H := nativeFrickeHomeomorph hA hAlt
-  let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-  let L := frickeGeodesicLength R hg hgenus hA hAlt τ.toLoop
+  intro hφ hΘ x j τ hτ _hsupport hne hinter γ hγ
+  let H := nativeFrickeHomeomorph hA
+  let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+  let L := frickeGeodesicLength R hg hgenus hA τ.toLoop
   obtain ⟨m, hm⟩ := Quotient.exists_rep (H.symm x)
   change TeichmullerSpace.mk m = H.symm x at hm
   have hx : H (TeichmullerSpace.mk m) = x := by rw [hm, H.apply_symm_apply]
@@ -83,13 +111,13 @@ theorem originalFNTransverseTwistLengthConvexity_proved
   obtain ⟨⟨D₁, t₀₁⟩⟩ := D₀.exists_marked_realization hg hgenus m N
   obtain ⟨a, ha, δ, _, hcoords, hc, hp, hmin⟩ :=
     OriginalFNRealization.exists_angular_coordinate_path_transverse_minimum
-      R hg hgenus hA hAlt D₀ φ Θ hφ hΘ τ hτ j hne hinter m D₁ t₀₁
+      R hg hgenus hA D₀ φ Θ hφ hΘ τ hτ j hne hinter m D₁ t₀₁
   refine strictConvex_proper_unique_rescale (fun t => L (H (δ t))) (fun t => L (H (γ t)))
     a ha ?_ hc hp hmin
   intro t
   apply congrArg L
-  apply (originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA hAlt D₀
-    hU φ Θ hφ hΘ hRigid hRealize).injective
+  apply (originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA D₀
+    φ Θ hφ hΘ).injective
   have he : F (H (δ t)) =
       ((F (H (TeichmullerSpace.mk m))).1, Function.update (F (H (TeichmullerSpace.mk m))).2 j
         ((F (H (TeichmullerSpace.mk m))).2 j + a * t)) := hcoords t

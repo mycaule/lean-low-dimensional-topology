@@ -96,7 +96,7 @@ theorem tendsto_of_pointwise_of_uniformization
         (𝓝 ((φ.toSource : ℂ → ℂ) z))) :
     Tendsto F l (𝓝 φ) := by
   let e := TeichmullerSpace.weightedLinearBersEquiv R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hp
+    hΓ hp
   let : FiniteDimensional ℂ (Automorphic Γ) :=
     FiniteDimensional.of_injective e.toLinearMap e.injective
   exact tendsto_of_pointwise hF

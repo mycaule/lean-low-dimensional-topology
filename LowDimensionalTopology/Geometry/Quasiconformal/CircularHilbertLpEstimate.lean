@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Quasiconformal.RealHilbertRiesz
 public import LowDimensionalTopology.Geometry.Quasiconformal.CircularHilbertAngularEstimate
 public import Mathlib.Analysis.Normed.Lp.SmoothApprox
 public import Mathlib.Analysis.Normed.Operator.Extend
@@ -21,8 +22,6 @@ open Set MeasureTheory Filter Topology Complex
 open scoped ENNReal ContDiff
 
 namespace LowDimensionalTopology.Geometry.Quasiconformal
-
-open LowDimensionalTopology.Unproved.Quasiconformal
 
 private theorem integrableOn_realHilbertKernel {ψ : ℝ → ℂ}
     (hψ : Continuous ψ) (hc : HasCompactSupport ψ) (ξ : ℝ) {ε : ℝ} (hε : 0 < ε) :
@@ -193,7 +192,23 @@ end Extension
 complex-linear extension and bound, conditional on the specified real-line
 Riesz assertion for its given family of constants. -/
 theorem circularHilbertLpEstimate :
-    LowDimensionalTopology.Unproved.Quasiconformal.CircularHilbertLpEstimate := by
+    ∀ (A : ℝ → ℝ), RealHilbertEstimate A → ∀ (p : ℝ) (hp : 2 ≤ p),
+      let : Fact (1 ≤ ENNReal.ofReal p) :=
+        ⟨by
+          rw [← ENNReal.ofReal_one]
+          exact ENNReal.ofReal_le_ofReal (le_trans (by norm_num : (1 : ℝ) ≤ 2) hp)⟩
+      ∃ S : Lp ℂ (ENNReal.ofReal p) (volume : Measure ℂ) →L[ℂ]
+          Lp ℂ (ENNReal.ofReal p) (volume : Measure ℂ),
+        ‖S‖ ≤ Real.pi / 2 * A p ∧
+        IsCircularHilbertLpExtension p S ∧
+        ∀ (φ : ℂ → ℂ),
+          ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ → HasCompactSupport φ →
+            MemLp (circularHilbertTransform φ) (ENNReal.ofReal p)
+                (volume : Measure ℂ) ∧
+            (eLpNorm (circularHilbertTransform φ) (ENNReal.ofReal p)
+              (volume : Measure ℂ)).toReal ≤
+              (Real.pi / 2 * A p) *
+                (eLpNorm φ (ENNReal.ofReal p) (volume : Measure ℂ)).toReal := by
   intro A hA p hp
   let : Fact (1 ≤ ENNReal.ofReal p) :=
     ⟨by
@@ -221,7 +236,7 @@ theorem circularHilbertLpEstimate :
 /-- A genuine real-line Riesz family supplies the same constant family and
 actual circular extensions at every stated exponent. Agreement here is with
 the directional angular definition of the circular transform. -/
-theorem exists_circularHilbertLp_of_realRiesz (hRiesz : RieszRealHilbertEstimate) :
+theorem exists_circularHilbertLp_of_realRiesz :
     ∃ A : ℝ → ℝ, ContinuousOn A (Ici 2) ∧ A 2 = 1 ∧ RealHilbertEstimate A ∧
       ∀ (p : ℝ) (hp : 2 ≤ p),
         let : Fact (1 ≤ ENNReal.ofReal p) :=
@@ -240,7 +255,7 @@ theorem exists_circularHilbertLp_of_realRiesz (hRiesz : RieszRealHilbertEstimate
                   (volume : Measure ℂ)).toReal ≤
                   (Real.pi / 2 * A p) *
                     (eLpNorm φ (ENNReal.ofReal p) (volume : Measure ℂ)).toReal := by
-  obtain ⟨A, hA⟩ := hRiesz
+  obtain ⟨A, hA⟩ := rieszRealHilbertEstimate
   refine ⟨A, hA.1, hA.2.1, hA, ?_⟩
   intro p hp
   exact circularHilbertLpEstimate A hA p hp

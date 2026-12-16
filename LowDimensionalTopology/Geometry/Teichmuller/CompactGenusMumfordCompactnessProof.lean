@@ -7,7 +7,8 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeMumfordSequentialCompactnessProof
 public import LowDimensionalTopology.Geometry.Teichmuller.CompactGenusThickPartClosed
-public import LowDimensionalTopology.Statements.Teichmuller.CompactGenusMumfordCompactness
+public import LowDimensionalTopology.Geometry.Teichmuller.CompactGenusModuliTopology
+public import LowDimensionalTopology.Geometry.Teichmuller.CompactGenusThickPart
 public import Mathlib.Topology.Compactness.CountablyCompact
 
 /-! Compactness of the thick part for the full genus moduli topology.
@@ -90,7 +91,9 @@ theorem compactGenusThickPart_isCompact (ε : ℝ) (hε : 0 < ε) :
 
 /-- The registered compactness statement follows on its exact domain. -/
 theorem compactGenusMumfordCompactness_proved :
-    Unproved.Teichmuller.CompactGenusMumfordCompactness R hg hgenus :=
-  fun _ => compactGenusThickPart_isCompact R hg hgenus
+    letI : TopologicalSpace (CompactGenusModuliSpace g) :=
+      CompactGenusModuliSpace.qcTopology R hg hgenus
+    ∀ ε : ℝ, 0 < ε → IsCompact (compactGenusThickPart (Nat.succ_le_of_lt hg) ε) :=
+  compactGenusThickPart_isCompact R hg hgenus
 
 end LowDimensionalTopology.Geometry.Teichmuller

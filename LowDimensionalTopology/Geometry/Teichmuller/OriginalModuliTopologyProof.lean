@@ -22,11 +22,11 @@ variable (hΓ : LiZhongQC.IsFuchsian Γ) {p : UpperHalfPlane → X}
 variable (hp : letI := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
 
 local notation "Q" => CompactGenusModuliSpace g
-local notation "mT" => TeichmullerSpace.fromQCMetricSpace R hg hgenus (canonicalHandleGroupPresentation g)
+local notation "mT" => TeichmullerSpace.fromQCMetricSpace R hg hgenus
 local notation "π" => TeichmullerSpace.toCompactGenusModuli R hgenus
 local notation "hfree" => @LiZhongQC.s27g_actsFreely X inferInstance R.toRiemannAtlas.toChartedSpace Γ p hp
 local notation "Bers" => TeichmullerSpace.bersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
+  hΓ hfree hp
 
 theorem isOpenMap_toCompactGenusModuli :
     letI : MetricSpace (TeichmullerSpace.{0, 0} R) := mT
@@ -71,7 +71,7 @@ theorem isQuotientMap_originalModuliBersProjection :
   let : TopologicalSpace Q := CompactGenusModuliSpace.qcTopology R hg hgenus
   exact (CompactGenusModuliSpace.isQuotientMap_toCompactGenusModuli R hg hgenus).comp
     (TeichmullerSpace.fromQCBersCoordinateHomeomorph R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓ hfree hp).symm.isQuotientMap
+      hΓ hfree hp).symm.isQuotientMap
 
 theorem isOpenMap_originalModuliBersProjection :
     letI : TopologicalSpace Q := CompactGenusModuliSpace.qcTopology R hg hgenus
@@ -81,7 +81,7 @@ theorem isOpenMap_originalModuliBersProjection :
   let : TopologicalSpace Q := CompactGenusModuliSpace.qcTopology R hg hgenus
   exact (isOpenMap_toCompactGenusModuli R hg hgenus).comp
     (TeichmullerSpace.fromQCBersCoordinateHomeomorph R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓ hfree hp).symm.isOpenMap
+      hΓ hfree hp).symm.isOpenMap
 
 include hΓ hp in
 theorem compactGenusModuli_secondCountableTopology :
@@ -151,7 +151,7 @@ theorem map_nhds_originalModuliAmbientProjection (z : Fin (3 * g - 3) → ℂ)
       𝓝 (originalModuliAmbientProjection R hg hgenus hΓ hp z) := by
   let : TopologicalSpace Q := CompactGenusModuliSpace.qcTopology R hg hgenus
   have hD := TeichmullerSpace.isOpen_range_bersCoordinates R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp
+    hΓ hfree hp
   have heq : originalModuliAmbientProjection R hg hgenus hΓ hp ∘
       ((↑) : range Bers → (Fin (3 * g - 3) → ℂ)) =
       originalModuliBersProjection R hg hgenus hΓ hp := by

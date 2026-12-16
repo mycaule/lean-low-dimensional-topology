@@ -108,8 +108,8 @@ theorem annularDiscPeripheralWord_preserves_originalBoundaryInterval (E r x : �
       (congrArg (cayleyMobius.val '' ·)
         (annularPeripheralMatrix_preserves_originalBoundaryInterval E r x hE hr hin hout i))
 
-/-- The entire boundary-word clause of AnnularPairBoundaryRecognition,
-with the same original group, ordinary set, maximal intervals, and labels. -/
+/-- Each of the three peripheral words is boundary hyperbolic for the
+original disc group, with the original interval labels. -/
 theorem annularDiscPeripheralWords_boundaryHyperbolic (E r x : ℝ)
     (hE : 1 < E) (hr : 0 < r) (hin : 1 + r < x) (hout : x + r < E) :
     let P := (annularPairReflectionHalfPlaneData E r x hE hr hin hout).cayleyData

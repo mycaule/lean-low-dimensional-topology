@@ -1,8 +1,8 @@
 /- Released under Apache 2.0 license as described in the file LICENSE. -/
 module
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Presentation.Basic
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.CoverGeneration
+public import TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Presentation.Basic
+public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph
+public import TauCeti.AlgebraicTopology.FundamentalGroup.CoverGeneration
 @[expose] public section
 noncomputable section
 set_option autoImplicit false

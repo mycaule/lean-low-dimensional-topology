@@ -22,7 +22,6 @@ open scoped UpperHalfPlane Manifold ContDiff
 namespace LowDimensionalTopology.Geometry.Teichmuller
 open Surfaces Surfaces.HandlePresentation
 
-
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 
@@ -40,27 +39,29 @@ theorem OriginalFNRealization.exists_threeBlockData
     originalFNPositiveAnnulus_of_positiveChart R E.map E.closedEmbedding E.positive⟩
 
 variable {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R (Nat.lt_of_succ_le hg) e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 /-- The prescribed number of simple free classes suffices, without any
 input decomposition, transverse system, annulus or twist hypotheses. -/
 theorem nativeFiniteLengthEmbedding_proved :
-    Unproved.Teichmuller.NativeFiniteLengthEmbedding R hg hgenus hA hAlt := by
+    ∃ classes : Fin (9 * g - 9) → EssentialSimpleFreeClass X,
+      let f : nativeFrickeImage hA → (Fin (9 * g - 9) → Set.Ioi (0 : ℝ)) :=
+        fun t i => frickeMarkedLengthSpectrum R hg hgenus hA t (classes i)
+      Topology.IsEmbedding f ∧ IsProperMap f := by
   let M : HyperbolicSurfaceModel R.toRiemannSurface :=
     (chosenCanonicalModel hA (MarkedRiemannSurface.refl R)).model
   obtain ⟨inc, ⟨D₀⟩⟩ := exists_original_fn_realization R hg hgenus M
   obtain ⟨T⟩ := D₀.exists_threeBlockData R hg hgenus
-  exact nativeFiniteLengthEmbedding_of_threeBlockData R (Nat.lt_of_succ_le hg) hgenus hA hAlt D₀ T
+  exact nativeFiniteLengthEmbedding_of_threeBlockData R (Nat.lt_of_succ_le hg) hgenus hA D₀ T
 
 /-- The entire marked spectrum is a proper embedding for the product
 topology on the actual positive lengths. -/
 theorem frickeMarkedLengthSpectrum_properEmbedding_proved :
-    Topology.IsEmbedding (frickeMarkedLengthSpectrum R hg hgenus hA hAlt) ∧
-      IsProperMap (frickeMarkedLengthSpectrum R hg hgenus hA hAlt) :=
-  frickeMarkedLengthSpectrum_properEmbedding_of_nativeFiniteLengthEmbedding R hg hgenus hA hAlt
-    (nativeFiniteLengthEmbedding_proved R hg hgenus hA hAlt)
-
+    Topology.IsEmbedding (frickeMarkedLengthSpectrum R hg hgenus hA) ∧
+      IsProperMap (frickeMarkedLengthSpectrum R hg hgenus hA) := by
+  obtain ⟨C, hEmbedding, hProper⟩ :=
+    nativeFiniteLengthEmbedding_proved R hg hgenus hA
+  exact frickeMarkedLengthSpectrum_properEmbedding_of_finiteEvaluation
+    R (Nat.lt_of_succ_le hg) hgenus hA C hEmbedding hProper
 
 end LowDimensionalTopology.Geometry.Teichmuller

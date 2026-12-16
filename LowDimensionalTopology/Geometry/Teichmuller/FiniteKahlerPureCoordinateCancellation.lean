@@ -19,7 +19,7 @@ set_option autoImplicit false
 open Set Filter Topology Matrix
 open scoped ContDiff ComplexConjugate Matrix.Norms.Elementwise
 
-namespace LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+namespace LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract
 
 theorem dz_mul {n : ℕ} (f₁ f₂ : E n → ℂ) (r : Fin n) (x : E n)
     (h₁ : DifferentiableAt ℝ f₁ x) (h₂ : DifferentiableAt ℝ f₂ x) :
@@ -170,4 +170,4 @@ theorem gamma_pureHolomorphic {n : ℕ} (domain : Set (E n)) (H : Coeff n)
       _ = 0 := by rw [hz]; simp
   exact congrArg (fun a : Fin n → ℂ => a j) hC
 
-end LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+end LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract

@@ -11,9 +11,7 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
 
 /-- The literal Fricke value is arcosh of the trace square of its same full-period cover. -/
 theorem frickeGeodesicLength_coordinates_eq_arcosh_of_covers
@@ -25,11 +23,11 @@ theorem frickeGeodesicLength_coordinates_eq_arcosh_of_covers
     (hdeck : ∀ z : ℍ, M.halfPlaneCover (A • z) = M.halfPlaneCover z)
     (ht : 4 < (Matrix.trace A.val) ^ 2)
     (hcov : LiZhongQC.Covers M.halfPlaneCover A q.toLoop) :
-    frickeGeodesicLength R hg hgenus hA hAlt α
+    frickeGeodesicLength R hg hgenus hA α
       ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ =
       Real.arcosh ((Matrix.trace A.val) ^ 2 / 2 - 1) := by
-  rw [frickeGeodesicLength_coordinates_eq R hg hgenus hA hAlt α m M q hq]
+  rw [frickeGeodesicLength_coordinates_eq R hg hgenus hA α m M q hq]
   let := m.surface.toRiemannAtlas.toChartedSpace
   obtain ⟨Γ, hΓ, hp⟩ := M.exists_halfPlaneCover_uniformization
   have htrace := q.trace_sq_eq_four_cosh_length_sq_of_covers hp A

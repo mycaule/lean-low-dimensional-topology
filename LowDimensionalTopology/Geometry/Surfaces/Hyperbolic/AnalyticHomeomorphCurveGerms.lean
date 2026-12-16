@@ -1,6 +1,6 @@
 module
 public import LowDimensionalTopology.Geometry.Surfaces.Riemann.Atlas
-public import LowDimensionalTopology.Statements.Surfaces.OriginalPantsReflection
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.RegularOrthogonalInwardGerms
 
 /-! Actual analytic homeomorphisms preserve regular inward curve germs
 and their intrinsic angle in the destination's specified original atlas. -/

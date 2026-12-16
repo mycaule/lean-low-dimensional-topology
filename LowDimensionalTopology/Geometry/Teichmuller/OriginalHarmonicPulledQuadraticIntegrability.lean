@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalHarmonicEichlerJets
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonHarmonicVariations
 public import Mathlib.MeasureTheory.Function.Jacobian
 public import Mathlib.Tactic.Linarith
@@ -28,7 +29,6 @@ local notation "K" => nativeWeilPeterssonDeformationKernel R hp hg hgenus hΓ
 /-- The literal full-half-plane integral converges absolutely throughout an
 actual parameter neighbourhood of each original harmonic coordinate axis. -/
 theorem nativeWeilPeterssonPulledQuadratic_axis_eventually_integrable
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0})
     (j l : Fin (3 * g - 3)) :
     ∀ᶠ s : ℂ in 𝓝 0, ∀ z : ℍ,
       IntegrableOn (fun ζ : ℂ => K (Pi.single l s) (z : ℂ) (conj ζ) ^ 2 *
@@ -48,7 +48,7 @@ theorem nativeWeilPeterssonPulledQuadratic_axis_eventually_integrable
     refine ⟨hμ.1.congr hae, ?_⟩
     filter_upwards [hae, hμ.2] with w hw hb
     rwa [← hw]
-  obtain ⟨_, _, _, _, _, _, _, ⟨ε, hε, hC1⟩, _⟩ := hjets X R Γ p hp (q l)
+  obtain ⟨_, _, _, _, _, _, _, ⟨ε, hε, hC1⟩, _⟩ := HarmonicFirstVariation.canonicalHarmonicEichlerJets X R Γ p hp (q l)
   have hsmall : ∀ᶠ s : ℂ in 𝓝 0, ‖s‖ * M l < 1 :=
     (isOpen_lt (continuous_norm.mul continuous_const) continuous_const).mem_nhds (by simp)
   have hspatial : ∀ᶠ s : ℂ in 𝓝 0, ‖s‖ < ε :=

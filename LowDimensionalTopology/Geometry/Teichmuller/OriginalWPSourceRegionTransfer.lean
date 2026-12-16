@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalQuasiconformalSmoothing
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonKernelSquareIntegrals
 public import LowDimensionalTopology.Geometry.Teichmuller.DeformedReferenceHarmonicAmbient
 public import LowDimensionalTopology.Geometry.Fuchsian.FundamentalDomain.HalfPlaneMeasure
@@ -140,31 +141,29 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3 * g - 3) → ℂ
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
 local notation "TH" => nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
 private theorem source_region_ambient_eq
     (ν : Ball Γ)
     (P : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν).map Hyperbolic.realSLMobius))
     (F F' : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
     (hF' : Fuchsian.IsHalfPlaneFundamentalRegion P F') (u : E) :
-    (TH ν P F hF hsmooth ((K (β ν.val)).symm u)).val.val =
-      (TH ν P F' hF' hsmooth ((K (β ν.val)).symm u)).val.val := by
+    (TH ν P F hF ((K (β ν.val)).symm u)).val.val =
+      (TH ν P F' hF' ((K (β ν.val)).symm u)).val.val := by
   let := C
   let v := (K (β ν.val)).symm u
   let φ := (inverseBersDerivativeEquiv R hp hg hgenus hΓ ν).symm
-    (canonicalBersTangentEquiv R hg hgenus hP hΓ hfree hp hsmooth (β ν.val) v)
+    (canonicalBersTangentEquiv R hg hgenus hΓ hfree hp (β ν.val) v)
   have h (G : Set ℍ) (hG : Fuchsian.IsHalfPlaneFundamentalRegion P G) :
-      (TH ν P G hG hsmooth v).val = BersWeighted.ahlforsWeill φ := by
+      (TH ν P G hG v).val = BersWeighted.ahlforsWeill φ := by
     exact (congrArg Subtype.val (nonzeroTangentHarmonicEquiv_apply
-      R hp hg hgenus hΓ hfree hsmooth ν P G hG v)).trans
+      R hp hg hgenus hΓ hfree ν P G hG v)).trans
         (NativePetersson.harmonicDerivativeEquiv_symm_val_eq_ahlforsWeill
           (deformedNativeSurface R hgenus hΓ hp ν) P
           (deformedTargetCover R hgenus hΓ hp ν)
@@ -188,13 +187,13 @@ private theorem source_region_four_deck
       (γ • ζ) (γ • z) = denominator γ ζ ^ 2 * conj (denominator γ z) ^ 2 *
         SourceKernel.sesquilinear (μ ν P F hF a) (μ ν P F hF b) ζ z :=
     SourceKernel.source_region_sesquilinear_deck
-      (TH ν P F hF hsmooth ((K (β ν.val)).symm a)).val
-      (TH ν P F hF hsmooth ((K (β ν.val)).symm b)).val γ hγ ζ z
+      (TH ν P F hF ((K (β ν.val)).symm a)).val
+      (TH ν P F hF ((K (β ν.val)).symm b)).val γ hγ ζ z
   unfold SourceKernel.four
-  rw [nativeWeilPetersson_bilinear_deck R hp hg hgenus hΓ hfree hsmooth ν P F hF u w γ hγ ζ z,
-    nativeWeilPetersson_bilinear_deck R hp hg hgenus hΓ hfree hsmooth ν P F hF w u γ hγ ζ z,
-    nativeWeilPetersson_bilinear_deck R hp hg hgenus hΓ hfree hsmooth ν P F hF v s γ hγ ζ z,
-    nativeWeilPetersson_bilinear_deck R hp hg hgenus hΓ hfree hsmooth ν P F hF s v γ hγ ζ z,
+  rw [nativeWeilPetersson_bilinear_deck R hp hg hgenus hΓ hfree ν P F hF u w γ hγ ζ z,
+    nativeWeilPetersson_bilinear_deck R hp hg hgenus hΓ hfree ν P F hF w u γ hγ ζ z,
+    nativeWeilPetersson_bilinear_deck R hp hg hgenus hΓ hfree ν P F hF v s γ hγ ζ z,
+    nativeWeilPetersson_bilinear_deck R hp hg hgenus hΓ hfree ν P F hF s v γ hγ ζ z,
     hB u v, hB s w]
   simp only [map_mul, map_add, map_pow, Complex.conj_conj]
   ring
@@ -217,7 +216,7 @@ private theorem source_region_row_density_deck
   apply integral_congr_ae
   exact Eventually.of_forall fun z => by
     dsimp only
-    rw [source_region_four_deck R hp hg hgenus hΓ hfree hsmooth ν P F hF u v w s γ hγ ζ z]
+    rw [source_region_four_deck R hp hg hgenus hΓ hfree ν P F hF u v w s γ hγ ζ z]
     have hdc (x : ℍ) : conj (denominator γ x) ≠ 0 := by
       intro hx
       apply denominator_ne_zero γ x
@@ -256,7 +255,7 @@ theorem nativeWeilPeterssonSourceFour_integral_eq_of_regions
   have hinv (a : G) (ζ : ℍ) : density (a • ζ) = density ζ := by
     obtain ⟨A, hA, hAa⟩ := Subgroup.mem_map.mp a.property
     rw [P.nativeAction_realSL a A hAa ζ]
-    exact source_region_row_density_deck R hp hg hgenus hΓ hfree hsmooth
+    exact source_region_row_density_deck R hp hg hgenus hΓ hfree
       ν P F hF u v w s A hA ζ
   have he := (hF.measureFundamentalDomain P).setIntegral_eq
     (hF'.measureFundamentalDomain P) (f := density) hinv
@@ -267,7 +266,7 @@ theorem nativeWeilPeterssonSourceFour_integral_eq_of_regions
   have hμ (a : E) : μ ν P F hF a = μ ν P F' hF' a := by
     funext z
     exact congrArg (fun b : Ambient => b z)
-      (source_region_ambient_eq R hp hg hgenus hΓ hfree hsmooth ν P F F' hF hF' a)
+      (source_region_ambient_eq R hp hg hgenus hΓ hfree ν P F F' hF hF' a)
   simpa only [row, hμ] using he
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

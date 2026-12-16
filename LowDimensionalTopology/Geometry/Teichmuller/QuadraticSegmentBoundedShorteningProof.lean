@@ -9,7 +9,10 @@ public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticSegmentRectif
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticProjectionDistance
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticUnitRotationLength
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticBoundedShorteningOfLiftMinimum
-public import LowDimensionalTopology.Statements.Teichmuller.QuadraticFlatProofGaps
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticSegments
+public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticGlobalMinimizer
+public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticUpperHalfDistance
+public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticL1Norm
 
 /-! Bounded shortening on arbitrary-clock lifted segments. The Euclidean
 length clock is an increasing homeomorphism. Rotation changes neither
@@ -101,7 +104,23 @@ universe u
 /-- The registered inequality for the original invariant lengths. In fact
 the map only needs to be a homeomorphism homotopic to the identity. -/
 theorem quadraticSegmentBoundedShortening_proved :
-    Unproved.Teichmuller.QuadraticSegmentBoundedShortening.{u} := by
+    ∀ (X : Type u) [TopologicalSpace X] (R : ClosedRiemannSurface X) (g : ℕ),
+      2 ≤ g → R.HasGenus g →
+      ∀ q : HolomorphicQuadraticDifferential R.toRiemannAtlas, q ≠ 0 →
+      letI := R.toRiemannAtlas.toChartedSpace
+      letI := R.toRiemannAtlas.isManifold
+      ∀ h : X ≃ₜ X, IsQCRS h →
+        ContinuousMap.Homotopic (h : C(X, X)) (ContinuousMap.id X) →
+        ∃ M : ℝ, 0 < M ∧
+          ∀ (Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ))
+            (p : UpperHalfPlane → X) (hp : IsUniformization Γ p),
+            let qH := upperHalfNativeQuadratic (utm_liftQD (q : X → ℂ → ℂ) p)
+              (utm_liftQD_differentiableOn q.property hp)
+            ∀ (a b : X) (z₁ z₂ : UpperHalfPlane) (α : Path a b) (L : Path z₁ z₂),
+              (∀ t, p (L t) = α t) →
+              IsQuadraticSegment upperHalfNativeSurface qH (L : C(unitInterval, UpperHalfPlane)) →
+              phiLengthPathInv (q : X → ℂ → ℂ) α ≤
+                phiLengthPathInv (q : X → ℂ → ℂ) (α.map h.continuous) + ENNReal.ofReal M := by
   intro Y _ S _g _hg _hgenus Q hQ
   let := S.toRiemannAtlas.toChartedSpace
   let := S.toRiemannAtlas.isManifold

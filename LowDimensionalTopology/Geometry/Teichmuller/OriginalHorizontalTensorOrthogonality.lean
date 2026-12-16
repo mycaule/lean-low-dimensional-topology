@@ -35,12 +35,11 @@ local instance canonicalHorizontalGreenTensorSMul : SMul ℝ (SmoothSymmetricTwo
 the full original tangent slots. No local CR argument is repeated. -/
 private theorem native_tt_exists_quadratic_tensor
     (G : AtlasInducedMetric R.toRiemannSurface)
-    (hdiv : Unproved.Teichmuller.OriginalSmoothMetricTensorDivergence.{u})
     (h : SmoothSymmetricTwoTensor R) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isRealManifold
     (∀ x : X, metricTensorTrace R G.metric h x = 0) →
-    (∀ x : X, (metricTensorDivergence R G.metric hdiv h).toFun x = 0) →
+    (∀ x : X, (metricTensorDivergence R G.metric h).toFun x = 0) →
       ∃ Q : HolomorphicQuadraticDifferential R.toRiemannAtlas,
         quadraticDifferentialTensor R Q = h := by
   let := R.toRiemannAtlas.toChartedSpace
@@ -48,8 +47,8 @@ private theorem native_tt_exists_quadratic_tensor
   intro htrace hzero
   let TT : Type u := {k : SmoothSymmetricTwoTensor R //
     (∀ x : X, metricTensorTrace R G.metric k x = 0) ∧
-      (∀ x : X, (metricTensorDivergence R G.metric hdiv k).toFun x = 0)}
-  obtain ⟨E, hformula, _⟩ := exists_native_tensor_quadratic_equiv R G hdiv
+      (∀ x : X, (metricTensorDivergence R G.metric k).toFun x = 0)}
+  obtain ⟨E, hformula, _⟩ := exists_native_tensor_quadratic_equiv R G
   let t : TT := ⟨h, htrace, hzero⟩
   let Q : HolomorphicQuadraticDifferential R.toRiemannAtlas := E.symm t
   have hEQ : (E Q).val = h := congrArg Subtype.val (E.apply_symm_apply t)
@@ -126,18 +125,17 @@ private theorem quadraticDifferentialTensor_two
 
 private theorem native_tt_iff_horizontal_image
     (G : AtlasInducedMetric R.toRiemannSurface)
-    (hdiv : Unproved.Teichmuller.OriginalSmoothMetricTensorDivergence.{u})
     (h : SmoothSymmetricTwoTensor R) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isRealManifold
     ((∀ x : X, metricTensorTrace R G.metric h x = 0) ∧
-      (∀ x : X, (metricTensorDivergence R G.metric hdiv h).toFun x = 0)) ↔
+      (∀ x : X, (metricTensorDivergence R G.metric h).toFun x = 0)) ↔
       h ∈ horizontalQuadraticTensors R := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   constructor
   · rintro ⟨htrace, hzero⟩
-    obtain ⟨Q, hQ⟩ := native_tt_exists_quadratic_tensor R G hdiv h htrace hzero
+    obtain ⟨Q, hQ⟩ := native_tt_exists_quadratic_tensor R G h htrace hzero
     change ∃ P : HolomorphicQuadraticDifferential R.toRiemannAtlas,
       (2 : ℝ) • quadraticDifferentialTensor R P = h
     refine ⟨(1 / 2 : ℂ) • Q, ?_⟩
@@ -162,15 +160,12 @@ private theorem native_tt_iff_horizontal_image
       exact metricTensorTrace_quadraticDifferentialTensor R G ((2 : ℂ) • Q) x
     · intro x
       rw [hrep]
-      exact metricTensorDivergence_quadraticDifferentialTensor R G hdiv ((2 : ℂ) • Q) x
+      exact metricTensorDivergence_quadraticDifferentialTensor R G ((2 : ℂ) • Q) x
 
 /-- For a GIVEN actual all-vector-field Lie producer with its FULL native
 coordinate certificate, both orthogonalities are exactly the source2ReQ image. -/
 theorem original_horizontal_orthogonality_iff
-    (G : AtlasInducedMetric R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R G.metric)
-    (hdiv : Unproved.Teichmuller.OriginalSmoothMetricTensorDivergence.{u})
-    (hgreen : Unproved.Teichmuller.OriginalClosedMetricTensorGreen.{u}) :
+    (G : AtlasInducedMetric R.toRiemannSurface) :
     let := R.toRiemannAtlas.toChartedSpace
     let := R.toRiemannAtlas.isRealManifold
     ∀ (ℒ : FormInterior.SmoothVectorField 𝓘(ℝ, ℂ) (M := X) →
@@ -178,18 +173,18 @@ theorem original_horizontal_orthogonality_iff
       (∀ V, HasOriginalMetricLieCoordinates R G.metric V (ℒ V)) →
       ∀ h : SmoothSymmetricTwoTensor R,
         ((∀ ψ : C^∞⟮𝓘(ℝ, ℂ), X; ℝ⟯,
-            metricTensorL2Pairing R G.metric harea h
+            metricTensorL2Pairing R G.metric h
               (conformalScaleLinear (R := R) G.metric ψ) = 0) ∧
           (∀ V : FormInterior.SmoothVectorField 𝓘(ℝ, ℂ) (M := X),
-            metricTensorL2Pairing R G.metric harea h (ℒ V) = 0)) ↔
+            metricTensorL2Pairing R G.metric h (ℒ V) = 0)) ↔
           h ∈ horizontalQuadraticTensors R := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   dsimp only
   intro ℒ hℒ h
-  have hc := metricTensorL2Pairing_conformalScale_eq_zero_iff R G.metric harea h
+  have hc := metricTensorL2Pairing_conformalScale_eq_zero_iff R G.metric h
   have hg := metricTensorL2Pairing_lie_eq_zero_iff_divergence_zero
-    R G.metric harea hdiv hgreen ℒ hℒ h
-  exact (and_congr hc hg).trans (native_tt_iff_horizontal_image R G hdiv h)
+    R G.metric ℒ hℒ h
+  exact (and_congr hc hg).trans (native_tt_iff_horizontal_image R G h)
 
 end LowDimensionalTopology.Geometry.Teichmuller

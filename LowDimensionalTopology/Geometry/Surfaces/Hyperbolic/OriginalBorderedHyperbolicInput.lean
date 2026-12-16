@@ -3,7 +3,7 @@ module
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalGeodesicBoundaryInput
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.FiniteRetainedBoundaryData
 public import LowDimensionalTopology.Geometry.Surfaces.Riemann.RiemannManifold
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
+public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Metric
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Measure
 public import Mathlib.Topology.EMetricSpace.BoundedVariation

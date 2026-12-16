@@ -33,7 +33,7 @@ theorem intrinsicQuadrilateralModulus_eq_of_rectangular_model_unconditional
     (Q : IntrinsicQuadrilateral) {a b : ℝ}
     (h : LiZhongQC.EquivRect Q.dom Q.vert a b) :
     intrinsicQuadrilateralModulus Q = a / b :=
-  intrinsicQuadrilateralModulus_eq_of_rectangular_model jordanBoundaryOrderComparison Q h
+  intrinsicQuadrilateralModulus_eq_of_rectangular_model Q h
 
 /-- Every intrinsic quadrilateral has a rectangle model, unique in side lengths
 up to positive scaling, and all its models have the same modulus. -/
@@ -44,7 +44,7 @@ theorem intrinsic_quadrilateral_rectangular_model_complete_unconditional
         LiZhongQC.EquivRect Q.dom Q.vert a b →
           LiZhongQC.EquivRect Q.dom Q.vert c d →
             (∃ r : ℝ, 0 < r ∧ c = r * a ∧ d = r * b) ∧ a / b = c / d :=
-  intrinsic_quadrilateral_rectangular_model_complete jordanBoundaryOrderComparison Q
+  intrinsic_quadrilateral_rectangular_model_complete Q
 
 /-- Analytic quasiconformality gives both modulus bounds for the same actual
 intrinsic image quadrilateral, with the original constant. -/
@@ -55,7 +55,7 @@ theorem intrinsic_quadrilateral_modulus_bounds_analytic_unconditional
     ∃ Q' : IntrinsicQuadrilateral, Q.IsImageUnder Q' f ∧
       intrinsicQuadrilateralModulus Q / K ≤ intrinsicQuadrilateralModulus Q' ∧
         intrinsicQuadrilateralModulus Q' ≤ K * intrinsicQuadrilateralModulus Q :=
-  intrinsic_quadrilateral_modulus_bounds_analytic jordanBoundaryOrderComparison hf Q hQ
+  intrinsic_quadrilateral_modulus_bounds_analytic hf Q hQ
 
 /-- The literal linewise definition gives both bounds on the same intrinsic
 image quadrilateral and with the original constant. -/
@@ -66,7 +66,7 @@ theorem intrinsic_quadrilateral_modulus_bounds_linewise_unconditional
     ∃ Q' : IntrinsicQuadrilateral, Q.IsImageUnder Q' f ∧
       intrinsicQuadrilateralModulus Q / K ≤ intrinsicQuadrilateralModulus Q' ∧
         intrinsicQuadrilateralModulus Q' ≤ K * intrinsicQuadrilateralModulus Q :=
-  intrinsic_quadrilateral_modulus_bounds_linewise jordanBoundaryOrderComparison hf Q hQ
+  intrinsic_quadrilateral_modulus_bounds_linewise hf Q hQ
 
 /-- The one-sided and two-sided intrinsic geometric conditions have exactly
 the same admissible distortion constants. -/
@@ -79,14 +79,14 @@ theorem intrinsic_geometric_iff_two_sided_unconditional
             ∃ Q' : IntrinsicQuadrilateral, Q.IsImageUnder Q' f ∧
               intrinsicQuadrilateralModulus Q / K ≤ intrinsicQuadrilateralModulus Q' ∧
                 intrinsicQuadrilateralModulus Q' ≤ K * intrinsicQuadrilateralModulus Q :=
-  intrinsic_geometric_iff_two_sided jordanBoundaryOrderComparison
+  intrinsic_geometric_iff_two_sided
 
 /-- Intrinsic geometric quasiconformality is equivalent to the full literal
 linewise analytic definition on the same original domain. -/
 theorem intrinsic_quasiconformal_iff_linewise_unconditional
     {f : ℂ → ℂ} {D : Set ℂ} :
     IsIntrinsicallyQuasiconformal f D ↔ IsLinewiseQuasiconformal f D :=
-  intrinsic_quasiconformal_iff_linewise jordanBoundaryOrderComparison
+  intrinsic_quasiconformal_iff_linewise
 
 /-- On a nonempty domain, the infimum of intrinsic geometric constants is
 the essential maximal dilatation of the same map. -/
@@ -95,13 +95,13 @@ theorem intrinsic_geometric_inf_eq_maxDilatation_unconditional
     (hne : D.Nonempty) :
     sInf {K : ℝ | IsIntrinsicallyKQuasiconformal f D K} =
       (LiZhongQC.maxDilatation f D).toReal :=
-  intrinsic_geometric_inf_eq_maxDilatation jordanBoundaryOrderComparison hf hne
+  intrinsic_geometric_inf_eq_maxDilatation hf hne
 
 /-- The actual intrinsic geometric condition implies ACL regularity. -/
 theorem intrinsic_geometric_quasiconformal_isACL_unconditional
     {f : ℂ → ℂ} {D : Set ℂ} {K : ℝ}
     (hf : IsIntrinsicallyKQuasiconformal f D K) : LiZhongQC.IsACL f D :=
-  intrinsic_geometric_quasiconformal_isACL jordanBoundaryOrderComparison hf
+  intrinsic_geometric_quasiconformal_isACL hf
 
 /-- The actual intrinsic geometric bound implies the same almost-everywhere
 derivative inequality with the original distortion constant. -/
@@ -111,6 +111,6 @@ theorem intrinsic_geometric_quasiconformal_derivative_inequality_unconditional
     ∀ᵐ z ∂(MeasureTheory.volume.restrict D),
       ‖LiZhongQC.dz f z‖ + ‖LiZhongQC.dzbar f z‖ ≤
         K * (‖LiZhongQC.dz f z‖ - ‖LiZhongQC.dzbar f z‖) :=
-  intrinsic_geometric_quasiconformal_derivative_inequality jordanBoundaryOrderComparison hf
+  intrinsic_geometric_quasiconformal_derivative_inequality hf
 
 end LowDimensionalTopology.Geometry.Quasiconformal

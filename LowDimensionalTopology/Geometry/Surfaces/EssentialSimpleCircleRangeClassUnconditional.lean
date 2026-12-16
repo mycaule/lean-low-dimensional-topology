@@ -22,6 +22,6 @@ theorem EssentialSimpleCircle.freeClass_eq_of_range_eq
     {X : Type} [TopologicalSpace X] [T2Space X] (c d : EssentialSimpleCircle X)
     (h : Set.range c.val = Set.range d.val) : c.freeClass = d.freeClass :=
   EssentialSimpleCircle.freeClass_eq_of_range_eq_of_circleHomeomorphHomotopyDichotomy
-    Auxiliary.Topology.circleHomeomorphHomotopyDichotomy c d h
+    c d h
 
 end LowDimensionalTopology.Geometry.Surfaces

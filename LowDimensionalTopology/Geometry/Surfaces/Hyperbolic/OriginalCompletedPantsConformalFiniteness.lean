@@ -20,7 +20,7 @@ namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Teichmuller Mobius
 
 open Fuchsian MeasureTheory
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {S : Type} [TopologicalSpace S] {U : TopologicalSpace.Opens S} {A : RiemannAtlas U}
   {G : OriginalCompleteGeodesicBoundaryMetric U A}
@@ -54,10 +54,14 @@ theorem finite_retained_conformal_presentation_of_completedPants
 
 /-- Prescribed extension on the finite-type side alone now suffices
 for the original two-way equivalence. -/
-theorem originalFiniteTypePantsEquivalence_of_finite_prescribed
-    (h : OriginalFiniteTypePrescribedPants) : OriginalFiniteTypePantsEquivalence :=
-  (finite_type_pants_equivalence_iff_reverse_of_prescribed h).mpr fun _ _ _ _ _ =>
+theorem originalFiniteTypePantsEquivalence_of_finite_prescribed :
+      ∀ (S : Type) (tS : TopologicalSpace S),
+        letI := tS
+        ∀ (U : TopologicalSpace.Opens S) (A : RiemannAtlas U)
+          (G : OriginalCompleteGeodesicBoundaryMetric U A),
+          OriginalNegativeEulerBetti S → OriginalHasNoFunnelEnds G →
+            (HasFiniteRetainedConformalPresentation U A ↔ HasOriginalFiniteCompletedPants G) :=
+  (finite_type_pants_equivalence_iff_reverse_of_prescribed).mpr fun _ _ _ _ _ =>
     finite_retained_conformal_presentation_of_completedPants
-
 
 end LowDimensionalTopology.Geometry.Surfaces

@@ -9,31 +9,31 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.Metric
 public import Mathlib.Topology.Covering.Quotient
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.CommPolygon
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicPolygon
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Fuchsian.Covolume
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Fuchsian.ProperAction
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Basic
-public import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
+public import TauCeti.Analysis.Complex.Fuchsian.Covolume
+public import TauCeti.Analysis.Complex.Fuchsian.ProperAction
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Basic
+public import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
 import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
 import Mathlib.Analysis.Complex.UpperHalfPlane.ProperAction
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Fuchsian.Cusp.Basic
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Fuchsian.Cusp.VertexCycle
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Fuchsian.FundamentalPolygon
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Fuchsian.Polygon.Poincare
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.HorodiscChart
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Identification
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Tessellation
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Vertex.Stabilizer
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Rotation
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.FixedPoints
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Dilation
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import TauCeti.Analysis.Complex.Fuchsian.Cusp.Basic
+import TauCeti.Analysis.Complex.Fuchsian.Cusp.VertexCycle
+import TauCeti.Analysis.Complex.Fuchsian.FundamentalPolygon
+import TauCeti.Analysis.Complex.Fuchsian.Polygon.Poincare
+import TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.HorodiscChart
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Identification
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Tessellation
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Vertex.Stabilizer
+import TauCeti.Analysis.Complex.UpperHalfPlane.Rotation
+import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.FixedPoints
+import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Dilation
+import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 
 /-!
 # Hyperbolic Uniformization of Closed Orientable Surfaces of Genus `g ≥ 2`

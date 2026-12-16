@@ -106,18 +106,17 @@ theorem isOpenMap_projectivizeNonnegativeSpectrum :
   exact isOpen_iUnion fun a => (nonzeroNonnegativeSpectrumScaleHomeomorph a).isOpenMap U hU
 
 variable (R : ClosedRiemannSurface X) {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
-variable (hCurve : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
 
 /-- The same positive scalar in a projective curve fiber is its actual original curve weight. -/
 theorem projectivizeNonnegativeSpectrum_preimage_curveRange :
     projectivizeNonnegativeSpectrum ⁻¹'
-      Set.range (projectiveIntersectionSpectrum R hg hgenus hCurve) =
-        Set.range (weightedIntersectionSpectrum R hg hgenus hCurve) := by
+      Set.range (projectiveIntersectionSpectrum R hg hgenus) =
+        Set.range (weightedIntersectionSpectrum R hg hgenus) := by
   ext f
   constructor
   · rintro ⟨β, hβ⟩
     have hray : projectivizeNonnegativeSpectrum f =
-        projectivizeNonnegativeSpectrum (intersectionSpectrum R hg hgenus hCurve β) := hβ.symm
+        projectivizeNonnegativeSpectrum (intersectionSpectrum R hg hgenus β) := hβ.symm
     obtain ⟨c, hc, hcoords⟩ := (projectivizeNonnegativeSpectrum_eq_iff _ _).mp hray
     refine ⟨(⟨c, hc⟩, β), ?_⟩
     apply Subtype.ext
@@ -125,29 +124,29 @@ theorem projectivizeNonnegativeSpectrum_preimage_curveRange :
     apply Subtype.ext
     exact (hcoords γ).symm
   · rintro ⟨⟨a, β⟩, rfl⟩
-    exact ⟨β, (projectivize_weightedIntersectionSpectrum R hg hgenus hCurve a β).symm⟩
+    exact ⟨β, (projectivize_weightedIntersectionSpectrum R hg hgenus a β).symm⟩
 
 /-- Original projective closure membership equals original nonzero weighted-closure membership. -/
 theorem projectivizeNonnegativeSpectrum_mem_originalThurstonBoundary_iff
     (f : NonzeroNonnegativeSpectrum X) :
-    projectivizeNonnegativeSpectrum f ∈ originalThurstonBoundary R hg hgenus hCurve ↔
+    projectivizeNonnegativeSpectrum f ∈ originalThurstonBoundary R hg hgenus ↔
       f.val ∈ closure (Set.range (fun w : Set.Ioi (0 : ℝ) × EssentialSimpleFreeClass X =>
-        (weightedIntersectionSpectrum R hg hgenus hCurve w).val)) := by
+        (weightedIntersectionSpectrum R hg hgenus w).val)) := by
   have hopen : IsOpenMap (projectivizeNonnegativeSpectrum :
       NonzeroNonnegativeSpectrum X → ProjectiveNonnegativeSpectrum X) :=
     isOpenMap_projectivizeNonnegativeSpectrum
   have hpre := hopen.preimage_closure_eq_closure_preimage
     (isQuotientMap_projectivizeNonnegativeSpectrum (X := X)).continuous
-    (Set.range (projectiveIntersectionSpectrum R hg hgenus hCurve))
-  rw [projectivizeNonnegativeSpectrum_preimage_curveRange R hg hgenus hCurve] at hpre
-  have hsub : closure (Set.range (weightedIntersectionSpectrum R hg hgenus hCurve)) =
+    (Set.range (projectiveIntersectionSpectrum R hg hgenus))
+  rw [projectivizeNonnegativeSpectrum_preimage_curveRange R hg hgenus] at hpre
+  have hsub : closure (Set.range (weightedIntersectionSpectrum R hg hgenus)) =
       Subtype.val ⁻¹' closure (Set.range (fun w : Set.Ioi (0 : ℝ) × EssentialSimpleFreeClass X =>
-        (weightedIntersectionSpectrum R hg hgenus hCurve w).val)) := by
+        (weightedIntersectionSpectrum R hg hgenus w).val)) := by
     simpa only [← Set.range_comp, Function.comp_def] using
       (IsEmbedding.subtypeVal.closure_eq_preimage_closure_image
-        (Set.range (weightedIntersectionSpectrum R hg hgenus hCurve)))
+        (Set.range (weightedIntersectionSpectrum R hg hgenus)))
   change f ∈ projectivizeNonnegativeSpectrum ⁻¹'
-    closure (Set.range (projectiveIntersectionSpectrum R hg hgenus hCurve)) ↔ _
+    closure (Set.range (projectiveIntersectionSpectrum R hg hgenus)) ↔ _
   rw [hpre, hsub, Set.mem_preimage]
 
 end LowDimensionalTopology.Geometry.Surfaces

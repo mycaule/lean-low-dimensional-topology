@@ -79,8 +79,7 @@ theorem fderiv_injective_of_injOn_fin_one
 /-- An injective analytic map on a connected open subset of finite complex
 space has injective derivative, assuming that nonempty proper scalar
 analytic zero sets contain an injective holomorphic disk. -/
-theorem fderiv_injective_of_injOn
-    (hDisk : LowDimensionalTopology.Unproved.SeveralComplexVariables.HolomorphicZeroSetContainsDisk) :
+theorem fderiv_injective_of_injOn :
     ∀ (n : ℕ), 1 ≤ n → ∀ (D : Set (Fin n → ℂ)), IsOpen D → IsPreconnected D →
       ∀ (F : (Fin n → ℂ) → (Fin n → ℂ)), AnalyticOnNhd ℂ F D → Set.InjOn F D →
         ∀ a ∈ D, Function.Injective (fderiv ℂ F a) := by
@@ -126,19 +125,18 @@ theorem fderiv_injective_of_injOn
           have hFab : F b = F a := hD.is_const_of_fderiv_eq_zero
             (𝕜 := ℂ) (f := F) hDc hdiff hDFall hb ha
           exact hba (hInj hb ha hFab)
-        exact not_injOn_of_fderiv_zero_on_zero_set hDisk (by omega) hD hDc
+        exact not_injOn_of_fderiv_zero_on_zero_set (by omega) hD hDc
           (analyticOnNhd_finiteComplexJacobian hF) ⟨a, ha, hJa⟩ hproper hF hDFcritical hInj
 
 /-- The standard-coordinate complex Jacobian of an injective analytic map
 is nowhere zero, conditional on scalar zero-set disk existence. -/
 theorem finiteComplexJacobian_ne_zero_of_injOn
-    (hDisk : LowDimensionalTopology.Unproved.SeveralComplexVariables.HolomorphicZeroSetContainsDisk)
     {n : ℕ} (hn : 1 ≤ n) {D : Set (Fin n → ℂ)}
     (hD : IsOpen D) (hDc : IsPreconnected D)
     {F : (Fin n → ℂ) → (Fin n → ℂ)} (hF : AnalyticOnNhd ℂ F D)
     (hInj : Set.InjOn F D) {a : Fin n → ℂ} (ha : a ∈ D) :
     finiteComplexJacobian F a ≠ 0 :=
   (finiteComplexJacobian_ne_zero_iff F a).2
-    (fderiv_injective_of_injOn hDisk n hn D hD hDc F hF hInj a ha)
+    (fderiv_injective_of_injOn n hn D hD hDc F hF hInj a ha)
 
 end LowDimensionalTopology.Geometry.SeveralComplexVariables

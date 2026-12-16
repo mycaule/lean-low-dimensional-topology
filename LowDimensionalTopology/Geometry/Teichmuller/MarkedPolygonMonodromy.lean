@@ -35,7 +35,7 @@ def markedPolygonLoop (e : X ≃ₜ PolygonQuotient g) (d : Edge g) :
 /-- Fundamental-group transport for this actual given marking. -/
 def markedPolygonFundamentalEquiv (hg : 0 < g) (e : X ≃ₜ PolygonQuotient g) :
     FundamentalGroup X (e.symm (boundaryBase g).val) ≃* LiZhongQC.surfaceGroup g :=
-  (TauCeti.FundamentalGroup.homeomorphMulEquiv e.symm (boundaryBase g).val).symm.trans
+  (_root_.FundamentalGroup.homeomorphMulEquiv e.symm (boundaryBase g).val).symm.trans
     (polygonBoundaryFundamentalGroupMulEquivSurfaceGroup g hg)
 
 private theorem markedPolygonLoop_image (hg : 0 < g) (e : X ≃ₜ PolygonQuotient g) :
@@ -43,11 +43,11 @@ private theorem markedPolygonLoop_image (hg : 0 < g) (e : X ≃ₜ PolygonQuotie
       markedPolygonFundamentalEquiv hg e (pathClass (markedPolygonLoop e d)) =
         c * Inv.inv (α := LiZhongQC.surfaceGroup g) (PresentedGroup.of (edgeLabelEquiv g d)) * c⁻¹ := by
   have hmap (d : Edge g) :
-      TauCeti.FundamentalGroup.homeomorphMulEquiv e.symm (boundaryBase g).val
+      _root_.FundamentalGroup.homeomorphMulEquiv e.symm (boundaryBase g).val
         (polygonBoundaryClass g (pathClass (sideLoop (HandleCW.edgeSide d)))) =
       pathClass (markedPolygonLoop e d) := by
-    rw [TauCeti.FundamentalGroup.homeomorphMulEquiv_apply,
-      TauCeti.FundamentalGroup.mapOfEq_rfl, polygonBoundaryClass_eq_map]
+    rw [_root_.FundamentalGroup.homeomorphMulEquiv_apply,
+      _root_.FundamentalGroup.mapOfEq_rfl, polygonBoundaryClass_eq_map]
     exact TauCeti.FundamentalGroup.map_fromPath
       (⟨e.symm, e.symm.continuous⟩ : C(PolygonQuotient g, X))
       (boundaryBase g).val (positivePolygonLoop d)
@@ -55,7 +55,7 @@ private theorem markedPolygonLoop_image (hg : 0 < g) (e : X ≃ₜ PolygonQuotie
   refine ⟨c, fun d => ?_⟩
   rw [← hmap d]
   exact (congrArg (polygonBoundaryFundamentalGroupMulEquivSurfaceGroup g hg)
-    ((TauCeti.FundamentalGroup.homeomorphMulEquiv e.symm (boundaryBase g).val).symm_apply_apply
+    ((_root_.FundamentalGroup.homeomorphMulEquiv e.symm (boundaryBase g).val).symm_apply_apply
       (polygonBoundaryClass g (pathClass (sideLoop (HandleCW.edgeSide d)))))).trans (hc d)
 
 /-- The actual positive side loops of the given original marking give the inverse

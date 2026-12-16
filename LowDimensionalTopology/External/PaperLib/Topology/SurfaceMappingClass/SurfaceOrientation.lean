@@ -8,15 +8,15 @@ module
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.CellularSurface
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.StdTriangleBary
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.TriangulationToDisk
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Homological
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Homological
 
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Geometry.Manifold.HasGroupoid
 import Mathlib.LinearAlgebra.Complex.Determinant
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.OpenEmbedding
-import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Smooth
+import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.OpenEmbedding
+import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Smooth
 
 /-!
 # Orienting Unoriented Surface Triangulations via Homological Orientations

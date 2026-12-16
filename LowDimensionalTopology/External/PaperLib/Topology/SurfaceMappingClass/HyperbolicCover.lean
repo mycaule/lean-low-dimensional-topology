@@ -13,9 +13,9 @@ public import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Analysis.Complex.UpperHalfPlane.Metric
 import Mathlib.Topology.Algebra.Group.DiscontinuousSubgroup
 import Mathlib.Topology.CompactOpen
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
-import LowDimensionalTopology.External.TauCeti.Topology.Circle.AddCircle
-import LowDimensionalTopology.External.TauCeti.Topology.Covering.Quotient
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Topology.Circle.AddCircle
+import TauCeti.Topology.Covering.Quotient
 
 /-!
 # Closed Geodesics, Equivariant Lifts, and Annular Covers on Hyperbolic Surfaces

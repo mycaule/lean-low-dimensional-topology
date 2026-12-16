@@ -21,7 +21,7 @@ namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Mobius
 
 open Fuchsian MeasureTheory
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {S : Type} [TopologicalSpace S] {U : TopologicalSpace.Opens S} {A : RiemannAtlas U}
   {G : OriginalCompleteGeodesicBoundaryMetric U A}
@@ -65,6 +65,5 @@ theorem OriginalFiniteCompletedPants.hasFinitePresentation_of_empty_boundary
   let s := Classical.choice (inferInstance : Nonempty S)
   exact (G.finitePresentation_iff_fg_of_empty_boundary hB hnegative hno s).mpr
     (P.fundamentalGroup_fg hnegative s)
-
 
 end LowDimensionalTopology.Geometry.Surfaces

@@ -5,7 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRealization
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.OriginalDehnTwistAboutCore
 public import LowDimensionalTopology.Geometry.Teichmuller.FrickeGeodesicLength
 public import Mathlib.Order.Interval.Set.ProjIcc
@@ -110,17 +110,15 @@ def originalFNThreeBlockIndex (g : ℕ) (hg : 1 < g) :
 on the whole original Fricke image. -/
 def originalFNThreeBlockLengthMap (R : ClosedRiemannSurface X) (hg : 1 < g)
     (hgenus : R.HasGenus g) {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
     (D₀ : OriginalFNRealization M inc) (T : OriginalFNThreeBlockData D₀) :
     nativeFrickeImage hA → (Fin (9 * g - 9) → Set.Ioi (0 : ℝ)) := by
   let := R.compactSpace
   exact fun t k =>
     let q := T.blockGeodesic (originalFNThreeBlockIndex g hg k)
-    ⟨frickeGeodesicLength R hg hgenus hA hAlt q.toLoop t,
-      frickeGeodesicLength_pos R hg hgenus hA hAlt q.toLoop
+    ⟨frickeGeodesicLength R hg hgenus hA q.toLoop t,
+      frickeGeodesicLength_pos R hg hgenus hA q.toLoop
         q.not_isNullHomotopicLoop t⟩
 
 end LowDimensionalTopology.Geometry.Teichmuller

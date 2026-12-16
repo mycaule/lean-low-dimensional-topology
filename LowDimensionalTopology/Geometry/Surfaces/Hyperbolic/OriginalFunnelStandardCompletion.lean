@@ -13,7 +13,7 @@ open Set
 open scoped UpperHalfPlane Pointwise
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Mobius Fuchsian DiscreteGroups.Action
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem originalSide_sphere_invariant_iff

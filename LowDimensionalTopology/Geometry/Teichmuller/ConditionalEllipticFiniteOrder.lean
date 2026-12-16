@@ -1,7 +1,10 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.FiniteCyclicNielsenProof
 public import LowDimensionalTopology.Geometry.Teichmuller.EllipticFiniteOrder
-public import LowDimensionalTopology.Statements.Teichmuller.FiniteCyclicNielsenRealization
+public import LowDimensionalTopology.Geometry.Teichmuller.SourceQCModularAction
+public import LowDimensionalTopology.Geometry.Surfaces.Riemann.AnalyticAutomorphismGroup
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.Data.ZMod.QuotientGroup
 
 @[expose] public section
@@ -12,10 +15,9 @@ open scoped Manifold ContDiff
 
 namespace LowDimensionalTopology.Geometry.Teichmuller.NativeMinimizers
 open Surfaces LiZhongQC
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
-universe u
-variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
+variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 
 local notation "QCPointR" => @TeichSpace X _ R.toRiemannAtlas.toChartedSpace
 local notation "ModularR" =>
@@ -23,7 +25,6 @@ local notation "ModularR" =>
 
 /-- Coherent conformal realization fixes one actual marked point for the entire cyclic subgroup. -/
 theorem exists_common_fixedPoint_of_finite_cyclic_realization
-    (hNielsen : FiniteCyclicNielsenRealization R)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (C : Subgroup ModularR) (hfinite : Finite C) (hcyclic : IsCyclic C) :
     letI := R.toRiemannAtlas.toChartedSpace
@@ -31,7 +32,7 @@ theorem exists_common_fixedPoint_of_finite_cyclic_realization
     ∃ p : QCPointR, ∀ c : C, c.val • p = p := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
-  obtain ⟨M, ρ, _hinjective, hmark⟩ := hNielsen g hg hgenus C hfinite hcyclic
+  obtain ⟨M, ρ, _hinjective, hmark⟩ := (finiteCyclicNielsenRealization_proved R) g hg hgenus C hfinite hcyclic
   let m : MarkedRS X := M.toSource
   refine ⟨Quot.mk _ m, ?_⟩
   intro c
@@ -54,7 +55,6 @@ theorem exists_common_fixedPoint_of_finite_cyclic_realization
 
 /-- On the full original modular group, the finite-order criterion follows from cyclic Nielsen realization. -/
 theorem isElliptic_iff_isOfFinOrder_of_nielsen
-    (hNielsen : FiniteCyclicNielsenRealization R)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (γ : ModularR) :
     IsElliptic R γ ↔ IsOfFinOrder γ := by
   constructor
@@ -68,7 +68,7 @@ theorem isElliptic_iff_isOfFinOrder_of_nielsen
     let C := Subgroup.zpowers γ
     have hfinite : Finite C := finite_zpowers.mpr hγ
     obtain ⟨p, hp⟩ := exists_common_fixedPoint_of_finite_cyclic_realization
-      R hNielsen hg hgenus C hfinite (inferInstance : IsCyclic (Subgroup.zpowers γ))
+      R hg hgenus C hfinite (inferInstance : IsCyclic (Subgroup.zpowers γ))
     have hfix : γ • p = p := hp ⟨γ, Subgroup.mem_zpowers γ⟩
     have hzero : displacement R γ p = 0 := by
       unfold displacement

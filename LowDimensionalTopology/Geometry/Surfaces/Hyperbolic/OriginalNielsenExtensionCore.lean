@@ -26,6 +26,6 @@ core of the supplied extension, with no additional core-identity premise. -/
 theorem OriginalNielsenExtension.image_eq_modelConvexCore
     (D : OriginalNielsenExtension input M) :
     Set.range D.inclusion = originalModelConvexCore M D.non_elementary :=
-  originalNielsenExtension_image_eq_modelConvexCore originalFiniteAreaGeodesicRegionCore D
+  originalNielsenExtension_image_eq_modelConvexCore D
 
 end LowDimensionalTopology.Geometry.Surfaces

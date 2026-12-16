@@ -1,8 +1,8 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.PolygonSideMarking
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.Basic
+public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph
+public import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 
 /-!
 # Geometric side loops on the original surface and its actual covering
@@ -65,18 +65,18 @@ def ClosedRiemannSurface.geometricPolygonLoop (R : ClosedRiemannSurface X)
 def ClosedRiemannSurface.geometricPolygonFundamentalEquiv (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 0 < g) (hgenus : R.HasGenus g) :
     FundamentalGroup X (R.geometricPolygonBase hg hgenus) ≃* LiZhongQC.surfaceGroup g :=
-  (TauCeti.FundamentalGroup.homeomorphMulEquiv
+  (_root_.FundamentalGroup.homeomorphMulEquiv
     (R.geometricPolygonHomeomorph hg hgenus).symm (boundaryBase g).val).symm.trans
       (polygonBoundaryFundamentalGroupMulEquivSurfaceGroup g hg)
 
 private theorem inverse_marking_map_side (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 0 < g) (hgenus : R.HasGenus g) (d : Edge g) :
-    TauCeti.FundamentalGroup.homeomorphMulEquiv
+    _root_.FundamentalGroup.homeomorphMulEquiv
       (R.geometricPolygonHomeomorph hg hgenus).symm (boundaryBase g).val
         (polygonBoundaryClass g (pathClass (sideLoop (HandleCW.edgeSide d)))) =
       pathClass (R.geometricPolygonLoop hg hgenus d) := by
-  rw [TauCeti.FundamentalGroup.homeomorphMulEquiv_apply,
-    TauCeti.FundamentalGroup.mapOfEq_rfl, polygonBoundaryClass_eq_map]
+  rw [_root_.FundamentalGroup.homeomorphMulEquiv_apply,
+    _root_.FundamentalGroup.mapOfEq_rfl, polygonBoundaryClass_eq_map]
   exact TauCeti.FundamentalGroup.map_fromPath
     (⟨(R.geometricPolygonHomeomorph hg hgenus).symm,
       (R.geometricPolygonHomeomorph hg hgenus).symm.continuous⟩ : C(PolygonQuotient g, X))
@@ -94,7 +94,7 @@ theorem ClosedRiemannSurface.geometricPolygonLoop_images_up_to_common_conjugatio
   refine ⟨c, fun d => ?_⟩
   rw [← inverse_marking_map_side R hg hgenus d]
   exact (congrArg (polygonBoundaryFundamentalGroupMulEquivSurfaceGroup g hg)
-    ((TauCeti.FundamentalGroup.homeomorphMulEquiv
+    ((_root_.FundamentalGroup.homeomorphMulEquiv
       (R.geometricPolygonHomeomorph hg hgenus).symm (boundaryBase g).val).symm_apply_apply
         (polygonBoundaryClass g (pathClass (sideLoop (HandleCW.edgeSide d)))))).trans (hc d)
 

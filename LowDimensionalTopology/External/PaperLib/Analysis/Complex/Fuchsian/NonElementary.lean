@@ -11,9 +11,9 @@ public import Mathlib.LinearAlgebra.Matrix.IsDiag
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
+import TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
+import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
 
 /-!
 # Elementary and Non-Elementary Fuchsian Groups

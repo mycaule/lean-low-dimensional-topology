@@ -16,40 +16,36 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (hΓ : LiZhongQC.IsFuchsian Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 local notation "E" => Fin (3*g-3) → ℂ
 local notation "RI" => 𝓘(ℝ, E)
 local notation "TG" => LiZhongQC.TeichGamma Γ
 local notation "hfree" => closedUniformization_deckActsFreely R hp
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
 local notation "mΓ" => gammaQCMetricSpace R hg hgenus hΓ hfree hp
 local notation "CG" => gammaBersChartedSpace R hg hgenus hΓ hfree hp
-local notation "D" => canonicalGammaDiffeomorph R hp hg hgenus hΓ hfree hsmooth
-local notation "HG" => gammaWeilPeterssonCore R hp hg hgenus hΓ hsmooth
+local notation "D" => canonicalGammaDiffeomorph R hp hg hgenus hΓ hfree
+local notation "HG" => gammaWeilPeterssonCore R hp hg hgenus hΓ
 local notation "chart" => gammaWeilPeterssonCoordinateChart R hp hg hgenus hΓ
 local notation "realCoord" => gammaWeilPeterssonRealTangentCoordinateEquiv R hp hg hgenus hΓ
 local notation "realify" => gammaRealComplexTangentEquiv R hp hg hgenus hΓ
-local notation "modelForm" => gammaWeilPeterssonRealModelForm R hp hg hgenus hΓ hsmooth
-local notation "realForm" => gammaWeilPeterssonRealTangentForm R hp hg hgenus hΓ hsmooth
-local notation "nmodel" => nativeWeilPeterssonRealModelForm R hp hg hgenus hΓ hfree hsmooth
+local notation "modelForm" => gammaWeilPeterssonRealModelForm R hp hg hgenus hΓ
+local notation "realForm" => gammaWeilPeterssonRealTangentForm R hp hg hgenus hΓ
+local notation "nmodel" => nativeWeilPeterssonRealModelForm R hp hg hgenus hΓ hfree
 local notation "FormModel" => E →L[ℝ] E →L[ℝ] ℝ
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   (I := RI) (n := ω) (gammaBersCoordinates_isOpenEmbedding R hg hgenus hΓ hfree hp)
 local instance : Nonempty TG := ⟨LiZhongQC.TeichGamma.origin Γ⟩
 
 /-- Smoothness follows in the actual group chart from the same original full operator family. -/
-theorem contMDiff_gammaWeilPeterssonRealModelForm_of_localSmoothness
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth) :
+theorem contMDiff_gammaWeilPeterssonRealModelForm_of_localSmoothness :
     letI := C; letI := mΓ; letI := CG; letI : IsManifold RI ω TG := realManifold
     ContMDiff RI 𝓘(ℝ, FormModel) ∞ modelForm := by
   let := C; let := mΓ; let := CG; let : IsManifold RI ω TG := realManifold
   intro a
   have hs := ContDiffOn.contDiffAt
     ((contDiffOn_nativeWeilPeterssonRealCoordinateOperator_of_localSmoothness
-      R hp hg hgenus hΓ hfree hsmooth hWP ((D).symm a)).mono
-        (gammaWeilPeterssonCoordinateChart_target_eq_native R hp hg hgenus hΓ hsmooth a).le)
+      R hp hg hgenus hΓ hfree ((D).symm a)).mono
+        (gammaWeilPeterssonCoordinateChart_target_eq_native R hp hg hgenus hΓ a).le)
     ((chart a).open_target.mem_nhds (mem_chart_target E a))
   have hc : ContMDiffAt RI RI ∞ (chart a) a := by
     change ContMDiffAt RI RI ∞ (extChartAt RI a) a
@@ -58,7 +54,7 @@ theorem contMDiff_gammaWeilPeterssonRealModelForm_of_localSmoothness
   filter_upwards [(chart a).open_source.mem_nhds (mem_chart_source E a)] with q hq
   rw [Function.comp_apply, nativeWeilPeterssonRealCoordinateOperator_eq_modelForm]
   have ht : (chartAt E a) q ∈ (chart a).target := (chart a).map_source hq
-  have hi := gammaWeilPeterssonCoordinateChart_symm_native R hp hg hgenus hΓ hsmooth a
+  have hi := gammaWeilPeterssonCoordinateChart_symm_native R hp hg hgenus hΓ a
     ((chartAt E a) q) ht
   have hl : (chart a).symm ((chartAt E a) q) = q := (chart a).left_inv hq
   exact congrArg (fun b : TeichmullerSpace.{0,0} R => (nmodel b : FormModel))
@@ -84,58 +80,53 @@ theorem gammaWeilPeterssonRealTangentForm_trivialization (a q : TG) :
   simp only [Bundle.Trivial.fiberBundle_trivializationAt',
     Bundle.Trivial.linearMapAt_trivialization, LinearMap.id_apply]
   rw [hsym v, hsym w]
-  exact gammaWeilPeterssonRealTangentForm_coordinate_apply R hp hg hgenus hΓ hsmooth q v w
+  exact gammaWeilPeterssonRealTangentForm_coordinate_apply R hp hg hgenus hΓ q v w
 
 /-- The genuine smooth positive metric on every actual real tangent fibre of original T(Gamma). -/
-def gammaWeilPeterssonSmoothRealMetric
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth) :
+def gammaWeilPeterssonSmoothRealMetric :
     letI := C; letI := mΓ; letI := CG; letI : IsManifold RI ω TG := realManifold
     Bundle.ContMDiffRiemannianMetric RI ∞ E (fun a : TG => TangentSpace RI a) := by
   let := C; let := mΓ; let := CG; let : IsManifold RI ω TG := realManifold
   refine
     { inner := realForm
-      symm := gammaWeilPeterssonRealTangentForm_symm R hp hg hgenus hΓ hsmooth
-      pos := gammaWeilPeterssonRealTangentForm_pos R hp hg hgenus hΓ hsmooth
-      isVonNBounded := gammaWeilPeterssonRealTangentForm_isVonNBounded R hp hg hgenus hΓ hsmooth
+      symm := gammaWeilPeterssonRealTangentForm_symm R hp hg hgenus hΓ
+      pos := gammaWeilPeterssonRealTangentForm_pos R hp hg hgenus hΓ
+      isVonNBounded := gammaWeilPeterssonRealTangentForm_isVonNBounded R hp hg hgenus hΓ
       contMDiff := ?_ }
   intro a
   apply (Bundle.contMDiffAt_section_iff a).mpr
   apply (contMDiff_gammaWeilPeterssonRealModelForm_of_localSmoothness
-    R hp hg hgenus hΓ hsmooth hWP a).congr_of_eventuallyEq
+    R hp hg hgenus hΓ a).congr_of_eventuallyEq
   exact Filter.Eventually.of_forall
-    (gammaWeilPeterssonRealTangentForm_trivialization R hp hg hgenus hΓ hsmooth a)
+    (gammaWeilPeterssonRealTangentForm_trivialization R hp hg hgenus hΓ a)
 
 /-- The official metric retains the original selected group Core and exact English factor. -/
 theorem gammaWeilPeterssonSmoothRealMetric_inner
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth) (a : TG) :
+    (a : TG) :
     letI := C; letI := mΓ; letI := CG; letI : IsManifold RI ω TG := realManifold
     ∀ v w : TangentSpace RI a,
-      (gammaWeilPeterssonSmoothRealMetric R hp hg hgenus hΓ hsmooth hWP).inner a v w =
+      (gammaWeilPeterssonSmoothRealMetric R hp hg hgenus hΓ).inner a v w =
         2 * ((HG a).inner (realify a w) (realify a v)).re := by
   let := C; let := mΓ; let := CG; let : IsManifold RI ω TG := realManifold
-  exact gammaWeilPeterssonRealTangentForm_apply R hp hg hgenus hΓ hsmooth a
+  exact gammaWeilPeterssonRealTangentForm_apply R hp hg hgenus hΓ a
 
 /-- Every coefficient and genuine region computes the same actual metric by its original integral. -/
-theorem gammaWeilPeterssonSmoothRealMetric_integral
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth) :
+theorem gammaWeilPeterssonSmoothRealMetric_integral :
     letI := C; letI := mΓ; letI := CG; letI : IsManifold RI ω TG := realManifold
     ∀ (ν : Ball Γ)
       (P : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν).map Hyperbolic.realSLMobius))
       (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
-      (v w : TangentSpace RI (D (coefficientProjection R hg hgenus hP hΓ hfree hp ν.val))),
-      let a := D (coefficientProjection R hg hgenus hP hΓ hfree hp ν.val)
-      (gammaWeilPeterssonSmoothRealMetric R hp hg hgenus hΓ hsmooth hWP).inner a v w =
+      (v w : TangentSpace RI (D (coefficientProjection R hg hgenus hΓ hfree hp ν.val))),
+      let a := D (coefficientProjection R hg hgenus hΓ hfree hp ν.val)
+      (gammaWeilPeterssonSmoothRealMetric R hp hg hgenus hΓ).inner a v w =
         2 * (WeilPetersson.beltramiPairing F
-          (gammaWeilPeterssonTangentHarmonicEquiv R hp hg hgenus hΓ hsmooth ν P F hF
+          (gammaWeilPeterssonTangentHarmonicEquiv R hp hg hgenus hΓ ν P F hF
             (realify a v)).val.val
-          (gammaWeilPeterssonTangentHarmonicEquiv R hp hg hgenus hΓ hsmooth ν P F hF
+          (gammaWeilPeterssonTangentHarmonicEquiv R hp hg hgenus hΓ ν P F hF
             (realify a w)).val.val).re := by
   let := C; let := mΓ; let := CG; let : IsManifold RI ω TG := realManifold
   intro ν P F hF v w
   dsimp only
   rw [gammaWeilPeterssonSmoothRealMetric_inner,
-    gammaWeilPeterssonCore_integral R hp hg hgenus hΓ hsmooth ν P F hF]
+    gammaWeilPeterssonCore_integral R hp hg hgenus hΓ ν P F hF]
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

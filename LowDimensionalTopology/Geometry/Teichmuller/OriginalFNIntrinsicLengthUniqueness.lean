@@ -8,7 +8,7 @@ module
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.AnalyticHomeomorphMetricTransport
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalPantsLengthUniqueness
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalPantsIsometricTransport
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRealization
 
 /-! Equal ordered full intrinsic cuff lengths give an actual comparison of
 the two specified whole pants extensions. The records' own uniformizations

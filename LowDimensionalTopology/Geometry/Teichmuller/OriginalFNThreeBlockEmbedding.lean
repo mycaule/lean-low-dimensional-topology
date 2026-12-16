@@ -5,11 +5,17 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNFullCoordinates
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNMarkedRigidityProof
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNSignedDehnLengthShiftProof
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNTransverseOtherTwistsInvariantProof
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNTransverseTwistLengthConvexityProof
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNTwistPhaseAnalytic
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNThreeBlockData
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNTwistCurve
 public import LowDimensionalTopology.Geometry.Teichmuller.FrickeMarkedLengthSpectrumContinuity
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTransverseTwistLengthConvexity
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTransverseLengthBridges
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Topology.Maps.Proper.Basic
 public import LowDimensionalTopology.Geometry.Auxiliary.Analysis.StrictConvexShiftedPair
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 public import Mathlib.Topology.Compactness.LocallyCompact
@@ -105,16 +111,14 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
 variable {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
+
 variable (D₀ : OriginalFNRealization M inc) (T : OriginalFNThreeBlockData D₀)
 
 /-- The actual prescribed three blocks give a proper embedding of the whole
 original Fricke image, conditional only on the explicit original geometric
 premises. The homeomorphism and the compact-parameter bound are derived. -/
 theorem originalFNThreeBlockLengthMap_properEmbedding
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -123,35 +127,25 @@ theorem originalFNThreeBlockLengthMap_properEmbedding
       (j : Fin (3 * g - 3)),
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j)
-    (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hConvex : Unproved.Teichmuller.OriginalFNTransverseTwistLengthConvexity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hLocal : Unproved.Teichmuller.OriginalFNTransverseOtherTwistsInvariant
-      R hg hgenus hA hAlt D₀ T φ Θ)
-    (hShift : Unproved.Teichmuller.OriginalFNSignedDehnLengthShift
-      R hg hgenus hA hAlt D₀ T φ Θ) :
-    Topology.IsEmbedding (originalFNThreeBlockLengthMap R hg hgenus hA hAlt D₀ T) ∧
-      IsProperMap (originalFNThreeBlockLengthMap R hg hgenus hA hAlt D₀ T) := by
+    (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j) :
+    Topology.IsEmbedding (originalFNThreeBlockLengthMap R hg hgenus hA D₀ T) ∧
+      IsProperMap (originalFNThreeBlockLengthMap R hg hgenus hA D₀ T) := by
   classical
   let := R.compactSpace
   let := nativeFrickeTopology hA
   let : LocallyCompactSpace (Set.Ioi (0 : ℝ)) := isOpen_Ioi.locallyCompactSpace
-  let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-  let H := (originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA hAlt D₀
-    hU φ Θ hφ hΘ hRigid hRealize).homeomorph F
-  let E := nativeFrickeHomeomorph hA hAlt
+  let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+  let H := (originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA D₀
+    φ Θ hφ hΘ).homeomorph F
+  let E := nativeFrickeHomeomorph hA
   let L (q : OriginalClosedGeodesic M) :=
-    frickeGeodesicLength R hg hgenus hA hAlt q.toLoop
+    frickeGeodesicLength R hg hgenus hA q.toLoop
   let J := originalFNThreeBlockIndex g hg
-  let G := originalFNThreeBlockLengthMap R hg hgenus hA hAlt D₀ T
+  let G := originalFNThreeBlockLengthMap R hg hgenus hA D₀ T
   have hLc (q : OriginalClosedGeodesic M) : Continuous (L q) :=
-    frickeGeodesicLength_continuous R hg hgenus hA hAlt q.toLoop q.not_isNullHomotopicLoop
+    frickeGeodesicLength_continuous R hg hgenus hA q.toLoop q.not_isNullHomotopicLoop
   have hLpos (q : OriginalClosedGeodesic M) (t : nativeFrickeImage hA) : 0 < L q t :=
-    frickeGeodesicLength_pos R hg hgenus hA hAlt q.toLoop q.not_isNullHomotopicLoop t
+    frickeGeodesicLength_pos R hg hgenus hA q.toLoop q.not_isNullHomotopicLoop t
   have hG (t : nativeFrickeImage hA)
       (i : Fin (3 * g - 3) ⊕ (Fin (3 * g - 3) ⊕ Fin (3 * g - 3))) :
       (G t (J.symm i) : ℝ) = L (T.blockGeodesic i) t := by
@@ -175,8 +169,8 @@ theorem originalFNThreeBlockLengthMap_properEmbedding
       (continuous_fst.prodMk (continuous_const.update j continuous_snd)))
   have hfp (j : Fin (3 * g - 3)) (a : Fin (3 * g - 3) → Set.Ioi (0 : ℝ)) :
       StrictConvexOn ℝ Set.univ (f j a) ∧ IsProperMap (f j a) := by
-    obtain ⟨γ, hγ⟩ := exists_originalFNTwistCurve R hg hgenus hA hAlt D₀
-      hU φ Θ hφ hΘ hRigid hRealize a 0 j
+    obtain ⟨γ, hγ⟩ := exists_originalFNTwistCurve R hg hgenus hA D₀
+      φ Θ hφ hΘ a 0 j
     let t₀ := H.symm (a, (0 : Fin (3 * g - 3) → ℝ))
     have ht₀ : F t₀ = (a, (0 : Fin (3 * g - 3) → ℝ)) := H.apply_symm_apply _
     have hbased (s : ℝ) : F (E (γ s)) =
@@ -187,7 +181,8 @@ theorem originalFNThreeBlockLengthMap_properEmbedding
         H.symm (a, Function.update (0 : Fin (3 * g - 3) → ℝ) j s) := by
       apply H.injective
       exact (hγ s).trans (H.apply_symm_apply _).symm
-    have hgeom := hConvex hU hφ hΘ hRigid hRealize t₀ j (T.tau0 j)
+    have hgeom := (originalFNTransverseTwistLengthConvexity_proved R hg hgenus hA D₀ φ Θ)
+      hφ hΘ t₀ j (T.tau0 j)
       (T.tau0_simple j) (T.tau0_support j) (T.tau0_ne_cuff j) (T.tau0_meets j) γ hbased
     have hfeq : (fun s => L (T.tau0 j) (E (γ s))) = f j a := by
       funext s
@@ -200,17 +195,19 @@ theorem originalFNThreeBlockLengthMap_properEmbedding
     exact ⟨hstrict, hproper⟩
   have hL₀ (j : Fin (3 * g - 3)) (t : nativeFrickeImage hA) :
       L (T.tau0 j) t = f j (H t).1 ((H t).2 j) := by
-    apply hLocal hU hφ hΘ hRigid hRealize j t
+    apply (originalFNTransverseOtherTwistsInvariant_proved R hg hgenus hA D₀ T φ Θ)
+      hφ hΘ j t
       (H.symm ((H t).1, Function.update (0 : Fin (3 * g - 3) → ℝ) j ((H t).2 j)))
     · change (H t).1 = (H (H.symm _)).1
       simp only [H.apply_symm_apply]
     · change (H t).2 j = (H (H.symm _)).2 j
       simp only [H.apply_symm_apply, Function.update_self]
-  obtain ⟨ε, hε, hshift⟩ := hShift hU hφ hΘ hRigid hRealize
+  obtain ⟨ε, hε, hshift⟩ := (originalFNSignedDehnLengthShift_proved R hg hgenus hA D₀ T φ Θ)
+    hφ hΘ
   have hL₁ (j : Fin (3 * g - 3)) (t : nativeFrickeImage hA) :
       L (T.tau1 j) t = f j (H t).1 ((H t).2 j + ε j * (2 * Real.pi)) := by
-    obtain ⟨γ, hγ⟩ := exists_originalFNTwistCurve R hg hgenus hA hAlt D₀
-      hU φ Θ hφ hΘ hRigid hRealize (H t).1 (H t).2 j
+    obtain ⟨γ, hγ⟩ := exists_originalFNTwistCurve R hg hgenus hA D₀
+      φ Θ hφ hΘ (H t).1 (H t).2 j
     let β : C(ℝ, TeichmullerSpace.{0, 0} R) :=
       ⟨fun s => γ ((H t).2 j + s),
         γ.continuous.comp (continuous_const.add continuous_id)⟩

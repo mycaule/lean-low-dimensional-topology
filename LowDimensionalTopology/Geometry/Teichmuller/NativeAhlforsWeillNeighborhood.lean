@@ -36,10 +36,9 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 
 local instance : Nonempty (LiZhongQC.TeichGamma Γ) := ⟨LiZhongQC.TeichGamma.origin Γ⟩
 
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "E" => gammaEquiv R hg hgenus hP hΓ hfree hp
-local notation "BC" => bersCoordinates R hg hgenus hP hΓ hfree hp
-local notation "W" => weightedLinearBersCoordinates R hg hgenus hP hΓ hp
+local notation "E" => gammaEquiv R hg hgenus hΓ hfree hp
+local notation "BC" => bersCoordinates R hg hgenus hΓ hfree hp
+local notation "W" => weightedLinearBersCoordinates R hg hgenus hΓ hp
 local notation "mΓ" => gammaQCMetricSpace R hg hgenus hΓ hfree hp
 local notation "A" => BersWeighted.Automorphic Γ
 local notation "V" => Metric.ball (0 : A) (1 / 2 : ℝ)
@@ -54,7 +53,7 @@ local notation "G" => gammaBersCoordinates R hg hgenus hΓ hfree hp
 def gammaQCBersHomeomorph :
     letI := mΓ
     LiZhongQC.TeichGamma Γ ≃ₜ range BC := by
-  letI : MetricSpace (TeichmullerSpace.{u, u} R) := fromQCMetricSpace R hg hgenus hP
+  letI : MetricSpace (TeichmullerSpace.{u, u} R) := fromQCMetricSpace R hg hgenus
   letI := mΓ
   let H : LiZhongQC.TeichGamma Γ ≃ₜ TeichmullerSpace.{u, u} R :=
     { (E).symm with
@@ -65,7 +64,7 @@ def gammaQCBersHomeomorph :
         have he : (E).symm ∘ E = id := funext (E).symm_apply_apply
         rw [he]
         exact continuous_id }
-  exact H.trans (fromQCBersCoordinateHomeomorph R hg hgenus hP hΓ hfree hp)
+  exact H.trans (fromQCBersCoordinateHomeomorph R hg hgenus hΓ hfree hp)
 
 /-- The actual original group Bers coordinates form an open embedding. -/
 theorem gammaBersCoordinates_isOpenEmbedding :
@@ -85,7 +84,7 @@ theorem gammaBersCoordinates_isOpenEmbedding :
       exact ⟨E a, by simp only [gammaBersCoordinates, (E).symm_apply_apply]⟩
   refine ⟨hi, ?_⟩
   rw [hr]
-  exact isOpen_range_bersCoordinates R hg hgenus hP hΓ hfree hp
+  exact isOpen_range_bersCoordinates R hg hgenus hΓ hfree hp
 
 /-- The book Bers complex atlas on the actual original boundary/QC metric topology. -/
 @[instance_reducible] def gammaBersChartedSpace :
@@ -104,7 +103,7 @@ theorem gammaBers_isManifold :
 
 /-- Project the literal harmonic coefficient by the independently defined actual quotient map. -/
 def gammaAhlforsWeillPsi (φ : A) : LiZhongQC.TeichGamma Γ :=
-  E (coefficientProjection R hg hgenus hP hΓ hfree hp (BersWeighted.ahlforsWeill φ))
+  E (coefficientProjection R hg hgenus hΓ hfree hp (BersWeighted.ahlforsWeill φ))
 
 local notation "Ψ" => gammaAhlforsWeillPsi R hg hgenus hΓ hfree hp
 
@@ -135,7 +134,7 @@ theorem gammaAhlforsWeillPsi_eq_projection (φ : A) (hφ : φ ∈ V) :
 theorem gammaAhlforsWeillPsi_coordinates (φ : A) (hφ : φ ∈ V) : G (Ψ φ) = W φ := by
   change BC ((E).symm (E _)) = W φ
   rw [(E).symm_apply_apply,
-    coefficientProjection_coordinates R hg hgenus hP hΓ hfree hp,
+    coefficientProjection_coordinates R hg hgenus hΓ hfree hp,
     BersWeighted.automorphicProjection_ahlforsWeill hΓ φ (mem_ball_zero_iff.mp hφ)]
 
 /-- The literal original normalized Schwarzian gives the exact right-inverse equation. -/

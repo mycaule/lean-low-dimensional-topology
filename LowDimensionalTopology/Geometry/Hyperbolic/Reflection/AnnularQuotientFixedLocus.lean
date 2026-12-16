@@ -1,6 +1,8 @@
 module
 
-public import LowDimensionalTopology.Statements.Hyperbolic.AnnularReflectionTorsion
+public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.AnnularReflectionTorsion
+public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.AnnularPairQuotientReflection
+public import Mathlib.GroupTheory.OrderOfElement
 public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.AnnularFullMirrorQuotientAction
 public import LowDimensionalTopology.Geometry.Fuchsian.FundamentalDomain.NativeIsometryDiscontinuity
 public import LowDimensionalTopology.Geometry.DiscreteGroups.Domain.MobiusDiscontinuity
@@ -34,10 +36,10 @@ local notation "G" => annularPairReflectionGroup E r x (zero_lt_one.trans hE) hr
 local notation "J" => annularPairQuotientReflection E r x (zero_lt_one.trans hE) hr
 local notation "π" => orbitProjection G ℍ
 
-/-- Under the explicit native finite-order conjugacy input, the entire fixed
+include hin hout in
+/-- By finite-order conjugacy in the reflection group, the entire fixed
 locus on the unchanged quotient is exactly the union of the three mirror images. -/
-theorem annularPairQuotientReflection_fixed_iff_mirror_projection_of_torsion
-    (hTorsion : Unproved.Hyperbolic.AnnularReflectionTorsion E r x hE hr hin hout)
+theorem annularPairQuotientReflection_fixed_iff_mirror_projection
     (q : orbitQuotient G ℍ) :
     J q = q ↔ ∃ i : Fin 3, ∃ z : ℍ, z ∈ (S i).carrier ∧ π z = q := by
   let σ : Fin 3 → (ℍ ≃ᵢ ℍ) := fun i => halfPlaneLineReflectionIsometry (S i)
@@ -63,7 +65,7 @@ theorem annularPairQuotientReflection_fixed_iff_mirror_projection_of_torsion
     rw [hσvec]
     exact annular_three_reflection_group_discrete E r x hE hr hin hout
   have hClass : ∀ h ∈ H, h ≠ 1 → IsOfFinOrder h →
-      ∃ k ∈ H, ∃ i : Fin 3, h = k * σ i * k⁻¹ := hTorsion
+      ∃ k ∈ H, ∃ i : Fin 3, h = k * σ i * k⁻¹ := (annularReflectionTorsion E r x hE hr hin hout)
   obtain ⟨w, rfl⟩ := orbitProjection_surjective G ℍ q
   constructor
   · intro hfixed

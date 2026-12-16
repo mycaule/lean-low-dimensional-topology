@@ -12,7 +12,7 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 public import Mathlib.Topology.Instances.AddCircle.Real
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
 
 /-!
 # The Two-Dimensional Annulus Theorem and Single-Seam-Crossing Annulus Isotopy

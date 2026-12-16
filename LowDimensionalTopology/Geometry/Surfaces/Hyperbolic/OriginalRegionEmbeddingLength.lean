@@ -58,7 +58,7 @@ end LowDimensionalTopology.Geometry.Auxiliary.Topology
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- Original intrinsic lengths agree with the actual ambient Hubbard cut
 when its region is isometric to the source region. Only those actual region

@@ -52,7 +52,6 @@ theorem givenLift_sameCoefficient_real_normalizer
     congrArg (fun z : ℍ => (z : ℂ)) (hα τ)
 end LowDimensionalTopology.Geometry.Teichmuller.NormalizedCoefficientTransport
 
-
 namespace LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace
 
 open Surfaces GammaMeasurableBeltrami NormalizedCoefficientTransport RawBersQuotient
@@ -112,7 +111,7 @@ theorem exists_upperModularRepresentation_normalizedFormula :
     · exact referenceBetaEquiv_coefficientProjection R R hg hgenus hgenus f.val f.property
         hΓ hΓ hp hp w.val hw ν M hM μ
     · obtain ⟨m, _, hm, _⟩ := exists_coefficientProjectionBall_realization R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ (LiZhongQC.s27g_actsFreely hp) hp μ
+        hΓ (LiZhongQC.s27g_actsFreely hp) hp μ
       obtain ⟨F, hF, hpS, hN, _, _⟩ :=
         LiZhongQC.s27u_uniformization_transport hp m.marking m.qc
       obtain ⟨k, hk0, hk1, hmbound⟩ := LiZhongQC.s27v_liftCoeff_bound hp m

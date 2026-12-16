@@ -8,7 +8,7 @@ module
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.StripQuad
 
 import Mathlib.Analysis.Convex.Segment
-import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.Ball.Radial.Cone
+import TauCeti.Analysis.Normed.Module.Ball.Radial.Cone
 
 /-!
 # Four-Sided Jordan Domains and Annulus Spanning-Arc Separation

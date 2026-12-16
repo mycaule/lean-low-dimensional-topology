@@ -21,35 +21,29 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 local notation "P₀" => ProjectiveNonnegativeSpectrum X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hgenus hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA
+local notation "B₀" => originalThurstonBoundary R hg hgenus
 local notation "V₀" => NonzeroNonnegativeSpectrum X
 local notation "W₀" => Ioi (0 : ℝ)
 local notation "π₀" => projectivizeNonnegativeSpectrum (X := X)
-local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA
 
 local notation "J₀" => Fin (3 * g - 3)
 local notation "L₁" => J₀ → EssentialSimpleCircle X
 
-local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus hGeom
+local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus
 local notation "K₀" => (fun a₀ => C₀ a₀ \ range (I₀ a₀))
 
-
 local notation "N₀" => NonnegativeSpectrum X
-local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA hAlt
-local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA hAlt
+local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA
+local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA
 variable {J : Type} [Fintype J]
 local notation "P₁" => (J → Ioi (0 : ℝ)) × (J → ℝ)
 
@@ -57,21 +51,20 @@ theorem compact_sublevels_of_native_length_image :
     ∃ F : Finset (A₀), ∀ B : ℝ, IsCompact {x : D₀ | ∑ b ∈ F, (x.val b : ℝ) ≤ B} := by
   let := nativeFrickeTopology hA
   have h := closedCurveIntersectionGeometry R hg hgenus
-  obtain ⟨F, hF⟩ := exists_finite_intersection_filling_system R hg hgenus h
+  obtain ⟨F, hF⟩ := exists_finite_intersection_filling_system R hg hgenus
   refine ⟨F, fun B => ?_⟩
   rw [← (Y₀).isCompact_preimage]
-  exact isCompact_fricke_filling_length_sublevel R hg hgenus hA hAlt h F hF B
+  exact isCompact_fricke_filling_length_sublevel R hg hgenus hA F hF B
 
 namespace PantsSublinearEstimate
 
-
 variable {a : J → EssentialSimpleFreeClass X}
-    {H : ↥(nativeNonnegativeLengthImage R hg hgenus hA hAlt) ≃ₜ
+    {H : ↥(nativeNonnegativeLengthImage R hg hgenus hA) ≃ₜ
       ((J → Ioi (0 : ℝ)) × (J → ℝ))}
     (Q : PantsSublinearEstimate _ a H)
 
 theorem native_isEmbedding : IsEmbedding (fun x : P₁ => Q.spectrum (pantsVector x)) := by
-  obtain ⟨F, hF⟩ := compact_sublevels_of_native_length_image R hg hgenus hA hAlt
+  obtain ⟨F, hF⟩ := compact_sublevels_of_native_length_image R hg hgenus hA
   exact Q.isEmbedding_spectrum F hF
 
 theorem scaled_limit_mem_range (a₀ : A₀) (v : V₀)
@@ -79,7 +72,7 @@ theorem scaled_limit_mem_range (a₀ : A₀) (v : V₀)
     v.val ∈ range (fun x : P₁ => Q.spectrum (pantsVector x)) := by
   let := nativeFrickeTopology hA
   obtain ⟨l, hl, hzero, ht⟩ :=
-    exists_fricke_remainder_scaled_limit R hg hgenus hA hAlt a₀ v hv
+    exists_fricke_remainder_scaled_limit R hg hgenus hA a₀ v hv
   let x := fun t => H (Y₀ t)
   let u := fun z : W₀ × nativeFrickeImage hA => scalePants z.1 (x z.2)
   have he (t : nativeFrickeImage hA) (j : J) : ((x t).1 j).val = (L₀ t (a j) : ℝ) := by
@@ -107,7 +100,7 @@ theorem scaled_limit_mem_range (a₀ : A₀) (v : V₀)
     have h := hC (x z.2) hz
     rw [show H.symm (x z.2) = Y₀ z.2 from H.symm_apply_apply _] at h
     exact h
-  obtain ⟨F, hF⟩ := compact_sublevels_of_native_length_image R hg hgenus hA hAlt
+  obtain ⟨F, hF⟩ := compact_sublevels_of_native_length_image R hg hgenus hA
   obtain ⟨y, hy⟩ := (Q.positiveMap_isClosedEmbedding F hF).isClosed_range.mem_of_tendsto
     hlim (Eventually.of_forall fun z => mem_range_self (u z))
   exact ⟨y, congrArg (fun z : positiveTarget a => z.val) hy⟩

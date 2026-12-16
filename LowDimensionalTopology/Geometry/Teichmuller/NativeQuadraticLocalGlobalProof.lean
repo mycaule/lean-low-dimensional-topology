@@ -3,7 +3,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticBigonExtractionProof
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticCommonArcConsumers
-public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticMinimumNormalizationRealization
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticMinimumNormalization
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticLiftedFiniteMinimum
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticGeodesicPolygonConsumers
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticPiecewiseSmoothDistance
@@ -21,7 +21,7 @@ open Set
 open scoped Topology ENNReal Manifold
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open Surfaces LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open Surfaces LiZhongQC
 
 private theorem intervalFibers_of_injective {a b : UpperHalfPlane}
     (γ : Path a b) (hi : Function.Injective γ) : NativePathHasIntervalFibers γ := by
@@ -59,8 +59,7 @@ theorem native_quadratic_localGeodesic_isAllPathMinimum
   by_cases hab : a = b
   · subst b
     have hconst := nativeQuadraticGeodesic_loop_constant_of_polygon_inputs R q hq
-      (quadraticGeodesicFinitePolygonExtraction_proved R q hq)
-      (quadraticGeodesicLocalAngleBound R q hq) hp a γ hγ
+      hp a γ hγ
     have heq : γ = Path.refl a := by
       apply Path.ext
       funext u
@@ -69,7 +68,7 @@ theorem native_quadratic_localGeodesic_isAllPathMinimum
     exact zero_le
   · obtain ⟨δ, hδfinite, hδmin⟩ := exists_native_lifted_finite_minimum R q hq hp a b
     obtain ⟨κ, _, hκgeo, hκmin, _⟩ :=
-      native_finite_minimum_smooth_normalization R q hq hp δ hab hδfinite hδmin
+      normalize_native_finite_minimum R q hq hp δ hab hδfinite hδmin
     have hγclock : NativePathHasNoPause γ := hγ.2.resolve_left (by
       intro hc
       exact hab (γ.source.symm.trans ((hc 1).symm.trans γ.target)))

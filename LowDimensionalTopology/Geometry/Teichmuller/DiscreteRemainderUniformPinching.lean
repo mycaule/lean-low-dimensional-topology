@@ -20,39 +20,32 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 local notation "P₀" => ProjectiveNonnegativeSpectrum X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hgenus hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA
+local notation "B₀" => originalThurstonBoundary R hg hgenus
 local notation "V₀" => NonzeroNonnegativeSpectrum X
 local notation "W₀" => Ioi (0 : ℝ)
 local notation "π₀" => projectivizeNonnegativeSpectrum (X := X)
-local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA
 
 local notation "J₀" => Fin (3 * g - 3)
 local notation "L₁" => J₀ → EssentialSimpleCircle X
 
-local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus hGeom
+local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus
 local notation "K₀" => (fun a₀ => C₀ a₀ \ range (I₀ a₀))
 
-
 local notation "N₀" => NonnegativeSpectrum X
-local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA hAlt
-local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA hAlt
+local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA
+local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA
 
 local notation "M₁" => ClosedHyperbolicSurface.model (ClosedRiemannSurface.hyperbolicOfGenusGeTwo R hg hgenus)
 local notation "P₁" => (J₀ → Ioi (0 : ℝ)) × (J₀ → ℝ)
-
 
 set_option quotPrecheck false in
 local notation "T₁" => TeichmullerSpace.{0,0} R
@@ -70,7 +63,7 @@ theorem small_avoids_finite_test (F : Finset A₀) (C : A₀ → ℝ) :
   refine ⟨δ,hδ,?_⟩
   intro t ht a ha b hb
   by_contra hn
-  have hp := markedLengthSpectrum_collar_product R hg hgenus hGeom a b (Nat.pos_of_ne_zero hn) t
+  have hp := markedLengthSpectrum_collar_product R hg hgenus a b (Nat.pos_of_ne_zero hn) t
   exact (h ⟨b,hb⟩).not_ge (hp.trans (mul_le_mul
     (Real.sinh_le_sinh.mpr (by linarith))
     (Real.sinh_le_sinh.mpr (by linarith [ht b hb]))
@@ -85,15 +78,15 @@ theorem discrete_remainder_uniform_pinching (a₀ : A₀) (f : V₀) (hf : π₀
     ∃ (t : W₀ → T₁) (C : A₀ → ℝ) (δ : ℝ), 0 < δ ∧
       (∀ᶠ r : W₀ in atTop, (∀ b, r.val * (f.val b : ℝ) ≤ (ℓ (t r) b : ℝ) ∧
         (ℓ (t r) b : ℝ) ≤ r.val * (f.val b : ℝ) + C b) ∧
-        ∀ b, (ℓ (t r) b : ℝ) ≤ δ → b ∈ isolatedZeroClasses R hg hgenus hGeom f.val) ∧
-      ∀ ε : ℝ, 0 < ε → ∀ᶠ r in atTop, ∃ b ∈ isolatedZeroClasses R hg hgenus hGeom f.val,
+        ∀ b, (ℓ (t r) b : ℝ) ≤ δ → b ∈ isolatedZeroClasses R hg hgenus f.val) ∧
+      ∀ ε : ℝ, 0 < ε → ∀ᶠ r in atTop, ∃ b ∈ isolatedZeroClasses R hg hgenus f.val,
         (ℓ (t r) b : ℝ) ≤ ε := by
-  obtain ⟨t,C,ht⟩ := exists_fricke_dominating_ray R hg hgenus hA hAlt a₀ f hf
-  obtain ⟨F,hF,hdet⟩ := finite_isolatedZeroClasses_test R hg hgenus hGeom f.val
-  obtain ⟨δ,hδ,havoid⟩ := small_avoids_finite_test R hg hgenus hGeom F C
+  obtain ⟨t,C,ht⟩ := exists_fricke_dominating_ray R hg hgenus hA a₀ f hf
+  obtain ⟨F,hF,hdet⟩ := finite_isolatedZeroClasses_test R hg hgenus f.val
+  obtain ⟨δ,hδ,havoid⟩ := small_avoids_finite_test R hg hgenus F C
   have he : ∀ᶠ r in atTop, ∀ b, (ℓ (t r) b : ℝ) ≤ δ →
-      b ∈ isolatedZeroClasses R hg hgenus hGeom f.val := by
-    filter_upwards [ht,discrete_dominating_metric_thin R hg hgenus hA hAlt a₀ f hf hd δ hδ]
+      b ∈ isolatedZeroClasses R hg hgenus f.val := by
+    filter_upwards [ht,discrete_dominating_metric_thin R hg hgenus hA a₀ f hf hd δ hδ]
       with r hr h
     have hh (b) (hb : b ∈ F) : (ℓ (t r) b : ℝ) ≤ C b := by
       simpa only [hF b hb,mul_zero,zero_add] using (hr b).2
@@ -101,7 +94,7 @@ theorem discrete_remainder_uniform_pinching (a₀ : A₀) (f : V₀) (hf : π₀
     exact hdet b ((h (t r) (fun a => (hr a).1)).2 b hb) (havoid (t r) hh b hb)
   refine ⟨t,C,δ,hδ,ht.and he,?_⟩
   intro ε hε
-  filter_upwards [ht,he,discrete_dominating_metric_thin R hg hgenus hA hAlt a₀ f hf hd
+  filter_upwards [ht,he,discrete_dominating_metric_thin R hg hgenus hA a₀ f hf hd
     (min δ ε) (lt_min hδ hε)] with r hr h h'
   obtain ⟨b,hb⟩ := (h' (t r) fun a => (hr a).1).1
   exact ⟨b,h b (hb.trans (min_le_left _ _)),hb.trans (min_le_right _ _)⟩

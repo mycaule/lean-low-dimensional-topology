@@ -7,7 +7,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Fuchsian.OriginalLabelledClosedPantsCore
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalClosedPantsCompletion
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRealization
 
 /-! The complete original FN realization supplies closed labelled pants
 homeomorphisms on its literal own-kernel closures. Its actual decomposing

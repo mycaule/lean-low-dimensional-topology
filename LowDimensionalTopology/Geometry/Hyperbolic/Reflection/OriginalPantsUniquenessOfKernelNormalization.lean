@@ -1,6 +1,10 @@
 module
 
-public import LowDimensionalTopology.Statements.Surfaces.OwnPantsKernelNormalizationUnoriented
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalOwnPantsKernelNormalization
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.PantsNielsenExtension
+public import LowDimensionalTopology.Geometry.Fuchsian.Nielsen.NielsenOriginalRegion
+public import Mathlib.GroupTheory.FreeGroup.Basic
+public import Mathlib.Data.Fintype.Fin
 public import LowDimensionalTopology.Geometry.Hyperbolic.Reflection.NormalizedPantsKernelEquivalence
 
 /-! Conditional uniqueness of the original pants from their intrinsic cuff lengths.
@@ -11,7 +15,6 @@ extension projection chosen by the single-pants normalization premise. -/
 public section
 noncomputable section
 open Set
-open LowDimensionalTopology.Unproved.Surfaces
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 
@@ -26,8 +29,6 @@ theorem originalPants_equivalence_of_intrinsic_cuff_lengths
     (P : Set X) (U : Set Y)
     (hP : IsHyperbolicPairOfPants M P) (hU : IsHyperbolicPairOfPants N U)
     (z : M.discCover ⁻¹' P) (w : N.discCover ⁻¹' U)
-    (hNormP : OwnPantsKernelNormalizationUnoriented M P hP z)
-    (hNormU : OwnPantsKernelNormalizationUnoriented N U hU w)
     (L : Fin 3 → Set (PantsNielsenExtension M P z))
     (K : Fin 3 → Set (PantsNielsenExtension N U w))
     (hLinj : Function.Injective L) (hKinj : Function.Injective K)
@@ -36,8 +37,10 @@ theorem originalPants_equivalence_of_intrinsic_cuff_lengths
     (hKall : range K = {T | ∃ x ∈ frontier (pantsNielsenKernel N U w),
       connectedComponentIn (frontier (pantsNielsenKernel N U w)) x = T})
     (hperiods :
-      ∃ (b : Fin 3 → OriginalClosedGeodesic (Classical.choose hNormP))
-        (c : Fin 3 → OriginalClosedGeodesic (Classical.choose hNormU)),
+      ∃ (b : Fin 3 → OriginalClosedGeodesic (Classical.choose
+        (Geometry.Surfaces.ownPantsKernelNormalizationUnoriented_proved M P hP z)))
+        (c : Fin 3 → OriginalClosedGeodesic (Classical.choose
+          (Geometry.Surfaces.ownPantsKernelNormalizationUnoriented_proved N U hU w))),
         (∀ i, Function.Injective ((b i).periodic.lift :
           AddCircle (1 : ℝ) → PantsNielsenExtension M P z) ∧ range (b i).curve = L i) ∧
         (∀ i, Function.Injective ((c i).periodic.lift :
@@ -51,8 +54,10 @@ theorem originalPants_equivalence_of_intrinsic_cuff_lengths
       f '' pantsNielsenKernel M P z = pantsNielsenKernel N U w ∧
       ∀ i, f '' L i = K i := by
   obtain ⟨b, c, hb, hc, hlen⟩ := hperiods
-  obtain ⟨_, _, _, hnormalizeP⟩ := Classical.choose_spec hNormP
-  obtain ⟨_, _, _, hnormalizeU⟩ := Classical.choose_spec hNormU
+  obtain ⟨_, _, _, hnormalizeP⟩ :=
+    Classical.choose_spec (Geometry.Surfaces.ownPantsKernelNormalizationUnoriented_proved M P hP z)
+  obtain ⟨_, _, _, hnormalizeU⟩ :=
+    Classical.choose_spec (Geometry.Surfaces.ownPantsKernelNormalizationUnoriented_proved N U hU w)
   let a : Fin 3 → ENNReal := fun i => (b i).length
   obtain ⟨NP, _, DP, AP, κP, _, FP, hNEP, qP, _, _, hκP, hDP,
       hArP, hAaP, _, _, _, hAtP, hApP, _, _, hGenP, hqP, hKernelP, hFP, hCoreP⟩ :=

@@ -116,10 +116,19 @@ besides the general prime-order fixed-point theorem. -/
 theorem finiteCyclicNielsenRealization_of_primeOrder
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hPrime : PrimeOrderFiniteDimensionalFixedPoint.{1}) :
-    Unproved.Teichmuller.FiniteCyclicNielsenRealization R := by
+    letI := R.toRiemannAtlas.toChartedSpace
+    letI := R.toRiemannAtlas.isManifold
+    ∀ g : ℕ, 1 < g → R.HasGenus g →
+      ∀ C : Subgroup (SourceQCModular.ModularGroup X), Finite C → IsCyclic C →
+        ∃ (M : MarkedRiemannSurface.{0, 0} R)
+          (ρ : C →* M.surface.toRiemannAtlas.analyticAutomorphismSubgroup),
+          Function.Injective ρ ∧
+            ∀ (c : C) (f : SourceQCModular.Aut X), SourceQCModular.mk f = c.val →
+              ContinuousMap.Homotopic
+                ((ContinuousMap.ofClass (ρ c).val).comp M.markingMap)
+                (M.markingMap.comp (SourceQCModular.continuousMap f)) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
-  dsimp only [Unproved.Teichmuller.FiniteCyclicNielsenRealization]
   intro g hg hR C hfinite hcyclic
   obtain ⟨p, hp⟩ := source_finiteCyclic_commonFixedPoint_of_primeOrder R hPrime
     hg hR C hfinite hcyclic

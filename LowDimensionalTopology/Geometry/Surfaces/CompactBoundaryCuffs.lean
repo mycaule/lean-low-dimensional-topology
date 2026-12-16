@@ -10,7 +10,7 @@ Authors: MohammadTaghi Hajiaghayi, Mahdi JafariRaviz
 at dfedc5af120a65cceeb2fc10f2f6c3973ab085fe. Restrict compactness to the
 boundary and use the local half-space atlas directly. -/
 module
-public import LowDimensionalTopology.External.LeanPool.GraphMinor.Surface.Cuffs
+public import LeanPool.GraphMinor.Surface.Cuffs
 
 /-! Finitely many circular cuffs on a possibly noncompact surface with compact boundary. -/
 

@@ -22,21 +22,19 @@ open Hyperbolic Teichmuller Mobius
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
 local notation "C₀" => EssentialSimpleCircle X
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hR hGeom
-
+local notation "ι" => geometricIntersectionNumber R hg hR
 
 /-- The minimizing disjoint pair can be chosen with the prescribed first trace.
 Shrink the given annulus off the second trace. Either sign of the smaller
 twist fixes the second representative pointwise. -/
 theorem zeroIntersectionDehnClassesFixed :
-    ZeroIntersectionDehnClassesFixed R hg hR hGeom := by
+    ZeroIntersectionDehnClassesFixed R hg hR := by
   let := R.toRiemannSurface.t2Space
   intro core A hA hAo a ha hcore b hzero
   obtain ⟨p, q, hp, hq, hfin, hcount⟩ :=
-    exists_geometricIntersectionNumber_minimizers R hg hR hGeom core.freeClass b
+    exists_geometricIntersectionNumber_minimizers R hg hR core.freeClass b
   obtain ⟨e, he, hpe⟩ := exists_homotopic_id_homeomorph_matching_circle R hg hR p core hp
   let r := q.mapHomeomorph e
   have hr : r.freeClass = b :=

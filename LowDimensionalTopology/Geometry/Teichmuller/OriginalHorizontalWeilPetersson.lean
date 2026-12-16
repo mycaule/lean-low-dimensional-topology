@@ -56,26 +56,24 @@ private theorem harmonicQuadratic_pairing_swapped
   exact (mul_comm _ _).trans
     (quadraticPointwiseLift_eq_coefficients R M.halfPlaneCover S Q z).symm
 
-variable (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R
-      (discCoverAtlasInducedMetric M).metric)
+variable
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "C" => TeichmullerSpace.canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "BH" => TeichmullerSpace.baseTangentHarmonicEquiv
-  R hg hgenus hΓ hfree hp hsmooth P F hF
-local notation "T" => horizontalOriginalTangentEquiv R hg hgenus hΓ hfree hp hsmooth P F hF
+  R hg hgenus hΓ hfree hp P F hF
+local notation "T" => horizontalOriginalTangentEquiv R hg hgenus hΓ hfree hp P F hF
 local notation "K" => TeichmullerSpace.nativeWeilPeterssonCore
-  R hp hg hgenus hΓ hfree hsmooth (TeichmullerSpace.basePoint R)
+  R hp hg hgenus hΓ hfree (TeichmullerSpace.basePoint R)
 
 /-- The same canonical metric's actual horizontal tensor pairing gives the
 selected original WP real metric on its genuine coefficient tangent vectors. -/
 theorem metricTensorBookL2Pairing_horizontal_nativeWeilPetersson :
     letI := C
     ∀ h k : {t : SmoothSymmetricTwoTensor R // t ∈ horizontalQuadraticTensors R},
-      metricTensorBookL2Pairing R (discCoverAtlasInducedMetric M).metric harea h.val k.val =
+      metricTensorBookL2Pairing R (discCoverAtlasInducedMetric M).metric h.val k.val =
         2 * ((K).inner (T k) (T h)).re := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
@@ -91,7 +89,7 @@ theorem metricTensorBookL2Pairing_horizontal_nativeWeilPetersson :
           (T ⟨(2 : ℝ) • quadraticDifferentialTensor R Q, ⟨Q, rfl⟩⟩) =
         nativeQuadraticPairing R.toRiemannAtlas M.halfPlaneCover F S Q := by
     rw [TeichmullerSpace.nativeWeilPeterssonCore_basePoint_integral
-      R hp hg hgenus hΓ hfree hsmooth P F hF, he Q, he S]
+      R hp hg hgenus hΓ hfree P F hF, he Q, he S]
     exact harmonicQuadratic_pairing_swapped R M hp P F hF Q S
   intro h k
   obtain ⟨Q, hQ⟩ := h.property
@@ -101,7 +99,7 @@ theorem metricTensorBookL2Pairing_horizontal_nativeWeilPetersson :
   have hk : k = ⟨(2 : ℝ) • quadraticDifferentialTensor R S, ⟨S, rfl⟩⟩ :=
     Subtype.ext hS.symm
   rw [hh, hk, hw]
-  have hpair := (metricTensorBookL2Pairing_horizontal_fundamental_integral R M harea hp P hF Q S).2
+  have hpair := (metricTensorBookL2Pairing_horizontal_fundamental_integral R M hp P hF Q S).2
   simpa only [← nativeQuadraticPairing_conj R.toRiemannAtlas M.halfPlaneCover F Q S,
     Complex.conj_re] using hpair
 

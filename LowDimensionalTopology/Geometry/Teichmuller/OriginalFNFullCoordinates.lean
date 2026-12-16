@@ -5,6 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNMarkedGluing
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNMarkedLengthsOfAnalyticSeams
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNPrescribedMarkedRealization
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRealCoordinatesOpenEmbedding
@@ -26,19 +27,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
 variable {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-variable (D₀ : OriginalFNRealization M inc)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
 
-/-- Marked gluing with all literal lengths, all real twists, and the
-specified marked transport for the original labelled pants decomposition. -/
-theorem originalFNMarkedGluingRealization_proved
-    (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
-    (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ)) :
-    Unproved.Teichmuller.OriginalFNMarkedGluingRealization R hg hgenus hA hAlt D₀ φ Θ :=
-  originalFNMarkedGluingRealization_of_local_pants_inputs R hg hgenus hA hAlt D₀ φ Θ
-    (D₀.markedLengthsOfLocalPantsInputs hg hgenus)
+variable (D₀ : OriginalFNRealization M inc)
 
 /-- The original length and real twist-angle map is a homeomorphism onto
 the full positive-length and real-angle product for every admissible lift. -/
@@ -52,11 +43,9 @@ theorem originalFNRealCoordinateMap_isHomeomorph_proved
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j) :
-    IsHomeomorph (originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ) :=
-  originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA hAlt D₀
-    (originalFNTwistPhaseAnalytic_proved D₀ hg hgenus hA hAlt) φ Θ hφ hΘ
-    (originalFNMarkedCoordinateRigidity_proved R hg hgenus hA hAlt D₀ φ Θ)
-    (originalFNMarkedGluingRealization_proved R hg hgenus hA hAlt D₀ φ Θ)
+    IsHomeomorph (originalFNRealCoordinateMap R hg hgenus hA D₀ Θ) :=
+  originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA D₀
+    φ Θ hφ hΘ
 
 /-- The book's one-coordinate deformation inside the original marked space
 with the entire real line as parameter and all other coordinates fixed. -/
@@ -75,13 +64,11 @@ theorem exists_originalFNTwistCurve_proved
     letI := nativeFrickeTopology hA
     ∃ γ : C(ℝ, TeichmullerSpace.{0, 0} R),
       ∀ ξ : ℝ,
-        originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-          (nativeFrickeHomeomorph hA hAlt (γ ξ)) =
+        originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+          (nativeFrickeHomeomorph hA (γ ξ)) =
             (lengths, Function.update angles j ξ) :=
-  exists_originalFNTwistCurve R hg hgenus hA hAlt D₀
-    (originalFNTwistPhaseAnalytic_proved D₀ hg hgenus hA hAlt) φ Θ hφ hΘ
-    (originalFNMarkedCoordinateRigidity_proved R hg hgenus hA hAlt D₀ φ Θ)
-    (originalFNMarkedGluingRealization_proved R hg hgenus hA hAlt D₀ φ Θ)
+  exists_originalFNTwistCurve R hg hgenus hA D₀
+    φ Θ hφ hΘ
     lengths angles j
 
 end LowDimensionalTopology.Geometry.Teichmuller

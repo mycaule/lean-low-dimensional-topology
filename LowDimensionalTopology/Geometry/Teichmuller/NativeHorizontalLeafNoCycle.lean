@@ -1,15 +1,16 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.QuadraticHorizontalCycleCarrier
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeFiniteHorizontalCycleCarrierProof
+public import LowDimensionalTopology.Geometry.Teichmuller.ActualHorizontalLeafLoop
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeFiniteHorizontalCycle
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticGeodesicPolygonConsumers
 
 /-!
-# No actual embedded horizontal leaf circle under the explicit carrier input
+# No actual embedded horizontal leaf circle
 
-The carrier's same-trace admissible path is proved locally geodesic by the
-finite horizontal-side theorem. The existing polygon inputs then make that
-actual loop constant, contradicting its supplied half-open-interval embedding.
+The proved carrier theorem supplies a same-trace admissible path, and the
+finite horizontal-side theorem makes it locally geodesic. The proved polygon
+results then make the loop constant, contradicting its supplied embedding.
 -/
 
 @[expose] public section
@@ -19,18 +20,14 @@ open Set
 open scoped Topology
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open Surfaces LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open Surfaces LiZhongQC
 
-/-- An actual embedded horizontal leaf circle cannot exist, using the explicit
-classical carrier and the separate zero-ray, polygon-extraction and angle inputs. -/
+/-- An actual embedded horizontal leaf circle cannot exist, using the proved
+carrier, zero-ray, polygon-extraction and angle results. -/
 theorem native_horizontal_leaf_loop_false
-    (hzero : NativeQuadraticZeroEndpointRay)
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
-    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X}
-    (hextract : QuadraticGeodesicFinitePolygonExtraction R q hq (Γ := Γ) (p := p))
-    (hangle : QuadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p := p))
-    (hcarrier : NativeFiniteHorizontalCycleCarrier R q hq (Γ := Γ) (p := p)) :
+    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     ∀ _hp : IsUniformization Γ p,
@@ -44,13 +41,13 @@ theorem native_horizontal_leaf_loop_false
   let := upperHalfNativeSurface.toRiemannAtlas.toChartedSpace
   intro a C hC
   obtain ⟨δ, _htrace, hδinj, hSmooth, n, hn, cuts, hcuts, h0, h1, hzeros, hhorizontal⟩ :=
-    hcarrier hp C hC
+    (nativeFiniteHorizontalCycleCarrier_proved R q hq (Γ := Γ) (p := p)) hp C hC
   have hgeo : IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) δ := by
-    exact native_finite_horizontal_cycle_isPhiGeodesic hzero R q hq hp δ
+    exact native_finite_horizontal_cycle_isPhiGeodesic R q hq hp δ
       hSmooth hδinj n hn cuts hcuts h0 h1 hzeros hhorizontal
   have hconstant : ∀ u : unitInterval, δ u = a := by
     exact nativeQuadraticGeodesic_loop_constant_of_polygon_inputs
-      R q hq hextract hangle hp a δ hgeo
+      R q hq hp a δ hgeo
   let uHalf : unitInterval := ⟨(1 / 2 : ℝ), by constructor <;> norm_num⟩
   have h0mem : (0 : unitInterval) ∈ Ico (0 : unitInterval) 1 :=
     ⟨le_rfl, zero_lt_one⟩

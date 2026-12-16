@@ -27,12 +27,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
 
 local notation "T" => TeichmullerSpace R
@@ -41,14 +38,13 @@ local notation "F" => (Fin (3 * g - 3) → ℝ) × (Fin (3 * g - 3) → ℝ)
 local notation "RI" => 𝓘(ℝ, E)
 local notation "FI" => 𝓘(ℝ, F)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   (I := RI) (n := ω)
   (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 
 variable
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -58,23 +54,19 @@ variable
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D₁.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
 
-local notation "Nraw" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
-local notation "Nbook" => originalFNBookNativeCoordinateMap R hg hgenus hA hAlt D₀ Θ
-local notation "Compat" => Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-  R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
+local notation "Nraw" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
+local notation "Nbook" => originalFNBookNativeCoordinateMap R hg hgenus hA D₀ Θ
+
 local notation "unitLength" => (fun j : Fin (3 * g - 3) =>
   (Pi.single (M := fun _ => ℝ) j (1 : ℝ), (0 : Fin (3 * g - 3) → ℝ)))
 local notation "unitTwist" => (fun j : Fin (3 * g - 3) =>
   ((0 : Fin (3 * g - 3) → ℝ), Pi.single (M := fun _ => ℝ) j (1 : ℝ)))
 
+include hφ hΘ in
 /-- The actual book native differential is invertible, and its actual length
 and twist pullbacks reconstruct every tangent with the literal DN coefficients. -/
-theorem sameOriginalFN_book_tangent_expansion (hCompat : Compat)
+theorem sameOriginalFN_book_tangent_expansion
     (left : Fin (3 * g - 3) → Fin 2) :
     letI := C
     letI : IsManifold RI ω T := realManifold
@@ -92,9 +84,9 @@ theorem sameOriginalFN_book_tangent_expansion (hCompat : Compat)
   let : IsManifold RI ω T := realManifold
   dsimp only
   let S := originalFNBookCoordinateSignEquiv left
-  have heq := originalFNBookNativeCoordinateMap_eq R hg hgenus hA hAlt D₀ Θ left
+  have heq := originalFNBookNativeCoordinateMap_eq R hg hgenus hA D₀ Θ left
   have hreg := sameOriginalFN_native_regular_and_isInvertible
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ
   have hBookSmooth : ContMDiff RI FI ∞ (Nbook left) := by
     rw [heq]
     exact S.toContinuousLinearMap.contMDiff.comp hreg.1

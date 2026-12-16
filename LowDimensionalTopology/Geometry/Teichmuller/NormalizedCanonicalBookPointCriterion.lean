@@ -8,8 +8,8 @@ public import Mathlib.Tactic.Linarith
 # Literal book coordinates and the given native marked point
 
 Native marked equivalence preserves the unique positive-c first representatives.
-Conversely, equal literal coordinates recover the marked point conditional only
-on the two supplied models' explicit canonical last-pair alternation proofs.
+Conversely, equal literal coordinates recover the marked point using the
+proved canonical last-pair alternation theorem for the two supplied models.
 -/
 
 @[expose] public section
@@ -55,15 +55,13 @@ theorem firstBookCoordinates_eq_of_equivalent
 native marked point under the two explicit canonical alternation hypotheses. -/
 theorem firstBookCoordinates_eq_iff_equivalent
     (P : NormalizedCanonicalFuchsianModel hg e m)
-    (Q : NormalizedCanonicalFuchsianModel hg e n)
-    (hP : Unproved.Teichmuller.CanonicalLastPairAxisAlternation P)
-    (hQ : Unproved.Teichmuller.CanonicalLastPairAxisAlternation Q) :
+    (Q : NormalizedCanonicalFuchsianModel hg e n) :
     P.firstBookCoordinates = Q.firstBookCoordinates ↔
       MarkedRiemannSurface.Equivalent m n := by
   constructor
   · intro hcoords
     exact P.equivalent_of_generators_eq Q
-      (P.generators_eq_of_firstBookCoordinates Q hP hQ hcoords)
+      (P.generators_eq_of_firstBookCoordinates Q hcoords)
   · exact P.firstBookCoordinates_eq_of_equivalent Q
 
 end NormalizedCanonicalFuchsianModel

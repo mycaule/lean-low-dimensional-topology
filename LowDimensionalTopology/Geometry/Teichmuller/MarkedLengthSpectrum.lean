@@ -80,15 +80,12 @@ theorem markedLengthSpectrum_mk_eq (c : EssentialSimpleCircle X)
   markedGeodesicLength_mk_eq R hg hgenus (circleRepresentativeLoop c.1) m M q hq
 
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 /-- The same complete positive spectrum on the whole literal native Fricke image. -/
 def frickeMarkedLengthSpectrum (t : nativeFrickeImage hA) : PositiveSpectrum X :=
   letI := nativeFrickeTopology hA
-  markedLengthSpectrum R hg hgenus ((nativeFrickeHomeomorph hA hAlt).symm t)
+  markedLengthSpectrum R hg hgenus ((nativeFrickeHomeomorph hA).symm t)
 
 /-- The original literal coordinate vector has the same full-period BV coordinate. -/
 theorem frickeMarkedLengthSpectrum_coordinates_eq (c : EssentialSimpleCircle X)
@@ -97,13 +94,13 @@ theorem frickeMarkedLengthSpectrum_coordinates_eq (c : EssentialSimpleCircle X)
     (hq : LiZhongQC.FreelyHomotopic
       ⟨m.markingMap (circleRepresentativeLoop c.1).1,
         (circleRepresentativeLoop c.1).2.map m.markingMap.continuous⟩ q.toLoop) :
-    (frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+    (frickeMarkedLengthSpectrum R hg hgenus hA
       ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ c.freeClass : ℝ) = q.length.toReal := by
   let := nativeFrickeTopology hA
-  change frickeGeodesicLength R (Nat.lt_of_succ_le hg) hgenus hA hAlt
+  change frickeGeodesicLength R (Nat.lt_of_succ_le hg) hgenus hA
     (circleRepresentativeLoop c.1) _ = q.length.toReal
-  exact frickeGeodesicLength_coordinates_eq R (Nat.lt_of_succ_le hg) hgenus hA hAlt
+  exact frickeGeodesicLength_coordinates_eq R (Nat.lt_of_succ_le hg) hgenus hA
     (circleRepresentativeLoop c.1) m M q hq
 
 end LowDimensionalTopology.Geometry.Teichmuller

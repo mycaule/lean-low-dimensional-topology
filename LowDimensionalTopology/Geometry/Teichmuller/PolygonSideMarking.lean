@@ -2,7 +2,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalFrickeGenerators
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandleGroupPresentationPositive
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
+public import TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
 
 /-!
 # Actual positive polygon sides in the computed surface presentation
@@ -77,7 +77,7 @@ theorem polygonBoundaryClass_eq_map (g : ℕ)
     (γ : FundamentalGroup (Boundary g) (boundaryBase g)) :
     polygonBoundaryClass g γ =
       FundamentalGroup.map (ContinuousMap.subtypeVal (boundary g)) (boundaryBase g) γ := by
-  have h := TauCeti.FundamentalGroup.mapOfEq_comp
+  have h := _root_.FundamentalGroup.mapOfEq_comp
     (ContinuousMap.subtypeVal (punctured g)) (boundaryInclusion g) rfl rfl γ
   change FundamentalGroup.map (ContinuousMap.subtypeVal (punctured g))
       (boundaryInclusion g (boundaryBase g))
@@ -85,7 +85,7 @@ theorem polygonBoundaryClass_eq_map (g : ℕ)
     FundamentalGroup.map
       ((ContinuousMap.subtypeVal (punctured g)).comp (boundaryInclusion g))
       (boundaryBase g) γ
-  simpa only [TauCeti.FundamentalGroup.mapOfEq_rfl] using h
+  simpa only [_root_.FundamentalGroup.mapOfEq_rfl] using h
 
 private theorem polygonFundamentalGroup_inclusion (g : ℕ) (hg : 0 < g)
     (γ : FundamentalGroup (Punctured g)
@@ -166,9 +166,9 @@ theorem polygonBoundary_sideLoop_images_up_to_common_conjugation
         (FundamentalGroup.fundamentalGroupMulEquivOfPath rp).symm β := by
     have hinv : FundamentalGroup.mapOfEq r hb
         (FundamentalGroup.map (boundaryInclusion g) (boundaryBase g) β) = β := by
-      have hi := TauCeti.FundamentalGroup.mapOfEq_mapOfEq_of_comp_eq_id
+      have hi := _root_.FundamentalGroup.mapOfEq_mapOfEq_of_comp_eq_id
         r (boundaryInclusion g) rfl hb hri β
-      simpa only [TauCeti.FundamentalGroup.mapOfEq_rfl] using hi
+      simpa only [_root_.FundamentalGroup.mapOfEq_rfl] using hi
     exact (mapOfEq_basepoint_symm_natural r p ha hb
       (FundamentalGroup.map (boundaryInclusion g) (boundaryBase g) β)).trans
         (congrArg (FundamentalGroup.fundamentalGroupMulEquivOfPath rp).symm hinv)
@@ -186,7 +186,7 @@ theorem polygonBoundary_sideLoop_images_up_to_common_conjugation
       FundamentalGroup.map j a
         ((FundamentalGroup.fundamentalGroupMulEquivOfPath p).symm
           (FundamentalGroup.map (boundaryInclusion g) (boundaryBase g) β))
-    simpa only [TauCeti.FundamentalGroup.mapOfEq_rfl, Path.cast_rfl_rfl] using hn.symm
+    simpa only [_root_.FundamentalGroup.mapOfEq_rfl, Path.cast_rfl_rfl] using hn.symm
   have hformula (β : FundamentalGroup (Boundary g) (boundaryBase g)) :
       polygonBoundaryFundamentalGroupMulEquivSurfaceGroup g hg (polygonBoundaryClass g β) =
         q ((FundamentalGroup.fundamentalGroupMulEquivOfPath rp).symm β) := by

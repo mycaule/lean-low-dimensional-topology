@@ -9,17 +9,17 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicAxis
 public import Mathlib.Algebra.Group.Commutator
 public import Mathlib.Analysis.SpecialFunctions.Arsinh
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Angle
-public import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Dilation
-public import LowDimensionalTopology.External.TauCeti.Topology.Compactification.OnePoint.CrossRatio
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Angle
+public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Dilation
+public import TauCeti.Topology.Compactification.OnePoint.CrossRatio
 
 import LowDimensionalTopology.External.PaperLib.Analysis.Complex.Fuchsian.TwoGeneratorFree
 import Mathlib.Analysis.Complex.ExponentialBounds
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Rotation
-import LowDimensionalTopology.External.TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Basic
-import LowDimensionalTopology.External.TauCeti.Topology.Algebra.Group.Subgroup
+import TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
+import TauCeti.Analysis.Complex.UpperHalfPlane.Rotation
+import TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Basic
+import TauCeti.Topology.Algebra.Group.Subgroup
 
 /-!
 # Hyperbolic Collar Inequality, Cross-Ratios, and Commutator Trace Formula

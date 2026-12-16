@@ -28,29 +28,26 @@ theorem exists_original_fn_analytic_coordinates_of_orientedCut
     (cut : OriginalOrientedCanonicalCut R g (lt_trans Nat.zero_lt_one hg) p)
     (t₀ : nativeFrickeImage (canonicalNormalizedModelsAvailable_of_originalOrientedCut hg cut)) :
     let hA := canonicalNormalizedModelsAvailable_of_originalOrientedCut hg cut
-    let hAlt := fun m => (chosenCanonicalModel hA m).canonicalLastPairAxisAlternation
     ∃ (inc : OriginalFNCuffIncidence g) (D₀ : OriginalFNRealization M inc),
     ∃ (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
       (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ)),
-      (∀ j, (originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ t₀).2 j =
+      (∀ j, (originalFNRealCoordinateMap R hg hgenus hA D₀ Θ t₀).2 j =
         Complex.arg (φ t₀ j)) ∧
       (∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j) ∧
-      AnalyticOnNhd ℝ (originalFNRealCoordinateZeroExtension R hg hgenus hA hAlt D₀ Θ)
+      AnalyticOnNhd ℝ (originalFNRealCoordinateZeroExtension R hg hgenus hA D₀ Θ)
         (nativeFrickeImage hA) ∧
       ∀ (m : MarkedRiemannSurface.{0, 0} R)
         (N : HyperbolicSurfaceModel m.surface.toRiemannSurface)
         (D : OriginalFNRealization N inc) (_transport : OriginalFNMarkedTransport D₀ m D)
         (j : Fin (3 * g - 3)),
-        ((originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+        ((originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
           ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
             ⟨TeichmullerSpace.mk m, rfl⟩⟩).1 j : ℝ) = (D.cuff j).length.toReal ∧
-        Circle.exp ((originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+        Circle.exp ((originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
           ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
             ⟨TeichmullerSpace.mk m, rfl⟩⟩).2 j) = D.phase j := by
   exact exists_original_fn_analytic_reference_coordinates R hg hgenus M
     (canonicalNormalizedModelsAvailable_of_originalOrientedCut hg cut)
-    (fun m => (chosenCanonicalModel
-      (canonicalNormalizedModelsAvailable_of_originalOrientedCut hg cut) m).canonicalLastPairAxisAlternation)
     t₀
 
 end LowDimensionalTopology.Geometry.Teichmuller

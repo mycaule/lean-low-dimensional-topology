@@ -41,7 +41,7 @@ theorem exists_canonicalFrickeReferenceCoefficientBoundary
     (μ : Ball Γ) (m : MarkedRiemannSurface.{0, 0} R)
     (Q : NormalizedCanonicalFuchsianModel hg e m)
     (hpoint : coefficientProjectionBall m₀.surface hg hgenus₀
-      (canonicalHandleGroupPresentation g) hΓ hfree hp μ =
+      hΓ hfree hp μ =
         referenceChangeEquiv R m₀.surface hg hgenus hgenus₀
           m₀.marking.toHomeomorph he₀ (TeichmullerSpace.mk m)) :
     let := m₀.surface.toRiemannAtlas.toChartedSpace
@@ -73,11 +73,11 @@ theorem exists_canonicalFrickeReferenceCoefficientBoundary
   obtain ⟨F, G, hN, _hKF, hintertwine⟩ := P.exists_normalized_comparison_lift Q
     f hK (by rw [hmark])
   have he := Classical.choose_spec (teichGamma_equiv_teichSpace hg
-    (m₀.surface.sourceHasGenus hgenus₀ (canonicalHandleGroupPresentation g)) hΓ hfree hp)
-  have hclass : sourceGammaEquiv m₀.surface hg hgenus₀ (canonicalHandleGroupPresentation g)
+    (m₀.surface.sourceHasGenus hgenus₀) hΓ hfree hp)
+  have hclass : sourceGammaEquiv m₀.surface hg hgenus₀
       hΓ hfree hp (Quotient.mk _ (toSourceGamma μ)) = Quot.mk _ n := by
     rw [← toSource_coefficientProjectionBall m₀.surface hg hgenus₀
-      (canonicalHandleGroupPresentation g) hΓ hfree hp μ, hpoint,
+      hΓ hfree hp μ, hpoint,
       toSource_referenceChangeEquiv, toSource_mk]
     rfl
   obtain ⟨Γ', p', F', G', hp', hN', hboundary⟩ := (he (toSourceGamma μ) n).mp hclass
@@ -96,7 +96,7 @@ theorem exists_canonicalFrickeReferenceCoefficientBoundary
 /-- The inverse of the actual reference change retains the same original
 Fricke coordinate vector, recovered from its reference coefficient boundary. -/
 theorem finiteFrickeCoordinates_reference_coefficient_boundary
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (μ : Ball Γ) (i : Fin (g - 1)) (b : Fin 2)
     (u v : ℝ) (huv : u ≠ v)
     (hu : P.firstBookMatrix i b 1 0 * u + P.firstBookMatrix i b 1 1 ≠ 0)
@@ -105,19 +105,19 @@ theorem finiteFrickeCoordinates_reference_coefficient_boundary
     let M := P.firstBookMatrix i b
     ambientFirstBookTriple (finiteFrickeCoordinates hA
       ((referenceChangeEquiv R m₀.surface hg hgenus hgenus₀ m₀.marking.toHomeomorph he₀).symm
-        (coefficientProjectionBall m₀.surface hg hgenus₀ (canonicalHandleGroupPresentation g)
+        (coefficientProjectionBall m₀.surface hg hgenus₀
           hΓ hfree hp μ))) i b =
       bookCoordinatesFromBoundary (f u) (f v) (f (M 0 0 / M 1 0))
         (f ((M 0 0 * u + M 0 1) / (M 1 0 * u + M 1 1)))
         (f ((M 0 0 * v + M 0 1) / (M 1 0 * v + M 1 1))) := by
   let E := referenceChangeEquiv R m₀.surface hg hgenus hgenus₀ m₀.marking.toHomeomorph he₀
   let q := E.symm (coefficientProjectionBall m₀.surface hg hgenus₀
-    (canonicalHandleGroupPresentation g) hΓ hfree hp μ)
+    hΓ hfree hp μ)
   let m := Quotient.out q
   let Q := chosenCanonicalModel hA m
   have hqm : q = TeichmullerSpace.mk m := (Quotient.out_eq q).symm
   have hpoint : coefficientProjectionBall m₀.surface hg hgenus₀
-      (canonicalHandleGroupPresentation g) hΓ hfree hp μ = E (TeichmullerSpace.mk m) := by
+      hΓ hfree hp μ = E (TeichmullerSpace.mk m) := by
     rw [← hqm]
     exact (E.apply_symm_apply _).symm
   let := m₀.surface.toRiemannAtlas.toChartedSpace

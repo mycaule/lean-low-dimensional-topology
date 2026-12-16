@@ -21,7 +21,7 @@ open Surfaces Surfaces.HandlePresentation Hyperbolic Mobius LiZhongQC
 def originalFNModelFrickePoint
     {X : Type} [TopologicalSpace X] {R : ClosedRiemannSurface X}
     {g : ℕ} {hg : 1 < g} {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
+    (hA : ∀ m, Nonempty (Geometry.Teichmuller.NormalizedCanonicalFuchsianModel (R := R) hg e m))
     {m : MarkedRiemannSurface.{0, 0} R} (P : NormalizedCanonicalFuchsianModel hg e m) :
     nativeFrickeImage hA :=
   ⟨flattenFirstBookData P.firstBookCoordinates, ⟨TeichmullerSpace.mk m, finiteFrickeCoordinates_eq_model hA P⟩⟩
@@ -34,9 +34,7 @@ realization carrying those words. No target foot choice changes the integer. -/
 theorem OriginalFNRealization.exists_selected_foot_linear_distance_of_geometry
     {X : Type} [TopologicalSpace X] {R : ClosedRiemannSurface X}
     {g : ℕ} (hg : 1 < g) (hR : R.HasGenus g) {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (Geometry.Teichmuller.NormalizedCanonicalFuchsianModel (R := R) hg e m))
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
     (D₀ : OriginalFNRealization M inc)
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -52,16 +50,16 @@ theorem OriginalFNRealization.exists_selected_foot_linear_distance_of_geometry
       (T : OriginalFNWordFootLift D₀ hg e j w v m P)
       (E : OriginalFNPositiveWordFrame (originalFNWordValue P w)),
       originalFNFootLogSeparation E.frame T.foot =
-        originalFNRescaledRealTwistCoordinate R hg hR hA hAlt D₀ Θ (originalFNModelFrickePoint hA P) j -
+        originalFNRescaledRealTwistCoordinate R hg hR hA D₀ Θ (originalFNModelFrickePoint hA P) j -
           (k : ℝ) * (T.target.cuff j).length.toReal ∧
       dist (T.foot 0) (T.foot 1) =
-        |originalFNRescaledRealTwistCoordinate R hg hR hA hAlt D₀ Θ (originalFNModelFrickePoint hA P) j -
+        |originalFNRescaledRealTwistCoordinate R hg hR hA D₀ Θ (originalFNModelFrickePoint hA P) j -
           (k : ℝ) * (T.target.cuff j).length.toReal| := by
   let φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle) :=
     ⟨fun x s => Circle.exp (Θ x s), continuous_pi fun s =>
       Circle.exp.continuous.comp ((continuous_apply s).comp Θ.continuous)⟩
   obtain ⟨ψ, k, _ha, _hexp, hshift, _hinj, hformula⟩ :=
-    D₀.exists_fixed_word_real_twist_compatible_branch_of_geometry hR hA hAlt φ Θ hphase (fun _ => rfl)
+    D₀.exists_fixed_word_real_twist_compatible_branch_of_geometry hR hA φ Θ hphase (fun _ => rfl)
       j w v hgeometry
   refine ⟨k, ?_⟩
   intro m P T E
@@ -90,16 +88,16 @@ theorem OriginalFNRealization.exists_selected_foot_linear_distance_of_geometry
   have hpoint : (⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
       ⟨TeichmullerSpace.mk m, rfl⟩⟩ : nativeFrickeImage hA) = x :=
     Subtype.ext (finiteFrickeCoordinates_eq_model hA P)
-  have hlen : frickeGeodesicLength R hg hR hA hAlt (D₀.cuff j).toLoop x =
+  have hlen : frickeGeodesicLength R hg hR hA (D₀.cuff j).toLoop x =
       (T.target.cuff j).length.toReal := by
     rw [← hpoint]
-    exact frickeGeodesicLength_coordinates_eq R hg hR hA hAlt (D₀.cuff j).toLoop
+    exact frickeGeodesicLength_coordinates_eq R hg hR hA (D₀.cuff j).toLoop
       m P.model (T.target.cuff j) (T.transport.cuff_orientation j)
   have hsep : originalFNFootLogSeparation E.frame T.foot =
-      originalFNRescaledRealTwistCoordinate R hg hR hA hAlt D₀ Θ x j -
+      originalFNRescaledRealTwistCoordinate R hg hR hA D₀ Θ x j -
         (k : ℝ) * (T.target.cuff j).length.toReal := by
     change originalFNFootLogSeparation E.frame T.foot =
-      frickeGeodesicLength R hg hR hA hAlt (D₀.cuff j).toLoop x / (2 * Real.pi) * Θ x j - _
+      frickeGeodesicLength R hg hR hA (D₀.cuff j).toLoop x / (2 * Real.pi) * Θ x j - _
     rw [hlen, hshift x, hψ]
     field_simp [Real.pi_ne_zero, (T.target.cuff j).length_toReal_pos.ne']
     ring
@@ -112,9 +110,7 @@ fixed integer multiple of the actual complete cuff length. -/
 theorem OriginalFNRealization.exists_fixed_selected_foot_linear_distance
     {X : Type} [TopologicalSpace X] {R : ClosedRiemannSurface X}
     {g : ℕ} (hg : 1 < g) (hR : R.HasGenus g) {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (Geometry.Teichmuller.NormalizedCanonicalFuchsianModel (R := R) hg e m))
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
     (D₀ : OriginalFNRealization M inc)
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -131,13 +127,13 @@ theorem OriginalFNRealization.exists_fixed_selected_foot_linear_distance
         (T : OriginalFNWordFootLift D₀ hg e j w v m P)
         (E : OriginalFNPositiveWordFrame (originalFNWordValue P w)),
         originalFNFootLogSeparation E.frame T.foot =
-          originalFNRescaledRealTwistCoordinate R hg hR hA hAlt D₀ Θ (originalFNModelFrickePoint hA P) j -
+          originalFNRescaledRealTwistCoordinate R hg hR hA D₀ Θ (originalFNModelFrickePoint hA P) j -
             (k : ℝ) * (T.target.cuff j).length.toReal ∧
         dist (T.foot 0) (T.foot 1) =
-          |originalFNRescaledRealTwistCoordinate R hg hR hA hAlt D₀ Θ (originalFNModelFrickePoint hA P) j -
+          |originalFNRescaledRealTwistCoordinate R hg hR hA D₀ Θ (originalFNModelFrickePoint hA P) j -
             (k : ℝ) * (T.target.cuff j).length.toReal| := by
   obtain ⟨w, v, hgeometry⟩ := D₀.exists_fixed_selected_foot_words hg hR e j
-  obtain ⟨k, hk⟩ := D₀.exists_selected_foot_linear_distance_of_geometry hg hR hA hAlt Θ hphase j w v hgeometry
+  obtain ⟨k, hk⟩ := D₀.exists_selected_foot_linear_distance_of_geometry hg hR hA Θ hphase j w v hgeometry
   exact ⟨w, v, k, OriginalFNFixedFootWordGeometry.nonempty_wordFootLift hgeometry, hk⟩
 
 end LowDimensionalTopology.Geometry.Teichmuller

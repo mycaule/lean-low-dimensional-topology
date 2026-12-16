@@ -9,14 +9,14 @@ public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Combinatorics.SimpleGraph.Cayley
 public import Mathlib.GroupTheory.GroupAction.FixingSubgroup
 public import Mathlib.Topology.OpenPartialHomeomorph.Defs
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Isotopy.Basic
+public import TauCeti.Topology.Homotopy.Isotopy.Basic
 
 import LowDimensionalTopology.External.PaperLib.GroupTheory.HyperbolicProjectionHierarchy.TightGeodesic.Basic
 import LowDimensionalTopology.External.PaperLib.GroupTheory.HyperbolicProjectionHierarchy.TightGeodesic.FineGraph
 import LowDimensionalTopology.External.PaperLib.GroupTheory.HyperbolicProjectionHierarchy.TightGeodesic.RipsHyperbolic
-import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
-import LowDimensionalTopology.External.TauCeti.GroupTheory.GroupAction.FixingSubgroup
-import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.AmbientIsotopyConj
+import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
+import TauCeti.GroupTheory.GroupAction.FixingSubgroup
+import TauCeti.Topology.Homotopy.AmbientIsotopyConj
 
 /-!
 # Topological Surfaces with Boundary, Relative Mapping Class Groups, and Threshold Graphs

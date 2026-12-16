@@ -1,6 +1,10 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalSmoothMetricAreaMeasure
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalSmoothMetricAreaMeasure
+public import LowDimensionalTopology.Geometry.Teichmuller.RawMetricGramSmooth
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.MeasureTheory.Measure.OpenPos
 
@@ -27,16 +31,15 @@ universe u
 nonempty original open set. No additional support hypothesis is needed. -/
 theorem originalMetricArea_isOpenPosMeasure
     {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
-    (g : SmoothSurfaceMetric R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R g) :
+    (g : SmoothSurfaceMetric R.toRiemannSurface) :
     letI : MeasurableSpace X := borel X
-    let μ : Measure X := harea.exists.choose
+    let μ : Measure X := (originalSmoothMetricAreaMeasure R g).exists.choose
     Measure.IsOpenPosMeasure μ := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   let : MeasurableSpace X := borel X
   let : BorelSpace X := ⟨rfl⟩
-  let μ : Measure X := harea.exists.choose
+  let μ : Measure X := (originalSmoothMetricAreaMeasure R g).exists.choose
   change Measure.IsOpenPosMeasure μ
   constructor
   intro U hU hUne hμU
@@ -57,7 +60,7 @@ theorem originalMetricArea_isOpenPosMeasure
     (B w 1 1 * B w Complex.I Complex.I - (B w 1 Complex.I) ^ 2)
   let ν : Measure ℂ := (volume : Measure ℂ).withDensity (fun w => ENNReal.ofReal (rho w))
   have hmap : Measure.map (e.val : X → ℂ) (μ.restrict e.val.source) =
-      ν.restrict e.val.target := harea.exists.choose_spec.2 x
+      ν.restrict e.val.target := (originalSmoothMetricAreaMeasure R g).exists.choose_spec.2 x
   have hmeas : AEMeasurable (e.val : X → ℂ) (μ.restrict e.val.source) :=
     e.val.continuousOn.aemeasurable e.val.open_source.measurableSet
   have hpre : (e.val ⁻¹' W) ∩ e.val.source ⊆ U := by

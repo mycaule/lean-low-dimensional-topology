@@ -74,12 +74,6 @@ theorem shortCutoff_le_pow_mul_length_of_irreducible
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
     (M : HyperbolicSurfaceModel R.toRiemannSurface)
-    (hSimple : LowDimensionalTopology.Unproved.Surfaces.SimpleClosedGeodesicRepresentatives R g M)
-    (hCard : LowDimensionalTopology.Unproved.Surfaces.ClosedDecomposingSystemCardinalities
-      R hg hgenus M)
-    (hCircle : LowDimensionalTopology.Unproved.Topology.CircleHomeomorphHomotopyDichotomy)
-    (hStraight : LowDimensionalTopology.Unproved.Surfaces.SimultaneousAdmissibleCurveStraightening
-      R g)
     (f : X ≃ₜ X) {K : ℝ}
     (hf : letI := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsKQCRS f K)
     (hirred : IsIrreducible f) (q : OriginalClosedGeodesic M)
@@ -95,14 +89,14 @@ theorem shortCutoff_le_pow_mul_length_of_irreducible
   obtain ⟨c, _hcRange, hcFree⟩ := original_geodesic_has_essential_circle R M q hq
   obtain ⟨qs, _hzeroTrace, hqs⟩ :=
     EssentialSimpleCircle.exists_simple_wolpert_iterates
-      R hg hgenus M hSimple c q hcFree f hf
+      R hg hgenus M c q hcFree f hf
   have hshort (n : ℕ) (hn : n ≤ 3 * g - 3) :
       (qs n).length.toReal < shortClosedGeodesicCutoff :=
     (hqs n).2.2.trans_lt
       ((mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hf.1 hn)
         q.length_toReal_pos.le).trans_lt hsmall)
   obtain ⟨i, j, hij, htrace⟩ :=
-    exists_equal_geodesic_trace_of_short_simple_list R hg hgenus M hCard
+    exists_equal_geodesic_trace_of_short_simple_list R hg hgenus M
       (fun n => qs n.val) (fun n => (hqs n.val).2.1)
       (fun n => hshort n.val (by omega))
   choose cs hcsRange hcsFree using fun n : ℕ =>
@@ -123,7 +117,7 @@ theorem shortCutoff_le_pow_mul_length_of_irreducible
       (LiZhongQC.s30b_fh_trans (hcsFree n) (LiZhongQC.s30b_fh_symm (hqs n).1)))
   have hclassEq : (cs i.val).freeClass = (cs j.val).freeClass :=
     EssentialSimpleCircle.freeClass_eq_of_range_eq_of_circleHomeomorphHomotopyDichotomy
-      hCircle (cs i.val) (cs j.val)
+      (cs i.val) (cs j.val)
       ((hcsRange i.val).trans (htrace.trans (hcsRange j.val).symm))
   have horbitEq : (T^[i.val]) a = (T^[j.val]) a :=
     (hclasses i.val).symm.trans (hclassEq.trans (hclasses j.val))
@@ -144,11 +138,11 @@ theorem shortCutoff_le_pow_mul_length_of_irreducible
       (hshort v.val (v.isLt.le.trans hmle)) with heq | hd
     · exact False.elim (hneq
         (EssentialSimpleCircle.freeClass_eq_of_range_eq_of_circleHomeomorphHomotopyDichotomy
-          hCircle (cs u.val) (cs v.val)
+          (cs u.val) (cs v.val)
           ((hcsRange u.val).trans (heq.trans (hcsRange v.val).symm))))
     · simpa only [hcsRange u.val, hcsRange v.val] using hd
   exact hirred (isReducible_of_disjoint_periodic_freeClass_orbit
-    R (by omega) hgenus hStraight f a hmpos hperiod
+    R (by omega) hgenus f a hmpos hperiod
     (fun n : Fin m => cs n.val) (fun n => hclasses n.val) hdisjoint)
 
 /-- The literal original maximal dilatation satisfies the simple-geodesic
@@ -157,12 +151,6 @@ theorem maximalDilatation_rpow_lower_of_irreducible
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
     (M : HyperbolicSurfaceModel R.toRiemannSurface)
-    (hSimple : LowDimensionalTopology.Unproved.Surfaces.SimpleClosedGeodesicRepresentatives R g M)
-    (hCard : LowDimensionalTopology.Unproved.Surfaces.ClosedDecomposingSystemCardinalities
-      R hg hgenus M)
-    (hCircle : LowDimensionalTopology.Unproved.Topology.CircleHomeomorphHomotopyDichotomy)
-    (hStraight : LowDimensionalTopology.Unproved.Surfaces.SimultaneousAdmissibleCurveStraightening
-      R g)
     (f : X ≃ₜ X)
     (hf : letI := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsQCRS f)
     (hirred : IsIrreducible f) (q : OriginalClosedGeodesic M)
@@ -174,7 +162,7 @@ theorem maximalDilatation_rpow_lower_of_irreducible
   let := R.connectedSpace
   have hfK := LiZhongQC.s29_m_isKQCRS_maxDil hf
   have hbound := shortCutoff_le_pow_mul_length_of_irreducible
-    R hg hgenus M hSimple hCard hCircle hStraight f hfK hirred q hq
+    R hg hgenus M f hfK hirred q hq
   have hN : 0 < ((3 * g - 3 : ℕ) : ℝ) := by
     exact_mod_cast (show 0 < 3 * g - 3 by omega)
   rw [one_div]

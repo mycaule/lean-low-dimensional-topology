@@ -7,7 +7,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.AnalyticHomeomorphMetricTransport
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.CyclicHyperbolicAnnulus
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
 
 /-!
 # Actual analytic gluing maps between equal-period hyperbolic cylinders

@@ -10,8 +10,8 @@ public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingCl
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.KleinBigon
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PlanarBigon
 import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PlanarSchoenflies
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
-import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.AmbientIsotopyConj
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Topology.Homotopy.AmbientIsotopyConj
 
 /-!
 # Step A: Disk-Bicollar Polygonal Approximation of Orthogeodesic Seams

@@ -1,5 +1,7 @@
 module
 
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalConstructedNielsenExtension
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalFiniteAreaGeodesicRegionCore
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalNielsenExtensionComparisonExistence
 public import Mathlib.Logic.Equiv.Set
 
@@ -8,9 +10,9 @@ public import Mathlib.Logic.Equiv.Set
 
 The same original inclusion is the whole transported closed core. An actual
 comparison fixing that original surface therefore carries the first core
-onto the second. Comparison existence and uniqueness are proved for any two
-given extensions; constructing an extension and the independent convex-region
-identity remain explicit geometric inputs.
+onto the second. The proved extension construction and convex-region identity
+give an extension with this core, and comparison existence and uniqueness
+hold for any two given extensions of the same bordered hyperbolic input.
 -/
 
 @[expose] public section
@@ -23,7 +25,6 @@ open Set Fuchsian
 
 /-- The same original inclusion has image equal to the transported closed core. -/
 theorem originalNielsenExtension_image_eq_modelConvexCore
-    (hCore : Unproved.Teichmuller.OriginalFiniteAreaGeodesicRegionCore)
     {S Y : Type} [tS : TopologicalSpace S] [tY : TopologicalSpace Y]
     {U : TopologicalSpace.Opens S} {A : RiemannAtlas U}
     {input : OriginalBorderedHyperbolicInput U A}
@@ -40,7 +41,7 @@ theorem originalNielsenExtension_image_eq_modelConvexCore
       obtain ⟨s, hs⟩ := D.original.surjective ⟨y, hy⟩
       refine ⟨s, ?_⟩
       exact (D.inclusion_eq s).trans (congrArg Subtype.val hs)
-  have hRegion := hCore Y tY RY M D.toOriginalGeodesicBoundaryRegion
+  have hRegion := originalFiniteAreaGeodesicRegionCore Y tY RY M D.toOriginalGeodesicBoundaryRegion
   rw [hRange, hRegion]
   change (M.homeomorph.symm ∘
       mobiusDomainProjection (unitDiscMobiusInvariantDomain M.group M.invariant)) ''
@@ -53,8 +54,6 @@ theorem originalNielsenExtension_image_eq_modelConvexCore
 /-- There is an actual extension whose core is the same original surface,
 with a unique over-surface analytic isometry carrying its core to every other one. -/
 theorem original_exists_nielsen_extension_with_unique_core_comparison
-    (hExists : Unproved.Teichmuller.OriginalBorderedNielsenExtensionExistence)
-    (hCore : Unproved.Teichmuller.OriginalFiniteAreaGeodesicRegionCore)
     {S : Type} [tS : TopologicalSpace S]
     {U : TopologicalSpace.Opens S} {A : RiemannAtlas U}
     (input : OriginalBorderedHyperbolicInput U A) :
@@ -71,15 +70,15 @@ theorem original_exists_nielsen_extension_with_unique_core_comparison
               OriginalNielsenExtensionComparison D E J ∧
               J '' originalModelConvexCore M D.non_elementary =
                 originalModelConvexCore N E.non_elementary := by
-  obtain ⟨Y, tY, hY⟩ := hExists S tS U A input
+  obtain ⟨Y, tY, hY⟩ := originalBorderedNielsenExtensionExistence S tS U A input
   let := tY
   obtain ⟨RY, M, ⟨D⟩⟩ := hY
-  have hD := originalNielsenExtension_image_eq_modelConvexCore hCore D
+  have hD := originalNielsenExtension_image_eq_modelConvexCore D
   refine ⟨Y, tY, RY, M, D, hD, ?_⟩
   intro Z tZ
   let := tZ
   intro RZ N E
-  have hE := originalNielsenExtension_image_eq_modelConvexCore hCore E
+  have hE := originalNielsenExtension_image_eq_modelConvexCore E
   obtain ⟨J, hJ, hUniqueJ⟩ := D.existsUnique_comparison E
   refine ⟨J, ⟨hJ, ?_⟩, ?_⟩
   · rw [← hD, ← hE, ← Set.range_comp]

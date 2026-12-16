@@ -61,7 +61,6 @@ theorem toSource_basePoint :
           ((MarkedRiemannSurface.refl R).toSource)) := rfl
 
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hPresentation : Unproved.HandleGroupPresentation g)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)}
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
     {p : UpperHalfPlane → X}
@@ -86,7 +85,7 @@ private theorem identityMarking_normalizedLift (p : UpperHalfPlane → X) :
 /-- The chosen normalized-lift equivalence sends the actual group origin to
 the original identity-marked native class. -/
 theorem sourceGammaEquiv_origin :
-    sourceGammaEquiv R hg hgenus hPresentation hΓ hfree hp
+    sourceGammaEquiv R hg hgenus hΓ hfree hp
       (LiZhongQC.TeichGamma.origin Γ) = toSource R (basePoint R) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
@@ -95,42 +94,42 @@ theorem sourceGammaEquiv_origin :
   let := R.compactSpace
   let m : LiZhongQC.MarkedRS X := (MarkedRiemannSurface.refl R).toSource
   have hspec := Classical.choose_spec (LiZhongQC.teichGamma_equiv_teichSpace hg
-    (R.sourceHasGenus hgenus hPresentation) hΓ hfree hp)
+    (R.sourceHasGenus hgenus) hΓ hfree hp)
   have he := (hspec (referenceZeroCoefficient Γ) m).mpr
     ⟨Γ, p, Homeomorph.refl UpperHalfPlane, id, hp,
       identityMarking_normalizedLift R p, fun x => by
         change ((x : ℂ) : LiZhongQC.ExtPlane) =
           ((LiZhongQC.fMuSym (0 : ℂ → ℂ) x : ℂ) : LiZhongQC.ExtPlane)
         rw [symmetricSolution_zero]; rfl⟩
-  change sourceGammaEquiv R hg hgenus hPresentation hΓ hfree hp
+  change sourceGammaEquiv R hg hgenus hΓ hfree hp
     (LiZhongQC.TeichGamma.origin Γ) = Quot.mk _ m at he
   exact he
 
 /-- The actual identity-marked native base point is exactly the zero-coefficient
 class for the same uniformizing group and the same chosen equivalence. -/
 theorem gammaEquiv_basePoint :
-    gammaEquiv R hg hgenus hPresentation hΓ hfree hp (basePoint R) =
+    gammaEquiv R hg hgenus hΓ hfree hp (basePoint R) =
       LiZhongQC.TeichGamma.origin Γ := by
-  apply (sourceGammaEquiv R hg hgenus hPresentation hΓ hfree hp).injective
-  change (sourceGammaEquiv R hg hgenus hPresentation hΓ hfree hp)
-    ((sourceGammaEquiv R hg hgenus hPresentation hΓ hfree hp).symm
-      (sourceEquiv R hg hgenus hPresentation (basePoint R))) = _
+  apply (sourceGammaEquiv R hg hgenus hΓ hfree hp).injective
+  change (sourceGammaEquiv R hg hgenus hΓ hfree hp)
+    ((sourceGammaEquiv R hg hgenus hΓ hfree hp).symm
+      (sourceEquiv R hg hgenus (basePoint R))) = _
   rw [Equiv.apply_symm_apply, sourceGammaEquiv_origin]; rfl
 
 /-- The existing Bers coordinate function is based at zero on the actual
 original identity-marked class, rather than on a separately chosen fibre. -/
 theorem bersCoordinates_basePoint :
-    bersCoordinates R hg hgenus hPresentation hΓ hfree hp (basePoint R) = 0 := by
+    bersCoordinates R hg hgenus hΓ hfree hp (basePoint R) = 0 := by
   let φ : LiZhongQC.automorphicQD Γ :=
     ⟨LiZhongQC.bersMapGamma Γ
-        (gammaEquiv R hg hgenus hPresentation hΓ hfree hp (basePoint R)),
+        (gammaEquiv R hg hgenus hΓ hfree hp (basePoint R)),
       (LiZhongQC.bersMapGamma_mem hΓ _).1⟩
   have hφ : φ = 0 := by
     apply Subtype.ext
     change LiZhongQC.bersMapGamma Γ
-      (gammaEquiv R hg hgenus hPresentation hΓ hfree hp (basePoint R)) = 0
+      (gammaEquiv R hg hgenus hΓ hfree hp (basePoint R)) = 0
     rw [gammaEquiv_basePoint, sourceBersMap_origin]
-  change linearBersCoordinates R hg hgenus hPresentation hΓ hp φ = 0
+  change linearBersCoordinates R hg hgenus hΓ hp φ = 0
   rw [hφ, map_zero]
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

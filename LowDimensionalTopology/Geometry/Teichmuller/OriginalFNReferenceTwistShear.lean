@@ -30,7 +30,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : letI := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0}) (ν : Ball Γ)
+    (ν : Ball Γ)
 
 local notation "Y" => deformedNativeSurface R hgenus hΓ hp ν
 local notation "hY" => deformedNativeSurface_hasGenus R hgenus hΓ hp ν
@@ -40,11 +40,10 @@ local notation "hΔ" => And.left (deformedGroup_spec hΓ ν)
 local notation "hfY" => deformedNativeSurface_actsFreely R hgenus hΓ hp ν
 local notation "hpY" => deformedNativeSurface_uniformization R hgenus hΓ hp ν
 local notation "Aν" => deformedReferenceChangeEquiv R hp hg hgenus hΓ ν
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "T" => TeichmullerSpace R
 local notation "T₁" => TeichmullerSpace Y
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "C₁" => canonicalComplexChartedSpace Y hg hY hP hΔ hfY hpY hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "C₁" => canonicalComplexChartedSpace Y hg hY hΔ hfY hpY
 
 variable
     (F : SmoothSurfaceEquiv R.toRiemannSurface
@@ -74,9 +73,8 @@ variable {e : X ≃ₜ PolygonQuotient g}
         (surface := deformedNativeSurface R hgenus hΓ hp ν)
         (marking := F) (orientation_preserving := hF) : MarkedRiemannSurface R)
       (N := N) D₁)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hA₁ : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable
-      (deformedNativeSurface R hgenus hΓ hp ν) hg e₁)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
+    (hA₁ : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := (deformedNativeSurface R hgenus hΓ hp ν)) hg e₁ m))
     (A₁ : OriginalFNGeometricFamily hA₁ D₁)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (φ₁ : C(nativeFrickeImage hA₁, Fin (3 * g - 3) → Circle))
@@ -129,17 +127,10 @@ theorem originalFN_deformed_reference_cuff_length (q : T) (j : Fin (3 * g - 3)) 
       markedGeodesicLength_referenceChangeEquiv R Y hg hgenus hY eν
         (deformedTargetMarking_nativeQC R hp hgenus hΓ ν) α q
 
-variable
-    (hAlt : ∀ k : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA k))
-    (hAlt₁ : ∀ k : MarkedRiemannSurface.{0, 0}
-      (deformedNativeSurface R hgenus hΓ hp ν),
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA₁ k))
+local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
+local notation "FN₁" => originalFNNativeRescaledCoordinateMap Y hg hY hA₁ D₁ Θ₁
 
-local notation "FN" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
-local notation "FN₁" => originalFNNativeRescaledCoordinateMap Y hg hY hA₁ hAlt₁ D₁ Θ₁
-
-include hfree hsmooth hmark t₀₁ A₁ hφ hφ₁ hΘ hΘ₁ in
+include hfree hmark t₀₁ A₁ hφ hφ₁ hΘ hΘ₁ in
 /-- Actual length equality rescales the DERIVED global integer angle shift
 to the same full real FN twist shear at every original native marked point. -/
 theorem originalFN_deformed_reference_native_twist_shear :
@@ -151,7 +142,7 @@ theorem originalFN_deformed_reference_native_twist_shear :
   let := C
   let := C₁
   obtain ⟨n, hn⟩ := originalFN_deformed_reference_real_branch_shift
-    R hp hg hgenus hΓ hfree hsmooth ν F hF hmark
+    R hp hg hgenus hΓ hfree ν F hF hmark
       D₀ D₁ t₀₁ hA hA₁ A₁ φ φ₁ Θ Θ₁ hφ hφ₁ hΘ hΘ₁
   let t : T → nativeFrickeImage hA := fun q => ⟨finiteFrickeCoordinates hA q, ⟨q, rfl⟩⟩
   let t₁ : T₁ → nativeFrickeImage hA₁ := fun q =>
@@ -162,15 +153,15 @@ theorem originalFN_deformed_reference_native_twist_shear :
   have htwist (q : T) (j : Fin (3 * g - 3)) :
       (FN q).2 j = (FN q).1 j / (2 * Real.pi) * Θ (t q) j := by
     have h := congrArg (fun z : (Fin (3 * g - 3) → ℝ) × (Fin (3 * g - 3) → ℝ) => z.1 j)
-      (originalFNNativeRescaledCoordinateMap_eq_original R hg hgenus hA hAlt D₀ Θ q)
-    change (((originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ (t q)).1 j : ℝ) /
+      (originalFNNativeRescaledCoordinateMap_eq_original R hg hgenus hA D₀ Θ q)
+    change (((originalFNRealCoordinateMap R hg hgenus hA D₀ Θ (t q)).1 j : ℝ) /
       (2 * Real.pi)) * Θ (t q) j = (FN q).1 j / (2 * Real.pi) * Θ (t q) j
     exact congrArg (fun x : ℝ => x / (2 * Real.pi) * Θ (t q) j) h.symm
   have htwist₁ (q : T₁) (j : Fin (3 * g - 3)) :
       (FN₁ q).2 j = (FN₁ q).1 j / (2 * Real.pi) * Θ₁ (t₁ q) j := by
     have h := congrArg (fun z : (Fin (3 * g - 3) → ℝ) × (Fin (3 * g - 3) → ℝ) => z.1 j)
-      (originalFNNativeRescaledCoordinateMap_eq_original Y hg hY hA₁ hAlt₁ D₁ Θ₁ q)
-    change (((originalFNRealCoordinateMap Y hg hY hA₁ hAlt₁ D₁ Θ₁ (t₁ q)).1 j : ℝ) /
+      (originalFNNativeRescaledCoordinateMap_eq_original Y hg hY hA₁ D₁ Θ₁ q)
+    change (((originalFNRealCoordinateMap Y hg hY hA₁ D₁ Θ₁ (t₁ q)).1 j : ℝ) /
       (2 * Real.pi)) * Θ₁ (t₁ q) j = (FN₁ q).1 j / (2 * Real.pi) * Θ₁ (t₁ q) j
     exact congrArg (fun x : ℝ => x / (2 * Real.pi) * Θ₁ (t₁ q) j) h.symm
   refine ⟨n, fun q => ⟨funext (hlength q), fun j => ?_⟩⟩

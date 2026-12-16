@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.AtlasMetricGaussianCurvatureIsometry
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalMetricGaussianCurvatureCovariance
+public import LowDimensionalTopology.Geometry.Teichmuller.MetricGaussianCurvatureCoordinates
 
 /-!
 # The same original Gaussian scalar in every actual isothermal realization
@@ -27,11 +27,32 @@ open Surfaces
 scalar, the same original metric, every actual realization, and both
 orientations of its smooth marking. -/
 theorem originalMetricGaussianCurvatureCovariance :
-    LowDimensionalTopology.Unproved.Teichmuller.OriginalMetricGaussianCurvatureCovariance.{u} := by
-  intro X _ R hreg g K hK S f G
-  let S₀ := rawMetricIsothermalSurface R.toRiemannSurface hreg g
-  let f₀ := rawMetricIsothermalMarking R.toRiemannSurface hreg g
-  let G₀ := rawMetricIsothermalTargetMetric R.toRiemannSurface hreg g
+    ∀ (X : Type u) [TopologicalSpace X] (R : ClosedRiemannSurface X)
+        (g : SmoothSurfaceMetric R.toRiemannSurface) (K : X → ℝ),
+      HasMetricGaussianCurvatureCoordinates R g K →
+        ∀ (S : RiemannSurface (ULift.{0} X))
+          (f : SmoothSurfaceEquiv R.toRiemannSurface S)
+          (G : AtlasInducedMetric S),
+          letI := R.toRiemannAtlas.toChartedSpace
+          letI := R.toRiemannAtlas.isRealManifold
+          letI := S.toRiemannAtlas.toChartedSpace
+          letI := S.toRiemannAtlas.isRealManifold
+          (∀ (x : X) (v w : RealSurfaceTangent R.toRiemannSurface x),
+            G.metric.inner (f.toHomeomorph x)
+                (surfaceDifferential R.toRiemannSurface S f x v)
+                (surfaceDifferential R.toRiemannSurface S f x w) =
+              g.inner x v w) →
+          ∀ (e : OriginalComplexChart S) (z : ℂ), z ∈ e.val.target →
+            let ell : ℂ → ℝ := fun a => Real.log (G.density e (e.val.symm a))
+            let lap : ℝ :=
+              fderiv ℝ (fun a => fderiv ℝ ell a 1) z 1 +
+              fderiv ℝ (fun a => fderiv ℝ ell a Complex.I) z Complex.I
+            K ((SmoothSurfaceEquiv.symm f).toHomeomorph (e.val.symm z)) =
+              -lap / (2 * G.density e (e.val.symm z)) := by
+  intro X _ R g K hK S f G
+  let S₀ := rawMetricIsothermalSurface R.toRiemannSurface g
+  let f₀ := rawMetricIsothermalMarking R.toRiemannSurface g
+  let G₀ := rawMetricIsothermalTargetMetric R.toRiemannSurface g
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   let := S.toRiemannAtlas.toChartedSpace

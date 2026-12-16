@@ -1,6 +1,8 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.WeilPeterssonPrincipalValueSecondVariation
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalWPPrincipalValueSecondVariation
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonDiagonalControlFromSecondVariation
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonSourceKernels
 public import Mathlib.Tactic.Linarith
 
 /-!
@@ -66,24 +68,20 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3*g-3) → ℂ
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
-local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree hsmooth
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
-local notation "C4" => nativeWeilPeterssonLoweredContraction R hp hg hgenus hΓ hfree hsmooth
-local notation "S" => nativeWeilPeterssonHolomorphicSectionalExpression R hp hg hgenus hΓ hfree hsmooth
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
+local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
+local notation "C4" => nativeWeilPeterssonLoweredContraction R hp hg hgenus hΓ hfree
+local notation "S" => nativeWeilPeterssonHolomorphicSectionalExpression R hp hg hgenus hΓ hfree
 
-variable (hvariation : Unproved.Teichmuller.WeilPeterssonPrincipalValueSecondVariation
-    R hp hg hgenus hΓ hfree hsmooth)
-    (a : TeichmullerSpace.{0,0} R) (ν : Ball Γ)
+variable (a : TeichmullerSpace.{0,0} R) (ν : Ball Γ)
     (P : Fuchsian.HalfPlaneFuchsianGroup ((deformedGroup hΓ ν).map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
 
-include hvariation hF
+include hF
 
 /-- Specializing the full analytic formula proves its literal square-sum
 consequence; this is not a sign premise in the analytic input. -/
@@ -91,7 +89,8 @@ theorem nativeWeilPeterssonSectionalExpression_eq_kernelEnergy (v : E) :
     S a v ((chart a) (β ν.val)) =
       -(((12 / Real.pi ^ 5) *
         ∫ ζ in F, ∫ z : ℍ, SourceKernel.energy (μ ν P F hF v) ζ z ∂flatArea ∂flatArea : ℝ) : ℂ) := by
-  have h := (hvariation a ν P F hF).2.2 v v v v
+  have h :=
+    ((TeichmullerSpace.nativeWeilPeterssonPrincipalValueSecondVariation R hp hg hgenus hΓ hfree) a ν P F hF).2.2 v v v v
   have hcast :
       (∫ ζ in F, ∫ z : ℍ,
         SourceKernel.four (μ ν P F hF v) (μ ν P F hF v)
@@ -107,19 +106,19 @@ theorem nativeWeilPeterssonSectionalExpression_eq_kernelEnergy (v : E) :
 theorem nativeWeilPeterssonSectionalExpression_im_zero (v : E) :
     (S a v ((chart a) (β ν.val))).im = 0 := by
   rw [nativeWeilPeterssonSectionalExpression_eq_kernelEnergy
-    R hp hg hgenus hΓ hfree hsmooth hvariation a ν P F hF v]
+    R hp hg hgenus hΓ hfree a ν P F hF v]
   simp only [Complex.neg_im, Complex.ofReal_im, neg_zero]
 
 /-- Strict negativity of the actual coordinate expression at every original
 coefficient point, conditional on the two precise analytic inputs. -/
 theorem nativeWeilPeterssonSectionalExpression_re_neg
-    (hcontrol : Unproved.Teichmuller.WeilPeterssonDiagonalKernelControl
-      R hp hg hgenus hΓ hfree hsmooth) (v : E) (hv : v ≠ 0) :
+    (v : E) (hv : v ≠ 0) :
     (S a v ((chart a) (β ν.val))).re < 0 := by
-  rcases hcontrol a ν P F hF v with ⟨hinner, houter, hcont, htrace⟩
+  rcases (TeichmullerSpace.nativeWeilPeterssonDiagonalKernelControl_of_secondVariation
+    R hp hg hgenus hΓ hfree) a ν P F hF v with ⟨hinner, houter, hcont, htrace⟩
   let Q : ℂ := ∑ j, ∑ k, v j * conj (v k) * coeff a j k ((chart a) (β ν.val))
   have hQ : 0 < Q.re := nativeWeilPeterssonCoefficientQuadratic_pos
-    R hp hg hgenus hΓ hfree hsmooth a v ((chart a) (β ν.val)) hv
+    R hp hg hgenus hΓ hfree a v ((chart a) (β ν.val)) hv
   have htracene : (∫ ζ in F,
       SourceKernel.sesquilinear (μ ν P F hF v) (μ ν P F hF v) ζ ζ ∂flatArea) ≠ 0 := by
     intro hzero
@@ -132,7 +131,7 @@ theorem nativeWeilPeterssonSectionalExpression_re_neg
   have henergy := SourceKernel.integral_energy_pos_of_diagonal_ne_zero
     (μ ν P F hF v) F hinner houter hcont htracene
   rw [nativeWeilPeterssonSectionalExpression_eq_kernelEnergy
-    R hp hg hgenus hΓ hfree hsmooth hvariation a ν P F hF v,
+    R hp hg hgenus hΓ hfree a ν P F hF v,
     Complex.neg_re, Complex.ofReal_re]
   have hc : 0 < 12 / Real.pi ^ 5 := div_pos (by norm_num) (pow_pos Real.pi_pos _)
   linarith [mul_pos hc henergy]

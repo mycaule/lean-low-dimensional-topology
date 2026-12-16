@@ -7,7 +7,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Riemann.ClosedModels
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.FiniteSmoothDiskNeighborhoods
-public import LowDimensionalTopology.External.LeanPool.GraphMinor.Surface.InvarianceOfDomain
+public import LeanPool.GraphMinor.Surface.InvarianceOfDomain
 
 /-! Genuine closed-disc charts from original topological genus. The actual
 compact complex model of each genus is transported through the same handle

@@ -1,8 +1,8 @@
 /- Released under Apache 2.0 license as described in the file LICENSE. -/
 module
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandleBoundary
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.WedgeSum
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph
+public import TauCeti.AlgebraicTopology.FundamentalGroup.WedgeSum
+public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph
 public import Mathlib.Topology.Homeomorph.Lemmas
 @[expose] public section
 noncomputable section
@@ -246,7 +246,7 @@ def bouquetHomeomorphBoundary (g : ℕ) (hg : 0 < g) :
 /-- The fundamental group of the actual geometric polygon boundary, on the actual positive edges. -/
 def boundaryFundamentalGroupMulEquiv (g : ℕ) (hg : 0 < g) :
     FundamentalGroup (Boundary g) (boundaryBase g) ≃* FreeGroup (Edge g) :=
-  (TauCeti.FundamentalGroup.homeomorphMulEquivOfEq
+  (_root_.FundamentalGroup.homeomorphMulEquivOfEq
     (bouquetHomeomorphBoundary g hg) (bouquetHomeomorphBoundary_base g hg)).symm.trans
       (TauCeti.WedgeSum.circleFundamentalGroupMulEquiv (Edge g))
 

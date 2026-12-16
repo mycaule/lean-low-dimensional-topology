@@ -7,9 +7,9 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PlanarAnnulus
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.LocalSeparation
-import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.AmbientIsotopyConj
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Analysis.Complex.PlaneSeparation.LocalSeparation
+import TauCeti.Topology.Homotopy.AmbientIsotopyConj
 
 /-!
 # Jordan-Disk Schoenflies, Crosscut Isotopy, and Planar Bigon Push

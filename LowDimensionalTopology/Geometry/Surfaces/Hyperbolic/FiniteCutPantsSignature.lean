@@ -39,7 +39,7 @@ theorem frontierComponents_ncard_of_nielsen_signature
         (dirichletDomain_center_mem P w hw) hwN J hc hv
     _ = v := hb.symm
 
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] {R : RiemannSurface X}
   (M : HyperbolicSurfaceModel R) (L : Set (Set X)) (hL : L.Finite)

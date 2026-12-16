@@ -8,8 +8,8 @@ public import LowDimensionalTopology.Geometry.Teichmuller.BasePointCotangentDual
 
 The genuine derivative restriction on harmonic classes and the literal
 Petersson pairing identify the actual tangent fibre at the original identity
-marking. Quantitative quasiconformal smoothing is precisely the existing
-explicit premise for the canonical atlas on the original quotient topology.
+marking. Proved quantitative quasiconformal smoothing supplies the canonical
+atlas on the original quotient topology.
 -/
 
 @[expose] public section
@@ -62,17 +62,16 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
     {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{u})
 
 /-- The tangent fibre at the original identity marking has unique literal harmonic representatives. -/
 def baseTangentHarmonicEquiv
     (P : Fuchsian.HalfPlaneFuchsianGroup (Γ.map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F) :
-    letI := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-      hΓ hfree hp hsmooth
+    letI := canonicalComplexChartedSpace R hg hgenus
+      hΓ hfree hp
     TangentSpace 𝓘(ℂ, Fin (3 * g - 3) → ℂ) (basePoint R) ≃L[ℂ]
       NativePetersson.Harmonic R P p hp F hF :=
-  (baseTangentPeterssonDuality R hg hgenus hΓ hfree hp hsmooth P F hF).trans
+  (baseTangentPeterssonDuality R hg hgenus hΓ hfree hp P F hF).trans
     (NativePetersson.harmonicPeterssonEquiv R P p hp F hF hΓ).symm
 
 /-- The actual coefficient projection derivative is represented by its literal harmonic part. -/
@@ -80,19 +79,19 @@ theorem baseTangentHarmonicEquiv_derivative
     (P : Fuchsian.HalfPlaneFuchsianGroup (Γ.map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
     (μ : GammaMeasurableBeltrami.Space Γ) :
-    letI := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-      hΓ hfree hp hsmooth
-    baseTangentHarmonicEquiv R hg hgenus hΓ hfree hp hsmooth P F hF
+    letI := canonicalComplexChartedSpace R hg hgenus
+      hΓ hfree hp
+    baseTangentHarmonicEquiv R hg hgenus hΓ hfree hp P F hF
         (mfderiv 𝓘(ℂ, GammaMeasurableBeltrami.Space Γ) 𝓘(ℂ, Fin (3 * g - 3) → ℂ)
           (baseCoefficientProjection R hg hgenus hΓ hfree hp) 0 μ) =
       (⟨NativePetersson.harmonicProjection R P p hp F hF μ, ⟨μ, rfl⟩⟩ :
         NativePetersson.Harmonic R P p hp F hF) := by
-  let := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-    hΓ hfree hp hsmooth
+  let := canonicalComplexChartedSpace R hg hgenus
+    hΓ hfree hp
   apply (NativePetersson.harmonicPeterssonEquiv R P p hp F hF hΓ).injective
   change NativePetersson.harmonicPeterssonEquiv R P p hp F hF hΓ
     ((NativePetersson.harmonicPeterssonEquiv R P p hp F hF hΓ).symm
-      (baseTangentPeterssonDuality R hg hgenus hΓ hfree hp hsmooth P F hF
+      (baseTangentPeterssonDuality R hg hgenus hΓ hfree hp P F hF
         (mfderiv 𝓘(ℂ, GammaMeasurableBeltrami.Space Γ) 𝓘(ℂ, Fin (3 * g - 3) → ℂ)
           (baseCoefficientProjection R hg hgenus hΓ hfree hp) 0 μ))) = _
   rw [ContinuousLinearEquiv.apply_symm_apply]

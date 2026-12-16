@@ -2,7 +2,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.EssentialMarkedGeodesicLength
 public import LowDimensionalTopology.Geometry.Surfaces.SpectrumCones
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
+public import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
 
 @[expose] public section
 noncomputable section

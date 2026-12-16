@@ -66,14 +66,13 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
 local notation "q" => nativeWeilPeterssonHarmonicFrame R hp hg hgenus hΓ
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
-include hfree hsmooth
+include hfree
 
 /-- The second and third products of the literal base frame and the
 original scalar harmonic line retain the inner upper cut and outer lower
@@ -110,11 +109,11 @@ theorem nativeWeilPeterssonBaseFrame_sameHalf_upper_first_ordered_tendsto
       ∫ a : ℍ × ℍ, A a * conj (B a) ∂cylinderMeasure := by
   classical
   have hj := nativeWeilPeterssonSourceDirection_zeroCoefficient_frame_ae
-    R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ j
+    R hp hg hgenus hΓ hfree P F hF P₀ hF₀ j
   have hk := nativeWeilPeterssonSourceDirection_zeroCoefficient_frame_ae
-    R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ k
+    R hp hg hgenus hΓ hfree P F hF P₀ hF₀ k
   have hw := nativeWeilPeterssonSourceDirection_zeroCoefficient_line_ae
-    R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ w
+    R hp hg hgenus hΓ hfree P F hF P₀ hF₀ w
   simp only [HarmonicFirstVariation.harmonicPlane_eq_coefficient] at hj hk hw
   have hA := SourceKernel.bilinear_eq_of_aeEq hj hw
   have hB₂ := SourceKernel.bilinear_eq_of_aeEq hk hw
@@ -125,12 +124,12 @@ theorem nativeWeilPeterssonBaseFrame_sameHalf_upper_first_ordered_tendsto
   cases third with
   | false =>
       have h := nativeWeilPetersson_second_upper_first_invariant_ordered_tendsto
-        R hp hg hgenus hΓ hfree hsmooth (zeroCoefficient Γ) P₀ F hF₀
+        R hp hg hgenus hΓ hfree (zeroCoefficient Γ) P₀ F hF₀
         (Pi.single j 1) (Pi.single k 1) w w
       simpa only [hA, hB₂, hAc, hBc₂, Bool.false_eq_true, ↓reduceIte] using h
   | true =>
       have h := nativeWeilPetersson_second_upper_first_invariant_ordered_tendsto
-        R hp hg hgenus hΓ hfree hsmooth (zeroCoefficient Γ) P₀ F hF₀ (Pi.single j 1) w w (Pi.single k 1)
+        R hp hg hgenus hΓ hfree (zeroCoefficient Γ) P₀ F hF₀ (Pi.single j 1) w w (Pi.single k 1)
       simpa only [hA, hB₃, hAc, hBc₃, ↓reduceIte] using h
 
 /-- The literal original raw second or third integral, at the actual base
@@ -178,7 +177,7 @@ theorem nativeWeilPeterssonBaseFrame_raw_sameHalf_ordered_integral
         ∂((flatArea.prod flatArea).prod (flatArea.prod flatArea))
   let c : ℂ := ((Real.pi : ℂ) ^ 2)⁻¹
   have h := nativeWeilPeterssonBaseFrame_sameHalf_upper_first_ordered_tendsto
-    R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ j k w third
+    R hp hg hgenus hΓ hfree P F hF P₀ hF₀ j k w third
   have hπ : (Real.pi : ℂ) ^ 2 ≠ 0 := pow_ne_zero 2 (by exact_mod_cast Real.pi_ne_zero)
   have hnorm (e t : ℝ) (he : 0 < e) (ht : 0 < t) :
       (Real.pi : ℂ) ^ 2 * Iraw e t =

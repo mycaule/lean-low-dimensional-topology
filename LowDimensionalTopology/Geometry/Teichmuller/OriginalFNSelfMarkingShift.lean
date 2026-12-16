@@ -56,9 +56,7 @@ def originalFNSelfMarkingAction
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0,0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3*g-3) → Circle))
@@ -75,8 +73,8 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 
 local notation "T" => TeichmullerSpace R
 local notation "I" => Fin (3*g-3)
-local notation "H" => nativeFrickeHomeomorph hA hAlt
-local notation "F" => originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+local notation "H" => nativeFrickeHomeomorph hA
+local notation "F" => originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
 local notation "mF" => originalFNSelfMarkedSurface R f hf
 local notation "P" => originalFNSelfMarkingAction R hg hgenus f hf
 
@@ -112,8 +110,8 @@ theorem originalFNSelfMarkingAction_continuous :
   let := R.compactSpace
   change @Continuous T T (nativeFrickeTopology hA) (nativeFrickeTopology hA) P
   rw [nativeFrickeTopology_eq_canonical R hg hgenus hA,
-    beltramiTopology_eq_fromQC R hg hgenus (canonicalHandleGroupPresentation g)]
-  let := fromQCMetricSpace R hg hgenus (canonicalHandleGroupPresentation g)
+    beltramiTopology_eq_fromQC R hg hgenus]
+  let := fromQCMetricSpace R hg hgenus
   exact (referenceChangeEquiv_isometry_fromQC R R hg hgenus hgenus f.toHomeomorph.symm
     (LiZhongQC.s28q_isQCRS_symm (f.isQCRS_of_compact hf))).continuous
 
@@ -172,18 +170,18 @@ theorem originalFNSelfMarkingAction_global_coordinates
   change ∀ q : T, (F (H (P q))).1 = (F (H q)).1 ∧
     ∀ k, Θ (H (P q)) k = Θ (H q) k + δ k
   let : ConnectedSpace (nativeFrickeImage hA) := isConnected_iff_connectedSpace.mp
-    (nativeFrickeImage_domain R hg hgenus hA hAlt).2.1
+    (nativeFrickeImage_domain R hg hgenus hA).2.1
   let : ConnectedSpace T := (H).symm.surjective.connectedSpace (H).symm.continuous
   have hPc := originalFNSelfMarkingAction_continuous R hg hgenus hA f hf
   intro q
-  refine ⟨originalFNSelfMarkingAction_lengths R hg hgenus hA hAlt D₀ Θ f hf tf q, ?_⟩
+  refine ⟨originalFNSelfMarkingAction_lengths R hg hgenus hA D₀ Θ f hf tf q, ?_⟩
   intro k
   let U : T → ℝ := fun a => Θ (H (P a)) k - Θ (H a) k
   have hUc : Continuous U :=
     ((continuous_apply k).comp (Θ.continuous.comp ((H).continuous.comp hPc))).sub
       ((continuous_apply k).comp (Θ.continuous.comp (H).continuous))
   have hUexp (a : T) : Circle.exp (U a) = 1 := by
-    have he := originalFNSelfMarkingAction_circlePhase R hg hgenus hA hAlt D₀ φ hφ f hf tf a k
+    have he := originalFNSelfMarkingAction_circlePhase R hg hgenus hA D₀ φ hφ f hf tf a k
     have ha := congrFun (hΘ k) (H a)
     have hp := congrFun (hΘ k) (H (P a))
     change Circle.exp (Θ (H a) k) = φ (H a) k at ha

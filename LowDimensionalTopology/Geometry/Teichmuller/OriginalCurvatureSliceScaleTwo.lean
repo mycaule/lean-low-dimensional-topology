@@ -1,5 +1,7 @@
 module
 
+public import LowDimensionalTopology.Geometry.Quasiconformal.SmoothCompactBeltramiRegularity
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricGaussianCurvatureCovariance
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricGaussianCurvatureScaleTwo
 public import LowDimensionalTopology.Geometry.Teichmuller.RawMetricConformality
 
@@ -94,18 +96,15 @@ private theorem sameOriginalMetric_ext
 /-- Read the pulled-back metric in g's actual isothermal realization,
 using the actual composed marking and the same target density. -/
 private theorem metricGaussianCurvature_pullback_same
-    (hreg : Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
-    (hcurv : Unproved.Teichmuller.OriginalSmoothMetricGaussianCurvature.{u})
-    (hcov : Unproved.Teichmuller.OriginalMetricGaussianCurvatureCovariance.{u})
     (f : OrientedSurfaceAut R) (g : SmoothSurfaceMetric R.toRiemannSurface) (x : X) :
-    metricGaussianCurvature R hreg hcurv (SmoothSurfaceMetric.pullback f.smooth g) x =
-      metricGaussianCurvature R hreg hcurv g (f.smooth.toHomeomorph x) := by
+    metricGaussianCurvature R (SmoothSurfaceMetric.pullback f.smooth g) x =
+      metricGaussianCurvature R g (f.smooth.toHomeomorph x) := by
   let S : RiemannSurface (ULift.{0} X) :=
-    rawMetricIsothermalSurface R.toRiemannSurface hreg g
+    rawMetricIsothermalSurface R.toRiemannSurface g
   let m : SmoothSurfaceEquiv R.toRiemannSurface S :=
-    rawMetricIsothermalMarking R.toRiemannSurface hreg g
+    rawMetricIsothermalMarking R.toRiemannSurface g
   let G : AtlasInducedMetric S :=
-    rawMetricIsothermalTargetMetric R.toRiemannSurface hreg g
+    rawMetricIsothermalTargetMetric R.toRiemannSurface g
   let F : SmoothSurfaceEquiv R.toRiemannSurface S := SmoothSurfaceEquiv.trans f.smooth m
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
@@ -125,15 +124,15 @@ private theorem metricGaussianCurvature_pullback_same
       g.inner (f.smooth.toHomeomorph p)
         (surfaceDifferential R.toRiemannSurface R.toRiemannSurface f.smooth p v)
         (surfaceDifferential R.toRiemannSurface R.toRiemannSurface f.smooth p w)
-    exact rawMetricIsothermalTargetMetric_pullback_inner R.toRiemannSurface hreg g
+    exact rawMetricIsothermalTargetMetric_pullback_inner R.toRiemannSurface g
       (f.smooth.toHomeomorph p) _ _
   let Kp : X → ℝ :=
-    metricGaussianCurvature R hreg hcurv (SmoothSurfaceMetric.pullback f.smooth g)
-  let Kg : X → ℝ := metricGaussianCurvature R hreg hcurv g
-  have hKp := (metricGaussianCurvature_spec R hreg hcurv
+    metricGaussianCurvature R (SmoothSurfaceMetric.pullback f.smooth g)
+  let Kg : X → ℝ := metricGaussianCurvature R g
+  have hKp := (metricGaussianCurvature_spec R
     (SmoothSurfaceMetric.pullback f.smooth g)).2
-  have hKg := (metricGaussianCurvature_spec R hreg hcurv g).2
-  have hcovp := hcov X R hreg (SmoothSurfaceMetric.pullback f.smooth g)
+  have hKg := (metricGaussianCurvature_spec R g).2
+  have hcovp := originalMetricGaussianCurvatureCovariance X R (SmoothSurfaceMetric.pullback f.smooth g)
     Kp hKp S F G hrealization
   let y := m.toHomeomorph (f.smooth.toHomeomorph x)
   let e : OriginalComplexChart S := ⟨chartAt ℂ y, chart_mem_atlas ℂ y⟩
@@ -157,10 +156,7 @@ private theorem metricGaussianCurvature_pullback_same
 
 /-- The literal double/half curvature-slice bijection and its compatibility
 with the same actual pullback of homotopy-identity automorphisms. -/
-theorem exists_original_curvature_slice_scaleTwo_equiv
-    (hreg : Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
-    (hcurv : Unproved.Teichmuller.OriginalSmoothMetricGaussianCurvature.{u})
-    (hcov : Unproved.Teichmuller.OriginalMetricGaussianCurvatureCovariance.{u}) :
+theorem exists_original_curvature_slice_scaleTwo_equiv :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isRealManifold
     ∃ H : SmoothSurfaceMetric R.toRiemannSurface →
@@ -177,22 +173,22 @@ theorem exists_original_curvature_slice_scaleTwo_equiv
             SmoothSurfaceMetric.pullback f.smooth (H g)) ∧
       (∀ (f : OrientedSurfaceAut.homotopyIdentitySubgroup R)
           (g : SmoothSurfaceMetric R.toRiemannSurface),
-        g ∈ curvatureMinusOneMetrics R hreg hcurv →
+        g ∈ curvatureMinusOneMetrics R →
           SmoothSurfaceMetric.pullback f.val.smooth g ∈
-            curvatureMinusOneMetrics R hreg hcurv) ∧
+            curvatureMinusOneMetrics R) ∧
       (∀ (f : OrientedSurfaceAut.homotopyIdentitySubgroup R)
           (g : SmoothSurfaceMetric R.toRiemannSurface),
-        g ∈ gaussianCurvatureMinusHalfMetrics R hreg hcurv →
+        g ∈ gaussianCurvatureMinusHalfMetrics R →
           SmoothSurfaceMetric.pullback f.val.smooth g ∈
-            gaussianCurvatureMinusHalfMetrics R hreg hcurv) ∧
-      ∃ E : ↥(curvatureMinusOneMetrics R hreg hcurv) ≃
-          ↥(gaussianCurvatureMinusHalfMetrics R hreg hcurv),
+            gaussianCurvatureMinusHalfMetrics R) ∧
+      ∃ E : ↥(curvatureMinusOneMetrics R) ≃
+          ↥(gaussianCurvatureMinusHalfMetrics R),
         (∀ g, (E g).val = scaleTwoOriginalMetric R g.val) ∧
         (∀ g, (E.symm g).val = H g.val) ∧
         ∀ (f : OrientedSurfaceAut.homotopyIdentitySubgroup R)
-          (g : ↥(curvatureMinusOneMetrics R hreg hcurv))
+          (g : ↥(curvatureMinusOneMetrics R))
           (hp : SmoothSurfaceMetric.pullback f.val.smooth g.val ∈
-            curvatureMinusOneMetrics R hreg hcurv),
+            curvatureMinusOneMetrics R),
           (E ⟨SmoothSurfaceMetric.pullback f.val.smooth g.val, hp⟩).val =
             SmoothSurfaceMetric.pullback f.val.smooth (E g).val := by
   let := R.toRiemannAtlas.toChartedSpace
@@ -222,38 +218,38 @@ theorem exists_original_curvature_slice_scaleTwo_equiv
       intro x v w
       rfl
   have hforward (g : SmoothSurfaceMetric R.toRiemannSurface)
-      (hg : g ∈ curvatureMinusOneMetrics R hreg hcurv) :
-      scaleTwoOriginalMetric R g ∈ gaussianCurvatureMinusHalfMetrics R hreg hcurv := by
+      (hg : g ∈ curvatureMinusOneMetrics R) :
+      scaleTwoOriginalMetric R g ∈ gaussianCurvatureMinusHalfMetrics R := by
     intro x
-    change metricGaussianCurvature R hreg hcurv (scaleTwoOriginalMetric R g) x = -(1 / 2 : ℝ)
-    rw [metricGaussianCurvature_scaleTwo R hreg hcurv hcov g x, hg x]
+    change metricGaussianCurvature R (scaleTwoOriginalMetric R g) x = -(1 / 2 : ℝ)
+    rw [metricGaussianCurvature_scaleTwo R g x, hg x]
     norm_num
   have hbackward (g : SmoothSurfaceMetric R.toRiemannSurface)
-      (hg : g ∈ gaussianCurvatureMinusHalfMetrics R hreg hcurv) :
-      halfOriginalMetric R g ∈ curvatureMinusOneMetrics R hreg hcurv := by
+      (hg : g ∈ gaussianCurvatureMinusHalfMetrics R) :
+      halfOriginalMetric R g ∈ curvatureMinusOneMetrics R := by
     intro x
-    have hs := metricGaussianCurvature_scaleTwo R hreg hcurv hcov (halfOriginalMetric R g) x
+    have hs := metricGaussianCurvature_scaleTwo R (halfOriginalMetric R g) x
     rw [hdoubleHalf g] at hs
     have hlevel := hg x
-    change metricGaussianCurvature R hreg hcurv (halfOriginalMetric R g) x = -1
+    change metricGaussianCurvature R (halfOriginalMetric R g) x = -1
     linarith only [hs, hlevel]
   have hminusOne (f : OrientedSurfaceAut.homotopyIdentitySubgroup R)
       (g : SmoothSurfaceMetric R.toRiemannSurface)
-      (hg : g ∈ curvatureMinusOneMetrics R hreg hcurv) :
-      SmoothSurfaceMetric.pullback f.val.smooth g ∈ curvatureMinusOneMetrics R hreg hcurv := by
+      (hg : g ∈ curvatureMinusOneMetrics R) :
+      SmoothSurfaceMetric.pullback f.val.smooth g ∈ curvatureMinusOneMetrics R := by
     intro x
-    rw [metricGaussianCurvature_pullback_same R hreg hcurv hcov f.val g x]
+    rw [metricGaussianCurvature_pullback_same R f.val g x]
     exact hg (f.val.smooth.toHomeomorph x)
   have hminusHalf (f : OrientedSurfaceAut.homotopyIdentitySubgroup R)
       (g : SmoothSurfaceMetric R.toRiemannSurface)
-      (hg : g ∈ gaussianCurvatureMinusHalfMetrics R hreg hcurv) :
+      (hg : g ∈ gaussianCurvatureMinusHalfMetrics R) :
       SmoothSurfaceMetric.pullback f.val.smooth g ∈
-        gaussianCurvatureMinusHalfMetrics R hreg hcurv := by
+        gaussianCurvatureMinusHalfMetrics R := by
     intro x
-    rw [metricGaussianCurvature_pullback_same R hreg hcurv hcov f.val g x]
+    rw [metricGaussianCurvature_pullback_same R f.val g x]
     exact hg (f.val.smooth.toHomeomorph x)
-  let E : ↥(curvatureMinusOneMetrics R hreg hcurv) ≃
-      ↥(gaussianCurvatureMinusHalfMetrics R hreg hcurv) :=
+  let E : ↥(curvatureMinusOneMetrics R) ≃
+      ↥(gaussianCurvatureMinusHalfMetrics R) :=
     { toFun := fun g => ⟨scaleTwoOriginalMetric R g.val, hforward g.val g.property⟩
       invFun := fun g => ⟨halfOriginalMetric R g.val, hbackward g.val g.property⟩
       left_inv := by

@@ -27,16 +27,14 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
 variable {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
+
 variable (D₀ : OriginalFNRealization M inc)
 
 /-- Varying one full real twisting coordinate with all lengths and other
 twists fixed gives an actual continuous curve in the native marked space
 with its original Fricke topology. The geometric premises are explicit. -/
 theorem exists_originalFNTwistCurve
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -46,23 +44,19 @@ theorem exists_originalFNTwistCurve
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
     (lengths : Fin (3 * g - 3) → Set.Ioi (0 : ℝ))
     (angles : Fin (3 * g - 3) → ℝ) (j : Fin (3 * g - 3)) :
     letI := nativeFrickeTopology hA
     ∃ γ : C(ℝ, TeichmullerSpace.{0, 0} R),
       ∀ ξ : ℝ,
-        originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-          (nativeFrickeHomeomorph hA hAlt (γ ξ)) =
+        originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+          (nativeFrickeHomeomorph hA (γ ξ)) =
             (lengths, Function.update angles j ξ) := by
   let := nativeFrickeTopology hA
-  let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-  let H := (nativeFrickeHomeomorph hA hAlt).trans
-    ((originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA hAlt D₀
-      hU φ Θ hφ hΘ hRigid hRealize).homeomorph F)
+  let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+  let H := (nativeFrickeHomeomorph hA).trans
+    ((originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA D₀
+      φ Θ hφ hΘ).homeomorph F)
   let line : C(ℝ,
       (Fin (3 * g - 3) → Set.Ioi (0 : ℝ)) × (Fin (3 * g - 3) → ℝ)) :=
     ⟨fun ξ => (lengths, Function.update angles j ξ),

@@ -19,7 +19,7 @@ set_option autoImplicit false
 open Set Filter Topology
 open scoped ComplexConjugate ComplexOrder ContDiff Matrix MatrixOrder Matrix.Norms.Elementwise
 
-namespace LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+namespace LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract
 
 theorem lowered_raise {n : ℕ} (H : Coeff n) (x : E n) (hH : IsUnit (H x))
     (r k l m : Fin n) :
@@ -221,4 +221,4 @@ theorem bookScalar_im_zero (x : E n) (hx : x ∈ domain) : (bookScalar H x).im =
 
 end Kahler
 
-end LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+end LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract

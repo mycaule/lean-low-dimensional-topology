@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalSmoothMetricAreaMeasure
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalTensorL2Integrability
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricAreaFullSupport
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
@@ -188,21 +189,20 @@ theorem contMDiff_metricTensorTrace
 equivalent to vanishing of the entire original metric trace. -/
 theorem metricTensorL2Pairing_conformalScale_eq_zero_iff
     (g : SmoothSurfaceMetric R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R g)
     (h : SmoothSymmetricTwoTensor R) :
     let := R.toRiemannAtlas.toChartedSpace
     let := R.toRiemannAtlas.isRealManifold
     (∀ ψ : C^∞⟮𝓘(ℝ, ℂ), X; ℝ⟯,
-      metricTensorL2Pairing R g harea h (conformalScaleLinear (R := R) g ψ) = 0) ↔
+      metricTensorL2Pairing R g h (conformalScaleLinear (R := R) g ψ) = 0) ↔
       ∀ x : X, metricTensorTrace R g h x = 0 := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   let : MeasurableSpace X := borel X
   let : BorelSpace X := ⟨rfl⟩
-  let μ : Measure X := harea.exists.choose
-  let : Measure.IsOpenPosMeasure μ := originalMetricArea_isOpenPosMeasure R g harea
+  let μ : Measure X := (originalSmoothMetricAreaMeasure R g).exists.choose
+  let : Measure.IsOpenPosMeasure μ := originalMetricArea_isOpenPosMeasure R g
   change (∀ ψ : C^∞⟮𝓘(ℝ, ℂ), X; ℝ⟯,
-    metricTensorL2Pairing R g harea h (conformalScaleLinear (R := R) g ψ) = 0) ↔
+    metricTensorL2Pairing R g h (conformalScaleLinear (R := R) g ψ) = 0) ↔
       ∀ x : X, metricTensorTrace R g h x = 0
   constructor
   · intro hall
@@ -218,7 +218,7 @@ theorem metricTensorL2Pairing_conformalScale_eq_zero_iff
         (conformalScaleLinear (R := R) g ψ) =
           (fun x => (metricTensorTrace R g h x) ^ 2) := funext heq
     have hi : Integrable (fun x => (metricTensorTrace R g h x) ^ 2) μ := by
-      simpa only [hF] using integrable_metricTensorPointwisePairing R g harea h
+      simpa only [hF] using integrable_metricTensorPointwisePairing R g h
         (conformalScaleLinear (R := R) g ψ)
     have hzero : (∫ x, (metricTensorTrace R g h x) ^ 2 ∂μ) = 0 := by
       have hz := hall ψ

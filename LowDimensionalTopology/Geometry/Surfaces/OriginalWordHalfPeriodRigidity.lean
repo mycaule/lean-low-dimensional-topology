@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalLastPairAxisAlternationProof
 public import LowDimensionalTopology.Geometry.Surfaces.OriginalFNSeamHalfPeriodClock
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNGivenWordRealBranch
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNFixedWordRealBranch
@@ -65,13 +66,12 @@ private theorem halfPeriodFrame_angle_eq
     {m : MarkedRiemannSurface.{0, 0} R} (P : NormalizedCanonicalFuchsianModel hg e m)
     (hx : flattenFirstBookData P.firstBookCoordinates = x) (T : OriginalWordHalfPeriodLift P w v) :
     F.angle = G.angle := by
-  have hP := P.canonicalLastPairAxisAlternation
   let S := originalFNWordValue P w
   let B := fun s => originalFNWordValue P (v s)
-  obtain ⟨qF, hqF, hWF, hF⟩ := F.angle_eq_height P hP hx S B rfl (fun _ => rfl)
+  obtain ⟨qF, hqF, hWF, hF⟩ := F.angle_eq_height P hx S B rfl (fun _ => rfl)
     T.main_nontrivial T.main_trace T.neighbor_nontrivial T.neighbor_trace T.lift T.perpendicular
     T.main_orthogonal T.neighbor_orthogonal T.axes_ne
-  obtain ⟨qG, hqG, hWG, hG⟩ := G.angle_eq_height P hP hx S B rfl (fun _ => rfl)
+  obtain ⟨qG, hqG, hWG, hG⟩ := G.angle_eq_height P hx S B rfl (fun _ => rfl)
     T.main_nontrivial T.main_trace T.neighbor_nontrivial T.neighbor_trace T.lift T.perpendicular
     T.main_orthogonal T.neighbor_orthogonal T.axes_ne
   let := m.surface.toRiemannAtlas.toChartedSpace
@@ -92,9 +92,7 @@ set_option maxHeartbeats 1800000 in
 normalized angle on the whole original Fricke image. -/
 theorem exists_analytic_half_period_word_angle
     (hR : R.HasGenus g)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (Geometry.Teichmuller.NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (hgeometry : OriginalWordHalfPeriodGeometry R hg e w v) :
     ∃ ψ : (Fin (6 * g - 6) → ℝ) → ℝ,
       AnalyticOnNhd ℝ ψ (nativeFrickeImage hA) ∧
@@ -103,7 +101,7 @@ theorem exists_analytic_half_period_word_angle
         ψ (flattenFirstBookData P.firstBookCoordinates) =
           2 * Real.pi / T.cuff.length.toReal * originalFNFootLogSeparation E.frame T.lift := by
   classical
-  have hopen := (nativeFrickeImage_domain R hg hR hA hAlt).1
+  have hopen := (nativeFrickeImage_domain R hg hR hA).1
   have hframe (x : Fin (6 * g - 6) → ℝ) (hx : x ∈ nativeFrickeImage hA) :
       Nonempty (FixedWordFrame R hg e w v x) := by
     obtain ⟨t, ht⟩ := hx
@@ -113,7 +111,7 @@ theorem exists_analytic_half_period_word_angle
       (finiteFrickeCoordinates_eq_model hA P).symm.trans ht
     obtain ⟨T⟩ := hgeometry m P
     obtain ⟨ε, W, E, hε, _hW, _hE, _hC, _hL, hnear⟩ :=
-      exists_canonicalLocal_analytic_all_word_parameters P (hAlt m) w T.main_trace
+      exists_canonicalLocal_analytic_all_word_parameters P w T.main_trace
     have hn := hnear.self_of_nhds
     refine ⟨⟨ε • W x w, fun s => W x (v s), E x,
       rawHyperbolicEigenPlus (ε • W x w), rawHyperbolicEigenMinus (ε • W x w),
@@ -121,8 +119,8 @@ theorem exists_analytic_half_period_word_angle
     · simpa only [hc] using hn.1
     · simpa only [hc] using hn.2.1
     · simpa only [hc] using hn.2.2.1
-    · intro k Q hQ hQc
-      have hraw := hn.2.2.2 k Q hQ (hQc.trans hc.symm)
+    · intro k Q hQc
+      have hraw := hn.2.2.2 k Q (hQc.trans hc.symm)
       obtain ⟨q, hq, hW⟩ := hraw w
       choose r hr hV using fun s => hraw (v s)
       refine ⟨ε * q, r, mul_ne_zero ?_ hq, hr, ?_, ?_⟩
@@ -151,7 +149,7 @@ theorem exists_analytic_half_period_word_angle
     have ha : a = x := (finiteFrickeCoordinates_eq_model hA P).symm.trans ht
     obtain ⟨T⟩ := hgeometry m P
     obtain ⟨ε, W, E, hε, _hW, _hE, hC, hL, hnear⟩ :=
-      exists_canonicalLocal_analytic_all_word_parameters P (hAlt m) w T.main_trace
+      exists_canonicalLocal_analytic_all_word_parameters P w T.main_trace
     let L := fun y => rawHyperbolicLogPeriod (ε • W y w)
     let C := fun s y => (E y)⁻¹.val * W y (v s) * (E y).val
     let y := fun s x => Real.sqrt (-C s x 0 1 / C s x 1 0)
@@ -162,7 +160,6 @@ theorem exists_analytic_half_period_word_angle
           (E z)⁻¹.val * (ε • W z w) * (E z).val =
             !![rawHyperbolicEigenPlus (ε • W z w), 0; 0, rawHyperbolicEigenMinus (ε • W z w)] ∧
           ∀ (k : MarkedRiemannSurface.{0, 0} R) (Q : NormalizedCanonicalFuchsianModel hg e k),
-            Unproved.Teichmuller.CanonicalLastPairAxisAlternation Q →
             flattenFirstBookData Q.firstBookCoordinates = z →
             ∀ u : FreeGroup (StandardLabels g), ∃ r : ℝ, r ≠ 0 ∧ W z u = r •
               (FreeGroup.lift (fun s => Q.matrices ((edgeLabelEquiv g).symm s)) u).val) :
@@ -172,9 +169,9 @@ theorem exists_analytic_half_period_word_angle
         ⟨ε • W z w, fun s => W z (v s), E z,
           rawHyperbolicEigenPlus (ε • W z w), rawHyperbolicEigenMinus (ε • W z w),
           hn.1, hn.2.1, hn.2.2.1, by
-            intro k Q hQ hc
-            obtain ⟨q, hq, hraw⟩ := hn.2.2.2 k Q hQ hc w
-            choose r hr hv using fun s => hn.2.2.2 k Q hQ hc (v s)
+            intro k Q hc
+            obtain ⟨q, hq, hraw⟩ := hn.2.2.2 k Q hc w
+            choose r hr hv using fun s => hn.2.2.2 k Q hc (v s)
             refine ⟨ε * q, r, mul_ne_zero ?_ hq, hr, ?_, hv⟩
             · rcases hε with rfl | rfl <;> norm_num
             · rw [hraw, smul_smul]⟩
@@ -185,7 +182,7 @@ theorem exists_analytic_half_period_word_angle
       have hc : flattenFirstBookData Q.firstBookCoordinates = z :=
         (finiteFrickeCoordinates_eq_model hA Q).symm.trans ht
       obtain ⟨U⟩ := hgeometry k Q
-      obtain ⟨q, r, hq, hr, hW, hV⟩ := F.word_eq k Q (hAlt k) hc
+      obtain ⟨q, r, hq, hr, hW, hV⟩ := F.word_eq k Q hc
       have hh (s : Fin 2) := raw_parameter_commonFoot_height (originalFNWordValue Q w)
         (originalFNWordValue Q (v s)) (E z) U.main_nontrivial U.main_trace
         (U.neighbor_nontrivial s) (U.neighbor_trace s) (U.lift s) (U.perpendicular s)
@@ -213,7 +210,7 @@ theorem exists_analytic_half_period_word_angle
     have hx : x ∈ nativeFrickeImage hA :=
       ⟨TeichmullerSpace.mk m, finiteFrickeCoordinates_eq_model hA P⟩
     let F := frame x hx
-    obtain ⟨q, hq, hW, hF⟩ := F.angle_eq_height P P.canonicalLastPairAxisAlternation rfl
+    obtain ⟨q, hq, hW, hF⟩ := F.angle_eq_height P rfl
       (originalFNWordValue P w) (fun s => originalFNWordValue P (v s)) rfl (fun _ => rfl)
       T.main_nontrivial T.main_trace T.neighbor_nontrivial T.neighbor_trace T.lift T.perpendicular
       T.main_orthogonal T.neighbor_orthogonal T.axes_ne
@@ -238,15 +235,13 @@ it is independent of target, representative, positive frame and raw scale.
 The only geometric input consists of the actual word lifts themselves. -/
 theorem exists_fixed_word_half_period_index
     (hR : R.HasGenus g)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (Geometry.Teichmuller.NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (hgeometry : OriginalWordHalfPeriodGeometry R hg e w v) :
     ∃ k : ℤ, ∀ (m : MarkedRiemannSurface.{0, 0} R) (P : NormalizedCanonicalFuchsianModel hg e m)
       (T : OriginalWordHalfPeriodLift P w v) (E : OriginalFNPositiveWordFrame (originalFNWordValue P w)),
       originalFNFootLogSeparation E.frame T.lift = (k : ℝ) / 2 * T.cuff.length.toReal := by
-  obtain ⟨ψ, hψa, hformula⟩ := exists_analytic_half_period_word_angle hR hA hAlt hgeometry
-  have hdomain := nativeFrickeImage_domain R hg hR hA hAlt
+  obtain ⟨ψ, hψa, hformula⟩ := exists_analytic_half_period_word_angle hR hA hgeometry
+  have hdomain := nativeFrickeImage_domain R hg hR hA
   let : ConnectedSpace (nativeFrickeImage hA) := isConnected_iff_connectedSpace.mp hdomain.2.1
   have hψc : Continuous (fun x : nativeFrickeImage hA => ψ x.val) :=
     continuousOn_iff_continuous_domRestrict.mp hψa.continuousOn

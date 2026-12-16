@@ -3,7 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import LowDimensionalTopology.External.TauCeti.LinearAlgebra.Matrix.Commute
+public import TauCeti.LinearAlgebra.Matrix.Commute
 public import Mathlib.LinearAlgebra.Span.Defs
 
 public section

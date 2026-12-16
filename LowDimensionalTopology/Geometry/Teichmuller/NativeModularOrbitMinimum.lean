@@ -95,7 +95,7 @@ theorem exists_tendsto_subseq_of_bounded_modular_orbit_distance
     (hbound : ∀ n,
       sInf (range (fun χ : MappingClassGroup R =>
         fromQCDistance R a (χ • points n))) ≤ r) :
-    let mT := fromQCMetricSpace R hg hgenus (canonicalHandleGroupPresentation g)
+    let mT := fromQCMetricSpace R hg hgenus
     letI : MetricSpace (TeichmullerSpace.{0, 0} R) := mT
     letI : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=
       mT.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
@@ -103,7 +103,7 @@ theorem exists_tendsto_subseq_of_bounded_modular_orbit_distance
       ∃ (χ : ℕ → MappingClassGroup R) (q : TeichmullerSpace.{0, 0} R),
         Tendsto (fun n => χ n • points (σ n)) atTop (𝓝 q) := by
   classical
-  let mT := fromQCMetricSpace R hg hgenus (canonicalHandleGroupPresentation g)
+  let mT := fromQCMetricSpace R hg hgenus
   let : MetricSpace (TeichmullerSpace.{0, 0} R) := mT
   let : TopologicalSpace (TeichmullerSpace.{0, 0} R) :=
     mT.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace

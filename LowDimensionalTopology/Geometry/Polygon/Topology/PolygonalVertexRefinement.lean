@@ -7,7 +7,7 @@ Strengthened exact-vertex refinement lemmas adapted for this project from the
 same-pin PolygonalCrosscut refinement construction.
 -/
 module
-public import LowDimensionalTopology.External.LeanPool.ClassificationOfSurfaces.Moise.PolygonalCrosscut
+public import LeanPool.ClassificationOfSurfaces.Moise.PolygonalCrosscut
 @[expose] public section
 noncomputable section
 set_option autoImplicit false

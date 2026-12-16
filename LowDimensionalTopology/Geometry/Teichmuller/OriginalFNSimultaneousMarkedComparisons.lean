@@ -183,9 +183,7 @@ theorem OriginalFNRealization.exists_simultaneous_marked_pants_comparisons_of_co
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -199,10 +197,10 @@ theorem OriginalFNRealization.exists_simultaneous_marked_pants_comparisons_of_co
     (m n : MarkedRiemannSurface.{0, 0} R)
     (P : NormalizedCanonicalFuchsianModel hg e m) (Q : NormalizedCanonicalFuchsianModel hg e n)
     (hcoord :
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
           ⟨TeichmullerSpace.mk m, rfl⟩⟩ =
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk n),
           ⟨TeichmullerSpace.mk n, rfl⟩⟩) :
     let evalP := FreeGroup.lift (fun z => P.matrices ((edgeLabelEquiv g).symm z))
@@ -261,7 +259,7 @@ theorem OriginalFNRealization.exists_simultaneous_marked_pants_comparisons_of_co
   choose dataP _hfeetP using hcopiesP
   choose dataQ _hfeetQ using hcopiesQ
   have hlen := OriginalFNRealization.cuff_lengths_eq_of_real_coordinates
-    R hg hgenus hA hAlt D₀ Θ m n P.model Q.model D E tD tE hcoord
+    R hg hgenus hA D₀ Θ m n P.model Q.model D E tD tE hcoord
   obtain ⟨left, _hleft₀, htransport⟩ := originalFNBookLeftCopyTransport_proved D₀
   have hex (j : Fin (3 * g - 3)) (c : Fin 2) :=
     (dataP j c).exists_comparison_with_exact_joined_conjugacy (dataQ j c)
@@ -317,7 +315,7 @@ theorem OriginalFNRealization.exists_simultaneous_marked_pants_comparisons_of_co
     exact hneighbor j c
   have hangle := congrArg (fun z :
       (Fin (3 * g - 3) → Set.Ioi (0 : ℝ)) × (Fin (3 * g - 3) → ℝ) => z.2 j) hcoord
-  exact D₀.given_fixed_word_comparisons_eq_of_full_angle hgenus hA hAlt φ Θ hφ hΘ
+  exact D₀.given_fixed_word_comparisons_eq_of_full_angle hgenus hA φ Θ hφ hΘ
     j (w j) (v j) (hgeometry j) m n P Q (J j) hmainJ hneighborJ hangle
 
 end LowDimensionalTopology.Geometry.Teichmuller

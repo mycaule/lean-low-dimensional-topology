@@ -3,7 +3,7 @@ module
 public import LowDimensionalTopology.Geometry.Auxiliary.Topology.CompactRetractFundamentalGroup
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.FiniteRetainedRadialDeformation
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.FinitePuncturePathConnected
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
+public import TauCeti.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
 
 /-! # Finite generation for the same original finite deletion
 

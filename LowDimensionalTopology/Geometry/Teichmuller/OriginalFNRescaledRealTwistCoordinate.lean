@@ -28,16 +28,15 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
 variable {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
+
 variable (D₀ : OriginalFNRealization M inc)
 
 /-- The same real angle scaled by the actual original cuff length over 2*pi. -/
 def originalFNRescaledRealTwistCoordinate
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ)) :
     nativeFrickeImage hA → (Fin (3 * g - 3) → ℝ) :=
-  fun t j => (((originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ t).1 j : ℝ) /
+  fun t j => (((originalFNRealCoordinateMap R hg hgenus hA D₀ Θ t).1 j : ℝ) /
     (2 * Real.pi)) * Θ t j
 
 /-- The positive original cuff length recovers the same full real angle. -/
@@ -45,9 +44,9 @@ theorem originalFNRescaledRealTwistCoordinate_recoverAngle
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (t : nativeFrickeImage hA) (j : Fin (3 * g - 3)) :
     ((2 * Real.pi) /
-      ((originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ t).1 j : ℝ)) *
-        originalFNRescaledRealTwistCoordinate R hg hgenus hA hAlt D₀ Θ t j = Θ t j := by
-  have hℓ := ne_of_gt ((originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ t).1 j).property
+      ((originalFNRealCoordinateMap R hg hgenus hA D₀ Θ t).1 j : ℝ)) *
+        originalFNRescaledRealTwistCoordinate R hg hgenus hA D₀ Θ t j = Θ t j := by
+  have hℓ := ne_of_gt ((originalFNRealCoordinateMap R hg hgenus hA D₀ Θ t).1 j).property
   dsimp only [originalFNRescaledRealTwistCoordinate]
   field_simp [hℓ, Real.pi_ne_zero]
 

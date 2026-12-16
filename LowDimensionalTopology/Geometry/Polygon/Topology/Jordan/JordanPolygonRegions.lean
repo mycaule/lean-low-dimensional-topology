@@ -1,5 +1,5 @@
 module
-public import LowDimensionalTopology.External.LeanPool.Schoenflies.JordanClosed
+public import LeanPool.Schoenflies.JordanClosed
 public import LowDimensionalTopology.Geometry.Hyperbolic.Convexity.NativeRegularBoundaryGerms
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Tactic

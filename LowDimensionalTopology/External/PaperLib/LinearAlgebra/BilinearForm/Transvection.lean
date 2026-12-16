@@ -7,12 +7,12 @@ module
 
 public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.LinearAlgebra.Transvection.Basic
-public import LowDimensionalTopology.External.TauCeti.LinearAlgebra.BilinearForm.Isometry
+public import TauCeti.LinearAlgebra.BilinearForm.Isometry
 
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Projection
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.BilinearForm.Orthogonal
-import LowDimensionalTopology.External.TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
+import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
+import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
 
 /-!
 # Symplectic Transvections and Artin's Generation of the Symplectic Group

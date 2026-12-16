@@ -20,7 +20,6 @@ namespace LowDimensionalTopology.Geometry.Teichmuller
 open Surfaces LiZhongQC Filter
 open scoped ENNReal NNReal
 
-
 universe u
 
 /-- Contractibility together with continuously separating finite real
@@ -39,8 +38,17 @@ theorem primeOrderFiniteDimensionalFixedPoint_proved :
 and is faithful as a single group action. -/
 theorem finiteCyclicNielsenRealization_proved
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X) :
-    Unproved.Teichmuller.FiniteCyclicNielsenRealization R :=
+    letI := R.toRiemannAtlas.toChartedSpace
+    letI := R.toRiemannAtlas.isManifold
+    ∀ g : ℕ, 1 < g → R.HasGenus g →
+      ∀ C : Subgroup (SourceQCModular.ModularGroup X), Finite C → IsCyclic C →
+        ∃ (M : MarkedRiemannSurface.{0, 0} R)
+          (ρ : C →* M.surface.toRiemannAtlas.analyticAutomorphismSubgroup),
+          Function.Injective ρ ∧
+            ∀ (c : C) (f : SourceQCModular.Aut X), SourceQCModular.mk f = c.val →
+              ContinuousMap.Homotopic
+                ((ContinuousMap.ofClass (ρ c).val).comp M.markingMap)
+                (M.markingMap.comp (SourceQCModular.continuousMap f)) :=
   finiteCyclicNielsenRealization_of_primeOrder R primeOrderFiniteDimensionalFixedPoint_proved
-
 
 end LowDimensionalTopology.Geometry.Teichmuller

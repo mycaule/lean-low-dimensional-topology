@@ -52,55 +52,53 @@ def pantsChartRestriction {X : Type} [TopologicalSpace X] {ι : Type*}
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g) {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R (Nat.lt_of_succ_le hg) e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 /-- The unchanged whole marked-length image, regarded in the nonnegative spectrum product. -/
 def nativeNonnegativeLengthImage : Set (NonnegativeSpectrum X) :=
   range (fun t : nativeFrickeImage hA => positiveSpectrumToNonnegative
-    (frickeMarkedLengthSpectrum R hg hgenus hA hAlt t))
+    (frickeMarkedLengthSpectrum R hg hgenus hA t))
 
 /-- Every actual native Fricke coordinate vector has its full original
 length spectrum, and the original product topology is retained exactly. -/
 def nativeNonnegativeLengthHomeomorph :
-    nativeFrickeImage hA ≃ₜ nativeNonnegativeLengthImage R hg hgenus hA hAlt :=
+    nativeFrickeImage hA ≃ₜ nativeNonnegativeLengthImage R hg hgenus hA :=
   (isEmbedding_positiveSpectrumToNonnegative.comp
-    (frickeMarkedLengthSpectrum_properEmbedding_proved R hg hgenus hA hAlt).1).toHomeomorph
+    (frickeMarkedLengthSpectrum_properEmbedding_proved R hg hgenus hA).1).toHomeomorph
 
 @[simp] theorem nativeNonnegativeLengthHomeomorph_apply_val (t : nativeFrickeImage hA) :
-    (nativeNonnegativeLengthHomeomorph R hg hgenus hA hAlt t).val =
-      positiveSpectrumToNonnegative (frickeMarkedLengthSpectrum R hg hgenus hA hAlt t) := rfl
+    (nativeNonnegativeLengthHomeomorph R hg hgenus hA t).val =
+      positiveSpectrumToNonnegative (frickeMarkedLengthSpectrum R hg hgenus hA t) := rfl
 
 /-- An actual projective Fricke spectrum determines its unique original
 unscaled length spectrum through the proved projective embedding. -/
 def projectiveFrickeToLengthHomeomorph (a₀ : EssentialSimpleFreeClass X) :
-    range (frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt a₀) ≃ₜ
-      nativeNonnegativeLengthImage R hg hgenus hA hAlt :=
-  (isEmbedding_frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt a₀).toHomeomorph.symm.trans
-    (nativeNonnegativeLengthHomeomorph R hg hgenus hA hAlt)
+    range (frickeProjectiveMarkedLengthSpectrum R hg hgenus hA a₀) ≃ₜ
+      nativeNonnegativeLengthImage R hg hgenus hA :=
+  (isEmbedding_frickeProjectiveMarkedLengthSpectrum R hg hgenus hA a₀).toHomeomorph.symm.trans
+    (nativeNonnegativeLengthHomeomorph R hg hgenus hA)
 
 @[simp] theorem projectiveFrickeToLengthHomeomorph_apply_image
     (a₀ : EssentialSimpleFreeClass X) (t : nativeFrickeImage hA) :
-    (projectiveFrickeToLengthHomeomorph R hg hgenus hA hAlt a₀
-      ⟨frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt a₀ t, mem_range_self _⟩).val =
-        positiveSpectrumToNonnegative (frickeMarkedLengthSpectrum R hg hgenus hA hAlt t) := by
-  change ((nativeNonnegativeLengthHomeomorph R hg hgenus hA hAlt)
-    ((isEmbedding_frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt a₀).toHomeomorph.symm
-      ⟨frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt a₀ t, mem_range_self _⟩)).val = _
+    (projectiveFrickeToLengthHomeomorph R hg hgenus hA a₀
+      ⟨frickeProjectiveMarkedLengthSpectrum R hg hgenus hA a₀ t, mem_range_self _⟩).val =
+        positiveSpectrumToNonnegative (frickeMarkedLengthSpectrum R hg hgenus hA t) := by
+  change ((nativeNonnegativeLengthHomeomorph R hg hgenus hA)
+    ((isEmbedding_frickeProjectiveMarkedLengthSpectrum R hg hgenus hA a₀).toHomeomorph.symm
+      ⟨frickeProjectiveMarkedLengthSpectrum R hg hgenus hA a₀ t, mem_range_self _⟩)).val = _
   rw [IsEmbedding.toHomeomorph_symm_apply]
   rfl
 
 @[simp] theorem projectiveFrickeToLengthHomeomorph_symm_apply_image
     (a₀ : EssentialSimpleFreeClass X) (t : nativeFrickeImage hA) :
-    ((projectiveFrickeToLengthHomeomorph R hg hgenus hA hAlt a₀).symm
-      ⟨positiveSpectrumToNonnegative (frickeMarkedLengthSpectrum R hg hgenus hA hAlt t),
-        mem_range_self _⟩).val = frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt a₀ t := by
-  change frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt a₀
-    ((nativeNonnegativeLengthHomeomorph R hg hgenus hA hAlt).symm
-      ⟨positiveSpectrumToNonnegative (frickeMarkedLengthSpectrum R hg hgenus hA hAlt t),
+    ((projectiveFrickeToLengthHomeomorph R hg hgenus hA a₀).symm
+      ⟨positiveSpectrumToNonnegative (frickeMarkedLengthSpectrum R hg hgenus hA t),
+        mem_range_self _⟩).val = frickeProjectiveMarkedLengthSpectrum R hg hgenus hA a₀ t := by
+  change frickeProjectiveMarkedLengthSpectrum R hg hgenus hA a₀
+    ((nativeNonnegativeLengthHomeomorph R hg hgenus hA).symm
+      ⟨positiveSpectrumToNonnegative (frickeMarkedLengthSpectrum R hg hgenus hA t),
         mem_range_self _⟩) = _
-  exact congrArg (frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt a₀)
-    ((nativeNonnegativeLengthHomeomorph R hg hgenus hA hAlt).symm_apply_apply t)
+  exact congrArg (frickeProjectiveMarkedLengthSpectrum R hg hgenus hA a₀)
+    ((nativeNonnegativeLengthHomeomorph R hg hgenus hA).symm_apply_apply t)
 
 end LowDimensionalTopology.Geometry.Teichmuller

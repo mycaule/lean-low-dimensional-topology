@@ -8,7 +8,7 @@ module
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNPantsQuotientInterior
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.ClosedPantsPositiveCollar
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.ClosedPantsFiniteSums
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.MayerVietoris
+public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.MayerVietoris
 
 /-! Genuine Euler additivity for the literal finite paired-cuff quotient.
 Only its actual whole-boundary collar is used; boundary orientation plays

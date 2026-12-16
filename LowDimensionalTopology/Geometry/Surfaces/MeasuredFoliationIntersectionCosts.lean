@@ -2,7 +2,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Surfaces.MeasuredFoliationWhiteheadQuotient
 public import LowDimensionalTopology.Geometry.Surfaces.EssentialSimpleFreeClasses
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
+public import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
 public import Mathlib.Topology.Subpath
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 

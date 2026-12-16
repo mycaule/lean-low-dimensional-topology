@@ -23,20 +23,15 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 local notation "P₀" => ProjectiveNonnegativeSpectrum X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hgenus hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA
+local notation "B₀" => originalThurstonBoundary R hg hgenus
 
 /-- The new points form a compact subset of the *ambient* projective space. -/
 theorem isCompact_fricke_remainder (a₀ : A₀) :
@@ -44,7 +39,7 @@ theorem isCompact_fricke_remainder (a₀ : A₀) :
   let C := C₀ a₀
   let I := range (I₀ a₀)
   let : CompactSpace C := isCompact_iff_compactSpace.mp
-    (isCompact_frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt a₀)
+    (isCompact_frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA a₀)
   have he : (C \ I) = (Subtype.val : C → P₀) '' ((Subtype.val : C → P₀) ⁻¹' I)ᶜ := by
     ext y
     constructor
@@ -53,7 +48,7 @@ theorem isCompact_fricke_remainder (a₀ : A₀) :
     · rintro ⟨y, hy, rfl⟩
       exact ⟨y.property, hy⟩
   rw [he]
-  exact (isOpen_frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt a₀
+  exact (isOpen_frickeProjectiveMarkedLengthSpectrum R hg hgenus hA a₀
     ).isClosed_compl.isCompact.image continuous_subtype_val
 
 /-- The entire projective remainder is preconnected, even before identifying
@@ -61,7 +56,7 @@ which spectra occur there. This uses the dimension of the Fricke interior. -/
 theorem isPreconnected_fricke_remainder (a₀ : A₀) :
     IsPreconnected (C₀ a₀ \ range (I₀ a₀)) := by
   let E := EuclideanSpace ℝ (Fin (6 * g - 6))
-  obtain ⟨e⟩ := frickeProjectiveMarkedLengthSpectrum_open_ball R hg hgenus hA hAlt a₀
+  obtain ⟨e⟩ := frickeProjectiveMarkedLengthSpectrum_open_ball R hg hgenus hA a₀
   let H : E ≃ₜ range (I₀ a₀) := Homeomorph.unitBall.trans e.symm
   let f : E → P₀ := Subtype.val ∘ H
   have hf : IsEmbedding f := IsEmbedding.subtypeVal.comp H.isEmbedding
@@ -72,8 +67,8 @@ theorem isPreconnected_fricke_remainder (a₀ : A₀) :
     apply Module.one_lt_rank_of_one_lt_finrank
     simp only [E, finrank_euclideanSpace_fin]
     omega
-  have hk := isCompact_fricke_remainder R hg hgenus hA hAlt a₀
-  have hc := isCompact_frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt a₀
+  have hk := isCompact_fricke_remainder R hg hgenus hA a₀
+  have hc := isCompact_frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA a₀
   unfold frickeMarkedLengthSpectrumProjectiveClosure at hk hc ⊢
   rw [← him] at hk hc ⊢
   exact isPreconnected_compactification_remainder hrank hf hc hk

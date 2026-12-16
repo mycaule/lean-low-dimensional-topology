@@ -18,7 +18,6 @@ The selected curves themselves and their same original metric are retained. -/
 theorem exists_finite_geodesic_filling_system
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (M : HyperbolicSurfaceModel R.toRiemannSurface) :
     ∃ Q : Finset (OriginalClosedGeodesic M),
       (∀ q ∈ Q, Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X)) ∧
@@ -29,7 +28,7 @@ theorem exists_finite_geodesic_filling_system
   classical
   let := R.compactSpace
   let := R.t2Space
-  obtain ⟨S, hS⟩ := exists_finite_intersection_filling_system R hg hR hGeom
+  obtain ⟨S, hS⟩ := exists_finite_intersection_filling_system R hg hR
   choose c hc using fun b : S => Quotient.exists_rep b.val
   choose q hcfree hq using fun b : S => simpleClosedGeodesicRepresentatives R g M hg hR (c b)
   choose d hdtrace hdfree using fun b : S => (q b).exists_essentialSimpleCircle (hq b)
@@ -52,11 +51,11 @@ theorem exists_finite_geodesic_filling_system
       have hab : a.freeClass = b :=
         (a.freeClass_eq_of_range_eq (d j) (hatrace.trans (he.trans (hdtrace j).symm))).trans
           (hdclass j)
-      rw [hab, geometricIntersectionNumber_self R hg hR hGeom] at hpos
+      rw [hab, geometricIntersectionNumber_self R hg hR] at hpos
       exact (Nat.lt_irrefl 0) hpos
     refine ⟨q j, Finset.mem_image.mpr ⟨j, Finset.mem_univ _, rfl⟩, hne, ?_⟩
     have hcount := r.intersection_ncard_eq_geometricIntersectionNumber
-      R hg hR hGeom (q j) hr (hq j) hne a (d j) hatrace (hdtrace j)
+      R hg hR (q j) hr (hq j) hne a (d j) hatrace (hdtrace j)
     rw [hdclass j] at hcount
     exact (Set.ncard_pos (r.finite_inter_of_trace_ne (q j) hne)).mp
       (by simpa only [hcount] using hpos)

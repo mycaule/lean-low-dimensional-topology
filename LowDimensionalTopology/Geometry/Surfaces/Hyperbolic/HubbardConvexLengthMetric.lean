@@ -62,14 +62,14 @@ theorem exists_c1_length_eq_distance_mem_of_hConvex_preimage
 original-atlas BV length infimum equals the actual quotient point distance. -/
 theorem hubbardPieceLengthInf_eq_distance_of_hConvex_preimage
     (Q : Set X) (hQ : HConvex (M.halfPlaneCover ⁻¹' Q)) (x y : Q) :
-    Unproved.Teichmuller.hubbardPieceLengthInf M Q x y = ENNReal.ofReal (M.distance x.val y.val) := by
+    Geometry.Teichmuller.hubbardPieceLengthInf M Q x y = ENNReal.ofReal (M.distance x.val y.val) := by
   apply le_antisymm
   · obtain ⟨q, h₀, h₁, hlen, hmem⟩ := M.exists_c1_length_eq_distance_mem_of_hConvex_preimage Q hQ x y
     have h₀' : q.toRectifiable.curve 0 = x.val := h₀
     have h₁' : q.toRectifiable.curve 1 = y.val := h₁
     have hmem' : ∀ t : I, q.toRectifiable.curve t ∈ Q := hmem
     calc
-      Unproved.Teichmuller.hubbardPieceLengthInf M Q x y ≤ M.rectifiableCurveLength q.toRectifiable :=
+      Geometry.Teichmuller.hubbardPieceLengthInf M Q x y ≤ M.rectifiableCurveLength q.toRectifiable :=
         iInf_le_of_le q.toRectifiable (iInf_le_of_le h₀' (iInf_le_of_le h₁' (iInf_le _ hmem')))
       _ = ENNReal.ofReal q.length := q.toRectifiable_length
       _ = ENNReal.ofReal (M.distance x.val y.val) := congrArg ENNReal.ofReal hlen

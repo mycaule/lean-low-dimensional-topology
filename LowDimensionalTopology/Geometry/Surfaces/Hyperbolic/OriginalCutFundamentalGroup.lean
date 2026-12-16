@@ -8,7 +8,7 @@ module
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.ClosedPantsHomotopyEuler
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.HubbardCutUniformCompletion
 public import LowDimensionalTopology.External.DifferentialGeometry.CompactFundamentalGroup
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
+public import TauCeti.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
 
 /-! # Finite generation for the actual compact cut and its interior
 
@@ -25,7 +25,7 @@ open Set Topology Metric
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 private theorem halfSpace_stronglyLocallyContractible :
     StronglyLocallyContractibleSpace (EuclideanHalfSpace 2) := by

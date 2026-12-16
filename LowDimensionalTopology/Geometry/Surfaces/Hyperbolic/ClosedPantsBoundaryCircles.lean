@@ -26,7 +26,7 @@ open scoped UpperHalfPlane
 namespace LowDimensionalTopology.Geometry.Surfaces
 
 open Hyperbolic Mobius
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] {R : RiemannSurface X}
   (M : HyperbolicSurfaceModel R) (L : Set (Set X)) (hL : L.Finite)

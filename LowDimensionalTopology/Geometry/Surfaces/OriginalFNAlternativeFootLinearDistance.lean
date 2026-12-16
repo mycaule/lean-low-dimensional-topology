@@ -23,9 +23,7 @@ retained in the target record. -/
 theorem OriginalFNRealization.exists_alternative_foot_linear_distance
     {X : Type} [TopologicalSpace X] {R : ClosedRiemannSurface X}
     {g : ℕ} (hg : 1 < g) (hR : R.HasGenus g) {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (Geometry.Teichmuller.NormalizedCanonicalFuchsianModel (R := R) hg e m))
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
     (D₀ : OriginalFNRealization M inc)
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -44,13 +42,13 @@ theorem OriginalFNRealization.exists_alternative_foot_linear_distance
         (T : OriginalFNAlternativeWordFootLift D₀ hg e j κ w v m P)
         (E : OriginalFNPositiveWordFrame (originalFNWordValue P w)),
         originalFNFootLogSeparation E.frame (fun s => (T.pair s).lift 1) =
-          originalFNRescaledRealTwistCoordinate R hg hR hA hAlt D₀ Θ (originalFNModelFrickePoint hA P) j +
+          originalFNRescaledRealTwistCoordinate R hg hR hA D₀ Θ (originalFNModelFrickePoint hA P) j +
             (n : ℝ) / 2 * (T.selected.target.cuff j).length.toReal ∧
         dist ((T.pair 0).lift 1) ((T.pair 1).lift 1) =
-          |originalFNRescaledRealTwistCoordinate R hg hR hA hAlt D₀ Θ (originalFNModelFrickePoint hA P) j +
+          |originalFNRescaledRealTwistCoordinate R hg hR hA D₀ Θ (originalFNModelFrickePoint hA P) j +
             (n : ℝ) / 2 * (T.selected.target.cuff j).length.toReal| := by
   obtain ⟨κ, w, v, k, hκ, hdata, hindex⟩ :=
-    D₀.exists_fixed_alternative_seam_word_indices hg hR hA hAlt j
+    D₀.exists_fixed_alternative_seam_word_indices hg hR hA j
   have hgeom : OriginalFNFixedFootWordGeometry D₀ hg e j w (v 0) := by
     intro m P
     obtain ⟨T⟩ := hdata m P
@@ -62,14 +60,14 @@ theorem OriginalFNRealization.exists_alternative_foot_linear_distance
       T.selected.foot_projection s, T.selected.foot_ne_neighbor s,
       T.selected.main_orthogonal s, T.selected.neighbor_orthogonal s, T.selected.axes_ne s⟩
   obtain ⟨a, hold⟩ := D₀.exists_selected_foot_linear_distance_of_geometry
-    hg hR hA hAlt Θ hphase j w (v 0) hgeom
+    hg hR hA Θ hphase j w (v 0) hgeom
   refine ⟨κ, w, v, k 1 - k 0 - 2 * a, hκ, hdata, ?_⟩
   intro m P T E
   have h₀ := hindex m P T E 0
   have h₁ := hindex m P T E 1
   have hselected := (hold m P T.selected E).1
   have hsep : originalFNFootLogSeparation E.frame (fun s => (T.pair s).lift 1) =
-      originalFNRescaledRealTwistCoordinate R hg hR hA hAlt D₀ Θ (originalFNModelFrickePoint hA P) j +
+      originalFNRescaledRealTwistCoordinate R hg hR hA D₀ Θ (originalFNModelFrickePoint hA P) j +
         ((k 1 - k 0 - 2 * a : ℤ) : ℝ) / 2 * (T.selected.target.cuff j).length.toReal := by
     unfold originalFNFootLogSeparation at hselected ⊢
     push_cast

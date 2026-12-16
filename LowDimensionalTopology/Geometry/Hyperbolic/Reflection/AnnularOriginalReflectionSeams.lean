@@ -150,7 +150,7 @@ theorem annularPairOriginalReflectionSeams
       (hk.2.iUnion_comp (fun i => π '' openHSegment (ur i) (vr i)))
   have htorsion := annularReflectionTorsion E r x hE hr hin hout
   obtain ⟨hclosedRaw, hdisjointRaw⟩ := annularSixFeet_original_closedCore_fixed_union
-    E r x hE hr hin hout htorsion hB hsig K12 K23 K31 p12 p21 p23 p32 p31 p13
+    E r x hE hr hin hout hB hsig K12 K23 K31 p12 p21 p23 p32 p31 p13
       h12 h21 h23 h32 h31 h13
   have hclosed : {z : MobiusDomainQuotient (D).domain | z ∈ closure C ∧ J z = z} =
       ⋃ i, π '' closedHSegment (u i) (v i) := by
@@ -158,7 +158,7 @@ theorem annularPairOriginalReflectionSeams
     exact hclosedRaw.trans hclosedUnion.symm
   have hopen : {z : MobiusDomainQuotient (D).domain | z ∈ C ∧ J z = z} =
       ⋃ i, π '' openHSegment (u i) (v i) :=
-    (annularSixFeet_original_openCore_fixed_union E r x hE hr hin hout htorsion hB
+    (annularSixFeet_original_openCore_fixed_union E r x hE hr hin hout hB
       K12 K23 K31 p12 p21 p23 p32 p31 p13 h12 h21 h23 h32 h31 h13).trans hopenUnion.symm
   have hopenSub (i : Fin 3) : π '' openHSegment (u i) (v i) ⊆ C := by
     intro z hz

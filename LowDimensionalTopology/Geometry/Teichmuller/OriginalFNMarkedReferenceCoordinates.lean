@@ -21,15 +21,14 @@ open Surfaces Surfaces.HandlePresentation
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
 
 include hA in
 /-- Keep the very same matrices and base lift on the new reference.
 The original marking cancels in the polygon map at its identity point. -/
 theorem canonicalNormalizedModelsAvailable_at_marked_reference
     (m : MarkedRiemannSurface.{0, 0} R) :
-    Unproved.Teichmuller.CanonicalNormalizedModelsAvailable m.surface hg
-      (m.marking.toHomeomorph.symm.trans e) := by
+    ∀ n, Nonempty (NormalizedCanonicalFuchsianModel (R := m.surface) hg (m.marking.toHomeomorph.symm.trans e) n) := by
   apply (canonicalNormalizedModelsAvailable_iff_reference _ _ _).mpr
   obtain ⟨P⟩ := hA m
   exact ⟨{ model := P.model
@@ -57,9 +56,8 @@ theorem exists_originalFN_normalized_branch
       (∀ j, Circle.exp ∘ (fun x => Θ x j) = fun x => φ x j) ∧
       let t := Set.rangeFactorization (finiteFrickeCoordinates hA) (TeichmullerSpace.basePoint R)
       ∀ j, Θ t j = Complex.arg (φ t j) := by
-  let hAlt := fun m => (chosenCanonicalModel hA m).canonicalLastPairAxisAlternation
   obtain ⟨φ, Θ, hzero, hΘ, _, hval⟩ := exists_originalFNAnalyticRealCoordinates_from_reference
-    R hg hgenus hA hAlt D₀
+    R hg hgenus hA D₀
       (Set.rangeFactorization (finiteFrickeCoordinates hA) (TeichmullerSpace.basePoint R))
   refine ⟨φ, Θ, ?_, hΘ, hzero⟩
   intro m N D t j

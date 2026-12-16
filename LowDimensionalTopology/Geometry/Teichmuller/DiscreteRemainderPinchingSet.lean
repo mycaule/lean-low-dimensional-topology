@@ -20,39 +20,32 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 local notation "P₀" => ProjectiveNonnegativeSpectrum X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hgenus hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA
+local notation "B₀" => originalThurstonBoundary R hg hgenus
 local notation "V₀" => NonzeroNonnegativeSpectrum X
 local notation "W₀" => Ioi (0 : ℝ)
 local notation "π₀" => projectivizeNonnegativeSpectrum (X := X)
-local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA
 
 local notation "J₀" => Fin (3 * g - 3)
 local notation "L₁" => J₀ → EssentialSimpleCircle X
 
-local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus hGeom
+local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus
 local notation "K₀" => (fun a₀ => C₀ a₀ \ range (I₀ a₀))
 
-
 local notation "N₀" => NonnegativeSpectrum X
-local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA hAlt
-local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA hAlt
+local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA
+local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA
 
 local notation "M₁" => ClosedHyperbolicSurface.model (ClosedRiemannSurface.hyperbolicOfGenusGeTwo R hg hgenus)
 local notation "P₁" => (J₀ → Ioi (0 : ℝ)) × (J₀ → ℝ)
-
 
 set_option quotPrecheck false in
 local notation "T₁" => TeichmullerSpace.{0,0} R
@@ -64,27 +57,27 @@ def isolatedZeroClasses (f : N₀) : Set A₀ :=
   {a | (f a : ℝ) = 0 ∧ ∀ b, (f b : ℝ) = 0 → ι a b = 0}
 
 theorem isolatedZeroClasses_finite (f : N₀) :
-    (isolatedZeroClasses R hg hgenus hGeom f).Finite :=
-  finite_disjoint_simple_classes R hg hgenus hGeom _ (fun _ ha _ hb _ => ha.2 _ hb.1)
+    (isolatedZeroClasses R hg hgenus f).Finite :=
+  finite_disjoint_simple_classes R hg hgenus _ (fun _ ha _ hb _ => ha.2 _ hb.1)
 
 theorem discrete_remainder_isolatedZeroClasses_nonempty
     (a₀ : A₀) (f : V₀) (hf : π₀ f ∈ K₀ a₀) (hd : WDiscretelyValued f.val) :
-    (isolatedZeroClasses R hg hgenus hGeom f.val).Nonempty := by
-  obtain ⟨b,y,hb,ht,hy⟩ := discrete_remainder_pinches_fixed_curve R hg hgenus hA hAlt a₀ f hf hd
+    (isolatedZeroClasses R hg hgenus f.val).Nonempty := by
+  obtain ⟨b,y,hb,ht,hy⟩ := discrete_remainder_pinches_fixed_curve R hg hgenus hA a₀ f hf hd
   refine ⟨b,hb,?_⟩
   intro a ha
   obtain ⟨B,hB⟩ := hy a ha
-  exact (eventually_disjoint_of_short_and_bounded R hg hgenus hGeom y
+  exact (eventually_disjoint_of_short_and_bounded R hg hgenus y
     (fun _ => b) ht a B hB).exists.choose_spec
 
 /-- A finite sample from the zeros detects *every* non-isolated zero,
 even when there are infinitely many zeros or the zero set is empty. -/
 theorem finite_isolatedZeroClasses_test (f : N₀) :
     ∃ F : Finset A₀, (∀ b ∈ F, (f b : ℝ) = 0) ∧
-      ∀ a, (f a : ℝ) = 0 → (∀ b ∈ F, ι a b = 0) → a ∈ isolatedZeroClasses R hg hgenus hGeom f := by
+      ∀ a, (f a : ℝ) = 0 → (∀ b ∈ F, ι a b = 0) → a ∈ isolatedZeroClasses R hg hgenus f := by
   classical
-  obtain ⟨S,hS,_,hmax⟩ := exists_maximal_disjoint_zero_classes R hg hgenus hGeom f
-  let T := {a : A₀ | a ∈ S ∧ a ∉ isolatedZeroClasses R hg hgenus hGeom f}
+  obtain ⟨S,hS,_,hmax⟩ := exists_maximal_disjoint_zero_classes R hg hgenus f
+  let T := {a : A₀ | a ∈ S ∧ a ∉ isolatedZeroClasses R hg hgenus f}
   have hfin : T.Finite := S.finite_toSet.subset fun _ h => h.1
   have ht (a : T) : ∃ b, (f b : ℝ) = 0 ∧ ι a.val b ≠ 0 := by
     by_contra! h

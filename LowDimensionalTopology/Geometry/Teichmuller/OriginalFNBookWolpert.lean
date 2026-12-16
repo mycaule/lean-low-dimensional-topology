@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNBookLeftCopyTransport
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNBookReflectionLengthBlock
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNBookFormExpansion
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNWPSameLength
@@ -37,12 +38,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (hΓ : LiZhongQC.IsFuchsian Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc) (J : X ≃ₜ X)
     (hJ : @LiZhongQC.IsAnticonformalInvolution X inferInstance
       R.toRiemannAtlas.toChartedSpace J)
@@ -57,15 +55,14 @@ local notation "RI" => 𝓘(ℝ, E)
 local notation "FI" => 𝓘(ℝ, F)
 local notation "hfree" => closedUniformization_deckActsFreely R hp
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   («I» := RI) (n := ω)
   (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 local notation "rN" => originalNativeTeichmullerReflection R hg hgenus J hJ
 
 variable
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -74,18 +71,13 @@ variable
       (j : Fin (3 * g - 3)), φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D₁.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
 
 section ExplicitBookLeft
 variable (left : Fin (3 * g - 3) → Fin 2)
 
-local notation "Nraw" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
-local notation "Nbook" => originalFNBookNativeCoordinateMap R hg hgenus hA hAlt D₀ Θ left
-local notation "Compat" => Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-  R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
+local notation "Nraw" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
+local notation "Nbook" => originalFNBookNativeCoordinateMap R hg hgenus hA D₀ Θ left
+
 local notation "b" => (fun a : I ⊕ I => match a with
   | Sum.inl j => (Pi.single (M := fun _ => ℝ) j (1 : ℝ), (0 : I → ℝ))
   | Sum.inr j => ((0 : I → ℝ), Pi.single (M := fun _ => ℝ) j (1 : ℝ)))
@@ -95,28 +87,25 @@ local notation "V" => (fun (j : I) (q : T) => VectorField.mpullback RI FI Nbook
   (fun y : F => (ContinuousLinearEquiv.symm (NormedSpace.fromTangentSpace (𝕜 := ℝ) y)) (b (Sum.inr j))) q)
 
 local notation "omega" => nativeWeilPeterssonRealFundamentalForm
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "length" => (fun j : I =>
   markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus (OriginalClosedGeodesic.toLoop (D₀.cuff j)))
 
 local notation "Rebase" => Unproved.Teichmuller.OriginalFNSameCurveDeformedReferenceMarking
-  R hp hg hgenus hΓ hfree hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left
+  R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left
 local notation "Lraw" => (fun (j : I) (q : T) => VectorField.mpullback RI FI Nraw
   (fun y : F => (ContinuousLinearEquiv.symm (NormedSpace.fromTangentSpace (𝕜 := ℝ) y)) (b (Sum.inl j))) q)
 
-
-local notation "sigma" => sameOriginalFNUnitCurve R hg hgenus hA hAlt D₀
-  hU φ Θ hφ hΘ hRigid hRealize
-local notation "W" => sameOriginalFNSignedTwistField R hp hg hgenus hΓ hfree hsmooth
-  hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
+local notation "sigma" => sameOriginalFNUnitCurve R hg hgenus hA D₀
+  φ Θ hφ hΘ
+local notation "W" => sameOriginalFNSignedTwistField R hp hg hgenus hΓ hfree
+  hA D₀ φ Θ hφ hΘ
 
 /-- The actual physical producer discharges book length duality; this is not
 a new hypothesis or Unproved input to either final consumer below. -/
 private theorem fixedLeft_length_duality
-    (hCompat : Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize)
     (hRebase : Unproved.Teichmuller.OriginalFNSameCurveDeformedReferenceMarking
-      R hp hg hgenus hΓ hfree hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left) :
+      R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left) :
     letI := C
     ∀ (a : T) (j : I) (z : TangentSpace RI a),
       omega a ![V j a, z] = mfderiv RI 𝓘(ℝ) (length j) a z := by
@@ -124,57 +113,18 @@ private theorem fixedLeft_length_duality
   let : IsManifold RI ω T := realManifold
   dsimp only
   have hsigned := sameOriginalFN_signed_twist_length_duality
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left hCompat hRebase
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left hRebase
   intro a j z
   rw [sameOriginalFN_book_twistVector_eq
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat left j a]
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left j a]
   simpa only [originalFNBookSideSign, originalFNUnitSideSign] using hsigned a j z
 
-
+include hJ hJcuffs hJpants in
 /-- Actual all-time same-length comparison and actual reflection negation
 force the book LL block to vanish at every point of this fixed original space. -/
 private theorem fixedLeft_length_length_zero
-    (hWPForm : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hFrickeBers : Unproved.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
-      R hg hgenus hΓ hfree hp hsmooth hA)
-    (hvariation : ∀ ν : Ball Γ,
-      Unproved.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
-        (deformedNativeSurface R hgenus hΓ hp ν)
-        (deformedNativeSurface_uniformization R hgenus hΓ hp ν) hg
-        (deformedNativeSurface_hasGenus R hgenus hΓ hp ν)
-        (deformedGroup_spec hΓ ν).1
-        (deformedNativeSurface_actsFreely R hgenus hΓ hp ν) hsmooth)
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0})
-    (hCompat : Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize)
     (hRebase : Unproved.Teichmuller.OriginalFNSameCurveDeformedReferenceMarking
-      R hp hg hgenus hΓ hfree hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left)
-    (hGeom : Unproved.Teichmuller.OriginalFNMarkedReflectionPhaseGeometry
-      R hg hgenus hA hAlt D₀ J hJ hJcuffs hJpants)
-    (hWPReflection : Unproved.Teichmuller.OriginalTeichmullerReflectionWPIsometry
-      R hp hg hgenus hΓ J hJ hsmooth)
-    (hCartan :
-      let freeR := closedUniformization_deckActsFreely R hp
-      letI := canonicalComplexChartedSpace R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ freeR hp hsmooth
-      letI : IsManifold 𝓘(ℝ, Fin (3 * g - 3) → ℂ) ω (TeichmullerSpace R) :=
-        Topology.IsOpenEmbedding.isManifold_singleton
-          («I» := 𝓘(ℝ, Fin (3 * g - 3) → ℂ)) (n := ω)
-          (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-            (canonicalHandleGroupPresentation g) hΓ freeR hp hsmooth)
-      ∀ (k : Fin (3 * g - 3))
-        (Y Z : FormInterior.SmoothVectorField 𝓘(ℝ, Fin (3 * g - 3) → ℂ)
-          (M := TeichmullerSpace R)),
-        let data := sameOriginalFN_unitCurve_localFlowData
-          R hp hg hgenus hΓ freeR hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k (left k)
-        Unproved.Teichmuller.OriginalWeilPeterssonFormCartanAlong
-          R hp hg hgenus hΓ freeR hsmooth hWPForm ⊤ 1 (by norm_num)
-          (fun t a => sameOriginalFNUnitCurve R hg hgenus hA hAlt D₀
-            hU φ Θ hφ hΘ hRigid hRealize a k (left k) t)
-          (sameOriginalFNSignedTwistField R hp hg hgenus hΓ freeR hsmooth
-            hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k (left k)) Y Z
-          data.1 data.2.1 data.2.2.1 data.2.2.2) :
+      R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := C
     letI : IsManifold RI ω T := realManifold
@@ -185,29 +135,29 @@ private theorem fixedLeft_length_length_zero
   let : IsManifold RI ω T := realManifold
   dsimp only
   have hDualBook := fixedLeft_length_duality
-    R hp hg hgenus hΓ hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left hCompat hRebase
+    R hp hg hgenus hΓ hA D₀ φ Θ hφ hΘ left hRebase
   have hsigned := sameOriginalFN_signed_twist_length_duality
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left hCompat hRebase
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left hRebase
   have hDualW (q : T) (j : I) (z : TangentSpace RI q) :
-      omega q ![W hCompat j (left j) q, z] = mfderiv RI 𝓘(ℝ) (length j) q z := by
+      omega q ![W j (left j) q, z] = mfderiv RI 𝓘(ℝ) (length j) q z := by
     change omega q ![originalFNUnitSideSign (left j) •
       VectorField.mpullback RI FI Nraw
         (fun y : F => (NormedSpace.fromTangentSpace (𝕜 := ℝ) y).symm (b (Sum.inr j))) q, z] = _
     exact hsigned q j z
   have hsame := sameOriginalFN_wpLengthBlock_eq_of_same_lengths
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
-    hWPForm hFrickeBers hvariation hjets hCompat left hCartan hDualW
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ
+    left hDualW
   have hnegative := originalFNBook_length_length_reflection_negates
-    R hp hg hgenus hΓ hsmooth hA hAlt D₀ J hJ hJcuffs hJpants
-    hU φ Θ hφ hΘ hRigid hRealize left hCompat hGeom hWPReflection hDualBook
+    R hp hg hgenus hΓ hA D₀ J hJ hJcuffs hJpants
+    φ Θ hφ hΘ left hDualBook
   obtain ⟨_n, hvalue⟩ := originalFNReflection_real_value_law
-    R hp hg hgenus hΓ hsmooth hA hAlt D₀ J hJ hJcuffs hJpants hU φ Θ hφ hΘ hGeom
+    R hp hg hgenus hΓ hA D₀ J hJ hJcuffs hJpants φ Θ hφ hΘ
   have hbook := sameOriginalFN_book_tangent_expansion
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat left
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left
   have hraw := sameOriginalFN_native_regular_and_isInvertible
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ
   let S := originalFNBookCoordinateSignEquiv left
-  have heq := originalFNBookNativeCoordinateMap_eq R hg hgenus hA hAlt D₀ Θ left
+  have heq := originalFNBookNativeCoordinateMap_eq R hg hgenus hA D₀ Θ left
   have hchain (q : T) : mvfderiv RI Nbook q =
       S.toContinuousLinearMap.comp (mvfderiv RI Nraw q) := by
     rw [heq]
@@ -250,50 +200,12 @@ private theorem fixedLeft_length_length_zero
   have hnegative' := hnegative q j k
   linarith
 
+include hJ hJcuffs hJpants in
 /-- The complete English coefficient-one Wolpert formula on the literal
 certified book coordinates of this compatible original reference. -/
 private theorem fixedLeft_Wolpert
-    (hWPForm : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hFrickeBers : Unproved.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
-      R hg hgenus hΓ hfree hp hsmooth hA)
-    (hvariation : ∀ ν : Ball Γ,
-      Unproved.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
-        (deformedNativeSurface R hgenus hΓ hp ν)
-        (deformedNativeSurface_uniformization R hgenus hΓ hp ν) hg
-        (deformedNativeSurface_hasGenus R hgenus hΓ hp ν)
-        (deformedGroup_spec hΓ ν).1
-        (deformedNativeSurface_actsFreely R hgenus hΓ hp ν) hsmooth)
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0})
-    (hCompat : Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize)
     (hRebase : Unproved.Teichmuller.OriginalFNSameCurveDeformedReferenceMarking
-      R hp hg hgenus hΓ hfree hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left)
-    (hGeom : Unproved.Teichmuller.OriginalFNMarkedReflectionPhaseGeometry
-      R hg hgenus hA hAlt D₀ J hJ hJcuffs hJpants)
-    (hWPReflection : Unproved.Teichmuller.OriginalTeichmullerReflectionWPIsometry
-      R hp hg hgenus hΓ J hJ hsmooth)
-    (hCartan :
-      let freeR := closedUniformization_deckActsFreely R hp
-      letI := canonicalComplexChartedSpace R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ freeR hp hsmooth
-      letI : IsManifold 𝓘(ℝ, Fin (3 * g - 3) → ℂ) ω (TeichmullerSpace R) :=
-        Topology.IsOpenEmbedding.isManifold_singleton
-          («I» := 𝓘(ℝ, Fin (3 * g - 3) → ℂ)) (n := ω)
-          (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-            (canonicalHandleGroupPresentation g) hΓ freeR hp hsmooth)
-      ∀ (k : Fin (3 * g - 3))
-        (Y Z : FormInterior.SmoothVectorField 𝓘(ℝ, Fin (3 * g - 3) → ℂ)
-          (M := TeichmullerSpace R)),
-        let data := sameOriginalFN_unitCurve_localFlowData
-          R hp hg hgenus hΓ freeR hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k (left k)
-        Unproved.Teichmuller.OriginalWeilPeterssonFormCartanAlong
-          R hp hg hgenus hΓ freeR hsmooth hWPForm ⊤ 1 (by norm_num)
-          (fun t a => sameOriginalFNUnitCurve R hg hgenus hA hAlt D₀
-            hU φ Θ hφ hΘ hRigid hRealize a k (left k) t)
-          (sameOriginalFNSignedTwistField R hp hg hgenus hΓ freeR hsmooth
-            hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k (left k)) Y Z
-          data.1 data.2.1 data.2.2.1 data.2.2.2) :
+      R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := C
     letI : IsManifold RI ω T := realManifold
@@ -306,12 +218,12 @@ private theorem fixedLeft_Wolpert
   let := C
   let : IsManifold RI ω T := realManifold
   have hLL := fixedLeft_length_length_zero
-    R hp hg hgenus hΓ hsmooth hA hAlt D₀ J hJ hJcuffs hJpants hU φ Θ hφ hΘ hRigid hRealize left
-    hWPForm hFrickeBers hvariation hjets hCompat hRebase hGeom hWPReflection hCartan
+    R hp hg hgenus hΓ hA D₀ J hJ hJcuffs hJpants φ Θ hφ hΘ left
+    hRebase
   have hDualBook := fixedLeft_length_duality
-    R hp hg hgenus hΓ hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left hCompat hRebase
+    R hp hg hgenus hΓ hA D₀ φ Θ hφ hΘ left hRebase
   have hblocks := sameOriginalFN_book_twist_blocks_of_length_duality
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left hCompat hDualBook
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left hDualBook
   intro q v w
   let DN := mvfderiv RI Nbook q
   have hLT (j k : I) : omega q ![L j q, V k q] = -(if k = j then (1 : ℝ) else 0) := by
@@ -343,7 +255,7 @@ private theorem fixedLeft_Wolpert
           ((∑ k, (DN w).1 k * omega q ![V j q, L k q]) +
             ∑ k, (DN w).2 k * omega q ![V j q, V k q]) :=
       sameOriginalFN_book_form_block_expansion
-        R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left hCompat q v w
+        R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left q v w
     _ = (∑ j, (DN v).1 j * (-(DN w).2 j)) + ∑ j, (DN v).2 j * (DN w).1 j := by
       simp only [hLL, hTT, hLT, hTL, mul_zero, Finset.sum_const_zero,
         zero_add, add_zero, hdelta, hnegdelta]
@@ -353,51 +265,13 @@ private theorem fixedLeft_Wolpert
       intro j _hj
       ring
 
+include hJ hJcuffs hJpants in
 /-- The English corollary for each SAME actual cuff of the compatible
 decomposition: its literal book length pullback contracts to minus d(bookTau).
 No arbitrary new decomposition or reference is substituted here. -/
 private theorem fixedLeft_length_contraction
-    (hWPForm : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hFrickeBers : Unproved.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
-      R hg hgenus hΓ hfree hp hsmooth hA)
-    (hvariation : ∀ ν : Ball Γ,
-      Unproved.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
-        (deformedNativeSurface R hgenus hΓ hp ν)
-        (deformedNativeSurface_uniformization R hgenus hΓ hp ν) hg
-        (deformedNativeSurface_hasGenus R hgenus hΓ hp ν)
-        (deformedGroup_spec hΓ ν).1
-        (deformedNativeSurface_actsFreely R hgenus hΓ hp ν) hsmooth)
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0})
-    (hCompat : Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize)
     (hRebase : Unproved.Teichmuller.OriginalFNSameCurveDeformedReferenceMarking
-      R hp hg hgenus hΓ hfree hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left)
-    (hGeom : Unproved.Teichmuller.OriginalFNMarkedReflectionPhaseGeometry
-      R hg hgenus hA hAlt D₀ J hJ hJcuffs hJpants)
-    (hWPReflection : Unproved.Teichmuller.OriginalTeichmullerReflectionWPIsometry
-      R hp hg hgenus hΓ J hJ hsmooth)
-    (hCartan :
-      let freeR := closedUniformization_deckActsFreely R hp
-      letI := canonicalComplexChartedSpace R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ freeR hp hsmooth
-      letI : IsManifold 𝓘(ℝ, Fin (3 * g - 3) → ℂ) ω (TeichmullerSpace R) :=
-        Topology.IsOpenEmbedding.isManifold_singleton
-          («I» := 𝓘(ℝ, Fin (3 * g - 3) → ℂ)) (n := ω)
-          (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-            (canonicalHandleGroupPresentation g) hΓ freeR hp hsmooth)
-      ∀ (k : Fin (3 * g - 3))
-        (Y Z : FormInterior.SmoothVectorField 𝓘(ℝ, Fin (3 * g - 3) → ℂ)
-          (M := TeichmullerSpace R)),
-        let data := sameOriginalFN_unitCurve_localFlowData
-          R hp hg hgenus hΓ freeR hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k (left k)
-        Unproved.Teichmuller.OriginalWeilPeterssonFormCartanAlong
-          R hp hg hgenus hΓ freeR hsmooth hWPForm ⊤ 1 (by norm_num)
-          (fun t a => sameOriginalFNUnitCurve R hg hgenus hA hAlt D₀
-            hU φ Θ hφ hΘ hRigid hRealize a k (left k) t)
-          (sameOriginalFNSignedTwistField R hp hg hgenus hΓ freeR hsmooth
-            hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k (left k)) Y Z
-          data.1 data.2.1 data.2.2.1 data.2.2.2) :
+      R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := C
     letI : IsManifold RI ω T := realManifold
@@ -410,10 +284,10 @@ private theorem fixedLeft_length_contraction
   let : IsManifold RI ω T := realManifold
   dsimp only
   have hWolpert := fixedLeft_Wolpert
-    R hp hg hgenus hΓ hsmooth hA hAlt D₀ J hJ hJcuffs hJpants hU φ Θ hφ hΘ hRigid hRealize left
-    hWPForm hFrickeBers hvariation hjets hCompat hRebase hGeom hWPReflection hCartan
+    R hp hg hgenus hΓ hA D₀ J hJ hJcuffs hJpants φ Θ hφ hΘ left
+    hRebase
   have hbook := sameOriginalFN_book_tangent_expansion
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat left
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left
   let P (j : I) : F →L[ℝ] ℝ := (ContinuousLinearMap.proj j).comp
     (ContinuousLinearMap.snd ℝ (I → ℝ) (I → ℝ))
   have htauDeriv (q : T) (j : I) (z : TangentSpace RI q) :
@@ -451,51 +325,13 @@ private theorem fixedLeft_length_contraction
       simp only [zero_mul, zero_sub, Finset.sum_neg_distrib]
     _ = -(mvfderiv RI Nbook q z).2 j := congrArg Neg.neg hsum
 
+include hJ hJcuffs hJpants in
 /-- The original book-left geometric witness is supplied explicitly. The
 same fixed labels and their actual reference/all-target germs are returned with
 all three actual consequences. No choice comparison or new geometric gap is used. -/
 theorem sameOriginalFN_book_core_for_left
-    (hWPForm : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hFrickeBers : Unproved.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
-      R hg hgenus hΓ hfree hp hsmooth hA)
-    (hvariation : ∀ ν : Ball Γ,
-      Unproved.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
-        (deformedNativeSurface R hgenus hΓ hp ν)
-        (deformedNativeSurface_uniformization R hgenus hΓ hp ν) hg
-        (deformedNativeSurface_hasGenus R hgenus hΓ hp ν)
-        (deformedGroup_spec hΓ ν).1
-        (deformedNativeSurface_actsFreely R hgenus hΓ hp ν) hsmooth)
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0})
-    (hCompat : Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize)
     (hRebase : Unproved.Teichmuller.OriginalFNSameCurveDeformedReferenceMarking
-      R hp hg hgenus hΓ hfree hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left)
-    (hGeom : Unproved.Teichmuller.OriginalFNMarkedReflectionPhaseGeometry
-      R hg hgenus hA hAlt D₀ J hJ hJcuffs hJpants)
-    (hWPReflection : Unproved.Teichmuller.OriginalTeichmullerReflectionWPIsometry
-      R hp hg hgenus hΓ J hJ hsmooth)
-    (hCartan :
-      let freeR := closedUniformization_deckActsFreely R hp
-      letI := canonicalComplexChartedSpace R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ freeR hp hsmooth
-      letI : IsManifold 𝓘(ℝ, Fin (3 * g - 3) → ℂ) ω (TeichmullerSpace R) :=
-        Topology.IsOpenEmbedding.isManifold_singleton
-          («I» := 𝓘(ℝ, Fin (3 * g - 3) → ℂ)) (n := ω)
-          (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-            (canonicalHandleGroupPresentation g) hΓ freeR hp hsmooth)
-      ∀ (k : Fin (3 * g - 3))
-        (Y Z : FormInterior.SmoothVectorField 𝓘(ℝ, Fin (3 * g - 3) → ℂ)
-          (M := TeichmullerSpace R)),
-        let data := sameOriginalFN_unitCurve_localFlowData
-          R hp hg hgenus hΓ freeR hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k (left k)
-        Unproved.Teichmuller.OriginalWeilPeterssonFormCartanAlong
-          R hp hg hgenus hΓ freeR hsmooth hWPForm ⊤ 1 (by norm_num)
-          (fun t a => sameOriginalFNUnitCurve R hg hgenus hA hAlt D₀
-            hU φ Θ hφ hΘ hRigid hRealize a k (left k) t)
-          (sameOriginalFNSignedTwistField R hp hg hgenus hΓ freeR hsmooth
-            hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k (left k)) Y Z
-          data.1 data.2.1 data.2.2.1 data.2.2.2)
+      R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left)
     (hLeft : (∀ j, OriginalFNCopyLeftGerm D₀ j (left j)) ∧
       ∀ (m : MarkedRiemannSurface.{0, 0} R)
         (N : HyperbolicSurfaceModel m.surface.toRiemannSurface)
@@ -522,25 +358,24 @@ theorem sameOriginalFN_book_core_for_left
   dsimp only
   exact ⟨hLeft.1, hLeft.2,
     fixedLeft_length_length_zero
-      R hp hg hgenus hΓ hsmooth hA hAlt D₀ J hJ hJcuffs hJpants hU φ Θ hφ hΘ hRigid hRealize left
-      hWPForm hFrickeBers hvariation hjets hCompat hRebase hGeom hWPReflection hCartan,
+      R hp hg hgenus hΓ hA D₀ J hJ hJcuffs hJpants φ Θ hφ hΘ left
+      hRebase,
     fixedLeft_Wolpert
-      R hp hg hgenus hΓ hsmooth hA hAlt D₀ J hJ hJcuffs hJpants hU φ Θ hφ hΘ hRigid hRealize left
-      hWPForm hFrickeBers hvariation hjets hCompat hRebase hGeom hWPReflection hCartan,
+      R hp hg hgenus hΓ hA D₀ J hJ hJcuffs hJpants φ Θ hφ hΘ left
+      hRebase,
     fixedLeft_length_contraction
-      R hp hg hgenus hΓ hsmooth hA hAlt D₀ J hJ hJcuffs hJpants hU φ Θ hφ hΘ hRigid hRealize left
-      hWPForm hFrickeBers hvariation hjets hCompat hRebase hGeom hWPReflection hCartan⟩
+      R hp hg hgenus hΓ hA D₀ J hJ hJcuffs hJpants φ Θ hφ hΘ left
+      hRebase⟩
 
 end ExplicitBookLeft
 
 section ChosenBookLeft
-variable (hBook : Unproved.Teichmuller.OriginalFNBookLeftCopyTransport D₀)
-local notation "left" => Classical.choose hBook
 
-local notation "Nraw" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
-local notation "Nbook" => originalFNBookNativeCoordinateMap R hg hgenus hA hAlt D₀ Θ left
-local notation "Compat" => Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-  R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
+local notation "left" => Classical.choose (originalFNBookLeftCopyTransport_proved D₀)
+
+local notation "Nraw" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
+local notation "Nbook" => originalFNBookNativeCoordinateMap R hg hgenus hA D₀ Θ left
+
 local notation "b" => (fun a : I ⊕ I => match a with
   | Sum.inl j => (Pi.single (M := fun _ => ℝ) j (1 : ℝ), (0 : I → ℝ))
   | Sum.inr j => ((0 : I → ℝ), Pi.single (M := fun _ => ℝ) j (1 : ℝ)))
@@ -550,66 +385,26 @@ local notation "V" => (fun (j : I) (q : T) => VectorField.mpullback RI FI Nbook
   (fun y : F => (ContinuousLinearEquiv.symm (NormedSpace.fromTangentSpace (𝕜 := ℝ) y)) (b (Sum.inr j))) q)
 
 local notation "omega" => nativeWeilPeterssonRealFundamentalForm
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "length" => (fun j : I =>
   markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus (OriginalClosedGeodesic.toLoop (D₀.cuff j)))
 
 local notation "Rebase" => Unproved.Teichmuller.OriginalFNSameCurveDeformedReferenceMarking
-  R hp hg hgenus hΓ hfree hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left
+  R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left
 local notation "Lraw" => (fun (j : I) (q : T) => VectorField.mpullback RI FI Nraw
   (fun y : F => (ContinuousLinearEquiv.symm (NormedSpace.fromTangentSpace (𝕜 := ℝ) y)) (b (Sum.inl j))) q)
 
+local notation "sigma" => sameOriginalFNUnitCurve R hg hgenus hA D₀
+  φ Θ hφ hΘ
+local notation "W" => sameOriginalFNSignedTwistField R hp hg hgenus hΓ hfree
+  hA D₀ φ Θ hφ hΘ
 
-local notation "sigma" => sameOriginalFNUnitCurve R hg hgenus hA hAlt D₀
-  hU φ Θ hφ hΘ hRigid hRealize
-local notation "W" => sameOriginalFNSignedTwistField R hp hg hgenus hΓ hfree hsmooth
-  hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
-
-
+include hJ hJcuffs hJpants in
 /-- The original canonical choice contract, specialized from the same
-explicit-left core using the genuine witness supplied by hBook. -/
+explicit-left core using the proved geometric left-copy witness. -/
 theorem sameOriginalFN_book_length_length_zero
-    (hWPForm : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hFrickeBers : Unproved.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
-      R hg hgenus hΓ hfree hp hsmooth hA)
-    (hvariation : ∀ ν : Ball Γ,
-      Unproved.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
-        (deformedNativeSurface R hgenus hΓ hp ν)
-        (deformedNativeSurface_uniformization R hgenus hΓ hp ν) hg
-        (deformedNativeSurface_hasGenus R hgenus hΓ hp ν)
-        (deformedGroup_spec hΓ ν).1
-        (deformedNativeSurface_actsFreely R hgenus hΓ hp ν) hsmooth)
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0})
-    (hCompat : Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize)
     (hRebase : Unproved.Teichmuller.OriginalFNSameCurveDeformedReferenceMarking
-      R hp hg hgenus hΓ hfree hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left)
-    (hGeom : Unproved.Teichmuller.OriginalFNMarkedReflectionPhaseGeometry
-      R hg hgenus hA hAlt D₀ J hJ hJcuffs hJpants)
-    (hWPReflection : Unproved.Teichmuller.OriginalTeichmullerReflectionWPIsometry
-      R hp hg hgenus hΓ J hJ hsmooth)
-    (hCartan :
-      let freeR := closedUniformization_deckActsFreely R hp
-      letI := canonicalComplexChartedSpace R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ freeR hp hsmooth
-      letI : IsManifold 𝓘(ℝ, Fin (3 * g - 3) → ℂ) ω (TeichmullerSpace R) :=
-        Topology.IsOpenEmbedding.isManifold_singleton
-          («I» := 𝓘(ℝ, Fin (3 * g - 3) → ℂ)) (n := ω)
-          (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-            (canonicalHandleGroupPresentation g) hΓ freeR hp hsmooth)
-      ∀ (k : Fin (3 * g - 3))
-        (Y Z : FormInterior.SmoothVectorField 𝓘(ℝ, Fin (3 * g - 3) → ℂ)
-          (M := TeichmullerSpace R)),
-        let data := sameOriginalFN_unitCurve_localFlowData
-          R hp hg hgenus hΓ freeR hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k (left k)
-        Unproved.Teichmuller.OriginalWeilPeterssonFormCartanAlong
-          R hp hg hgenus hΓ freeR hsmooth hWPForm ⊤ 1 (by norm_num)
-          (fun t a => sameOriginalFNUnitCurve R hg hgenus hA hAlt D₀
-            hU φ Θ hφ hΘ hRigid hRealize a k (left k) t)
-          (sameOriginalFNSignedTwistField R hp hg hgenus hΓ freeR hsmooth
-            hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k (left k)) Y Z
-          data.1 data.2.1 data.2.2.1 data.2.2.2) :
+      R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := C
     letI : IsManifold RI ω T := realManifold
@@ -619,55 +414,17 @@ theorem sameOriginalFN_book_length_length_zero
   let : IsManifold RI ω T := realManifold
   dsimp only
   have h := sameOriginalFN_book_core_for_left
-    R hp hg hgenus hΓ hsmooth hA hAlt D₀ J hJ hJcuffs hJpants hU φ Θ hφ hΘ hRigid hRealize left
-      hWPForm hFrickeBers hvariation hjets hCompat hRebase hGeom hWPReflection hCartan
-    (Classical.choose_spec hBook)
+    R hp hg hgenus hΓ hA D₀ J hJ hJcuffs hJpants φ Θ hφ hΘ left
+      hRebase
+    (Classical.choose_spec (originalFNBookLeftCopyTransport_proved D₀))
   exact h.2.2.1
 
+include hJ hJcuffs hJpants in
 /-- The original canonical choice contract, specialized from the same
-explicit-left core using the genuine witness supplied by hBook. -/
+explicit-left core using the proved geometric left-copy witness. -/
 theorem sameOriginalFN_book_Wolpert_of_compatible_reflection
-    (hWPForm : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hFrickeBers : Unproved.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
-      R hg hgenus hΓ hfree hp hsmooth hA)
-    (hvariation : ∀ ν : Ball Γ,
-      Unproved.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
-        (deformedNativeSurface R hgenus hΓ hp ν)
-        (deformedNativeSurface_uniformization R hgenus hΓ hp ν) hg
-        (deformedNativeSurface_hasGenus R hgenus hΓ hp ν)
-        (deformedGroup_spec hΓ ν).1
-        (deformedNativeSurface_actsFreely R hgenus hΓ hp ν) hsmooth)
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0})
-    (hCompat : Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize)
     (hRebase : Unproved.Teichmuller.OriginalFNSameCurveDeformedReferenceMarking
-      R hp hg hgenus hΓ hfree hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left)
-    (hGeom : Unproved.Teichmuller.OriginalFNMarkedReflectionPhaseGeometry
-      R hg hgenus hA hAlt D₀ J hJ hJcuffs hJpants)
-    (hWPReflection : Unproved.Teichmuller.OriginalTeichmullerReflectionWPIsometry
-      R hp hg hgenus hΓ J hJ hsmooth)
-    (hCartan :
-      let freeR := closedUniformization_deckActsFreely R hp
-      letI := canonicalComplexChartedSpace R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ freeR hp hsmooth
-      letI : IsManifold 𝓘(ℝ, Fin (3 * g - 3) → ℂ) ω (TeichmullerSpace R) :=
-        Topology.IsOpenEmbedding.isManifold_singleton
-          («I» := 𝓘(ℝ, Fin (3 * g - 3) → ℂ)) (n := ω)
-          (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-            (canonicalHandleGroupPresentation g) hΓ freeR hp hsmooth)
-      ∀ (k : Fin (3 * g - 3))
-        (Y Z : FormInterior.SmoothVectorField 𝓘(ℝ, Fin (3 * g - 3) → ℂ)
-          (M := TeichmullerSpace R)),
-        let data := sameOriginalFN_unitCurve_localFlowData
-          R hp hg hgenus hΓ freeR hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k (left k)
-        Unproved.Teichmuller.OriginalWeilPeterssonFormCartanAlong
-          R hp hg hgenus hΓ freeR hsmooth hWPForm ⊤ 1 (by norm_num)
-          (fun t a => sameOriginalFNUnitCurve R hg hgenus hA hAlt D₀
-            hU φ Θ hφ hΘ hRigid hRealize a k (left k) t)
-          (sameOriginalFNSignedTwistField R hp hg hgenus hΓ freeR hsmooth
-            hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k (left k)) Y Z
-          data.1 data.2.1 data.2.2.1 data.2.2.2) :
+      R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := C
     letI : IsManifold RI ω T := realManifold
@@ -679,55 +436,17 @@ theorem sameOriginalFN_book_Wolpert_of_compatible_reflection
   let := C
   let : IsManifold RI ω T := realManifold
   have h := sameOriginalFN_book_core_for_left
-    R hp hg hgenus hΓ hsmooth hA hAlt D₀ J hJ hJcuffs hJpants hU φ Θ hφ hΘ hRigid hRealize left
-      hWPForm hFrickeBers hvariation hjets hCompat hRebase hGeom hWPReflection hCartan
-    (Classical.choose_spec hBook)
+    R hp hg hgenus hΓ hA D₀ J hJ hJcuffs hJpants φ Θ hφ hΘ left
+      hRebase
+    (Classical.choose_spec (originalFNBookLeftCopyTransport_proved D₀))
   exact h.2.2.2.1
 
+include hJ hJcuffs hJpants in
 /-- The original canonical choice contract, specialized from the same
-explicit-left core using the genuine witness supplied by hBook. -/
+explicit-left core using the proved geometric left-copy witness. -/
 theorem sameOriginalFN_book_length_contraction_of_compatible_reflection
-    (hWPForm : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hFrickeBers : Unproved.Teichmuller.NativeFrickeBersRealAnalyticCompatibility
-      R hg hgenus hΓ hfree hp hsmooth hA)
-    (hvariation : ∀ ν : Ball Γ,
-      Unproved.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
-        (deformedNativeSurface R hgenus hΓ hp ν)
-        (deformedNativeSurface_uniformization R hgenus hΓ hp ν) hg
-        (deformedNativeSurface_hasGenus R hgenus hΓ hp ν)
-        (deformedGroup_spec hΓ ν).1
-        (deformedNativeSurface_actsFreely R hgenus hΓ hp ν) hsmooth)
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0})
-    (hCompat : Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize)
     (hRebase : Unproved.Teichmuller.OriginalFNSameCurveDeformedReferenceMarking
-      R hp hg hgenus hΓ hfree hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize left)
-    (hGeom : Unproved.Teichmuller.OriginalFNMarkedReflectionPhaseGeometry
-      R hg hgenus hA hAlt D₀ J hJ hJcuffs hJpants)
-    (hWPReflection : Unproved.Teichmuller.OriginalTeichmullerReflectionWPIsometry
-      R hp hg hgenus hΓ J hJ hsmooth)
-    (hCartan :
-      let freeR := closedUniformization_deckActsFreely R hp
-      letI := canonicalComplexChartedSpace R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ freeR hp hsmooth
-      letI : IsManifold 𝓘(ℝ, Fin (3 * g - 3) → ℂ) ω (TeichmullerSpace R) :=
-        Topology.IsOpenEmbedding.isManifold_singleton
-          («I» := 𝓘(ℝ, Fin (3 * g - 3) → ℂ)) (n := ω)
-          (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-            (canonicalHandleGroupPresentation g) hΓ freeR hp hsmooth)
-      ∀ (k : Fin (3 * g - 3))
-        (Y Z : FormInterior.SmoothVectorField 𝓘(ℝ, Fin (3 * g - 3) → ℂ)
-          (M := TeichmullerSpace R)),
-        let data := sameOriginalFN_unitCurve_localFlowData
-          R hp hg hgenus hΓ freeR hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k (left k)
-        Unproved.Teichmuller.OriginalWeilPeterssonFormCartanAlong
-          R hp hg hgenus hΓ freeR hsmooth hWPForm ⊤ 1 (by norm_num)
-          (fun t a => sameOriginalFNUnitCurve R hg hgenus hA hAlt D₀
-            hU φ Θ hφ hΘ hRigid hRealize a k (left k) t)
-          (sameOriginalFNSignedTwistField R hp hg hgenus hΓ freeR hsmooth
-            hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat k (left k)) Y Z
-          data.1 data.2.1 data.2.2.1 data.2.2.2) :
+      R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := C
     letI : IsManifold RI ω T := realManifold
@@ -739,9 +458,9 @@ theorem sameOriginalFN_book_length_contraction_of_compatible_reflection
   let : IsManifold RI ω T := realManifold
   dsimp only
   have h := sameOriginalFN_book_core_for_left
-    R hp hg hgenus hΓ hsmooth hA hAlt D₀ J hJ hJcuffs hJpants hU φ Θ hφ hΘ hRigid hRealize left
-      hWPForm hFrickeBers hvariation hjets hCompat hRebase hGeom hWPReflection hCartan
-    (Classical.choose_spec hBook)
+    R hp hg hgenus hΓ hA D₀ J hJ hJcuffs hJpants φ Θ hφ hΘ left
+      hRebase
+    (Classical.choose_spec (originalFNBookLeftCopyTransport_proved D₀))
   exact h.2.2.2.2
 
 end ChosenBookLeft

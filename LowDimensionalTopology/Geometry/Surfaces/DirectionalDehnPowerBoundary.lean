@@ -18,10 +18,9 @@ open Surfaces
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (c d : EssentialSimpleCircle X)
-    (hi : geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass = 1 ∨
-      geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass = 2)
+    (hi : geometricIntersectionNumber R hg hR c.freeClass d.freeClass = 1 ∨
+      geometricIntersectionNumber R hg hR c.freeClass d.freeClass = 2)
     (A : Circle × I → X) (hA : Topology.IsClosedEmbedding A)
     (hAo : IsOpen (A '' {p : Circle × I | 0 < (p.2 : ℝ) ∧ (p.2 : ℝ) < 1}))
     (a : I) (ha : 0 < (a : ℝ) ∧ (a : ℝ) < 1)
@@ -31,7 +30,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 local notation "Tₖ" => (dehnAmbientHomeomorph A hA hAo) ^ k
 local notation "b₊" => essentialSimpleFreeClassEquiv Tₖ d.freeClass
 local notation "b₋" => essentialSimpleFreeClassEquiv (Homeomorph.symm Tₖ) d.freeClass
-local notation "ι" => geometricIntersectionNumber R hg hR hGeom
+local notation "ι" => geometricIntersectionNumber R hg hR
 include hi ha hcore hk
 
 /-- The same original annulus gives both separate inequalities on the
@@ -46,12 +45,12 @@ theorem markedLengthClosure_mul_le_each_dehn_pow_of_small_intersection
       (nonzeroMarkedLengthSpectrum R hg hR a₀) (k : ℝ) c.freeClass d.freeClass b₊ _ f hf
     intro t
     exact (markedLengthSpectrum_mul_le_each_dehn_pow_of_small_intersection
-      R hg hR hGeom c d hi A hA hAo a ha hcore hk t).1
+      R hg hR c d hi A hA hAo a ha hcore hk t).1
   · apply spectrum_mul_le_add_of_mem_projective_closure
       (nonzeroMarkedLengthSpectrum R hg hR a₀) (k : ℝ) c.freeClass d.freeClass b₋ _ f hf
     intro t
     exact (markedLengthSpectrum_mul_le_each_dehn_pow_of_small_intersection
-      R hg hR hGeom c d hi A hA hAo a ha hcore hk t).2
+      R hg hR c d hi A hA hAo a ha hcore hk t).2
 
 /-- Both fixed twist directions give actual intersection lower bounds,
 by the simultaneous marked twist limit. -/
@@ -59,7 +58,7 @@ theorem geometricIntersectionNumber_mul_le_each_dehn_pow_of_small_intersection
     (x : EssentialSimpleFreeClass X) :
     ((k : ℝ) * (ι x c.freeClass : ℝ) ≤ (ι x d.freeClass : ℝ) + (ι x b₊ : ℝ)) ∧
     ((k : ℝ) * (ι x c.freeClass : ℝ) ≤ (ι x d.freeClass : ℝ) + (ι x b₋ : ℝ)) := by
-  obtain ⟨S, hS⟩ := exists_marked_twist_intersection_limit R hg hR hGeom x
+  obtain ⟨S, hS⟩ := exists_marked_twist_intersection_limit R hg hR x
   have hbound : ∀ᶠ t : ℝ in atTop,
       ((k : ℝ) * ((markedLengthSpectrum R hg hR (S t) c.freeClass : ℝ) / t) ≤
         (markedLengthSpectrum R hg hR (S t) d.freeClass : ℝ) / t +
@@ -69,7 +68,7 @@ theorem geometricIntersectionNumber_mul_le_each_dehn_pow_of_small_intersection
           ((markedLengthSpectrum R hg hR (S t) b₋ : ℝ) / t)) := by
     filter_upwards [eventually_gt_atTop (0 : ℝ)] with t ht
     have h := markedLengthSpectrum_mul_le_each_dehn_pow_of_small_intersection
-      R hg hR hGeom c d hi A hA hAo a ha hcore hk (S t)
+      R hg hR c d hi A hA hAo a ha hcore hk (S t)
     constructor
     · simpa only [add_div, mul_div_assoc] using div_le_div_of_nonneg_right h.1 ht.le
     · simpa only [add_div, mul_div_assoc] using div_le_div_of_nonneg_right h.2 ht.le
@@ -82,19 +81,19 @@ theorem geometricIntersectionNumber_mul_le_each_dehn_pow_of_small_intersection
 lower bound for each signed integer power separately. -/
 theorem originalThurstonBoundary_mul_le_each_dehn_pow_of_small_intersection
     (f : NonzeroNonnegativeSpectrum X)
-    (hf : projectivizeNonnegativeSpectrum f ∈ originalThurstonBoundary R hg hR hGeom) :
+    (hf : projectivizeNonnegativeSpectrum f ∈ originalThurstonBoundary R hg hR) :
     ((k : ℝ) * (f.val c.freeClass : ℝ) ≤ (f.val d.freeClass : ℝ) + (f.val b₊ : ℝ)) ∧
     ((k : ℝ) * (f.val c.freeClass : ℝ) ≤ (f.val d.freeClass : ℝ) + (f.val b₋ : ℝ)) := by
   constructor
   · apply spectrum_mul_le_add_of_mem_projective_closure
-      (intersectionSpectrum R hg hR hGeom) (k : ℝ) c.freeClass d.freeClass b₊ _ f hf
+      (intersectionSpectrum R hg hR) (k : ℝ) c.freeClass d.freeClass b₊ _ f hf
     intro x
     exact (geometricIntersectionNumber_mul_le_each_dehn_pow_of_small_intersection
-      R hg hR hGeom c d hi A hA hAo a ha hcore hk x).1
+      R hg hR c d hi A hA hAo a ha hcore hk x).1
   · apply spectrum_mul_le_add_of_mem_projective_closure
-      (intersectionSpectrum R hg hR hGeom) (k : ℝ) c.freeClass d.freeClass b₋ _ f hf
+      (intersectionSpectrum R hg hR) (k : ℝ) c.freeClass d.freeClass b₋ _ f hf
     intro x
     exact (geometricIntersectionNumber_mul_le_each_dehn_pow_of_small_intersection
-      R hg hR hGeom c d hi A hA hAo a ha hcore hk x).2
+      R hg hR c d hi A hA hAo a ha hcore hk x).2
 
 end LowDimensionalTopology.Geometry.Teichmuller

@@ -5,7 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 
-public import LowDimensionalTopology.External.LeanPool.GraphMinor.Surface.SphereDisc
+public import LeanPool.GraphMinor.Surface.SphereDisc
 
 /-! A circle in a sphere with three connected caps has a closed-disc side
 meeting at most one cap. The selected disc and its boundary are the actual

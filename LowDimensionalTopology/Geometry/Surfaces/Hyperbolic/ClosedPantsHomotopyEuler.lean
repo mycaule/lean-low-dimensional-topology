@@ -27,7 +27,7 @@ open scoped ContinuousMap
 namespace LowDimensionalTopology.Geometry.Surfaces
 
 open Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- An actual embedding onto the intrinsic interior of a compact C0
 half-space-charted surface is a homotopy equivalence, by its produced collar. -/

@@ -7,16 +7,16 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.GroupTheory.Pushout.Category
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.Product
-public import LowDimensionalTopology.External.TauCeti.GroupTheory.Abelianization.Basic
+public import TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
+public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph
+public import TauCeti.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
+public import TauCeti.AlgebraicTopology.FundamentalGroup.Product
+public import TauCeti.GroupTheory.Abelianization.Basic
 
 import Mathlib.Analysis.Convex.PathConnected
-import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Basic
-import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
-import LowDimensionalTopology.External.TauCeti.Topology.Circle.Punctured
+import TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Basic
+import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
+import TauCeti.Topology.Circle.Punctured
 
 /-!
 # Abelianization of the Fundamental Group and Mayer--Vietoris Exactness

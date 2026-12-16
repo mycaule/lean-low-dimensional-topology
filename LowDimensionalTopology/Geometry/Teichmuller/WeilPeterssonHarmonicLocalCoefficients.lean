@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalQuasiconformalSmoothing
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonHarmonicVariations
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeInverseBersGermContinuity
 public import LowDimensionalTopology.Geometry.Teichmuller.HarmonicHermitianCompatibility
@@ -29,17 +30,15 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3*g-3)
 local notation "E" => I → ℂ
 local notation "B" => GammaMeasurableBeltrami.Space Γ
 local notation "TI" => 𝓘(ℂ, E)
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "L" => weightedLinearBersCoordinates R hg hgenus hP hΓ hp
-local notation "BC" => bersCoordinates R hg hgenus hP hΓ hfree hp
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "L" => weightedLinearBersCoordinates R hg hgenus hΓ hp
+local notation "BC" => bersCoordinates R hg hgenus hΓ hfree hp
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
 local notation "μ" => fun j : I =>
   (NativeHarmonicBeltrami.ofQuadratic (Γ := Γ) R p hp
     (nativeWeilPeterssonHarmonicFrame (Γ := Γ) R hp hg hgenus hΓ j) : B)
@@ -62,7 +61,7 @@ theorem nativeWeilPeterssonHarmonicCoordinateTangent (t : Fin (3*g-3) → ℂ)
     letI := C
     let Kt : TangentSpace TI a ≃L[ℂ] E := by
       exact nativeWeilPeterssonCoordinateEquiv
-        (Γ := Γ) R hp hg hgenus hΓ hfree hsmooth a
+        (Γ := Γ) R hp hg hgenus hΓ hfree a
     let Dproj : B →L[ℂ] TangentSpace TI a := by
       exact mfderiv 𝓘(ℂ, B) TI β νt.val
     Dproj (μ j) = Kt.symm (Pi.single j (1 : ℂ)) := by
@@ -71,7 +70,7 @@ theorem nativeWeilPeterssonHarmonicCoordinateTangent (t : Fin (3*g-3) → ℂ)
   let a : TeichmullerSpace.{0,0} R := β νt.val
   let := C
   let Kt : TangentSpace TI a ≃L[ℂ] E :=
-    nativeWeilPeterssonCoordinateEquiv (Γ := Γ) R hp hg hgenus hΓ hfree hsmooth a
+    nativeWeilPeterssonCoordinateEquiv (Γ := Γ) R hp hg hgenus hΓ hfree a
   let Dproj : B →L[ℂ] TangentSpace TI a :=
     mfderiv 𝓘(ℂ, B) TI β νt.val
   change Dproj (μ j) = Kt.symm (Pi.single j (1 : ℂ))
@@ -106,10 +105,10 @@ theorem nativeWeilPeterssonHarmonicCoordinateTangent (t : Fin (3*g-3) → ℂ)
     change (L) (nonzeroBersDerivative R hp hg hgenus hΓ νt (A (Pi.single j 1))) =
       Pi.single j 1 at h
     simpa only [hframe] using h
-  have hproj : canonicalBersTangentEquiv R hg hgenus hP hΓ hfree hp hsmooth
+  have hproj : canonicalBersTangentEquiv R hg hgenus hΓ hfree hp
       a (Dproj (μ j)) = nonzeroBersDerivative R hp hg hgenus hΓ νt (μ j) :=
     canonicalBersTangentEquiv_mfderiv_coefficientProjection_nonzero
-      R hg hgenus hΓ hfree hp hsmooth νt (μ j)
+      R hg hgenus hΓ hfree hp νt (μ j)
   apply Kt.injective
   calc
     Kt (Dproj (μ j)) = (L) (nonzeroBersDerivative R hp hg hgenus hΓ νt (μ j)) :=
@@ -124,10 +123,10 @@ local notation "Y" => deformedNativeSurface (Γ := Γ) (p := p) (g := g) R hgenu
 local notation "pY" => deformedTargetCover (Γ := Γ) (p := p) (g := g) R hgenus hΓ hp
 local notation "hpY" => deformedNativeSurface_uniformization
   (Γ := Γ) (p := p) (g := g) R hgenus hΓ hp
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
-local notation "coord" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
-local notation "core" => nativeWeilPeterssonCore R hp hg hgenus hΓ hfree hsmooth
-local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree hsmooth
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
+local notation "coord" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
+local notation "core" => nativeWeilPeterssonCore R hp hg hgenus hΓ hfree
+local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree
 local notation "TH" => nonzeroTangentHarmonicEquiv
   (Γ := Γ) (p := p) (g := g) R hp hg hgenus hΓ hfree
 
@@ -156,7 +155,7 @@ theorem nativeWeilPeterssonLocalCoefficient_harmonicFamily (t : Fin (3*g-3) → 
   let := C
   let Kt : TangentSpace TI a ≃L[ℂ] E := coord a
   let Dproj : B →L[ℂ] TangentSpace TI a := mfderiv 𝓘(ℂ, B) TI β νt.val
-  let THt : TangentSpace TI a ≃L[ℂ] HB := TH νt P F hF hsmooth
+  let THt : TangentSpace TI a ≃L[ℂ] HB := TH νt P F hF
   have hcoords : BC a = t := by
     change BC (β (BersWeighted.ahlforsWeill ((L).symm t))) = t
     rw [← nativeWeilPeterssonHarmonicFrame_sum R hp hg hgenus hΓ t]
@@ -165,15 +164,15 @@ theorem nativeWeilPeterssonLocalCoefficient_harmonicFamily (t : Fin (3*g-3) → 
     calc
       (chart (basePoint R)).symm t = (chart (basePoint R)).symm (BC a) :=
         congrArg (fun s : E => (chart (basePoint R)).symm s) hcoords.symm
-      _ = a := (coefficientProjection_eq_chartSymm_at R hg hgenus hΓ hfree hp hsmooth
+      _ = a := (coefficientProjection_eq_chartSymm_at R hg hgenus hΓ hfree hp
         (basePoint R) νt.val).symm
   have haxes (i : I) : Dproj (μ i) = Kt.symm (Pi.single i (1 : ℂ)) :=
-    nativeWeilPeterssonHarmonicCoordinateTangent R hp hg hgenus hΓ hfree hsmooth t ht i
+    nativeWeilPeterssonHarmonicCoordinateTangent R hp hg hgenus hΓ hfree t ht i
   have htransport (i : I) :
       ((THt (Dproj (μ i))).val.val : ℍ → ℂ) = ((Ht (Lt (μ i))).val : ℍ → ℂ) :=
     congrArg (fun b : HB => (b.val.val : ℍ → ℂ))
       (nonzeroTangentHarmonicEquiv_derivative R hp hg hgenus hΓ hfree
-        νt P F hF hsmooth (μ i))
+        νt P F hF (μ i))
   have hcoef : coeff (basePoint R) j k t =
       WeilPetersson.beltramiPairing F (Ht (Lt (μ j))).val (Ht (Lt (μ k))).val := by
     calc
@@ -188,7 +187,7 @@ theorem nativeWeilPeterssonLocalCoefficient_harmonicFamily (t : Fin (3*g-3) → 
           (haxes j).symm (haxes k).symm
       _ = WeilPetersson.beltramiPairing F
           (THt (Dproj (μ j))).val.val (THt (Dproj (μ k))).val.val :=
-        nativeWeilPeterssonCore_integral R hp hg hgenus hΓ hfree hsmooth
+        nativeWeilPeterssonCore_integral R hp hg hgenus hΓ hfree
           νt P F hF (Dproj (μ j)) (Dproj (μ k))
       _ = WeilPetersson.beltramiPairing F (Ht (Lt (μ j))).val (Ht (Lt (μ k))).val :=
         congrArg₂ (WeilPetersson.beltramiPairing F) (htransport j) (htransport k)
@@ -210,7 +209,7 @@ def nativeWeilPeterssonHarmonicTransportedBasis (t : Fin (3*g-3) → ℂ)
   let := C
   let Kt : TangentSpace TI a ≃L[ℂ] E := coord a
   exact ((Pi.basisFun ℂ I).map Kt.symm.toLinearEquiv).map
-    (TH νt P F hF hsmooth).toLinearEquiv
+    (TH νt P F hF).toLinearEquiv
 
 /-- Each vector of the actual basis is the original transported harmonic
 coefficient, with both independence and spanning supplied by Basis.map. -/
@@ -223,7 +222,7 @@ theorem nativeWeilPeterssonHarmonicTransportedBasis_apply (t : Fin (3*g-3) → �
     let Ht := NativePetersson.harmonicProjection
       (Y νt) P (pY νt) (hpY νt) F hF
     let Lt := gammaDerivative hΓ νt
-    nativeWeilPeterssonHarmonicTransportedBasis R hp hg hgenus hΓ hfree hsmooth
+    nativeWeilPeterssonHarmonicTransportedBasis R hp hg hgenus hΓ hfree
         t ht P F hF j =
       (⟨Ht (Lt (μ j)), ⟨Lt (μ j), rfl⟩⟩ :
         NativePetersson.Harmonic (Y νt) P (pY νt) (hpY νt) F hF) := by
@@ -235,9 +234,9 @@ theorem nativeWeilPeterssonHarmonicTransportedBasis_apply (t : Fin (3*g-3) → �
   let := C
   let Kt : TangentSpace TI a ≃L[ℂ] E := coord a
   let Dproj : B →L[ℂ] TangentSpace TI a := mfderiv 𝓘(ℂ, B) TI β νt.val
-  let THt : TangentSpace TI a ≃L[ℂ] HB := TH νt P F hF hsmooth
+  let THt : TangentSpace TI a ≃L[ℂ] HB := TH νt P F hF
   have haxis : Dproj (μ j) = Kt.symm (Pi.single j (1 : ℂ)) :=
-    nativeWeilPeterssonHarmonicCoordinateTangent R hp hg hgenus hΓ hfree hsmooth t ht j
+    nativeWeilPeterssonHarmonicCoordinateTangent R hp hg hgenus hΓ hfree t ht j
   change THt (Kt.symm ((Pi.basisFun ℂ I) j)) = _
   calc
     THt (Kt.symm ((Pi.basisFun ℂ I) j)) = THt (Kt.symm (Pi.single j (1 : ℂ))) :=
@@ -245,6 +244,6 @@ theorem nativeWeilPeterssonHarmonicTransportedBasis_apply (t : Fin (3*g-3) → �
     _ = THt (Dproj (μ j)) := congrArg THt haxis.symm
     _ = (⟨Ht (Lt (μ j)), ⟨Lt (μ j), rfl⟩⟩ : HB) :=
       nonzeroTangentHarmonicEquiv_derivative R hp hg hgenus hΓ hfree
-        νt P F hF hsmooth (μ j)
+        νt P F hF (μ j)
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

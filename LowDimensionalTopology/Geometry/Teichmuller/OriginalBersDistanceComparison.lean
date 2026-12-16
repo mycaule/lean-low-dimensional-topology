@@ -30,8 +30,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
 
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "π" => coefficientProjection R hg hgenus hP hΓ hfree hp
+local notation "π" => coefficientProjection R hg hgenus hΓ hfree hp
 local notation "B" => BersWeighted.automorphicProjection hΓ
 
 /-- A small upper bound for the actual full-log distance controls the actual
@@ -43,18 +42,18 @@ theorem norm_bersProjection_sub_le_three_mul_of_distance_lt
   let a : LiZhongQC.TeichGamma Γ := Quotient.mk _ (toSourceGamma μ)
   let b : LiZhongQC.TeichGamma Γ := Quotient.mk _ (toSourceGamma ν)
   have hπ (κ : Ball Γ) : π κ.val =
-      coefficientProjectionBall R hg hgenus hP hΓ hfree hp κ := by
+      coefficientProjectionBall R hg hgenus hΓ hfree hp κ := by
     simp only [coefficientProjection, dite_eq_left (Ball.norm_lt_one κ)]
   have hdist : fromQCDistance R (π μ.val) (π ν.val) =
       2 * LiZhongQC.teichDistanceGamma a b := by
-    rw [hπ, hπ, fromQCDistance_eq_two_mul_gamma R hg hgenus hP hΓ hfree hp]
+    rw [hπ, hπ, fromQCDistance_eq_two_mul_gamma R hg hgenus hΓ hfree hp]
     change 2 * LiZhongQC.teichDistanceGamma
-      ((gammaEquiv R hg hgenus hP hΓ hfree hp)
-        ((gammaEquiv R hg hgenus hP hΓ hfree hp).symm a))
-      ((gammaEquiv R hg hgenus hP hΓ hfree hp)
-        ((gammaEquiv R hg hgenus hP hΓ hfree hp).symm b)) = _
-    rw [(gammaEquiv R hg hgenus hP hΓ hfree hp).apply_symm_apply,
-      (gammaEquiv R hg hgenus hP hΓ hfree hp).apply_symm_apply]
+      ((gammaEquiv R hg hgenus hΓ hfree hp)
+        ((gammaEquiv R hg hgenus hΓ hfree hp).symm a))
+      ((gammaEquiv R hg hgenus hΓ hfree hp)
+        ((gammaEquiv R hg hgenus hΓ hfree hp).symm b)) = _
+    rw [(gammaEquiv R hg hgenus hΓ hfree hp).apply_symm_apply,
+      (gammaEquiv R hg hgenus hΓ hfree hp).apply_symm_apply]
   have hdγ : LiZhongQC.teichDistanceGamma a b < δ / 2 := by
     rw [hdist] at hd
     linarith

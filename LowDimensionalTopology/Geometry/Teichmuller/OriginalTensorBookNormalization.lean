@@ -24,9 +24,8 @@ universe u
 def metricTensorBookL2Pairing
     {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (g : SmoothSurfaceMetric R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R g)
     (h k : SmoothSymmetricTwoTensor R) : ℝ :=
-  (1 / 4 : ℝ) * metricTensorL2Pairing R g harea h k
+  (1 / 4 : ℝ) * metricTensorL2Pairing R g h k
 
 /-- The rescaled contraction has the literal quadratic coefficient convention,
 including the trace part, on the same original tangent slots. -/

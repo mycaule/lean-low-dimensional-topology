@@ -27,7 +27,7 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 
 /-- A proper holomorphic family with genuine compact fibres for all native classes. -/
 theorem exists_proper_holomorphic_family {g : ℕ} (hg : 1 < g)
-    (hgenus : R.HasGenus g) (hPresentation : Unproved.HandleGroupPresentation g)
+    (hgenus : R.HasGenus g)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)}
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
     {p : UpperHalfPlane → X}
@@ -47,29 +47,29 @@ theorem exists_proper_holomorphic_family {g : ℕ} (hg : 1 < g)
           range j = pr ⁻¹' {⟨coords a, mem_range_self a⟩} ∧
           (∀ z (hz : z ∈ LiZhongQC.bersDisc Γ
               (LiZhongQC.bersMapGamma Γ
-                (gammaEquiv R hg hgenus hPresentation hΓ hfree hp a))),
+                (gammaEquiv R hg hgenus hΓ hfree hp a))),
             j (cov z) = Quot.mk _
               ⟨(LiZhongQC.bersMapGamma Γ
-                  (gammaEquiv R hg hgenus hPresentation hΓ hfree hp a), z),
-                ⟨gammaEquiv R hg hgenus hPresentation hΓ hfree hp a, rfl⟩, hz⟩) ∧
+                  (gammaEquiv R hg hgenus hΓ hfree hp a), z),
+                ⟨gammaEquiv R hg hgenus hΓ hfree hp a, rfl⟩, hz⟩) ∧
           MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ) cov
             (LiZhongQC.bersDisc Γ (LiZhongQC.bersMapGamma Γ
-              (gammaEquiv R hg hgenus hPresentation hΓ hfree hp a))) ∧
+              (gammaEquiv R hg hgenus hΓ hfree hp a))) ∧
           ∀ z ∈ LiZhongQC.bersDisc Γ (LiZhongQC.bersMapGamma Γ
-              (gammaEquiv R hg hgenus hPresentation hΓ hfree hp a)),
+              (gammaEquiv R hg hgenus hΓ hfree hp a)),
             ∀ w ∈ LiZhongQC.bersDisc Γ (LiZhongQC.bersMapGamma Γ
-                (gammaEquiv R hg hgenus hPresentation hΓ hfree hp a)),
+                (gammaEquiv R hg hgenus hΓ hfree hp a)),
               cov z = cov w ↔ ∃ γ ∈ Γ, w = LiZhongQC.bersFiberAction Γ γ
                 (LiZhongQC.bersMapGamma Γ
-                  (gammaEquiv R hg hgenus hPresentation hΓ hfree hp a)) z := by
+                  (gammaEquiv R hg hgenus hΓ hfree hp a)) z := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   let := R.t2Space
   let := R.connectedSpace
   let := R.compactSpace
   obtain ⟨c, hc, hopen, τ, atlas, hmanifold, pr, hfamily, hfibre⟩ :=
-    LiZhongQC.thm34_1_bers hg (R.sourceHasGenus hgenus hPresentation) hΓ hfree hp
-  let e := gammaEquiv R hg hgenus hPresentation hΓ hfree hp
+    LiZhongQC.thm34_1_bers hg (R.sourceHasGenus hgenus) hΓ hfree hp
+  let e := gammaEquiv R hg hgenus hΓ hfree hp
   have hrange : range (c ∘ e) = range c := by
     ext v
     constructor

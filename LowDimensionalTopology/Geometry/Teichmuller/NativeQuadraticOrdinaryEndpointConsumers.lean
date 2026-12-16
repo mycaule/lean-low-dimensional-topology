@@ -16,12 +16,11 @@ noncomputable section
 set_option autoImplicit false
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open Surfaces LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open Surfaces LiZhongQC
 
 /-- The same source-smooth segment is a native local geodesic, using the
 remaining explicit zero-endpoint ray input. -/
 theorem native_sourceSmooth_segment_isPhiGeodesic_of_zeroEndpointRay
-    (hzero : NativeQuadraticZeroEndpointRay)
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
@@ -35,21 +34,16 @@ theorem native_sourceSmooth_segment_isPhiGeodesic_of_zeroEndpointRay
         HasPiecewiseSmoothChartSubdivision upperHalfNativeSurface L →
         IsQuadraticSegment upperHalfNativeSurface qH L.toContinuousMap →
         IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) L := by
-  exact native_sourceSmooth_segment_isPhiGeodesic nativeQuadraticOrdinaryEndpointRay
-    hzero R q hq (Γ := Γ) (p := p)
+  exact native_sourceSmooth_segment_isPhiGeodesic
+    R q hq (Γ := Γ) (p := p)
 
 /-- The supplied segment has the same unique minimizing range under the
 remaining zero-endpoint, normalization, cofinality and geometric inputs. -/
 theorem native_sourceSmooth_segment_uniqueGlobalMinimizer_of_zeroEndpointRay
-    (happrox : NativeQuadraticSmoothCofinality) (hzero : NativeQuadraticZeroEndpointRay)
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (g : ℕ) (hg : 2 ≤ g) (hgenus : R.HasGenus g)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
-    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X}
-    (hregular : QuadraticGeodesicSourceSmoothTrace R q hq (Γ := Γ) (p := p))
-    (hbigon : QuadraticGeodesicBigonExtraction R q hq (Γ := Γ) (p := p))
-    (hextract : QuadraticGeodesicFinitePolygonExtraction R q hq (Γ := Γ) (p := p))
-    (hangle : QuadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p := p)) :
+    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     ∀ hp : IsUniformization Γ p,
@@ -62,7 +56,7 @@ theorem native_sourceSmooth_segment_uniqueGlobalMinimizer_of_zeroEndpointRay
         IsGlobalQuadraticMinimizer upperHalfNativeSurface qH L ∧
           ∀ δ : Path a b, IsGlobalQuadraticMinimizer upperHalfNativeSurface qH δ →
             Set.range δ = Set.range L := by
-  exact native_sourceSmooth_segment_uniqueGlobalMinimizer_of_normalization happrox
-    nativeQuadraticOrdinaryEndpointRay hzero R g hg hgenus q hq hregular hbigon hextract hangle
+  exact native_sourceSmooth_segment_uniqueGlobalMinimizer_of_normalization
+    R g hg hgenus q hq
 
 end LowDimensionalTopology.Geometry.Teichmuller

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalFNTwistPhaseAnalytic
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNRealization
 
 /-! The actual full marked transport maps open intrinsic kernels exactly.
 The given three-cuff census and closed-cuff images determine the entire

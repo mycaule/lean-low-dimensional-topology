@@ -8,8 +8,8 @@ module
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.ClosedPantsHomotopyEuler
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.NegativeEulerNonElementary
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.PairOfPantsOpenCover
-public import LowDimensionalTopology.External.TauCeti.Topology.CWComplex.Classical.Circle
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.MayerVietoris
+public import TauCeti.Topology.CWComplex.Classical.Circle
+public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.MayerVietoris
 
 /-!
 # The actual original pants piece has Euler characteristic minus one
@@ -30,7 +30,7 @@ open scoped ContinuousMap
 namespace LowDimensionalTopology.Geometry.Surfaces
 
 open Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- The original planar pants has Euler characteristic minus one whenever
 its genuine finite CW type is available. -/

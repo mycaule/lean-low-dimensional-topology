@@ -25,17 +25,16 @@ classes. The required geometric estimate is explicit, with the same model. -/
 theorem finite_intersection_sublevel_of_geodesic_length_bound
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (M : HyperbolicSurfaceModel R.toRiemannSurface)
     (S : Finset (EssentialSimpleFreeClass X)) (C : ℝ) (hC : 0 ≤ C)
     (hbound : ∀ q : OriginalClosedGeodesic M,
       Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X) →
       ∀ c : EssentialSimpleCircle X, range c.val = range q.curve →
         q.length.toReal ≤ C *
-          ((∑ b ∈ S, geometricIntersectionNumber R hg hR hGeom c.freeClass b : ℕ) : ℝ))
+          ((∑ b ∈ S, geometricIntersectionNumber R hg hR c.freeClass b : ℕ) : ℝ))
     (N : ℕ) :
     {a : EssentialSimpleFreeClass X |
-      ∑ b ∈ S, geometricIntersectionNumber R hg hR hGeom a b ≤ N}.Finite := by
+      ∑ b ∈ S, geometricIntersectionNumber R hg hR a b ≤ N}.Finite := by
   classical
   let := R.compactSpace
   let := R.t2Space
@@ -60,23 +59,22 @@ a finite-class condition under the same actual geometric length estimate. -/
 theorem finite_coordinate_box_of_geodesic_length_bound
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (M : HyperbolicSurfaceModel R.toRiemannSurface)
     (S : Finset (EssentialSimpleFreeClass X)) (C : ℝ) (hC : 0 ≤ C)
     (hbound : ∀ q : OriginalClosedGeodesic M,
       Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X) →
       ∀ c : EssentialSimpleCircle X, range c.val = range q.curve →
         q.length.toReal ≤ C *
-          ((∑ b ∈ S, geometricIntersectionNumber R hg hR hGeom c.freeClass b : ℕ) : ℝ))
+          ((∑ b ∈ S, geometricIntersectionNumber R hg hR c.freeClass b : ℕ) : ℝ))
     (N : ℕ) :
     {a : EssentialSimpleFreeClass X |
-      ∀ b ∈ S, geometricIntersectionNumber R hg hR hGeom a b ≤ N}.Finite := by
+      ∀ b ∈ S, geometricIntersectionNumber R hg hR a b ≤ N}.Finite := by
   classical
   apply (finite_intersection_sublevel_of_geodesic_length_bound
-    R hg hR hGeom M S C hC hbound (S.card * N)).subset
+    R hg hR M S C hC hbound (S.card * N)).subset
   intro a ha
   calc
-    ∑ b ∈ S, geometricIntersectionNumber R hg hR hGeom a b ≤ ∑ _b ∈ S, N :=
+    ∑ b ∈ S, geometricIntersectionNumber R hg hR a b ≤ ∑ _b ∈ S, N :=
       Finset.sum_le_sum (fun b hb => ha b hb)
     _ = S.card * N := by simp
 

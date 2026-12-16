@@ -1,6 +1,9 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalClosedVectorFieldLocalVariation
+public import LowDimensionalTopology.Geometry.Teichmuller.MappingClassGroup
+public import LowDimensionalTopology.Geometry.Teichmuller.RiemannianConformality
+public import LowDimensionalTopology.Geometry.Teichmuller.SmoothFormInterior
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricGreenPartition
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalVectorLocalization
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalVectorVariationComposition
@@ -30,12 +33,23 @@ universe u
 jointly smooth local family in the original homotopy-identity subgroup. -/
 theorem originalClosedVectorFieldLocalVariation {X : Type u} [TopologicalSpace X]
     (R : ClosedRiemannSurface X) :
-    LowDimensionalTopology.Unproved.Teichmuller.OriginalClosedVectorFieldLocalVariation R := by
+    let := R.toRiemannAtlas.toChartedSpace
+    let := R.toRiemannAtlas.isRealManifold
+    ∀ V : FormInterior.SmoothVectorField 𝓘(ℝ, ℂ) (M := X),
+      ∃ (epsilon : ℝ), 0 < epsilon ∧
+        ∃ Phi : ℝ → ↥(OrientedSurfaceAut.homotopyIdentitySubgroup R),
+          (∀ x : X, (Phi 0).val.smooth.toHomeomorph x = x) ∧
+          ContMDiffOn (𝓘(ℝ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ) ∞
+            (fun p : ℝ × X => (Phi p.1).val.smooth.toHomeomorph p.2)
+            (Set.Ioo (-epsilon) epsilon ×ˢ Set.univ) ∧
+          ∀ (e : OriginalComplexChart R.toRiemannSurface)
+              (x : X) (hx : x ∈ e.val.source),
+            HasDerivAt (fun t : ℝ => e.val ((Phi t).val.smooth.toHomeomorph x))
+              (SmoothSurfaceEquiv.originalChartDifferentialEquiv e x hx (V x)) 0 := by
   classical
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
-  dsimp only [Unproved.Teichmuller.OriginalClosedVectorFieldLocalVariation]
-  intro V
+  intro _ _ V
   obtain ⟨ρ, s, hsub, _hoff, hsum⟩ := exists_finite_chart_partition R
   have hlocal (i : X) := exists_localized_native_variation R
     (chosenChart R.toRiemannSurface i) (ρ i) (hsub i) (ρ i).contMDiff V

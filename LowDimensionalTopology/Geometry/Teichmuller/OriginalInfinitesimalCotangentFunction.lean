@@ -28,14 +28,13 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {Γ : Subgroup Deck} (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
     {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "β" => coefficientProjection R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
-local notation "F₀" => originalInfinitesimalTangentFunction R hg hgenus hΓ hfree hp hsmooth
+  hΓ hfree hp
+local notation "F₀" => originalInfinitesimalTangentFunction R hg hgenus hΓ hfree hp
 
 /-- The extended polar supremum on the original complex cotangent fibre.
 Finiteness and norm properties are separate assertions. -/
@@ -52,7 +51,7 @@ theorem norm_pairing_le_originalInfinitesimalCotangentFunction (a : TeichmullerS
     ∀ (ℓ : StrongDual ℂ (TangentSpace 𝓘(ℂ, E) a))
       (v : TangentSpace 𝓘(ℂ, E) a), F₀ a v ≤ 1 →
         ENNReal.ofReal ‖ℓ v‖ ≤
-          originalInfinitesimalCotangentFunction R hg hgenus hΓ hfree hp hsmooth a ℓ := by
+          originalInfinitesimalCotangentFunction R hg hgenus hΓ hfree hp a ℓ := by
   let := C
   intro ℓ v hv
   exact le_iSup_of_le v (le_iSup_of_le hv le_rfl)
@@ -74,8 +73,8 @@ def originalDeformedTangentQuadraticDuality :
     letI := C
     TangentSpace 𝓘(ℂ, E) (β ν.val) ≃L[ℂ] StrongDual ℂ Q := by
   let := C
-  exact ((canonicalBersTangentEquiv R hg hgenus (canonicalHandleGroupPresentation g)
-    hΓ hfree hp hsmooth (β ν.val)).trans
+  exact ((canonicalBersTangentEquiv R hg hgenus
+    hΓ hfree hp (β ν.val)).trans
       (inverseBersDerivativeEquiv R hp hg hgenus hΓ ν).symm).trans
         (BersWeighted.automorphicPeterssonDuality Y pY hpY hΔ P D hD)
 
@@ -86,14 +85,14 @@ def originalNativeQuadraticCovector (q : Q) :
     StrongDual ℂ (TangentSpace 𝓘(ℂ, E) (β ν.val)) := by
   let := C
   exact (ContinuousLinearMap.apply ℂ ℂ q).comp
-    (originalDeformedTangentQuadraticDuality R hg hgenus hΓ hfree hp hsmooth ν P D hD).toContinuousLinearMap
+    (originalDeformedTangentQuadraticDuality R hg hgenus hΓ hfree hp ν P D hD).toContinuousLinearMap
 
 /-- On every genuine coefficient projection derivative the native covector
 is the original integral with the actual transported Beltrami direction. -/
 theorem originalNativeQuadraticCovector_projection_derivative
     (q : Q) (μ : Space Γ) :
     letI := C
-    originalNativeQuadraticCovector R hg hgenus hΓ hfree hp hsmooth ν P D hD q
+    originalNativeQuadraticCovector R hg hgenus hΓ hfree hp ν P D hD q
       (mfderiv 𝓘(ℂ, Space Γ) 𝓘(ℂ, E) β ν.val μ) =
         ∫ z in UpperHalfPlane.coe '' D,
           planeRepresentative (gammaDerivative hΓ ν μ).val z *
@@ -102,8 +101,8 @@ theorem originalNativeQuadraticCovector_projection_derivative
   let := C
   change BersWeighted.automorphicPeterssonDuality Y pY hpY hΔ P D hD
     ((inverseBersDerivativeEquiv R hp hg hgenus hΓ ν).symm
-      (canonicalBersTangentEquiv R hg hgenus (canonicalHandleGroupPresentation g)
-        hΓ hfree hp hsmooth (β ν.val) (mfderiv 𝓘(ℂ, Space Γ) 𝓘(ℂ, E) β ν.val μ))) q = _
+      (canonicalBersTangentEquiv R hg hgenus
+        hΓ hfree hp (β ν.val) (mfderiv 𝓘(ℂ, Space Γ) 𝓘(ℂ, E) β ν.val μ))) q = _
   rw [canonicalBersTangentEquiv_mfderiv_coefficientProjection_nonzero]
   change BersWeighted.automorphicPeterssonDuality Y pY hpY hΔ P D hD
     ((inverseBersDerivativeEquiv R hp hg hgenus hΓ ν).symm
@@ -117,7 +116,7 @@ theorem originalNativeQuadraticCovector_projection_derivative
 quadratic covectors at every original coefficient centre. -/
 def originalNativeQuadraticCotangentFunction (q : Q) : ℝ≥0∞ := by
   let := C
-  exact originalInfinitesimalCotangentFunction R hg hgenus hΓ hfree hp hsmooth (β ν.val)
-    (originalNativeQuadraticCovector R hg hgenus hΓ hfree hp hsmooth ν P D hD q)
+  exact originalInfinitesimalCotangentFunction R hg hgenus hΓ hfree hp (β ν.val)
+    (originalNativeQuadraticCovector R hg hgenus hΓ hfree hp ν P D hD q)
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

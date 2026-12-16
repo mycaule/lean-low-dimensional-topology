@@ -6,7 +6,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalCircleAffineLift
-public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNConditionalHomeomorph
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNAnalyticRealCoordinates
 
 /-! Exact real angles and marked-class identification from continuous
 original paths and explicit circle-phase geometry. Length and circle-phase
@@ -24,9 +24,8 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
 variable {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
+
 variable (D₀ : OriginalFNRealization M inc)
 
 /-- Continuous circle-phase laws and fixed actual length coordinates
@@ -38,13 +37,13 @@ theorem originalFNRealCoordinateMap_eq_update_of_circle_path
     (x₀ : nativeFrickeImage hA) (x : C(ℝ, nativeFrickeImage hA)) (hx₀ : x 0 = x₀)
     (j : Fin (3 * g - 3)) (a : ℝ)
     (hlength : ∀ t : ℝ,
-      (originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ (x t)).1 =
-        (originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ x₀).1)
+      (originalFNRealCoordinateMap R hg hgenus hA D₀ Θ (x t)).1 =
+        (originalFNRealCoordinateMap R hg hgenus hA D₀ Θ x₀).1)
     (hphase : ∀ (t : ℝ) (k : Fin (3 * g - 3)), φ (x t) k =
       if k = j then φ x₀ k * Circle.exp (a * t) else φ x₀ k) :
     ∀ t : ℝ,
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ (x t) =
-        ((originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ x₀).1,
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ (x t) =
+        ((originalFNRealCoordinateMap R hg hgenus hA D₀ Θ x₀).1,
           Function.update (Θ x₀) j (Θ x₀ j + a * t)) := by
   let θ : C(ℝ, Fin (3 * g - 3) → ℝ) := Θ.comp x
   have hθ (t : ℝ) (k : Fin (3 * g - 3)) : Circle.exp (θ t k) = φ (x t) k :=
@@ -69,32 +68,32 @@ theorem originalFN_class_path_eq_inverse_of_circle_phases
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hΘ : ∀ k, Circle.exp ∘ (fun x => Θ x k) = fun x => φ x k)
-    (hF : IsHomeomorph (originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ))
+    (hF : IsHomeomorph (originalFNRealCoordinateMap R hg hgenus hA D₀ Θ))
     (j : Fin (3 * g - 3)) (a : ℝ) :
     let := nativeFrickeTopology hA
-    let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-    let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+    let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+    let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
     ∀ (δ γ : C(ℝ, TeichmullerSpace.{0, 0} R)),
       δ 0 = TeichmullerSpace.basePoint R →
-      (∀ t : ℝ, (F (nativeFrickeHomeomorph hA hAlt (δ t))).1 = (F x₀).1) →
+      (∀ t : ℝ, (F (nativeFrickeHomeomorph hA (δ t))).1 = (F x₀).1) →
       (∀ (t : ℝ) (k : Fin (3 * g - 3)),
-        φ (nativeFrickeHomeomorph hA hAlt (δ t)) k =
+        φ (nativeFrickeHomeomorph hA (δ t)) k =
           if k = j then φ x₀ k * Circle.exp (a * t) else φ x₀ k) →
-      (∀ ξ : ℝ, F (nativeFrickeHomeomorph hA hAlt (γ ξ)) =
+      (∀ ξ : ℝ, F (nativeFrickeHomeomorph hA (γ ξ)) =
         ((F x₀).1, Function.update (F x₀).2 j ξ)) →
       ∀ t : ℝ, δ t = γ ((F x₀).2 j + a * t) := by
   let := nativeFrickeTopology hA
-  let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-  let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+  let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+  let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
   dsimp only
   intro δ γ hδ₀ hlength hphase hγ t
   let x : C(ℝ, nativeFrickeImage hA) :=
-    ⟨fun u => nativeFrickeHomeomorph hA hAlt (δ u),
-      (nativeFrickeHomeomorph hA hAlt).continuous.comp δ.continuous⟩
-  have hx₀ : x 0 = x₀ := congrArg (nativeFrickeHomeomorph hA hAlt) hδ₀
+    ⟨fun u => nativeFrickeHomeomorph hA (δ u),
+      (nativeFrickeHomeomorph hA).continuous.comp δ.continuous⟩
+  have hx₀ : x 0 = x₀ := congrArg (nativeFrickeHomeomorph hA) hδ₀
   have hcoords := originalFNRealCoordinateMap_eq_update_of_circle_path
-    R hg hgenus hA hAlt D₀ φ Θ hΘ x₀ x hx₀ j a hlength hphase t
-  apply (nativeFrickeHomeomorph hA hAlt).injective
+    R hg hgenus hA D₀ φ Θ hΘ x₀ x hx₀ j a hlength hphase t
+  apply (nativeFrickeHomeomorph hA).injective
   apply hF.injective
   exact hcoords.trans (hγ ((F x₀).2 j + a * t)).symm
 

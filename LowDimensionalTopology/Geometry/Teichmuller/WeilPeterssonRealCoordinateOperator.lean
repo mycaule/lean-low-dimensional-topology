@@ -24,15 +24,14 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3*g-3) → ℂ
 local notation "TI" => 𝓘(ℂ, E)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
-local notation "coord" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
-local notation "realPair" => nativeWeilPeterssonRealCoordinatePairing R hp hg hgenus hΓ hfree hsmooth
+  hΓ hfree hp
+local notation "coord" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
+local notation "realPair" => nativeWeilPeterssonRealCoordinatePairing R hp hg hgenus hΓ hfree
 
 /-- The whole original real bilinear form, in the actual inverse Bers coordinates. -/
 def nativeWeilPeterssonRealCoordinateOperator (a : TeichmullerSpace.{0,0} R) (t : E) :
@@ -40,30 +39,29 @@ def nativeWeilPeterssonRealCoordinateOperator (a : TeichmullerSpace.{0,0} R) (t 
   let := C
   let q := (chart a).symm t
   let L : TangentSpace TI q ≃ₗ[ℝ] E := (coord q).toLinearEquiv.restrictScalars ℝ
-  exact ((nativeWeilPeterssonRealBilinForm R hp hg hgenus hΓ hfree hsmooth q).compl₁₂
+  exact ((nativeWeilPeterssonRealBilinForm R hp hg hgenus hΓ hfree q).compl₁₂
     L.symm.toLinearMap L.symm.toLinearMap).toContinuousBilinearMap
 
 /-- Evaluation is exactly the already defined original twice-real-part pairing. -/
 @[simp] theorem nativeWeilPeterssonRealCoordinateOperator_apply
     (a : TeichmullerSpace.{0,0} R) (t v w : E) :
-    nativeWeilPeterssonRealCoordinateOperator R hp hg hgenus hΓ hfree hsmooth a t v w =
+    nativeWeilPeterssonRealCoordinateOperator R hp hg hgenus hΓ hfree a t v w =
       realPair a v w t := rfl
 
 /-- The full normed bilinear-operator family is smooth under the same explicit
 analytic input, for every actual Bers chart. -/
 theorem contDiffOn_nativeWeilPeterssonRealCoordinateOperator_of_localSmoothness
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth) (a : TeichmullerSpace.{0,0} R) :
+    (a : TeichmullerSpace.{0,0} R) :
     ContDiffOn ℝ ∞
-      (nativeWeilPeterssonRealCoordinateOperator R hp hg hgenus hΓ hfree hsmooth a)
+      (nativeWeilPeterssonRealCoordinateOperator R hp hg hgenus hΓ hfree a)
       (chart a).target := by
   apply contDiffOn_clm_apply.mpr
   intro v
   apply contDiffOn_clm_apply.mpr
   intro w
   exact (contDiffOn_nativeWeilPeterssonRealCoordinatePairing_of_localSmoothness
-    R hp hg hgenus hΓ hfree hsmooth hWP a v w).congr
+    R hp hg hgenus hΓ hfree a v w).congr
       (fun t _ => nativeWeilPeterssonRealCoordinateOperator_apply
-        R hp hg hgenus hΓ hfree hsmooth a t v w)
+        R hp hg hgenus hΓ hfree a t v w)
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

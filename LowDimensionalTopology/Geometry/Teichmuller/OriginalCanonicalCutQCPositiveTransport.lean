@@ -6,7 +6,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 
 public import LowDimensionalTopology.Geometry.Auxiliary.Analysis.SensePreservingLocalWinding
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalCanonicalCutQCPositiveTransport
+public import LowDimensionalTopology.Geometry.Surfaces.Topology.OriginalCanonicalCut
 
 /-!
 # Quasiconformal transport of the same positive canonical cut
@@ -53,7 +53,17 @@ theorem originalCanonicalCutQCPositiveTransport
     {g : ℕ} (hg : 1 < g) (p : X)
     (D : OriginalOrientedCanonicalCut R g
       (lt_trans Nat.zero_lt_one hg) p) :
-    LowDimensionalTopology.Unproved.Teichmuller.OriginalCanonicalCutQCPositiveTransport R hg p D := by
+    ∀ {Y : Type} [TopologicalSpace Y] (S : ClosedRiemannSurface Y)
+      (f : X ≃ₜ Y),
+      (letI := R.toRiemannAtlas.toChartedSpace
+       letI := S.toRiemannAtlas.toChartedSpace
+       LiZhongQC.IsQCRS f) →
+      ∀ c ∈ S.toRiemannAtlas.charts,
+        LiZhongQC.IsSensePreserving
+          (fun z => c (originalCanonicalCutPlane
+            (f.symm.trans D.polygon) z))
+          (Metric.ball (0 : ℂ) 1 ∩
+            originalCanonicalCutPlane (f.symm.trans D.polygon) ⁻¹' c.source) := by
   intro Y _ S f hf c hc
   let := R.toRiemannAtlas.toChartedSpace
   let := S.toRiemannAtlas.toChartedSpace

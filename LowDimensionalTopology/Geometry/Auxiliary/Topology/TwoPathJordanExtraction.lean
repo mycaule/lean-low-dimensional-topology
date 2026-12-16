@@ -1,7 +1,7 @@
 /- Released under Apache 2.0 license as described in the file LICENSE. -/
 module
 
-public import LowDimensionalTopology.External.TauCeti.Topology.JordanCurve.Path
+public import TauCeti.Topology.JordanCurve.Path
 public import LowDimensionalTopology.Geometry.Auxiliary.Topology.LocallyInjectiveIntervalLoop
 public import Mathlib.Topology.Subpath
 

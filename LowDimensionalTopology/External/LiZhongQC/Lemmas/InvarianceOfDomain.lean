@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Complex.Tietze
 public import LowDimensionalTopology.External.LiZhongQC.Lemmas.Winding
 public import LowDimensionalTopology.External.LiZhongQC.Lemmas.JordanBridge
 

@@ -25,13 +25,11 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
 variable {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
+
 variable (D₀ : OriginalFNRealization M inc)
 
 theorem exists_originalGeodesicSignedFNDeformation_data
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -41,10 +39,6 @@ theorem exists_originalGeodesicSignedFNDeformation_data
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun x => Θ x j) = fun x => φ x j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
     {Γ : Subgroup Deck}
     (hp : let := R.toRiemannAtlas.toChartedSpace
       LiZhongQC.IsUniformization Γ M.halfPlaneCover)
@@ -53,24 +47,19 @@ theorem exists_originalGeodesicSignedFNDeformation_data
     (hAΓ : A ∈ Γ)
     (hcov : LiZhongQC.Covers M.halfPlaneCover A q.toLoop)
     (hQA : Hyperbolic.realSLMobius (Q * A * Q⁻¹) =
-      Hyperbolic.realSLMobius (Fuchsian.hLogDilationSL s))
-    (hGeom : Unproved.Teichmuller.OriginalSignedAngularTwistMarkingRealization
-      R hg hgenus hA hAlt D₀ φ Θ hφ hΘ
-      (originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA hAlt D₀
-        hU φ Θ hφ hΘ hRigid hRealize)
-      hp j A Q s hs hAΓ (by simpa only [hC] using hcov) hQA) :
+      Hyperbolic.realSLMobius (Fuchsian.hLogDilationSL s)) :
     let := R.toRiemannAtlas.toChartedSpace
     let := nativeFrickeTopology hA
     let pQ := LiZhongQC.adjustProjection M.halfPlaneCover Q
     let ΓQ := Γ.map (MulAut.conj Q).toMonoidHom
     let θ := canonicalBandWidth s hs
-    let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-    let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+    let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+    let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
     let lengths₀ := (F x₀).1
     let angles₀ := (F x₀).2
     ∃ m : ℝ → LiZhongQC.MarkedRS X,
       ∃ γ : C(ℝ, TeichmullerSpace.{0, 0} R),
-        (∀ ξ : ℝ, F (nativeFrickeHomeomorph hA hAlt (γ ξ)) =
+        (∀ ξ : ℝ, F (nativeFrickeHomeomorph hA (γ ξ)) =
           (lengths₀, Function.update angles₀ j ξ)) ∧
         ∃ (b : Fin 2) (v : C(I, ℍ)),
           (∀ u : I, pQ (v u) =
@@ -88,8 +77,8 @@ theorem exists_originalGeodesicSignedFNDeformation_data
   let := nativeFrickeTopology hA
   have hcovD : LiZhongQC.Covers M.halfPlaneCover A (D₀.cuff j).toLoop := by
     simpa only [hC] using hcov
-  have h := exists_originalSignedAngularTwistMarkedCurve R hg hgenus hA hAlt D₀
-    hU φ Θ hφ hΘ hRigid hRealize hp j A Q s hs hAΓ hcovD hQA hGeom
+  have h := exists_originalSignedAngularTwistMarkedCurve R hg hgenus hA D₀
+    φ Θ hφ hΘ hp j A Q s hs hAΓ hcovD hQA
   simp only [hC] at h
   obtain ⟨γ, hγ, b, v, hv, haxis, hleft, m, hmclass, hmcoeff⟩ := h
   exact ⟨m, γ, hγ, b, v, hv, haxis, hleft, hmclass, hmcoeff⟩
@@ -97,7 +86,6 @@ theorem exists_originalGeodesicSignedFNDeformation_data
 /-- The actual QC marked family of the chosen original geodesic, retaining
 its full-period reference cuff and the signed physical-length parameter. -/
 def originalGeodesicSignedFNDeformation
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -107,10 +95,6 @@ def originalGeodesicSignedFNDeformation
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun x => Θ x j) = fun x => φ x j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
     {Γ : Subgroup Deck}
     (hp : let := R.toRiemannAtlas.toChartedSpace
       LiZhongQC.IsUniformization Γ M.halfPlaneCover)
@@ -119,23 +103,17 @@ def originalGeodesicSignedFNDeformation
     (hAΓ : A ∈ Γ)
     (hcov : LiZhongQC.Covers M.halfPlaneCover A q.toLoop)
     (hQA : Hyperbolic.realSLMobius (Q * A * Q⁻¹) =
-      Hyperbolic.realSLMobius (Fuchsian.hLogDilationSL s))
-    (hGeom : Unproved.Teichmuller.OriginalSignedAngularTwistMarkingRealization
-      R hg hgenus hA hAlt D₀ φ Θ hφ hΘ
-      (originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA hAlt D₀
-        hU φ Θ hφ hΘ hRigid hRealize)
-      hp j A Q s hs hAΓ (by simpa only [hC] using hcov) hQA) :
+      Hyperbolic.realSLMobius (Fuchsian.hLogDilationSL s)) :
     let := R.toRiemannAtlas.toChartedSpace
     ℝ → LiZhongQC.MarkedRS X := by
   let := R.toRiemannAtlas.toChartedSpace
-  exact Classical.choose (exists_originalGeodesicSignedFNDeformation_data R hg hgenus hA hAlt D₀
-    hU φ Θ hφ hΘ hRigid hRealize hp j q hC A Q s hs hAΓ hcov hQA hGeom)
+  exact Classical.choose (exists_originalGeodesicSignedFNDeformation_data R hg hgenus hA D₀
+    φ Θ hφ hΘ hp j q hC A Q s hs hAΓ hcov hQA)
 
 /-- The selected family has the same faithful FN coordinate curve, seam side,
 basepoint and literal coefficient. Every actual compatible realization of that
 coefficient is precisely this same native marked point. -/
 theorem originalGeodesicSignedFNDeformation_spec
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -145,10 +123,6 @@ theorem originalGeodesicSignedFNDeformation_spec
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun x => Θ x j) = fun x => φ x j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
     {Γ : Subgroup Deck}
     (hp : let := R.toRiemannAtlas.toChartedSpace
       LiZhongQC.IsUniformization Γ M.halfPlaneCover)
@@ -157,12 +131,7 @@ theorem originalGeodesicSignedFNDeformation_spec
     (hAΓ : A ∈ Γ)
     (hcov : LiZhongQC.Covers M.halfPlaneCover A q.toLoop)
     (hQA : Hyperbolic.realSLMobius (Q * A * Q⁻¹) =
-      Hyperbolic.realSLMobius (Fuchsian.hLogDilationSL s))
-    (hGeom : Unproved.Teichmuller.OriginalSignedAngularTwistMarkingRealization
-      R hg hgenus hA hAlt D₀ φ Θ hφ hΘ
-      (originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA hAlt D₀
-        hU φ Θ hφ hΘ hRigid hRealize)
-      hp j A Q s hs hAΓ (by simpa only [hC] using hcov) hQA) :
+      Hyperbolic.realSLMobius (Fuchsian.hLogDilationSL s)) :
     let := R.toRiemannAtlas.toChartedSpace
     let := R.toRiemannAtlas.isManifold
     let := R.t2Space
@@ -176,14 +145,14 @@ theorem originalGeodesicSignedFNDeformation_spec
     let hΓQ := LiZhongQC.utm_x_isFuchsian hpQ
     let hfreeQ := LiZhongQC.s27g_actsFreely hpQ
     let θ := canonicalBandWidth s hs
-    let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-    let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+    let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+    let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
     let lengths₀ := (F x₀).1
     let angles₀ := (F x₀).2
-    let m := originalGeodesicSignedFNDeformation R hg hgenus hA hAlt D₀
-      hU φ Θ hφ hΘ hRigid hRealize hp j q hC A Q s hs hAΓ hcov hQA hGeom
+    let m := originalGeodesicSignedFNDeformation R hg hgenus hA D₀
+      φ Θ hφ hΘ hp j q hC A Q s hs hAΓ hcov hQA
     ∃ γ : C(ℝ, TeichmullerSpace.{0, 0} R),
-      (∀ ξ : ℝ, F (nativeFrickeHomeomorph hA hAlt (γ ξ)) =
+      (∀ ξ : ℝ, F (nativeFrickeHomeomorph hA (γ ξ)) =
         (lengths₀, Function.update angles₀ j ξ)) ∧
       γ (angles₀ j) = TeichmullerSpace.basePoint R ∧
       ∃ (b : Fin 2) (v : C(I, ℍ)),
@@ -202,7 +171,7 @@ theorem originalGeodesicSignedFNDeformation_spec
           GammaMeasurableBeltrami.planeRepresentative μ.val.val =ᵐ[
               volume.restrict LiZhongQC.upperHalf] rightCosetCoefficientSum θ ΓQ s t →
           TeichmullerSpace.coefficientProjectionBall R hg hgenus
-            (canonicalHandleGroupPresentation g) hΓQ hfreeQ hpQ μ = γ (ξ t) := by
+            hΓQ hfreeQ hpQ μ = γ (ξ t) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   let := R.t2Space
@@ -215,29 +184,29 @@ theorem originalGeodesicSignedFNDeformation_spec
     LiZhongQC.adjustProjection_isUniformization hp Q
   let hΓQ := LiZhongQC.utm_x_isFuchsian hpQ
   let hfreeQ := LiZhongQC.s27g_actsFreely hpQ
-  let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-  let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+  let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+  let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
   let angles₀ := (F x₀).2
   obtain ⟨γ, hγ, b, v, hv, haxis, hleft, hmclass, hmcoeff⟩ :=
-    Classical.choose_spec (exists_originalGeodesicSignedFNDeformation_data R hg hgenus hA hAlt D₀
-      hU φ Θ hφ hΘ hRigid hRealize hp j q hC A Q s hs hAΓ hcov hQA hGeom)
-  let family := originalGeodesicSignedFNDeformation R hg hgenus hA hAlt D₀
-    hU φ Θ hφ hΘ hRigid hRealize hp j q hC A Q s hs hAΓ hcov hQA hGeom
+    Classical.choose_spec (exists_originalGeodesicSignedFNDeformation_data R hg hgenus hA D₀
+      φ Θ hφ hΘ hp j q hC A Q s hs hAΓ hcov hQA)
+  let family := originalGeodesicSignedFNDeformation R hg hgenus hA D₀
+    φ Θ hφ hΘ hp j q hC A Q s hs hAΓ hcov hQA
   have hFamily : family =
-      Classical.choose (exists_originalGeodesicSignedFNDeformation_data R hg hgenus hA hAlt D₀
-        hU φ Θ hφ hΘ hRigid hRealize hp j q hC A Q s hs hAΓ hcov hQA hGeom) := rfl
+      Classical.choose (exists_originalGeodesicSignedFNDeformation_data R hg hgenus hA D₀
+        φ Θ hφ hΘ hp j q hC A Q s hs hAΓ hcov hQA) := rfl
   rw [← hFamily] at hmclass hmcoeff
   refine ⟨γ, hγ, ?_, b, v, hv, haxis, hleft, hmclass, hmcoeff, ?_⟩
-  · apply (nativeFrickeHomeomorph hA hAlt).injective
-    have hF := originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA hAlt D₀
-      hU φ Θ hφ hΘ hRigid hRealize
+  · apply (nativeFrickeHomeomorph hA).injective
+    have hF := originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA D₀
+      φ Θ hφ hΘ
     apply (hF.homeomorph F).injective
-    change F ((nativeFrickeHomeomorph hA hAlt) (γ (angles₀ j))) = F x₀
+    change F ((nativeFrickeHomeomorph hA) (γ (angles₀ j))) = F x₀
     simpa only [angles₀, F, x₀, Function.update_eq_self] using hγ (angles₀ j)
   · intro t μ hμ
     apply TeichmullerSpace.toSource_injective R
     exact (TeichmullerSpace.coefficientProjectionBall_realization R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓQ hfreeQ hpQ μ
+      hΓQ hfreeQ hpQ μ
       (family t) ((hmcoeff t).trans hμ.symm)).trans (hmclass t)
 
 end LowDimensionalTopology.Geometry.Teichmuller.AngularTwist

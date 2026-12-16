@@ -33,11 +33,11 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 /-- Inverting the chosen original coordinates retains the entire actual Bers function. -/
 theorem gammaBersCoordinates_weighted_source (hfree : ActsFreely Γ) (a : TeichGamma Γ) :
     (((weightedLinearBersCoordinates R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓ hp).symm
+      hΓ hp).symm
         (gammaBersCoordinates R hg hgenus hΓ hfree hp a)).toSource : ℂ → ℂ) =
       bersMapGamma Γ a := by
   have h := weightedBersEmbedding_toSource R hg hgenus hΓ hfree hp
-    ((gammaEquiv R hg hgenus (canonicalHandleGroupPresentation g) hΓ hfree hp).symm a)
+    ((gammaEquiv R hg hgenus hΓ hfree hp).symm a)
   simpa only [weightedBersEmbedding, gammaBersCoordinates, Equiv.apply_symm_apply] using h
 
 /-- The actual mirror conversion keeps the two independently chosen coordinate maps. -/
@@ -54,9 +54,9 @@ def originalMirrorFiniteBersReflection :
   let hpSigma := originalMirrorUpperCover_isUniformization
     R.toSourceClosedRS p hp σ hs.2.2.1 hs.2.2.2.1 hs.2.2.2.2
   let W := weightedLinearBersCoordinates R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hp
+    hΓ hp
   let WStar := weightedLinearBersCoordinates RStar hg
-    (originalMirrorNative_hasGenus R hgenus) (canonicalHandleGroupPresentation g) hs.1 hpSigma
+    (originalMirrorNative_hasGenus R hgenus) hs.1 hpSigma
   let K : Automorphic Γ ≃ₗᵢ⋆[ℂ] Automorphic Γσ :=
     automorphicFixedBersReflection σ hs.2.2.1 hs.2.2.2.1 hs.2.2.2.2
   exact W.symm.trans (K.toContinuousLinearEquiv.trans WStar)
@@ -92,9 +92,9 @@ theorem originalMirrorFiniteBersReflection_coefficientSquare :
   let rho : BeltramiGamma Γ → BeltramiGamma Γσ :=
     fixedBersReflectionGamma σ hs.2.2.1 hs.2.2.2.1
   let W := weightedLinearBersCoordinates R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hp
+    hΓ hp
   let WStar := weightedLinearBersCoordinates RStar hg
-    (originalMirrorNative_hasGenus R hgenus) (canonicalHandleGroupPresentation g) hs.1 hpSigma
+    (originalMirrorNative_hasGenus R hgenus) hs.1 hpSigma
   let K : Automorphic Γ ≃ₗᵢ⋆[ℂ] Automorphic Γσ :=
     automorphicFixedBersReflection σ hs.2.2.1 hs.2.2.2.1 hs.2.2.2.2
   let G := gammaBersCoordinates R hg hgenus hΓ (s27g_actsFreely hp) hp

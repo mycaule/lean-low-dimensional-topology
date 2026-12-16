@@ -30,12 +30,11 @@ private def original_tensor_coefficient (h : SmoothSymmetricTwoTensor R)
 
 private theorem original_tt_chart_reconstruct
     (G : AtlasInducedMetric R.toRiemannSurface)
-    (hdiv : Unproved.Teichmuller.OriginalSmoothMetricTensorDivergence.{u})
     (h : SmoothSymmetricTwoTensor R)
     (htrace : ∀ x : X, metricTensorTrace R G.metric h x = 0)
     (hzero : letI := R.toRiemannAtlas.toChartedSpace
       letI := R.toRiemannAtlas.isRealManifold
-      ∀ x : X, (metricTensorDivergence R G.metric hdiv h).toFun x = 0)
+      ∀ x : X, (metricTensorDivergence R G.metric h).toFun x = 0)
     (e : OriginalComplexChart R.toRiemannSurface) (x : X) (hx : x ∈ e.val.source) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isRealManifold
@@ -47,7 +46,7 @@ private theorem original_tt_chart_reconstruct
   have ht : ∀ᶠ w in 𝓝 (e.val x),
       metricTensorTrace R G.metric h (e.val.symm w) = 0 :=
     Filter.Eventually.of_forall (fun w => htrace (e.val.symm w))
-  have hs := (differentiableAt_native_tracefree_coefficient R G hdiv h e (e.val x)
+  have hs := (differentiableAt_native_tracefree_coefficient R G h e (e.val x)
     (e.val.map_source hx) ht (hzero (e.val.symm (e.val x)))).2
   let P (y : X) : Prop :=
     ∀ (v w : RealSurfaceTangent R.toRiemannSurface y),
@@ -90,12 +89,11 @@ private theorem original_chart_deriv_intertwines
 
 private theorem original_tensor_coefficient_change
     (G : AtlasInducedMetric R.toRiemannSurface)
-    (hdiv : Unproved.Teichmuller.OriginalSmoothMetricTensorDivergence.{u})
     (h : SmoothSymmetricTwoTensor R)
     (htrace : ∀ x : X, metricTensorTrace R G.metric h x = 0)
     (hzero : letI := R.toRiemannAtlas.toChartedSpace
       letI := R.toRiemannAtlas.isRealManifold
-      ∀ x : X, (metricTensorDivergence R G.metric hdiv h).toFun x = 0)
+      ∀ x : X, (metricTensorDivergence R G.metric h).toFun x = 0)
     (e f : OriginalComplexChart R.toRiemannSurface) (x : X)
     (he : x ∈ e.val.source) (hf : x ∈ f.val.source) :
     original_tensor_coefficient R h e x =
@@ -107,8 +105,8 @@ private theorem original_tensor_coefficient_change
   let a := original_tensor_coefficient R h e x
   let b := original_tensor_coefficient R h f x
   let t := deriv (e.val.symm.trans f.val) (e.val x)
-  have heq := original_tt_chart_reconstruct R G hdiv h htrace hzero e x he
-  have hfq := original_tt_chart_reconstruct R G hdiv h htrace hzero f x hf
+  have heq := original_tt_chart_reconstruct R G h htrace hzero e x he
+  have hfq := original_tt_chart_reconstruct R G h htrace hzero f x hf
   change ∀ (v w : RealSurfaceTangent R.toRiemannSurface x),
     h.val.toFun x v w = (a * D v * D w).re at heq
   change ∀ (v w : RealSurfaceTangent R.toRiemannSurface x),
@@ -142,7 +140,6 @@ open scoped Classical in
 family, including its overlap law and reconstruction on all native slots. -/
 theorem native_tt_quadratic_coefficient_family
     (G : AtlasInducedMetric R.toRiemannSurface)
-    (hdiv : Unproved.Teichmuller.OriginalSmoothMetricTensorDivergence.{u})
     (h : SmoothSymmetricTwoTensor R) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isRealManifold
@@ -154,7 +151,7 @@ theorem native_tt_quadratic_coefficient_family
           Complex.I * (symmetricTensorGramInChart R h e (e.val.symm z) 1 Complex.I : ℂ)
       else 0
     (∀ x : X, metricTensorTrace R G.metric h x = 0) →
-    (∀ x : X, (metricTensorDivergence R G.metric hdiv h).toFun x = 0) →
+    (∀ x : X, (metricTensorDivergence R G.metric h).toFun x = 0) →
       (∀ p z, z ∉ (chartAt ℂ p).target → coefficient p z = 0) ∧
       (∀ p q : X, ∀ z ∈ (chartAt ℂ q).target,
         (chartAt ℂ q).symm z ∈ (chartAt ℂ p).source →
@@ -222,7 +219,7 @@ theorem native_tt_quadratic_coefficient_family
         original_tensor_coefficient R h f (f.val.symm (LiZhongQC.chartTransition p q z)) else 0) *
         deriv (LiZhongQC.chartTransition p q) z ^ 2
     rw [ite_eq_left hz, ite_eq_left htarget, hx]
-    have hc := original_tensor_coefficient_change R G hdiv h htrace hzero e f x he hf
+    have hc := original_tensor_coefficient_change R G h htrace hzero e f x he hf
     change original_tensor_coefficient R h e x =
       original_tensor_coefficient R h f x * deriv (LiZhongQC.chartTransition p q) z ^ 2
     have htransition : (e.val.symm.trans f.val : ℂ → ℂ) =
@@ -234,7 +231,7 @@ theorem native_tt_quadratic_coefficient_family
     let e : OriginalComplexChart R.toRiemannSurface := ⟨chartAt ℂ p, chart_mem_atlas ℂ p⟩
     have ht : ∀ᶠ w in 𝓝 z, metricTensorTrace R G.metric h (e.val.symm w) = 0 :=
       Filter.Eventually.of_forall (fun w => htrace (e.val.symm w))
-    have hl := (differentiableAt_native_tracefree_coefficient R G hdiv h e z hz ht
+    have hl := (differentiableAt_native_tracefree_coefficient R G h e z hz ht
       (hzero (e.val.symm z))).1
     have hnear : coefficient p =ᶠ[𝓝 z]
         (fun w => original_tensor_coefficient R h e (e.val.symm w)) := by
@@ -254,7 +251,7 @@ theorem native_tt_quadratic_coefficient_family
     let x := e.val.symm z
     have hx : x ∈ e.val.source := e.val.map_target hz
     have hc : coefficient p z = original_tensor_coefficient R h e x := ite_eq_left hz
-    simpa only [hc] using original_tt_chart_reconstruct R G hdiv h htrace hzero e x hx
+    simpa only [hc] using original_tt_chart_reconstruct R G h htrace hzero e x hx
   have hfamily : LiZhongQC.IsDiffFamily 2 0 coefficient := by
     refine ⟨hoff, ?_⟩
     intro p q z hz hs

@@ -29,8 +29,7 @@ open Set
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 
-open Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
+open Hyperbolic Teichmuller
 
 /-- If an actual original cut component is pants, all and only the cuffs
 of its same literal completion are exactly three intrinsic circles. -/
@@ -51,7 +50,6 @@ end LowDimensionalTopology.Geometry.Surfaces
 namespace LowDimensionalTopology.Geometry.Teichmuller
 
 open Surfaces Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
 
 /-- Exact cardinalities of the same entire original geodesic family and
 its complete actual complement components, using actual pants recognition

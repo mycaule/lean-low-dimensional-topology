@@ -1,6 +1,7 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.FiniteKahlerCoordinateCurvature
+public import LowDimensionalTopology.Geometry.Teichmuller.ClassicalFiniteKahlerCoordinateCurvature
+public import LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinates
 
 /-! Generic finite-coordinate curvature notions.
 The metric is `g = 2 Re h`; source directions are Hermitian unit vectors.
@@ -12,7 +13,7 @@ set_option autoImplicit false
 open scoped ContDiff ComplexConjugate ComplexOrder Matrix.Norms.Elementwise
 
 namespace LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCurvatureNotions
-open LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+open LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract
 
 /-- The real sectional quotient of the actual plane spanned by `v` and `i v`.
 Its geometric use requires a genuine smooth positive Hermitian metric. -/
@@ -31,7 +32,6 @@ def NegativeHolomorphicSectionalOn {n : ℕ} (H : Coeff n) (domain : Set (E n)) 
   ∀ x ∈ domain, ∀ v : E n, hermitian H x v v = 1 → holomorphicSectional H x v < 0
 
 variable {n : ℕ} (H : Coeff n) (domain : Set (E n))
-    (hclassical : ClassicalFiniteKahlerCoordinateCurvature)
     (hopen : IsOpen domain) (hsmooth : ContDiffOn ℝ ∞ H domain)
     (hpos : ∀ x ∈ domain, (H x).PosDef)
     (hclosed : ∀ x ∈ domain, ∀ u v w : E n,
@@ -39,7 +39,7 @@ variable {n : ℕ} (H : Coeff n) (domain : Set (E n))
         fderiv ℝ (fun t => omega H t u w) x v +
         fderiv ℝ (fun t => omega H t u v) x w = 0)
 
-include hclassical hopen hsmooth hpos hclosed
+include hopen hsmooth hpos hclosed
 
 /-- On source unit directions, both real curvatures equal the real source formulas;
 the source formulas themselves are real under the same classical hypotheses. -/
@@ -49,7 +49,7 @@ theorem sourceUnitCurvatures (x : E n) (hx : x ∈ domain) (v : E n)
       (ricciQ H x v).im = 0) ∧
     (holomorphicSectional H x v = -(lower4 H x v v v v).re ∧
       (lower4 H x v v v v).im = 0) := by
-  have h := (hclassical n domain H hopen hsmooth hpos hclosed).2 x hx
+  have h := (classicalFiniteKahlerCoordinateCurvature n domain H hopen hsmooth hpos hclosed).2 x hx
   rcases h with ⟨_, _, _, _, _, hLower, hRic, _, hPlane⟩
   refine ⟨⟨?_, (hRic v).1⟩, ⟨?_, hLower v v⟩⟩
   · rw [(hRic v).2, metric, hunit]
@@ -69,10 +69,10 @@ theorem negativeRicciOn_iff_book :
   unfold NegativeRicciOn
   constructor
   · intro h x hx v hv
-    rw [← (sourceUnitCurvatures H domain hclassical hopen hsmooth hpos hclosed x hx v hv).1.1]
+    rw [← (sourceUnitCurvatures H domain hopen hsmooth hpos hclosed x hx v hv).1.1]
     exact h x hx v hv
   · intro h x hx v hv
-    rw [(sourceUnitCurvatures H domain hclassical hopen hsmooth hpos hclosed x hx v hv).1.1]
+    rw [(sourceUnitCurvatures H domain hopen hsmooth hpos hclosed x hx v hv).1.1]
     exact h x hx v hv
 
 /-- The geometric domain predicate agrees with the source's leading-minus quartic. -/
@@ -83,10 +83,10 @@ theorem negativeHolomorphicSectionalOn_iff_book :
   unfold NegativeHolomorphicSectionalOn
   constructor
   · intro h x hx v hv
-    rw [← (sourceUnitCurvatures H domain hclassical hopen hsmooth hpos hclosed x hx v hv).2.1]
+    rw [← (sourceUnitCurvatures H domain hopen hsmooth hpos hclosed x hx v hv).2.1]
     exact h x hx v hv
   · intro h x hx v hv
-    rw [(sourceUnitCurvatures H domain hclassical hopen hsmooth hpos hclosed x hx v hv).2.1]
+    rw [(sourceUnitCurvatures H domain hopen hsmooth hpos hclosed x hx v hv).2.1]
     exact h x hx v hv
 
 end LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCurvatureNotions

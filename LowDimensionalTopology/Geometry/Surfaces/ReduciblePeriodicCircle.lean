@@ -16,14 +16,13 @@ set_option autoImplicit false
 open Set Topology
 namespace LowDimensionalTopology.Geometry.Surfaces
 
-
 theorem exists_periodic_essential_circle_of_isReducible
     {X : Type} [TopologicalSpace X] [T2Space X] (f h : X ≃ₜ X) (hf : IsReducible f)
     (hfh : ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass h)) :
     ∃ (c : EssentialSimpleCircle X) (n : ℕ), 0 < n ∧
       ((ContinuousMap.ofClass (h ^ n)).comp c.1).Homotopic c.1 := by
   obtain ⟨C, hC⟩ := exists_preserved_admissibleFreeClasses_of_isReducible
-    Auxiliary.Topology.circleHomeomorphHomotopyDichotomy h ((isReducible_congr hfh).mp hf)
+    h ((isReducible_congr hfh).mp hf)
   obtain ⟨c, hc⟩ := C.nonempty
   have hstep (x) (hx : x ∈ C.freeClasses) : essentialSimpleFreeClassEquiv h x ∈ C.freeClasses :=
     hC ▸ mem_image_of_mem _ hx
@@ -61,6 +60,5 @@ theorem exists_periodic_essential_circle_of_isReducible
     rw [comp_circleReversal_twice] at hr
     rw [pow_add]
     exact ((ContinuousMap.Homotopic.refl (ContinuousMap.ofClass (h ^ n))).comp ht').trans hr
-
 
 end LowDimensionalTopology.Geometry.Surfaces

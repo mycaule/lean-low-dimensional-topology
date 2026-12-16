@@ -19,16 +19,13 @@ namespace LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace
 open Surfaces LiZhongQC Filter Metric GammaMeasurableBeltrami KobayashiCore Hyperbolic
 open scoped ENNReal NNReal
 
-
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hR : R.HasGenus g)
     {Γ : Subgroup Deck} (hΓ : IsFuchsian Γ) {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
 
 local notation "hfree" => s27g_actsFreely hp
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "E" => gammaEquiv R hg hR hP hΓ hfree hp
-
+local notation "E" => gammaEquiv R hg hR hΓ hfree hp
 
 theorem gamma_kobayashi_three_comparison :
     let := R.toRiemannAtlas.toChartedSpace

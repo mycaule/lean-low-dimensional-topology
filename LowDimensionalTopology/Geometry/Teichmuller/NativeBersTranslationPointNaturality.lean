@@ -90,9 +90,9 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 /-- Equality at the original native marked-surface point preserves the actual coordinate map. -/
 theorem nativePointBersTranslation_eq (ν ν' : Ball Γ)
     (hpoint : TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν =
+        hΓ hfree hp ν =
       TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν') :
+        hΓ hfree hp ν') :
     LiZhongQC.b33_t_chi (toSourceGamma ν).val = LiZhongQC.b33_t_chi (toSourceGamma ν').val := by
   apply sourceBersTranslation_eq_of_sameBoundary
   exact Quotient.exact (sourcePoint_eq_of_sameNativePoint R hp hg hgenus hΓ hfree ν ν' hpoint)

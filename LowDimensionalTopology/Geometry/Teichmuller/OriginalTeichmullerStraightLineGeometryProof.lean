@@ -20,14 +20,28 @@ open scoped Manifold ContDiff
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
 open LiZhongQC
-open LowDimensionalTopology.Unproved.Teichmuller
 universe u
 
 /-- Complete straight lines, their uniqueness and the metric betweenness criterion. -/
 theorem originalTeichmullerStraightLineGeometry_proved
     {X : Type u} [TopologicalSpace X] (R : Surfaces.ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) :
-    OriginalTeichmullerStraightLineGeometry R hg hgenus := by
+    letI := R.toRiemannAtlas.toChartedSpace
+    letI := R.toRiemannAtlas.isManifold
+    letI := R.t2Space
+    letI := R.connectedSpace
+    letI := R.compactSpace
+    letI := QCBookMetric.metricSpace hg (R.hasSourceGenus hgenus)
+    (∀ p q : TeichSpace X, p ≠ q →
+      ∃ ℓ : ℝ → TeichSpace X,
+        Isometry ℓ ∧ ℓ 0 = p ∧ ℓ (dist p q) = q) ∧
+    (∀ (ℓ k : ℝ → TeichSpace X), Isometry ℓ → Isometry k →
+      ∀ p q : TeichSpace X, p ≠ q →
+        p ∈ range ℓ → q ∈ range ℓ → p ∈ range k → q ∈ range k →
+          range ℓ = range k) ∧
+    (∀ ℓ : ℝ → TeichSpace X, Isometry ℓ →
+      ∀ (s t : ℝ) (q : TeichSpace X),
+        dist (ℓ s) q + dist q (ℓ t) = dist (ℓ s) (ℓ t) → q ∈ range ℓ) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   let := R.t2Space

@@ -13,7 +13,7 @@ open Set Topology MeasureTheory
 open scoped UpperHalfPlane Complex.UnitDisc unitInterval ENNReal
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Fuchsian
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 namespace OriginalFiniteCompletedPants
 variable {S : Type} [TopologicalSpace S] {U : TopologicalSpace.Opens S} {A : RiemannAtlas U}
@@ -106,7 +106,6 @@ theorem openCoreProjection_locally_isometric (j : HubbardPieceIndex P.curves)
   rw [ENNReal.toReal_ofReal hnon, edist_dist,
     ENNReal.toReal_ofReal dist_nonneg] at h
   exact h
-
 
 section AmbientArea
 variable {Y : Type} [TopologicalSpace Y] [MeasurableSpace Y] [BorelSpace Y]

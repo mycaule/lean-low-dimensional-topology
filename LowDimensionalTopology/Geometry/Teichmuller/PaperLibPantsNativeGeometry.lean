@@ -12,7 +12,7 @@ module
 public import LowDimensionalTopology.Geometry.Teichmuller.PaperLibPantsFuchsianGroup
 public import LowDimensionalTopology.Geometry.Hyperbolic.Convexity.HorocyclicRegions
 public import LowDimensionalTopology.Geometry.Hyperbolic.Area.NativeIsometryMeasure
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
 
 /-! The actual native lines, convexity and area of the standard pants
 tiles in the project's original half-plane geometry. The octagon's area

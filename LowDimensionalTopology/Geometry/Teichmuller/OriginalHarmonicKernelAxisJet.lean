@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalHarmonicEichlerJets
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonHarmonicVariations
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.Calculus.FDeriv.Pow
@@ -30,9 +31,8 @@ local notation "K" => nativeWeilPeterssonDeformationKernel R hp hg hgenus hΓ
 /-- The full real jet of the same normalized-map kernel along an actual
 harmonic coordinate axis, with both upper-half-plane arguments retained. -/
 theorem nativeWeilPeterssonDeformationKernel_axis_firstJet
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0})
     (l : Fin (3 * g - 3)) :
-    let ψ := Classical.choose (hjets X R Γ p hp (q l))
+    let ψ := Classical.choose (HarmonicFirstVariation.canonicalHarmonicEichlerJets X R Γ p hp (q l))
     ∀ z ζ : ℍ,
       DifferentiableAt ℝ
         (fun s : ℂ => K (Pi.single l s) (z : ℂ) (conj (ζ : ℂ))) 0 ∧
@@ -47,7 +47,7 @@ theorem nativeWeilPeterssonDeformationKernel_axis_firstJet
   dsimp only
   intro z ζ
   obtain ⟨_, _, _, _, _, _, ⟨ε, hε, hC1⟩, hψ⟩ :=
-    Classical.choose_spec (hjets X R Γ p hp (q l))
+    Classical.choose_spec (HarmonicFirstVariation.canonicalHarmonicEichlerJets X R Γ p hp (q l))
   let μ := NativeHarmonicBeltrami.ofQuadratic R p hp (q l)
   have hraw : IsBeltramiCoeff (harmonicPlane R p (q l)) upperHalf ‖μ.val‖ := by
     have hμ := planeRepresentative_isBeltramiCoeff μ.val

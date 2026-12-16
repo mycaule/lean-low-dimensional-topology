@@ -59,7 +59,6 @@ Every original simple geodesic crosses this graph in a distinct trace. -/
 theorem exists_finite_geodesic_filling_graph
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     (M : HyperbolicSurfaceModel R.toRiemannSurface) :
     ∃ L : Finset (Set X),
       (∀ C ∈ L, ∃ q : OriginalClosedGeodesic M,
@@ -73,7 +72,7 @@ theorem exists_finite_geodesic_filling_graph
         ∃ C ∈ L, range r.curve ≠ C ∧ (range r.curve ∩ C).Nonempty := by
   classical
   let := R.t2Space
-  obtain ⟨Q, hsimple, hfill⟩ := exists_finite_geodesic_filling_system R hg hR hGeom M
+  obtain ⟨Q, hsimple, hfill⟩ := exists_finite_geodesic_filling_system R hg hR M
   let L := Q.image (fun q : OriginalClosedGeodesic M => range q.curve)
   have hL : ∀ C ∈ L, ∃ q : OriginalClosedGeodesic M,
       Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X) ∧ range q.curve = C := by

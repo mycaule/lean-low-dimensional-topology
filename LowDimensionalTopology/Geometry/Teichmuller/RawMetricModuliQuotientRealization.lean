@@ -11,8 +11,8 @@ An actual positive conformal reference automorphism between corresponding
 metrics gives a genuine biholomorphic change of the marked targets. Thus the
 original Moduli class maps injectively to the weak class of its corresponding
 metric. The actual forgetful maps commute, so the full strong surjection and
-the existing strong-to-weak surjection give full weak surjectivity under the
-same explicit regularity hypothesis. The result is a set equivalence on the
+the existing strong-to-weak surjection give full weak surjectivity using
+proved isothermal regularity. The result is a set equivalence on the
 existing native Moduli carrier, with its actual corresponding-metric map.
 -/
 
@@ -108,13 +108,12 @@ theorem toRawMetricQuotient_forgetMarking (p : TeichmullerSpace.{u, v} R) :
 /-- Every class of every original raw metric is attained, using the actual
 strong surjection and the original strong-to-weak forgetful map. -/
 theorem toRawMetricQuotient_surjective_of_regularity
-    (R : ClosedRiemannSurface X)
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity) :
+    (R : ClosedRiemannSurface X) :
     Function.Surjective (toRawMetricQuotient.{u, v} (R := R)) := by
   intro q
   obtain ⟨s, hs⟩ := RawMetricStrongQuotient.toWeak_surjective (R := R) q
   obtain ⟨p, hp⟩ :=
-    TeichmullerSpace.toRawMetricStrongQuotient_surjective_of_regularity.{u, v} R hreg s
+    TeichmullerSpace.toRawMetricStrongQuotient_surjective_of_regularity.{u, v} R s
   refine ⟨TeichmullerSpace.forgetMarking p, ?_⟩
   rw [toRawMetricQuotient_forgetMarking]
   change RawMetricStrongQuotient.toWeak (TeichmullerSpace.toRawMetricStrongQuotient p) = q
@@ -122,21 +121,19 @@ theorem toRawMetricQuotient_surjective_of_regularity
   exact hs
 
 /-- The original Moduli carrier and the full weak raw-metric quotient are
-set-equivalent under precisely the existing explicit regularity hypothesis. -/
+set-equivalent, using the proved isothermal regularity. -/
 def equivRawMetricQuotient_of_regularity
-    (R : ClosedRiemannSurface X)
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity) :
+    (R : ClosedRiemannSurface X) :
     ModuliSpace.{u, v} R ≃ RawMetricQuotient R :=
   Equiv.ofBijective (toRawMetricQuotient.{u, v} (R := R))
-    ⟨toRawMetricQuotient_injective, toRawMetricQuotient_surjective_of_regularity R hreg⟩
+    ⟨toRawMetricQuotient_injective, toRawMetricQuotient_surjective_of_regularity R⟩
 
 /-- Its forward function is literally the corresponding-metric class map. -/
 @[simp]
 theorem equivRawMetricQuotient_of_regularity_apply
     (R : ClosedRiemannSurface X)
-    (hreg : LowDimensionalTopology.Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
     (p : ModuliSpace.{u, v} R) :
-    equivRawMetricQuotient_of_regularity R hreg p = toRawMetricQuotient p := rfl
+    equivRawMetricQuotient_of_regularity R p = toRawMetricQuotient p := rfl
 
 end ModuliSpace
 end LowDimensionalTopology.Geometry.Teichmuller

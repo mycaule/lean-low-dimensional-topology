@@ -1,6 +1,7 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.NormalizedTorusDzDescent
+public import LowDimensionalTopology.Geometry.Surfaces.Euclidean.NormalizedTorusModel
+public import LowDimensionalTopology.Geometry.Surfaces.Riemann.HolomorphicQuadraticDifferential
 
 /-!
 # Descent of the plane differential through the normalized torus covering
@@ -241,7 +242,14 @@ end ComplexTorusModel
 /-- The normalized torus has the original holomorphic differential descended
 from `dz`, with the stated literal pullback through its normalized projection. -/
 theorem normalizedTorusDzDescent (τ : ℍ) :
-    LowDimensionalTopology.Unproved.Teichmuller.NormalizedTorusDzDescent τ := by
+    letI := (normalizedTorusModel τ).surface.toRiemannAtlas.toChartedSpace
+    ∃ η : ↥(LiZhongQC.diffFamilySubmodule ComplexTorusCarrier 1 0),
+      (∀ x : ComplexTorusCarrier,
+        DifferentiableOn ℂ (η.val x) (chartAt ℂ x).target) ∧
+      ∀ (x : ComplexTorusCarrier) (z : ℂ),
+        (normalizedTorusModel τ).projection z ∈ (chartAt ℂ x).source →
+          η.val x ((chartAt ℂ x) ((normalizedTorusModel τ).projection z)) *
+            deriv ((chartAt ℂ x) ∘ (normalizedTorusModel τ).projection) z = 1 := by
   let T := normalizedTorusModel τ
   let := T.surface.toRiemannAtlas.toChartedSpace
   refine ⟨⟨T.dzCoefficient, T.dzCoefficient_isDiffFamily⟩,

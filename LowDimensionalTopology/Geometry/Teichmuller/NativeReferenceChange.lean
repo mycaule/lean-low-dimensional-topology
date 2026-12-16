@@ -47,9 +47,9 @@ def referenceChangeEquiv : TeichmullerSpace.{u,u} R ≃ TeichmullerSpace.{u,u} R
   let := R1.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   let := R1.toRiemannAtlas.isManifold
-  exact (sourceEquiv R hg hgenus (canonicalHandleGroupPresentation g)).trans
+  exact (sourceEquiv R hg hgenus).trans
     ((SourceReferenceChange.quotientEquiv e he).trans
-      (sourceEquiv R1 hg hgenus1 (canonicalHandleGroupPresentation g)).symm)
+      (sourceEquiv R1 hg hgenus1).symm)
 
 /-- Every original point has exactly the original inverse-precomposed marking class. -/
 theorem toSource_referenceChangeEquiv (a : TeichmullerSpace.{u,u} R) :
@@ -63,10 +63,10 @@ theorem toSource_referenceChangeEquiv (a : TeichmullerSpace.{u,u} R) :
   let := R1.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   let := R1.toRiemannAtlas.isManifold
-  change (sourceEquiv R1 hg hgenus1 (canonicalHandleGroupPresentation g))
-      ((sourceEquiv R1 hg hgenus1 (canonicalHandleGroupPresentation g)).symm
+  change (sourceEquiv R1 hg hgenus1)
+      ((sourceEquiv R1 hg hgenus1).symm
         (SourceReferenceChange.quotientMap e he (toSource R a))) = _
-  exact (sourceEquiv R1 hg hgenus1 (canonicalHandleGroupPresentation g)).apply_symm_apply _
+  exact (sourceEquiv R1 hg hgenus1).apply_symm_apply _
 
 /-- The inverse is the original inverse reference change, retaining every original point. -/
 theorem referenceChangeEquiv_symm_apply (b : TeichmullerSpace.{u,u} R1) :
@@ -85,8 +85,8 @@ theorem referenceChangeEquiv_symm_apply (b : TeichmullerSpace.{u,u} R1) :
   have hback := toSource_referenceChangeEquiv R1 R hg hgenus1 hgenus e.symm
     (LiZhongQC.s28q_isQCRS_symm he) b
   refine Eq.trans ?_ hback.symm
-  change (sourceEquiv R hg hgenus (canonicalHandleGroupPresentation g))
-      ((sourceEquiv R hg hgenus (canonicalHandleGroupPresentation g)).symm
+  change (sourceEquiv R hg hgenus)
+      ((sourceEquiv R hg hgenus).symm
         ((SourceReferenceChange.quotientEquiv e he).symm (toSource R1 b))) = _
   rw [Equiv.apply_symm_apply]
   exact SourceReferenceChange.quotientEquiv_symm_apply e he (toSource R1 b)
@@ -106,9 +106,9 @@ theorem referenceChangeEquiv_coefficientProjection (μ : Ball Γ) :
     let := R.toRiemannAtlas.isManifold
     let := R1.toRiemannAtlas.isManifold
     referenceChangeEquiv R R1 hg hgenus hgenus1 e he
-      (coefficientProjectionBall R hg hgenus (canonicalHandleGroupPresentation g)
+      (coefficientProjectionBall R hg hgenus
         hΓ (LiZhongQC.s27g_actsFreely hp) hp μ) =
-      coefficientProjectionBall R1 hg hgenus1 (canonicalHandleGroupPresentation g)
+      coefficientProjectionBall R1 hg hgenus1
         hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
           (givenReferenceChangedBall hp hp1 hΓ e w hw ν M hM μ) := by
   let := R.toRiemannAtlas.toChartedSpace
@@ -126,14 +126,14 @@ theorem referenceChangeEquiv_bersCoordinates (a : TeichmullerSpace.{u,u} R) :
     let := R1.toRiemannAtlas.toChartedSpace
     let := R.toRiemannAtlas.isManifold
     let := R1.toRiemannAtlas.isManifold
-    bersCoordinates R1 hg hgenus1 (canonicalHandleGroupPresentation g)
+    bersCoordinates R1 hg hgenus1
         hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
         (referenceChangeEquiv R R1 hg hgenus hgenus1 e he a) =
-      weightedLinearBersCoordinates R1 hg hgenus1 (canonicalHandleGroupPresentation g) hΓ1 hp1
+      weightedLinearBersCoordinates R1 hg hgenus1 hΓ1 hp1
         (givenReferenceBersMap hp hp1 hΓ e w hw ν M hM
-          ((weightedLinearBersCoordinates R hg hgenus (canonicalHandleGroupPresentation g)
+          ((weightedLinearBersCoordinates R hg hgenus
             hΓ hp).symm
-            (bersCoordinates R hg hgenus (canonicalHandleGroupPresentation g)
+            (bersCoordinates R hg hgenus
               hΓ (LiZhongQC.s27g_actsFreely hp) hp a))) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R1.toRiemannAtlas.toChartedSpace
@@ -155,16 +155,16 @@ theorem referenceChangeEquiv_contMDiff :
     let := R.toRiemannAtlas.isManifold
     let := R1.toRiemannAtlas.isManifold
     let : TopologicalSpace (TeichmullerSpace.{u,u} R) :=
-      bersTopology R hg hgenus (canonicalHandleGroupPresentation g)
+      bersTopology R hg hgenus
         hΓ (LiZhongQC.s27g_actsFreely hp) hp
     let : TopologicalSpace (TeichmullerSpace.{u,u} R1) :=
-      bersTopology R1 hg hgenus1 (canonicalHandleGroupPresentation g)
+      bersTopology R1 hg hgenus1
         hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
     let : ChartedSpace (Fin (3*g-3) → ℂ) (TeichmullerSpace.{u,u} R) :=
-      bersChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
+      bersChartedSpace R hg hgenus
         hΓ (LiZhongQC.s27g_actsFreely hp) hp
     let : ChartedSpace (Fin (3*g-3) → ℂ) (TeichmullerSpace.{u,u} R1) :=
-      bersChartedSpace R1 hg hgenus1 (canonicalHandleGroupPresentation g)
+      bersChartedSpace R1 hg hgenus1
         hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
     ContMDiff 𝓘(ℂ, Fin (3*g-3) → ℂ) 𝓘(ℂ, Fin (3*g-3) → ℂ) ω
       (referenceChangeEquiv R R1 hg hgenus hgenus1 e he) := by
@@ -172,20 +172,20 @@ theorem referenceChangeEquiv_contMDiff :
   let := R1.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
   let := R1.toRiemannAtlas.isManifold
-  let BC := bersCoordinates R hg hgenus (canonicalHandleGroupPresentation g)
+  let BC := bersCoordinates R hg hgenus
     hΓ (LiZhongQC.s27g_actsFreely hp) hp
-  let BC1 := bersCoordinates R1 hg hgenus1 (canonicalHandleGroupPresentation g)
+  let BC1 := bersCoordinates R1 hg hgenus1
     hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
-  let W := weightedLinearBersCoordinates R hg hgenus (canonicalHandleGroupPresentation g) hΓ hp
-  let W1 := weightedLinearBersCoordinates R1 hg hgenus1 (canonicalHandleGroupPresentation g) hΓ1 hp1
+  let W := weightedLinearBersCoordinates R hg hgenus hΓ hp
+  let W1 := weightedLinearBersCoordinates R1 hg hgenus1 hΓ1 hp1
   let : TopologicalSpace (TeichmullerSpace.{u,u} R) :=
-    bersTopology R hg hgenus (canonicalHandleGroupPresentation g) hΓ (LiZhongQC.s27g_actsFreely hp) hp
+    bersTopology R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
   let : TopologicalSpace (TeichmullerSpace.{u,u} R1) :=
-    bersTopology R1 hg hgenus1 (canonicalHandleGroupPresentation g) hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
+    bersTopology R1 hg hgenus1 hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
   let : ChartedSpace (Fin (3*g-3) → ℂ) (TeichmullerSpace.{u,u} R) :=
-    bersChartedSpace R hg hgenus (canonicalHandleGroupPresentation g) hΓ (LiZhongQC.s27g_actsFreely hp) hp
+    bersChartedSpace R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
   let : ChartedSpace (Fin (3*g-3) → ℂ) (TeichmullerSpace.{u,u} R1) :=
-    bersChartedSpace R1 hg hgenus1 (canonicalHandleGroupPresentation g) hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
+    bersChartedSpace R1 hg hgenus1 hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
   obtain ⟨ν, M, _, hM, _⟩ := exists_native_normalization_of_given_lift hp hp1 e he w hw
   let F := givenReferenceBersMap hp hp1 hΓ e w hw ν M hM
   let G : (Fin (3*g-3) → ℂ) → (Fin (3*g-3) → ℂ) := fun z => W1 (F (W.symm z))
@@ -196,7 +196,7 @@ theorem referenceChangeEquiv_contMDiff :
     have hm : W.symm (BC a) ∈ coefficientBersImage hΓ := by
       obtain ⟨μ, rfl⟩ := coefficientProjectionBall_surjective R hg hgenus
         hΓ (LiZhongQC.s27g_actsFreely hp) hp a
-      change W.symm (bersCoordinates R hg hgenus (canonicalHandleGroupPresentation g)
+      change W.symm (bersCoordinates R hg hgenus
         hΓ (LiZhongQC.s27g_actsFreely hp) hp _) ∈ _
       rw [coefficientProjectionBall_coordinates, ContinuousLinearEquiv.symm_apply_apply]
       exact (mem_coefficientBersImage_iff_coefficient _ _).mpr ⟨μ, rfl⟩
@@ -204,7 +204,7 @@ theorem referenceChangeEquiv_contMDiff :
       ((hF _ hm).comp (W.symm.toContinuousLinearMap.analyticAt (BC a)))
   have hBC : ContMDiff 𝓘(ℂ, Fin (3*g-3) → ℂ) 𝓘(ℂ, Fin (3*g-3) → ℂ) ω BC :=
     contMDiff_isOpenEmbedding
-      (bersCoordinates_isOpenEmbedding R hg hgenus (canonicalHandleGroupPresentation g)
+      (bersCoordinates_isOpenEmbedding R hg hgenus
         hΓ (LiZhongQC.s27g_actsFreely hp) hp)
   have hcomp : ContMDiff 𝓘(ℂ, Fin (3*g-3) → ℂ) 𝓘(ℂ, Fin (3*g-3) → ℂ) ω (G ∘ BC) :=
     hG.contDiffOn_of_completeSpace.contMDiffOn.comp_contMDiff hBC (fun a => mem_range_self a)
@@ -213,7 +213,7 @@ theorem referenceChangeEquiv_contMDiff :
     hcomp.congr (fun a => referenceChangeEquiv_bersCoordinates R R1 hg hgenus hgenus1
       e he hΓ hΓ1 hp hp1 w hw ν M hM a)
   exact htarget.of_comp_isOpenEmbedding
-    (bersCoordinates_isOpenEmbedding R1 hg hgenus1 (canonicalHandleGroupPresentation g)
+    (bersCoordinates_isOpenEmbedding R1 hg hgenus1
       hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1)
 
 include w hw in
@@ -225,16 +225,16 @@ theorem referenceChangeEquiv_contMDiff_bothDirections :
     let := R.toRiemannAtlas.isManifold
     let := R1.toRiemannAtlas.isManifold
     let : TopologicalSpace (TeichmullerSpace.{u,u} R) :=
-      bersTopology R hg hgenus (canonicalHandleGroupPresentation g)
+      bersTopology R hg hgenus
         hΓ (LiZhongQC.s27g_actsFreely hp) hp
     let : TopologicalSpace (TeichmullerSpace.{u,u} R1) :=
-      bersTopology R1 hg hgenus1 (canonicalHandleGroupPresentation g)
+      bersTopology R1 hg hgenus1
         hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
     let : ChartedSpace (Fin (3*g-3) → ℂ) (TeichmullerSpace.{u,u} R) :=
-      bersChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
+      bersChartedSpace R hg hgenus
         hΓ (LiZhongQC.s27g_actsFreely hp) hp
     let : ChartedSpace (Fin (3*g-3) → ℂ) (TeichmullerSpace.{u,u} R1) :=
-      bersChartedSpace R1 hg hgenus1 (canonicalHandleGroupPresentation g)
+      bersChartedSpace R1 hg hgenus1
         hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
     ContMDiff 𝓘(ℂ, Fin (3*g-3) → ℂ) 𝓘(ℂ, Fin (3*g-3) → ℂ) ω
         (referenceChangeEquiv R R1 hg hgenus hgenus1 e he) ∧
@@ -245,13 +245,13 @@ theorem referenceChangeEquiv_contMDiff_bothDirections :
   let := R.toRiemannAtlas.isManifold
   let := R1.toRiemannAtlas.isManifold
   let : TopologicalSpace (TeichmullerSpace.{u,u} R) :=
-    bersTopology R hg hgenus (canonicalHandleGroupPresentation g) hΓ (LiZhongQC.s27g_actsFreely hp) hp
+    bersTopology R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
   let : TopologicalSpace (TeichmullerSpace.{u,u} R1) :=
-    bersTopology R1 hg hgenus1 (canonicalHandleGroupPresentation g) hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
+    bersTopology R1 hg hgenus1 hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
   let : ChartedSpace (Fin (3*g-3) → ℂ) (TeichmullerSpace.{u,u} R) :=
-    bersChartedSpace R hg hgenus (canonicalHandleGroupPresentation g) hΓ (LiZhongQC.s27g_actsFreely hp) hp
+    bersChartedSpace R hg hgenus hΓ (LiZhongQC.s27g_actsFreely hp) hp
   let : ChartedSpace (Fin (3*g-3) → ℂ) (TeichmullerSpace.{u,u} R1) :=
-    bersChartedSpace R1 hg hgenus1 (canonicalHandleGroupPresentation g) hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
+    bersChartedSpace R1 hg hgenus1 hΓ1 (LiZhongQC.s27g_actsFreely hp1) hp1
   constructor
   · exact referenceChangeEquiv_contMDiff R R1 hg hgenus hgenus1 e he hΓ hΓ1 hp hp1 w hw
   · have hwi : LiZhongQC.IsLift p1 p e.symm w.symm := by

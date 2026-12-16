@@ -1,8 +1,11 @@
 module
 
+public import LowDimensionalTopology.Geometry.Quasiconformal.SmoothCompactBeltramiRegularity
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHyperbolicMetricConformalExistence
 public import LowDimensionalTopology.Geometry.Teichmuller.AtlasMetricGaussianRigidity
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalHyperbolicMetricConformalNormalization
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricGaussianCurvature
+public import LowDimensionalTopology.Geometry.Teichmuller.RawMetricEquivalence
+public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.Closed
 
 /-!
 # The unique hyperbolic representative of an original metric conformal class
@@ -26,10 +29,8 @@ universe u
 
 private theorem realization_gaussianCurvature_neg_one
     {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
-    (hreg : Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
-    (hcurv : Unproved.Teichmuller.OriginalSmoothMetricGaussianCurvature.{u})
     (g : SmoothSurfaceMetric R.toRiemannSurface)
-    (hg : g ∈ curvatureMinusOneMetrics R hreg hcurv)
+    (hg : g ∈ curvatureMinusOneMetrics R)
     (S : RiemannSurface (ULift.{0} X)) (f : SmoothSurfaceEquiv R.toRiemannSurface S)
     (G : AtlasInducedMetric S)
     (hmetric :
@@ -48,28 +49,26 @@ private theorem realization_gaussianCurvature_neg_one
   let e : OriginalComplexChart S := ⟨chartAt ℂ y, chart_mem_atlas ℂ y⟩
   have he : y ∈ e.val.source := mem_chart_source ℂ y
   have hz : e.val y ∈ e.val.target := e.val.map_source he
-  have hcoord := originalMetricGaussianCurvatureCovariance X R hreg g
-    (metricGaussianCurvature R hreg hcurv g)
-    (metricGaussianCurvature_spec R hreg hcurv g).2 S f G hmetric e (e.val y) hz
+  have hcoord := originalMetricGaussianCurvatureCovariance X R g
+    (metricGaussianCurvature R g)
+    (metricGaussianCurvature_spec R g).2 S f G hmetric e (e.val y) hz
   have hvalue := G.gaussianCurvature_coordinate_formula e (e.val y) hz
   rw [e.val.left_inv he] at hcoord hvalue
   exact (hvalue.trans hcoord.symm).trans (hg _)
 
 private theorem curvatureMinusOne_eq_of_identity_conformal
     {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
-    (hreg : Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
-    (hcurv : Unproved.Teichmuller.OriginalSmoothMetricGaussianCurvature.{u})
     (g h : SmoothSurfaceMetric R.toRiemannSurface)
-    (hg : g ∈ curvatureMinusOneMetrics R hreg hcurv)
-    (hh : h ∈ curvatureMinusOneMetrics R hreg hcurv)
+    (hg : g ∈ curvatureMinusOneMetrics R)
+    (hh : h ∈ curvatureMinusOneMetrics R)
     (hconf : IsRawMetricConformal g h (SmoothSurfaceEquiv.refl R.toRiemannSurface)) :
     g = h := by
-  let S := rawMetricIsothermalClosedSurface R hreg g
+  let S := rawMetricIsothermalClosedSurface R g
   let f : SmoothSurfaceEquiv R.toRiemannSurface S.toRiemannSurface :=
-    rawMetricIsothermalMarking R.toRiemannSurface hreg g
+    rawMetricIsothermalMarking R.toRiemannSurface g
   let j := SmoothSurfaceEquiv.symm f
   let G : AtlasInducedMetric S.toRiemannSurface :=
-    rawMetricIsothermalTargetMetric R.toRiemannSurface hreg g
+    rawMetricIsothermalTargetMetric R.toRiemannSurface g
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   let := S.toRiemannAtlas.toChartedSpace
@@ -103,15 +102,15 @@ private theorem curvatureMinusOne_eq_of_identity_conformal
     Diffeomorph.self_trans_symm f
   have hGpull (x : X) (v w : RealSurfaceTangent R.toRiemannSurface x) :
       (SmoothSurfaceMetric.pullback f G.metric).inner x v w = g.inner x v w :=
-    rawMetricIsothermalTargetMetric_pullback_inner R.toRiemannSurface hreg g x v w
+    rawMetricIsothermalTargetMetric_pullback_inner R.toRiemannSurface g x v w
   have hHpull (x : X) (v w : RealSurfaceTangent R.toRiemannSurface x) :
       (SmoothSurfaceMetric.pullback f H.metric).inner x v w = h.inner x v w := by
     change (SmoothSurfaceMetric.pullback f (SmoothSurfaceMetric.pullback j h)).inner x v w = _
     rw [← SmoothSurfaceMetric.pullback_trans_inner, hf, SmoothSurfaceMetric.pullback_refl_inner]
-  have hGK := realization_gaussianCurvature_neg_one R hreg hcurv g hg
+  have hGK := realization_gaussianCurvature_neg_one R g hg
     S.toRiemannSurface f G (fun x v w =>
       (SmoothSurfaceMetric.pullback_inner f G.metric x v w).symm.trans (hGpull x v w))
-  have hHK := realization_gaussianCurvature_neg_one R hreg hcurv h hh
+  have hHK := realization_gaussianCurvature_neg_one R h hh
     S.toRiemannSurface f H (fun x v w =>
       (SmoothSurfaceMetric.pullback_inner f H.metric x v w).symm.trans (hHpull x v w))
   have heq := atlasMetric_inner_eq_of_gaussianCurvature_neg_one S G H hGK hHK
@@ -135,11 +134,16 @@ private theorem curvatureMinusOne_eq_of_identity_conformal
 
 /-- Every original smooth positive metric on a closed higher-genus surface
 has exactly one identity-conformal native metric of Gaussian curvature
-minus one. All original regularity and curvature parameters are retained. -/
+minus one. -/
 theorem originalHyperbolicMetricConformalNormalization :
-    Unproved.Teichmuller.OriginalHyperbolicMetricConformalNormalization.{u} := by
-  intro X _ R hreg hcurv genus hgenus hg g
-  obtain ⟨h, hh, hconf⟩ := exists_originalHyperbolicMetric_conformal R hreg hcurv hgenus hg g
+    ∀ (X : Type u) [TopologicalSpace X] (R : ClosedRiemannSurface X)
+        (genus : ℕ), R.HasGenus genus → 1 < genus →
+      ∀ g : SmoothSurfaceMetric R.toRiemannSurface,
+        ∃! h : SmoothSurfaceMetric R.toRiemannSurface,
+          h ∈ curvatureMinusOneMetrics R ∧
+            IsRawMetricConformal g h (SmoothSurfaceEquiv.refl R.toRiemannSurface) := by
+  intro X _ R genus hgenus hg g
+  obtain ⟨h, hh, hconf⟩ := exists_originalHyperbolicMetric_conformal R hgenus hg g
   refine ⟨h, ⟨hh, hconf⟩, ?_⟩
   intro k hk
   have hkh : IsRawMetricConformal k h (SmoothSurfaceEquiv.refl R.toRiemannSurface) := by
@@ -147,6 +151,6 @@ theorem originalHyperbolicMetricConformalNormalization :
     intro e x hx
     exact ((rawMetricConformal_one_iff_beltrami_eq R g k).mp hk.2 e x hx).symm.trans
       ((rawMetricConformal_one_iff_beltrami_eq R g h).mp hconf e x hx)
-  exact curvatureMinusOne_eq_of_identity_conformal R hreg hcurv k h hk.1 hh hkh
+  exact curvatureMinusOne_eq_of_identity_conformal R k h hk.1 hh hkh
 
 end LowDimensionalTopology.Geometry.Teichmuller

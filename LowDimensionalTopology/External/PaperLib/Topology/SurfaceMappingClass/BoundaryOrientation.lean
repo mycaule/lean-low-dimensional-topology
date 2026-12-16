@@ -8,15 +8,15 @@ module
 public import LowDimensionalTopology.External.PaperLib.Topology.Circle.MapDegree
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicCollar
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.NielsenBoundary
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.PSL.ConjJ
-public import LowDimensionalTopology.External.TauCeti.Topology.Covering.Proper
+public import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.ConjJ
+public import TauCeti.Topology.Covering.Proper
 
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.Topology.Compactification.OnePoint.Basic
-import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.UniversalCover.Classification.Pointed
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
+import TauCeti.AlgebraicTopology.UniversalCover.Classification.Pointed
+import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
+import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
 
 /-!
 # Boundary Orientation, Half-Plane Gluing, and Proper Local Homeomorphisms on `ℍ`

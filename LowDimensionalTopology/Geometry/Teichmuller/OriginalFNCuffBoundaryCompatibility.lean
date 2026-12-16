@@ -101,9 +101,7 @@ theorem OriginalFNRealization.copyCuffTraceComparisons_eq_of_real_coordinates
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -125,10 +123,10 @@ theorem OriginalFNRealization.copyCuffTraceComparisons_eq_of_real_coordinates
     (hK : ∀ a, F a '' (D.pants a).kernel = (E.pants a).kernel)
     (hlabel : ∀ a i, F a '' range ((D.pants a).cuff i).curve = range ((E.pants a).cuff i).curve)
     (hcoord :
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
           ⟨TeichmullerSpace.mk m, rfl⟩⟩ =
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk n),
           ⟨TeichmullerSpace.mk n, rfl⟩⟩)
     (j : Fin (3 * g - 3)) :
@@ -137,7 +135,7 @@ theorem OriginalFNRealization.copyCuffTraceComparisons_eq_of_real_coordinates
     (D.copyCuffTraceComparison E F hlabel (j, 1) :
       range (D.cuff j).curve → range (E.cuff j).curve) := by
   exact D₀.copyCuffTraceComparisons_eq_of_marked_phase m n D E tD tE F hF hK hlabel
-    (OriginalFNRealization.phases_eq_of_real_coordinates R hg hgenus hA hAlt D₀ φ Θ hφ hΘ
+    (OriginalFNRealization.phases_eq_of_real_coordinates R hg hgenus hA D₀ φ Θ hφ hΘ
       m n N P D E tD tE hcoord) j
 
 end LowDimensionalTopology.Geometry.Teichmuller

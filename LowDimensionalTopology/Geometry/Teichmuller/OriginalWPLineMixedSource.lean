@@ -36,23 +36,19 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : IsFuchsian Γ) (hfree : ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
 local notation "q" => nativeWeilPeterssonHarmonicFrame R hp hg hgenus hΓ
 local notation "h" => nativeWeilPeterssonLocalCoefficient
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree (basePoint R)
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
 /-- The actual scalar line mixed Hessian equals the original full source
 integral. The ordinary first term, ordered second principal values, and
-independent third principal values enter through their separate L1 proofs;
-the conformal commutator input remains explicit. -/
+independent third principal values enter through their separate L1 proofs.
+The proved conformal commutator supplies the differentiation step. -/
 theorem nativeWeilPeterssonLocalCoefficient_line_mixed_source_integral
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     (P : Fuchsian.HalfPlaneFuchsianGroup (Γ.map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
     (hcompact : IsCompact (closure F))
@@ -91,9 +87,9 @@ theorem nativeWeilPeterssonLocalCoefficient_line_mixed_source_integral
   have hFirst := canonicalMixedFirstKernelTerm_original_pairing_grouped
     R p hp P F hF (q j) (q k) Q
   have hSecond := nativeWeilPeterssonBaseFrame_second_pairing_integral
-    R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ hcomm j k w
+    R hp hg hgenus hΓ hfree P F hF P₀ hF₀ j k w
   have hThird := nativeWeilPeterssonBaseFrame_third_pairing_integral
-    R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ j k w
+    R hp hg hgenus hΓ hfree P F hF P₀ hF₀ j k w
   have hB₁ : Integrable B₁ ν := hFirst.2.1
   have hB₂ : Integrable B₂ ν := hSecond.1
   have hB₃ : Integrable B₃ ν := hThird.1
@@ -112,7 +108,7 @@ theorem nativeWeilPeterssonLocalCoefficient_line_mixed_source_integral
         (∫ η : ℍ, harmonicPlane R p (q j) η *
           conj (canonicalMixedKernelThreeTerms R p Q ξ η) ∂flatArea) ∂flatArea :=
     (nativeWeilPeterssonLocalCoefficient_line_mixed_conjugate_integral
-      R hp hg hgenus hΓ hfree hsmooth hWP hcomm P F hF hcompact j k w).2.2
+      R hp hg hgenus hΓ hfree P F hF hcompact j k w).2.2
   have hPull :
       (∫ ξ in F, conj (harmonicPlane R p (q k) ξ) *
         (∫ η : ℍ, harmonicPlane R p (q j) η *
@@ -170,11 +166,11 @@ theorem nativeWeilPeterssonLocalCoefficient_line_mixed_source_integral
     rw [hMetricSum, hFirstValue, hSecondValue, hThirdValue, hGroupedSum]
     field_simp [hπ]
   have hj := nativeWeilPeterssonSourceDirection_zeroCoefficient_frame_ae
-    R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ j
+    R hp hg hgenus hΓ hfree P F hF P₀ hF₀ j
   have hk := nativeWeilPeterssonSourceDirection_zeroCoefficient_frame_ae
-    R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ k
+    R hp hg hgenus hΓ hfree P F hF P₀ hF₀ k
   have hw := nativeWeilPeterssonSourceDirection_zeroCoefficient_line_ae
-    R hp hg hgenus hΓ hfree hsmooth P F hF P₀ hF₀ w
+    R hp hg hgenus hΓ hfree P F hF P₀ hF₀ w
   simp only [harmonicPlane_eq_coefficient] at hj hk hw
   let D : ℍ → ℍ → ℂ := fun ζ z =>
     SourceKernel.sesquilinear (μ (zeroCoefficient Γ) P₀ F hF₀ (Pi.single j 1))
@@ -208,7 +204,7 @@ theorem nativeWeilPeterssonLocalCoefficient_line_mixed_source_integral
           (μ (zeroCoefficient Γ) P₀ F hF₀ w) (μ (zeroCoefficient Γ) P₀ F hF₀ w)
           ζ z ∂flatArea ∂flatArea :=
     (nativeWeilPetersson_three_groups_integral_eq_half_four
-      R hp hg hgenus hΓ hfree hsmooth (zeroCoefficient Γ) P₀ F hF₀
+      R hp hg hgenus hΓ hfree (zeroCoefficient Γ) P₀ F hF₀
       (Pi.single j 1) (Pi.single k 1) w w).2.2
   rw [hDIntegral] at hNormalized
   exact hMetricGrouped.trans hNormalized

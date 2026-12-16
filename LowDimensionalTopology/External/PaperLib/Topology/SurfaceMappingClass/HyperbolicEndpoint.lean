@@ -6,12 +6,12 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicAxis
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Metric
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Basic
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Rotation
-import LowDimensionalTopology.External.TauCeti.Topology.Circle.Arc
+import TauCeti.Analysis.Complex.PlaneSeparation.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
+import TauCeti.Analysis.Complex.UpperHalfPlane.Rotation
+import TauCeti.Topology.Circle.Arc
 
 /-!
 # Hyperbolic Geodesic Intersection, Endpoint Linking, and Boundary Limit Sets

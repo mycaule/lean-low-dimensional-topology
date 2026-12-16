@@ -19,7 +19,7 @@ set_option autoImplicit false
 open Set Filter Topology
 open scoped ContDiff ComplexConjugate ComplexOrder Matrix.Norms.Elementwise
 
-namespace LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+namespace LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract
 
 local instance curvatureSkewRealDualNorm {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
@@ -160,4 +160,4 @@ theorem realCurvature_metric_skew {n : ℕ} (domain : Set (E n)) (H : Coeff n)
     (hG.contDiffAt (hopen.mem_nhds hx)) hBd hcompat u v w z
   simpa only [metricOperator_apply, hDB, hB0 x hx, realCurvature] using hskew
 
-end LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+end LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract

@@ -1,17 +1,17 @@
 module
 
-public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNUnitNativeTwist
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalFNUnitCurve
 public import LowDimensionalTopology.Geometry.Teichmuller.DeformedReferenceChangeDerivative
 public import LowDimensionalTopology.Geometry.Teichmuller.AngularTwistCanonicalCoefficientCurve
 
 /-!
-# The physical original FN curve at its actual deformed reference
+# Legacy FN statement allowing arbitrary cuff labels
 
 The geometric prerequisite concerns the same inverse-coordinate curve on
 the fixed original Teichmuller space. Its actual reference change has a QC
 marking with the literal angular coefficient on the actual deformed target.
-The prescribed intrinsic left labels are supplied separately. The statement
-does not identify a marking derivative or a Weil--Petersson contraction.
+The proof `originalFNSameCurveDeformedReferenceMarking_proved` requires geometric
+left labels. This older formulation also allows choices that reverse the twist.
 -/
 
 @[expose] public section
@@ -42,11 +42,8 @@ def OriginalFNSameCurveDeformedReferenceMarking
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
-    (hU : OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -56,12 +53,10 @@ def OriginalFNSameCurveDeformedReferenceMarking
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun x => Θ x j) = fun x => φ x j)
-    (hRigid : OriginalFNMarkedCoordinateRigidity R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : OriginalFNMarkedGluingRealization R hg hgenus hA hAlt D₀ φ Θ)
     (left : Fin (3 * g - 3) → Fin 2) : Prop := by
   let := R.toRiemannAtlas.toChartedSpace
-  let σ := sameOriginalFNUnitCurve R hg hgenus hA hAlt D₀
-    hU φ Θ hφ hΘ hRigid hRealize
+  let σ := sameOriginalFNUnitCurve R hg hgenus hA D₀
+    φ Θ hφ hΘ
   exact ∀ ν : Ball Γ,
     let Y := deformedNativeSurface R hgenus hΓ hp ν
     letI := Y.toRiemannAtlas.toChartedSpace
@@ -69,7 +64,7 @@ def OriginalFNSameCurveDeformedReferenceMarking
     let pY := deformedTargetCover R hgenus hΓ hp ν
     let eY := deformedTargetMarking R hgenus hΓ hp ν
     let a := coefficientProjectionBall R hg hgenus
-      (canonicalHandleGroupPresentation g) hΓ hfree hp ν
+      hΓ hfree hp ν
     let Aν := deformedReferenceChangeEquiv R hp hg hgenus hΓ ν
     ∀ j : Fin (3 * g - 3),
       let α : LiZhongQC.Loop (deformedTargetSource R hgenus hΓ hp ν).carrier :=

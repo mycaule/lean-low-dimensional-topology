@@ -40,9 +40,7 @@ theorem simpleOriginalGeodesic_exists_constructed_signedFN_original_series
     {M : HyperbolicSurfaceModel R.toRiemannSurface}
     (q : OriginalClosedGeodesic M)
     (hcircle : Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X))
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     {Γ : Subgroup Deck}
     (hp : let := R.toRiemannAtlas.toChartedSpace
       LiZhongQC.IsUniformization Γ M.halfPlaneCover) :
@@ -89,19 +87,18 @@ theorem simpleOriginalGeodesic_exists_constructed_signedFN_original_series
               let hΓ := LiZhongQC.utm_x_isFuchsian hp
               let hΓQ : LiZhongQC.IsFuchsian ΓQ := LiZhongQC.utm_x_isFuchsian hpQ
               let hfree := LiZhongQC.s27g_actsFreely hp
-              let hP := canonicalHandleGroupPresentation g
               let θ := canonicalBandWidth s hs
               let CQ := Quotient (QuotientGroup.rightRel (projectiveDilationSubgroup ΓQ s))
               let mQ : ΓQ → ℂ → ℂ := fun δ => LiZhongQC.h36p_m δ.val
-              let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D0 Θ
-              let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+              let F := originalFNRealCoordinateMap R hg hgenus hA D0 Θ
+              let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
               let lengths₀ := (F x₀).1
               let angles₀ := (F x₀).2
               let πOriginal := TeichmullerSpace.coefficientProjectionBall
-                R hg hgenus hP hΓ hfree hp
+                R hg hgenus hΓ hfree hp
               let BCOriginal := TeichmullerSpace.bersCoordinates
-                R hg hgenus hP hΓ hfree hp
-              let WOriginal := TeichmullerSpace.weightedLinearBersCoordinates R hg hgenus hP hΓ hp
+                R hg hgenus hΓ hfree hp
+              let WOriginal := TeichmullerSpace.weightedLinearBersCoordinates R hg hgenus hΓ hp
               let coefficientIso := coefficientRealMobiusIsometry Γ Q
               let U := BersWeighted.automorphicRealMobiusIsometry Γ Q
               let νOriginal := coefficientIso ν
@@ -120,7 +117,7 @@ theorem simpleOriginalGeodesic_exists_constructed_signedFN_original_series
               ∃ (hNontrivial : Hyperbolic.realSLMobius A ≠ 1)
                 (hTrace : 4 < (Matrix.trace A.val) ^ 2),
                 ∃ γ : C(ℝ, TeichmullerSpace.{0, 0} R),
-                  (∀ ξ : ℝ, F (nativeFrickeHomeomorph hA hAlt (γ ξ)) =
+                  (∀ ξ : ℝ, F (nativeFrickeHomeomorph hA (γ ξ)) =
                     (lengths₀, Function.update angles₀ j ξ)) ∧
                   ∃ (b : Fin 2) (v : C(I, ℍ)),
                     (∀ u : I, pQ (v u) =
@@ -213,7 +210,7 @@ theorem simpleOriginalGeodesic_exists_constructed_signedFN_original_series
     exists_rightCosetCoefficientSum_canonical_variation θ ΓQ s hsep
   refine ⟨ν, hν, hνnorm, μP, hμP, hsep, ?_⟩
   intro φ Θ hφ hΘ
-  exact given_originalGeodesic_constructed_signed_curve_original_series R hg hgenus hA hAlt D0
+  exact given_originalGeodesic_constructed_signed_curve_original_series R hg hgenus hA D0
     φ Θ hφ hΘ hp j q hC A Q s hs hAΓ hcov hQA
     ν hν μP hμP hsep
 

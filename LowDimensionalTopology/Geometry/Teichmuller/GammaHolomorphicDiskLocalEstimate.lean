@@ -25,10 +25,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
 
 local notation "hfree" => s27g_actsFreely hp
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "Z" => Fin (3 * g - 3) → ℂ
 local notation "BC" => gammaBersCoordinates R hg hR hΓ hfree hp
-local notation "W" => weightedLinearBersCoordinates R hg hR hP hΓ hp
+local notation "W" => weightedLinearBersCoordinates R hg hR hΓ hp
 local notation "o" => TeichGamma.origin Γ
 
 private theorem weighted_coordinate_bound (a : TeichGamma Γ) :
@@ -37,7 +36,7 @@ private theorem weighted_coordinate_bound (a : TeichGamma Γ) :
   let := R.toRiemannAtlas.toChartedSpace
   apply BersWeighted.Automorphic.norm_le_of_bersNormL_le _ (by norm_num)
   have he := weightedBersEmbedding_toSource R hg hR hΓ hfree hp
-    ((gammaEquiv R hg hR hP hΓ hfree hp).symm a)
+    ((gammaEquiv R hg hR hΓ hfree hp).symm a)
   rw [Equiv.apply_symm_apply] at he
   have he' : (((W).symm (BC a)).toSource : ℂ → ℂ) = bersMapGamma Γ a := he
   rw [he']
@@ -47,10 +46,10 @@ private theorem weighted_coordinate_origin :
     let := R.toRiemannAtlas.toChartedSpace
     (W).symm (BC o) = 0 := by
   let := R.toRiemannAtlas.toChartedSpace
-  have ho : (gammaEquiv R hg hR hP hΓ hfree hp).symm o = basePoint R := by
-    rw [← gammaEquiv_basePoint R hg hR hP hΓ hfree hp, Equiv.symm_apply_apply]
-  change (W).symm (bersCoordinates R hg hR hP hΓ hfree hp
-    ((gammaEquiv R hg hR hP hΓ hfree hp).symm o)) = 0
+  have ho : (gammaEquiv R hg hR hΓ hfree hp).symm o = basePoint R := by
+    rw [← gammaEquiv_basePoint R hg hR hΓ hfree hp, Equiv.symm_apply_apply]
+  change (W).symm (bersCoordinates R hg hR hΓ hfree hp
+    ((gammaEquiv R hg hR hΓ hfree hp).symm o)) = 0
   rw [ho, bersCoordinates_basePoint]
   exact ContinuousLinearEquiv.map_zero (W).symm
 
@@ -105,7 +104,7 @@ theorem gamma_holomorphicDisk_origin_local_three_bound :
   let μ : Ball Γ := ⟨BersWeighted.ahlforsWeill (φ t), mem_ball_zero_iff.mpr hμsmall⟩
   have hproj : gammaCoefficientProjectionBall μ = f t := by
     apply (gammaBersCoordinates_isOpenEmbedding R hg hR hΓ hfree hp).injective
-    have hc := coefficientProjectionBall_coordinates R hg hR hP hΓ hfree hp μ
+    have hc := coefficientProjectionBall_coordinates R hg hR hΓ hfree hp μ
     change BC (gammaCoefficientProjectionBall μ) = W (BersWeighted.automorphicProjection hΓ μ.val)
       at hc
     have hβ : BersWeighted.automorphicProjection hΓ μ.val = φ t :=

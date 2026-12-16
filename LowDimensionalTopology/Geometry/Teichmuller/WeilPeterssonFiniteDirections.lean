@@ -167,11 +167,10 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3 * g - 3)
 local notation "E" => I → ℂ
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
 /-- The same actual ordinary mixed kernel is the double sesquilinear
 coordinate sum, with each inner and outer integral supplied by convergence. -/
@@ -186,14 +185,14 @@ theorem nativeWeilPeterssonSourceSesquilinear_coordinate_expansion
           (μ ν P F hF (Pi.single k 1)) ζ z := by
   classical
   exact (SourceKernel.sesquilinear_congr_ae
-    (nativeWeilPeterssonSourceDirection_finset_ae R hp hg hgenus hΓ hfree hsmooth ν P F hF u)
-    (nativeWeilPeterssonSourceDirection_finset_ae R hp hg hgenus hΓ hfree hsmooth ν P F hF v)
+    (nativeWeilPeterssonSourceDirection_finset_ae R hp hg hgenus hΓ hfree ν P F hF u)
+    (nativeWeilPeterssonSourceDirection_finset_ae R hp hg hgenus hΓ hfree ν P F hF v)
     ζ z).trans
       (SourceKernel.sesquilinear_finset u v
         (fun j => μ ν P F hF (Pi.single j 1))
         (fun k => μ ν P F hF (Pi.single k 1)) ζ z
         (fun j k => nativeWeilPetersson_sesquilinearIntegralExists
-          R hp hg hgenus hΓ hfree hsmooth ν P F hF (Pi.single j 1) (Pi.single k 1) ζ z))
+          R hp hg hgenus hΓ hfree ν P F hF (Pi.single j 1) (Pi.single k 1) ζ z))
 
 /-- The unchanged actual four-direction kernel has the finite fourfold
 coordinate contraction, with its original conjugate and mixed slot order. -/
@@ -215,10 +214,10 @@ theorem nativeWeilPeterssonSourceFour_coordinate_expansion
   let BB := fun j k : I => B (Pi.single j 1) (Pi.single k 1)
   have hA (u w : E) : A u w = ∑ j : I, ∑ l : I, u j * w l * AA j l :=
     nativeWeilPeterssonSourceBilinear_coordinate_expansion
-      R hp hg hgenus hΓ hfree hsmooth ν P F hF u w ζ z
+      R hp hg hgenus hΓ hfree ν P F hF u w ζ z
   have hB (u v : E) : B u v = ∑ j : I, ∑ k : I, u j * conj (v k) * BB j k :=
     nativeWeilPeterssonSourceSesquilinear_coordinate_expansion
-      R hp hg hgenus hΓ hfree hsmooth ν P F hF u v ζ z
+      R hp hg hgenus hΓ hfree ν P F hF u v ζ z
   have hSym (u w : E) : A u w + A w u =
       ∑ j : I, ∑ l : I, u j * w l * (AA j l + AA l j) := by
     have hswap : (∑ j : I, ∑ l : I, w j * u l * AA j l) =

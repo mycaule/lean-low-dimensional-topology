@@ -28,9 +28,7 @@ word-separation identification is assumed. -/
 theorem OriginalFNRealization.exists_fixed_word_real_twist_compatible_branch
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
     (D₀ : OriginalFNRealization M inc) (hgenus : R.HasGenus g)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ n : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA n))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (n : MarkedRiemannSurface.{0, 0} R)
@@ -45,7 +43,7 @@ theorem OriginalFNRealization.exists_fixed_word_real_twist_compatible_branch
       (ψ : (Fin (6 * g - 6) → ℝ) → ℝ) (k : ℤ),
       AnalyticOnNhd ℝ ψ (nativeFrickeImage hA) ∧
       (∀ x : nativeFrickeImage hA,
-        Circle.exp (ψ x) = originalFNGeometricPhase D₀ hg hgenus hA hAlt x j) ∧
+        Circle.exp (ψ x) = originalFNGeometricPhase D₀ hg hgenus hA x j) ∧
       (∀ x : nativeFrickeImage hA, Θ x j = ψ x + (k : ℝ) * (2 * Real.pi)) ∧
       (∀ x y : nativeFrickeImage hA, Θ x j = Θ y j ↔ ψ x = ψ y) ∧
       ∀ (n : MarkedRiemannSurface.{0, 0} R) (P : NormalizedCanonicalFuchsianModel hg e n)
@@ -61,20 +59,20 @@ theorem OriginalFNRealization.exists_fixed_word_real_twist_compatible_branch
               Real.log (Real.sqrt (-C 0 0 1 / C 0 1 0))) := by
   classical
   obtain ⟨w, v, ψ, hψa, hψexp, hformula⟩ :=
-    D₀.exists_fixed_word_real_twist hgenus hA hAlt j
-  have hdomain := nativeFrickeImage_domain R hg hgenus hA hAlt
+    D₀.exists_fixed_word_real_twist hgenus hA j
+  have hdomain := nativeFrickeImage_domain R hg hgenus hA
   let : ConnectedSpace (nativeFrickeImage hA) := isConnected_iff_connectedSpace.mp hdomain.2.1
   have hφgeo (x : nativeFrickeImage hA) :
-      φ x j = originalFNGeometricPhase D₀ hg hgenus hA hAlt x j := by
+      φ x j = originalFNGeometricPhase D₀ hg hgenus hA x j := by
     obtain ⟨t, ht⟩ := x.property
     obtain ⟨n, rfl⟩ := Quotient.exists_rep t
     let A := originalFNGeometricFamily D₀ hg hgenus hA
     have hc := hφ n (chosenCanonicalModel hA n).model (A n).1 (A n).2 j
-    have hgeo := originalFNGeometricPhase_coordinates D₀ hg hgenus hA hAlt
+    have hgeo := originalFNGeometricPhase_coordinates D₀ hg hgenus hA
       n (chosenCanonicalModel hA n).model (A n).1 (A n).2 j
     have he : φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk n),
         ⟨TeichmullerSpace.mk n, rfl⟩⟩ j =
-      originalFNGeometricPhase D₀ hg hgenus hA hAlt
+      originalFNGeometricPhase D₀ hg hgenus hA
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk n),
           ⟨TeichmullerSpace.mk n, rfl⟩⟩ j := hc.trans hgeo.symm
     have hfinite : finiteFrickeCoordinates hA (TeichmullerSpace.mk n) = x.val := ht

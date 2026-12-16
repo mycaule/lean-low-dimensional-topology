@@ -6,11 +6,11 @@ See the adjacent LICENSE and source notices for attribution. -/
 module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.HyperbolicHexagon
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Disk
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Disk
 
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Orientation
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
+import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Orientation
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
 
 /-!
 # Right-Angled Hyperbolic Hexagons, Polygon Side-Matching, Fermi Coordinates, and Collar Twists

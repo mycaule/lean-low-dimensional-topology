@@ -29,7 +29,6 @@ local notation "J" => annularPairDiscQuotientReflection E r x hE hr hin hout
 
 /-- The fixed locus on the unchanged original open core is the exact union of its three open clips. -/
 theorem annularSixFeet_original_openCore_fixed_union
-    (hTorsion : Unproved.Hyperbolic.AnnularReflectionTorsion E r x hE hr hin hout)
     (hB : ∀ i : Fin 3, IsBoundaryHyperbolic (D).asFuchsianDisc (g i))
     (K12 K23 K31 : HalfPlaneLine) (p12 p21 p23 p32 p31 p13 : ℍ)
     (h12 : (S 0).OrthogonalAt K12 p12) (h21 : (S 1).OrthogonalAt K12 p21)
@@ -52,8 +51,8 @@ theorem annularSixFeet_original_openCore_fixed_union
     · exact hc2
   have hfixed (q : MobiusDomainQuotient (D).domain) (hq : q ∈ C) :
       J q = q ↔ ∃ i : Fin 3, ∃ z ∈ K ∩ (S i).carrier, π z = q := by
-    have hf := annularPairDiscCoreReflection_fixed_iff_mirror_projection_of_torsion
-      E r x hE hr hin hout hTorsion ⟨q, hq⟩
+    have hf := annularPairDiscCoreReflection_fixed_iff_mirror_projection
+      E r x hE hr hin hout ⟨q, hq⟩
     constructor
     · intro h
       apply hf.mp
@@ -74,7 +73,6 @@ theorem annularSixFeet_original_openCore_fixed_union
 
 /-- The entire closed clips are fixed in the same original closed core and are pairwise disjoint. -/
 theorem annularSixFeet_original_closedClips_fixed_and_disjoint
-    (hTorsion : Unproved.Hyperbolic.AnnularReflectionTorsion E r x hE hr hin hout)
     (hB : ∀ i : Fin 3, IsBoundaryHyperbolic (D).asFuchsianDisc (g i))
     (hsig : HasNielsenFuchsianSignature D hNE hFG 0 [] 0 3)
     (K12 K23 K31 : HalfPlaneLine) (p12 p21 p23 p32 p31 p13 : ℍ)
@@ -94,7 +92,7 @@ theorem annularSixFeet_original_closedClips_fixed_and_disjoint
     mobiusDomainQuotient_t2 (D).domain (D).discontinuous
   have hopen : {q : MobiusDomainQuotient (D).domain | q ∈ C ∧ J q = q} =
       ⋃ i : Fin 3, π '' openHSegment (u i) (v i) :=
-    annularSixFeet_original_openCore_fixed_union E r x hE hr hin hout hTorsion hB
+    annularSixFeet_original_openCore_fixed_union E r x hE hr hin hout hB
       K12 K23 K31 p12 p21 p23 p32 p31 p13 h12 h21 h23 h32 h31 h13
   have hx : 0 < x := (add_pos zero_lt_one hr).trans hin
   obtain ⟨hne0, hne1, hne2⟩ := annular_common_perpendicular_feet_ne

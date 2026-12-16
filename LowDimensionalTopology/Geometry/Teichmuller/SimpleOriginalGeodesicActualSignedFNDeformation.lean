@@ -28,14 +28,13 @@ variable {e : X ≃ₜ PolygonQuotient g}
 variable {M : HyperbolicSurfaceModel R.toRiemannSurface}
 variable (q : OriginalClosedGeodesic M)
 variable (hcircle : Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X))
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
+
 variable {Γ : Subgroup Deck}
 variable (hp : let := R.toRiemannAtlas.toChartedSpace
   LiZhongQC.IsUniformization Γ M.halfPlaneCover)
 
-local notation "frame" => simpleOriginalGeodesicSignedFNFrame R hg hgenus q hcircle hA hAlt hp
+local notation "frame" => simpleOriginalGeodesicSignedFNFrame R hg hgenus q hcircle hA hp
 local notation "inc" => OriginalSimpleGeodesicSignedFNFrame.incidence frame
 local notation "D₀" => OriginalSimpleGeodesicSignedFNFrame.reference frame
 local notation "j" => OriginalSimpleGeodesicSignedFNFrame.label frame
@@ -63,7 +62,7 @@ def simpleOriginalGeodesicActualSignedFNDeformation
     let := R.toRiemannAtlas.toChartedSpace
     ℝ → LiZhongQC.MarkedRS X := by
   let := R.toRiemannAtlas.toChartedSpace
-  exact originalGeodesicActualSignedFNDeformation R hg hgenus hA hAlt D₀
+  exact originalGeodesicActualSignedFNDeformation R hg hgenus hA D₀
     φ Θ hφ hΘ hp j q hC A Q s hs hAΓ hcov hQA
 
 /-- The complete original specification of the constructed family:
@@ -92,14 +91,14 @@ theorem simpleOriginalGeodesicActualSignedFNDeformation_spec
     let hΓQ := LiZhongQC.utm_x_isFuchsian hpQ
     let hfreeQ := LiZhongQC.s27g_actsFreely hpQ
     let θ := canonicalBandWidth s hs
-    let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-    let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+    let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+    let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
     let lengths₀ := (F x₀).1
     let angles₀ := (F x₀).2
-    let m := simpleOriginalGeodesicActualSignedFNDeformation R hg hgenus q hcircle hA hAlt hp
+    let m := simpleOriginalGeodesicActualSignedFNDeformation R hg hgenus q hcircle hA hp
       φ Θ hφ hΘ
     ∃ γ : C(ℝ, TeichmullerSpace.{0, 0} R),
-      (∀ ξ : ℝ, F (nativeFrickeHomeomorph hA hAlt (γ ξ)) =
+      (∀ ξ : ℝ, F (nativeFrickeHomeomorph hA (γ ξ)) =
         (lengths₀, Function.update angles₀ j ξ)) ∧
       γ (angles₀ j) = TeichmullerSpace.basePoint R ∧
       ∃ (b : Fin 2) (v : C(I, ℍ)),
@@ -118,9 +117,9 @@ theorem simpleOriginalGeodesicActualSignedFNDeformation_spec
           GammaMeasurableBeltrami.planeRepresentative μ.val.val =ᵐ[
               volume.restrict LiZhongQC.upperHalf] rightCosetCoefficientSum θ ΓQ s t →
           TeichmullerSpace.coefficientProjectionBall R hg hgenus
-            (canonicalHandleGroupPresentation g) hΓQ hfreeQ hpQ μ = γ (ξ t) := by
+            hΓQ hfreeQ hpQ μ = γ (ξ t) := by
   let := R.toRiemannAtlas.toChartedSpace
-  exact originalGeodesicActualSignedFNDeformation_spec R hg hgenus hA hAlt D₀
+  exact originalGeodesicActualSignedFNDeformation_spec R hg hgenus hA D₀
     φ Θ hφ hΘ hp j q hC A Q s hs hAΓ hcov hQA
 
 end LowDimensionalTopology.Geometry.Teichmuller.AngularTwist

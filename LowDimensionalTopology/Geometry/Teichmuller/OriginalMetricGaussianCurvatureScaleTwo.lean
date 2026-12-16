@@ -1,6 +1,8 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalMetricGaussianCurvatureCovariance
+public import LowDimensionalTopology.Geometry.Quasiconformal.SmoothCompactBeltramiRegularity
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricGaussianCurvatureCovariance
+public import LowDimensionalTopology.Geometry.Teichmuller.MetricGaussianCurvatureCoordinates
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricGaussianCurvature
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricScaleTwoPointwise
 
@@ -52,19 +54,16 @@ private theorem scaleTwo_log_density_second_partials
 every original point, under the explicit classical realization covariance. -/
 theorem metricGaussianCurvature_scaleTwo
     {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
-    (hreg : Unproved.Quasiconformal.SmoothCompactBeltramiRegularity)
-    (hcurv : Unproved.Teichmuller.OriginalSmoothMetricGaussianCurvature.{u})
-    (hcov : Unproved.Teichmuller.OriginalMetricGaussianCurvatureCovariance.{u})
     (g : SmoothSurfaceMetric R.toRiemannSurface) (x : X) :
-    metricGaussianCurvature R hreg hcurv (scaleTwoOriginalMetric R g) x =
-      (1 / 2 : ℝ) * metricGaussianCurvature R hreg hcurv g x := by
-  let Sclosed := rawMetricIsothermalClosedSurface R hreg g
+    metricGaussianCurvature R (scaleTwoOriginalMetric R g) x =
+      (1 / 2 : ℝ) * metricGaussianCurvature R g x := by
+  let Sclosed := rawMetricIsothermalClosedSurface R g
   let S : RiemannSurface (ULift.{0} X) :=
-    rawMetricIsothermalSurface R.toRiemannSurface hreg g
+    rawMetricIsothermalSurface R.toRiemannSurface g
   let f : SmoothSurfaceEquiv R.toRiemannSurface S :=
-    rawMetricIsothermalMarking R.toRiemannSurface hreg g
+    rawMetricIsothermalMarking R.toRiemannSurface g
   let G : AtlasInducedMetric S :=
-    rawMetricIsothermalTargetMetric R.toRiemannSurface hreg g
+    rawMetricIsothermalTargetMetric R.toRiemannSurface g
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   let := S.toRiemannAtlas.toChartedSpace
@@ -93,12 +92,12 @@ theorem metricGaussianCurvature_scaleTwo
     change 2 * (SmoothSurfaceMetric.pullback f G.metric).inner p v w =
       2 * g.inner p v w
     exact congrArg (fun a : ℝ => 2 * a)
-      (rawMetricIsothermalTargetMetric_pullback_inner R.toRiemannSurface hreg g p v w)
-  let K : X → ℝ := metricGaussianCurvature R hreg hcurv g
-  let K₂ : X → ℝ := metricGaussianCurvature R hreg hcurv (scaleTwoOriginalMetric R g)
-  have hK := (metricGaussianCurvature_spec R hreg hcurv g).2
-  have hK₂ := (metricGaussianCurvature_spec R hreg hcurv (scaleTwoOriginalMetric R g)).2
-  have hcov₂ := hcov X R hreg (scaleTwoOriginalMetric R g) K₂ hK₂ S f G₂ hrealization
+      (rawMetricIsothermalTargetMetric_pullback_inner R.toRiemannSurface g p v w)
+  let K : X → ℝ := metricGaussianCurvature R g
+  let K₂ : X → ℝ := metricGaussianCurvature R (scaleTwoOriginalMetric R g)
+  have hK := (metricGaussianCurvature_spec R g).2
+  have hK₂ := (metricGaussianCurvature_spec R (scaleTwoOriginalMetric R g)).2
+  have hcov₂ := originalMetricGaussianCurvatureCovariance X R (scaleTwoOriginalMetric R g) K₂ hK₂ S f G₂ hrealization
   let y := f.toHomeomorph x
   let e : OriginalComplexChart S := ⟨chartAt ℂ y, chart_mem_atlas ℂ y⟩
   have hy : y ∈ e.val.source := mem_chart_source ℂ y

@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Quasiconformal.CircularHilbertPrincipalValue
 public import LowDimensionalTopology.Geometry.Quasiconformal.CircularHilbertLpEstimate
 
 /-!
@@ -19,13 +20,10 @@ open scoped ENNReal ContDiff
 
 namespace LowDimensionalTopology.Geometry.Quasiconformal
 
-open LowDimensionalTopology.Unproved.Quasiconformal
-
 /-- The same Riesz family controls the actual circular Lp extensions, and
 the supplied principal-value bridge gives genuine radial convergence to
 their actual Lp representatives on all smooth compact tests. -/
-theorem exists_radialCircularHilbertLp_of_realRiesz
-    (hRiesz : RieszRealHilbertEstimate) (hPV : CircularHilbertPrincipalValue) :
+theorem exists_radialCircularHilbertLp_of_realRiesz :
     ∃ A : ℝ → ℝ, ContinuousOn A (Ici 2) ∧ A 2 = 1 ∧ RealHilbertEstimate A ∧
       ∀ (p : ℝ) (hp : 2 ≤ p),
         let : Fact (1 ≤ ENNReal.ofReal p) :=
@@ -51,7 +49,7 @@ theorem exists_radialCircularHilbertLp_of_realRiesz
               Tendsto (circularHilbertTruncation φ ζ) (𝓝[>] (0 : ℝ))
                 (𝓝 ((S ((hφ.continuous.memLp_of_hasCompactSupport hcφ).toLp φ) :
                   ℂ → ℂ) ζ)) := by
-  obtain ⟨A, hcont, htwo, hA, hLp⟩ := exists_circularHilbertLp_of_realRiesz hRiesz
+  obtain ⟨A, hcont, htwo, hA, hLp⟩ := exists_circularHilbertLp_of_realRiesz
   refine ⟨A, hcont, htwo, hA, ?_⟩
   intro p hp
   let : Fact (1 ≤ ENNReal.ofReal p) :=
@@ -64,6 +62,6 @@ theorem exists_radialCircularHilbertLp_of_realRiesz
   have hAE : (S ((hφ.continuous.memLp_of_hasCompactSupport hcφ).toLp φ) : ℂ → ℂ)
       =ᵐ[volume] circularHilbertTransform φ := hExt φ hφ hcφ
   filter_upwards [hAE] with ζ hζ
-  simpa only [HasCircularHilbertPrincipalValue, hζ] using hPV φ hφ hcφ ζ
+  simpa only [HasCircularHilbertPrincipalValue, hζ] using circularHilbertPrincipalValue φ hφ hcφ ζ
 
 end LowDimensionalTopology.Geometry.Quasiconformal

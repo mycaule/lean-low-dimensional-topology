@@ -32,19 +32,17 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : letI := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "T" => TeichmullerSpace R
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "RI" => 𝓘(ℝ, E)
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "BC" => bersCoordinates R hg hgenus hP hΓ hfree hp
-local notation "c" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth (basePoint R)
-local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "BC" => bersCoordinates R hg hgenus hΓ hfree hp
+local notation "c" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree (basePoint R)
+local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv R hp hg hgenus hΓ hfree
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   (I := RI) (n := ω)
-  (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hP hΓ hfree hp hsmooth)
+  (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hΓ hfree hp)
 
 private theorem native_scalar_chart_data
     (l : T → ℝ) (a : T) (hl : letI := C; MDifferentiableAt RI 𝓘(ℝ) l a) :
@@ -59,7 +57,7 @@ private theorem native_scalar_chart_data
   have hleft : (c).symm (c a) = a := (c).left_inv hsource
   have hDsymm : (D a).symm.toContinuousLinearMap = mfderiv RI RI (c).symm (c a) := by
     rw [← nativeWeilPeterssonRealTangentCoordinateEquiv_symmL
-      R hp hg hgenus hΓ hfree hsmooth (basePoint R) a]
+      R hp hg hgenus hΓ hfree (basePoint R) a]
     have h := TangentBundle.symmL_trivializationAt (I := RI)
       (x₀ := basePoint R) (x := a) hsource
     simpa only [nativeWeilPeterssonCoordinateChart, extChartAt_coe_symm, extChartAt_coe,
@@ -103,11 +101,11 @@ local notation "Δ" => deformedGroup hΓ ν
 local notation "hΔ" => And.left (deformedGroup_spec hΓ ν)
 local notation "hfY" => deformedNativeSurface_actsFreely R hgenus hΓ hp ν
 local notation "eY" => deformedTargetMarking R hgenus hΓ hp ν
-local notation "CY" => canonicalComplexChartedSpace Y hg hgY hP hΔ hfY hpY hsmooth
-local notation "BCY" => bersCoordinates Y hg hgY hP hΔ hfY hpY
-local notation "cY" => nativeWeilPeterssonCoordinateChart Y hpY hg hgY hΔ hfY hsmooth (basePoint Y)
-local notation "DY" => nativeWeilPeterssonRealTangentCoordinateEquiv Y hpY hg hgY hΔ hfY hsmooth
-local notation "a" => coefficientProjectionBall R hg hgenus hP hΓ hfree hp ν
+local notation "CY" => canonicalComplexChartedSpace Y hg hgY hΔ hfY hpY
+local notation "BCY" => bersCoordinates Y hg hgY hΔ hfY hpY
+local notation "cY" => nativeWeilPeterssonCoordinateChart Y hpY hg hgY hΔ hfY (basePoint Y)
+local notation "DY" => nativeWeilPeterssonRealTangentCoordinateEquiv Y hpY hg hgY hΔ hfY
+local notation "a" => coefficientProjectionBall R hg hgenus hΓ hfree hp ν
 local notation "Aν" => deformedReferenceChangeEquiv R hp hg hgenus hΓ ν
 local notation "f" => deformedReferenceWeilPeterssonCoordinateMap R hp hg hgenus hΓ ν
 local notation "qInv" => deformedReferenceWeilPeterssonInverseCoordinateMap R hp hg hgenus hΓ ν
@@ -137,7 +135,7 @@ theorem marked_length_deformedReference_differential
   let : IsManifold RI ω T := realManifold
   let : IsManifold RI ω (TeichmullerSpace Y) :=
     Topology.IsOpenEmbedding.isManifold_singleton (I := RI) (n := ω)
-      (canonicalBersCoordinates_isOpenEmbedding Y hg hgY hP hΔ hfY hpY hsmooth)
+      (canonicalBersCoordinates_isOpenEmbedding Y hg hgY hΔ hfY hpY)
   let αY : LiZhongQC.Loop (deformedTargetSource R hgenus hΓ hp ν).carrier :=
     ⟨eY α.1, α.2.map (eY).continuous⟩
   let l := markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus α
@@ -145,7 +143,7 @@ theorem marked_length_deformedReference_differential
   let G : E → ℝ := l ∘ (c).symm
   let GY : E → ℝ := lY ∘ (cY).symm
   let x : E := BC a
-  have hRdata := native_scalar_chart_data R hp hg hgenus hΓ hfree hsmooth l a hLength
+  have hRdata := native_scalar_chart_data R hp hg hgenus hΓ hfree l a hLength
   have hGR : DifferentiableAt ℝ G x := by
     simpa only [G, x, nativeWeilPeterssonCoordinateChart_coe] using hRdata.1
   have hx : x ∈ (c).target := (c).map_source (mem_chart_source E a)
@@ -153,19 +151,19 @@ theorem marked_length_deformedReference_differential
     simpa only [nativeWeilPeterssonCoordinateChart_coe, bersCoordinates_basePoint] using
       (cY).map_source (mem_chart_source E (basePoint Y))
   have hmaps := deformedReferenceWeilPeterssonCoordinateMap_domains
-    R hp hg hgenus hΓ hfree hsmooth ν
+    R hp hg hgenus hΓ hfree ν
   have hana := deformedReferenceWeilPeterssonCoordinateMap_analytic
-    R hp hg hgenus hΓ hfree hsmooth ν
+    R hp hg hgenus hΓ hfree ν
   have hqzero : qInv (0 : E) = x := by
     simpa only [x, coefficientProjection_ball] using
-      deformedReferenceWeilPeterssonInverseCoordinateMap_zero R hp hg hgenus hΓ hfree hsmooth ν
+      deformedReferenceWeilPeterssonInverseCoordinateMap_zero R hp hg hgenus hΓ hfree ν
   have hcenter : f x = 0 := by
     simpa only [x, coefficientProjection_ball] using
       deformedReferenceWeilPeterssonCoordinateMap_center R hp hg hgenus hΓ hfree ν
   have hscalar (y : E) (hy : y ∈ (cY).target) : GY y = G (qInv y) := by
     have hq : qInv y ∈ (c).target := hmaps.2.1 hy
     have hAy : Aν ((c).symm (qInv y)) = (cY).symm y := by
-      apply (canonicalBersCoordinates_isOpenEmbedding Y hg hgY hP hΔ hfY hpY hsmooth).injective
+      apply (canonicalBersCoordinates_isOpenEmbedding Y hg hgY hΔ hfY hpY).injective
       calc
         BCY (Aν ((c).symm (qInv y))) = f (BC ((c).symm (qInv y))) :=
           (deformedReferenceWeilPeterssonCoordinateMap_point
@@ -185,9 +183,9 @@ theorem marked_length_deformedReference_differential
     filter_upwards [(cY).open_target.mem_nhds hzero] with y hy
     exact hscalar y hy
   have hLengthY : MDifferentiableAt RI 𝓘(ℝ) lY (basePoint Y) :=
-    native_scalar_mdiff_of_chart Y hpY hg hgY hΔ hfY hsmooth lY (basePoint Y) (by
+    native_scalar_mdiff_of_chart Y hpY hg hgY hΔ hfY lY (basePoint Y) (by
       simpa only [nativeWeilPeterssonCoordinateChart_coe, bersCoordinates_basePoint] using hGY)
-  have hYdata := native_scalar_chart_data Y hpY hg hgY hΔ hfY hsmooth lY (basePoint Y) hLengthY
+  have hYdata := native_scalar_chart_data Y hpY hg hgY hΔ hfY lY (basePoint Y) hLengthY
   have hevent : (fun z : E => GY (f z)) =ᶠ[𝓝 x] G := by
     filter_upwards [(c).open_target.mem_nhds hx] with z hz
     exact (hscalar (f z) (hmaps.1 hz)).trans (congrArg G (hmaps.2.2.1 z hz))

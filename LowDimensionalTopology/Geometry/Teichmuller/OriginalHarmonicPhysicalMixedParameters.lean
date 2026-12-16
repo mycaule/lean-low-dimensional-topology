@@ -289,7 +289,6 @@ private theorem scalar_deriv_aestronglyMeasurable
       hsmall.mono (fun n hn => ite_eq_left hn))).2
   simpa only [smul_eq_mul, Function.comp_def] using hlim
 
-
 universe u
 variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X) (p : ℍ → X)
 
@@ -638,10 +637,9 @@ private theorem finite_region_holomorphic_integral
   exact ⟨hfi, hdi, hderiv⟩
 
 variable (hfree : ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "h" => nativeWeilPeterssonLocalCoefficient
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 
 /-- The mixed derivative of the original native WP coefficient along each
 finite complex line passes through its genuine compact-region outer integral.
@@ -812,7 +810,7 @@ theorem nativeWeilPeterssonLocalCoefficient_line_mixed_second_integral
   have hscaledD := (hsecondD.const_mul c).congr_of_eventuallyEq hscaledGerm
   have hMetric : (fun s : ℂ => h j k (s • v)) =ᶠ[𝓝 0] fun s => c * X s (conj s) := by
     filter_upwards [nativeWeilPeterssonLocalCoefficient_line_mixed_integral
-      R hp hg hgenus hΓ hfree hsmooth P₀ F hF j k v] with s hs
+      R hp hg hgenus hΓ hfree P₀ F hF j k v] with s hs
     calc
       h j k (s • v) = ∫ z in F, b z * ψ k (s • v) z ∂flatArea := hs.2
       _ = ∫ z : ℍ, b z * (c * P s (conj s) z) ∂m := by

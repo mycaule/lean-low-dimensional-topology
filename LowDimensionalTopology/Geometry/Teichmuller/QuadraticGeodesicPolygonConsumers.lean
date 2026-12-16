@@ -1,7 +1,9 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticLocalAngleBound
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticLoopExclusionProof
 public import LowDimensionalTopology.Geometry.Teichmuller.ActualQuadraticGeodesicLift
-public import LowDimensionalTopology.Statements.Teichmuller.QuadraticGeodesicPolygonInputs
+public import LowDimensionalTopology.Geometry.Teichmuller.ActualPolygonCorner
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticBigonUniqueness
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Data.Set.Card
@@ -23,16 +25,13 @@ open scoped Real ENNReal NNReal
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
 open Surfaces LiZhongQC
-open LowDimensionalTopology.Unproved.Teichmuller
 
 /-- Every actual native lifted local-geodesic loop is constant, using the
 finite polygon extraction and local corner-angle inputs separately. -/
 theorem nativeQuadraticGeodesic_loop_constant_of_polygon_inputs
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
-    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X}
-    (hextract : QuadraticGeodesicFinitePolygonExtraction R q hq (Γ := Γ) (p := p))
-    (hangle : QuadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p := p)) :
+    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     ∀ hp : IsUniformization Γ p,
@@ -56,7 +55,8 @@ theorem nativeQuadraticGeodesic_loop_constant_of_polygon_inputs
     refine ⟨(u : ℝ), u.property, ?_⟩
     simpa only [Path.extend_apply δ u.property, Path.extend_zero] using hne
   obtain ⟨c, r, hr, hmap, n, hn, hdata⟩ :=
-    hextract hp δ hδ 0 1 le_rfl zero_lt_one le_rfl hclose hnon
+    (quadraticGeodesicFinitePolygonExtraction_proved R q hq (Γ := Γ) (p :=
+      p)) hp δ hδ 0 1 le_rfl zero_lt_one le_rfl hclose hnon
   let := hn
   obtain ⟨P, E, _htrace, hE, hcorners⟩ := hdata
   let φ : ℂ → ℂ := fun w => (r : ℂ) ^ 2 * ψ (c + (r : ℂ) * w)
@@ -79,7 +79,8 @@ theorem nativeQuadraticGeodesic_loop_constant_of_polygon_inputs
     intro j hj
     by_contra hjE
     obtain ⟨m, hm, hsmall⟩ := hj
-    have hlarge := hangle hp δ hδ c r hr hmap n P j 0 1 (hcorners j hjE) m hm
+    have hlarge := (quadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p :=
+      p)) hp δ hδ c r hr hmap n P j 0 1 (hcorners j hjE) m hm
     exact (not_lt_of_ge hlarge) hsmall
   have hupper : S.ncard ≤ 2 := by
     calc S.ncard ≤ (E : Set (Fin n)).ncard := Set.ncard_le_ncard hsub
@@ -93,10 +94,7 @@ theorem phiGeodesic_range_eq_of_homotopic_of_polygon_inputs
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (g : ℕ) (_hg : 2 ≤ g) (_hgenus : R.HasGenus g)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
-    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X}
-    (hbigon : QuadraticGeodesicBigonExtraction R q hq (Γ := Γ) (p := p))
-    (hextract : QuadraticGeodesicFinitePolygonExtraction R q hq (Γ := Γ) (p := p))
-    (hangle : QuadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p := p)) :
+    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : UpperHalfPlane → X} :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     ∀ _hp : IsUniformization Γ p,
@@ -144,7 +142,7 @@ theorem phiGeodesic_range_eq_of_homotopic_of_polygon_inputs
       hδA.cast rfl hsame
     have hδBloop : IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) (δB.cast rfl hsame) :=
       hδB.cast rfl hsame
-    have hloop := nativeQuadraticGeodesic_loop_constant_of_polygon_inputs R q hq hextract hangle hp
+    have hloop := nativeQuadraticGeodesic_loop_constant_of_polygon_inputs R q hq hp
     have hAconst : ∀ u, A u = A 0 := hloop (A 0) (δA.cast rfl hsame) hδAloop
     have hBconst : ∀ u, B u = A 0 := hloop (A 0) (δB.cast rfl hsame) hδBloop
     have heq : (α : unitInterval → X) = (β : unitInterval → X) := by
@@ -153,7 +151,7 @@ theorem phiGeodesic_range_eq_of_homotopic_of_polygon_inputs
     exact congrArg Set.range heq
   · have htraces : Set.range δA = Set.range δB :=
       native_quadratic_geodesic_range_eq_of_bigon_inputs
-        R q hq hbigon hangle hp δA δB hsame hδA hδB
+        R q hq hp δA δB hsame hδA hδB
     have hAp : (p ∘ δA) = (α : unitInterval → X) := funext hAlift
     have hBp : (p ∘ δB) = (β : unitInterval → X) := funext hBlift
     have hproject := congrArg (fun S : Set UpperHalfPlane => p '' S) htraces

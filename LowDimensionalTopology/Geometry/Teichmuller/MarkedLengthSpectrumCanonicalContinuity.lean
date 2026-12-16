@@ -30,33 +30,30 @@ variable {e : X ≃ₜ PolygonQuotient g}
 /-- The unchanged full positive spectrum is continuous on the original
 coefficient quotient, from the supplied canonical models alone. -/
 theorem markedLengthSpectrum_canonical_continuous
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
     Continuous (markedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus) := by
-  let hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m) :=
-    fun m => (chosenCanonicalModel hA m).canonicalLastPairAxisAlternation
   let F : TeichmullerSpace.{0, 0} R → nativeFrickeImage hA :=
     fun t => ⟨finiteFrickeCoordinates hA t, ⟨t, rfl⟩⟩
   have hF : Continuous F :=
     (nativeFrickeCoordinates_canonical_continuous R hg hgenus e hA).subtype_mk
       (fun t => ⟨t, rfl⟩)
   have hc :=
-    (frickeMarkedLengthSpectrum_continuous R hg hgenus hA hAlt).comp hF
+    (frickeMarkedLengthSpectrum_continuous R hg hgenus hA).comp hF
   apply hc.congr
   intro t
   let := nativeFrickeTopology hA
-  have hcoord : F t = nativeFrickeHomeomorph hA hAlt t := by
+  have hcoord : F t = nativeFrickeHomeomorph hA t := by
     apply Subtype.ext
-    exact (nativeFrickeHomeomorph_apply hA hAlt t).symm
+    exact (nativeFrickeHomeomorph_apply hA t).symm
   change markedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus
-    ((nativeFrickeHomeomorph hA hAlt).symm (F t)) =
+    ((nativeFrickeHomeomorph hA).symm (F t)) =
       markedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus t
   rw [hcoord, Homeomorph.symm_apply_apply]
 
 /-- Every fixed list of the original `9g-9` classes gives a continuous
 positive-length evaluation on the same original coefficient quotient. -/
 theorem markedLengthSpectrum_finiteEvaluation_canonical_continuous
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (C : Fin (9 * g - 9) → EssentialSimpleFreeClass X) :
     Continuous (fun t : TeichmullerSpace.{0, 0} R => fun i =>
       markedLengthSpectrum R (Nat.succ_le_of_lt hg) hgenus t (C i)) := by

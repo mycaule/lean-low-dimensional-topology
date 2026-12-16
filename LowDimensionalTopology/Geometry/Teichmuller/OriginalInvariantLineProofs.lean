@@ -20,7 +20,7 @@ open scoped ENNReal Manifold ContDiff
 namespace LowDimensionalTopology.Geometry.Teichmuller.NativeMinimizers
 
 open Set Surfaces LiZhongQC
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 universe u
 variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
@@ -43,7 +43,7 @@ theorem isMinimizingPoint_iff_exists_invariantLine_proved
       ∃ ℓ : ℝ → QCPointR, Isometry ℓ ∧ p ∈ range ℓ ∧
         (fun q : QCPointR => γ • q) '' range ℓ = range ℓ :=
   isMinimizingPoint_iff_exists_invariantLine_of_straightLineGeometry R hg hgenus
-    (originalTeichmullerStraightLineGeometry_proved R hg hgenus) γ hγ p
+    γ hγ p
 
 /-- An infinite order class is hyperbolic exactly when it preserves a line. -/
 theorem isHyperbolic_iff_exists_invariantLine_proved
@@ -59,7 +59,7 @@ theorem isHyperbolic_iff_exists_invariantLine_proved
       ∃ ℓ : ℝ → QCPointR, Isometry ℓ ∧
         (fun q : QCPointR => γ • q) '' range ℓ = range ℓ :=
   isHyperbolic_iff_exists_invariantLine_of_straightLineGeometry R hg hgenus
-    (originalTeichmullerStraightLineGeometry_proved R hg hgenus) γ hγ
+    γ hγ
 
 /-- Absolute extremality is characterized by conformality or the sharp square criterion. -/
 theorem absolutelyExtremal_iff_conformal_or_teichmuller_square_proved
@@ -76,6 +76,6 @@ theorem absolutelyExtremal_iff_conformal_or_teichmuller_square_proved
           IsBookTeichmullerMap R R (f.trans f) ∧
           maxDilatationRS (f.trans f) = maxDilatationRS f ^ 2) :=
   absolutelyExtremal_iff_conformal_or_teichmuller_square R hg hgenus
-    (originalTeichmullerStraightLineGeometry_proved R hg hgenus) f hf
+    f hf
 
 end LowDimensionalTopology.Geometry.Teichmuller.NativeMinimizers

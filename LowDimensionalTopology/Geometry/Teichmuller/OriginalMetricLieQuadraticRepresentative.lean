@@ -52,7 +52,6 @@ local instance nativeMetricLieTensorSub : Sub (SmoothSymmetricTwoTensor R) := by
 
 /-- The actual smooth conformal coefficient removed from the metric Lie tensor. -/
 def nativeMetricLieConformalScalar
-    (hvar : Unproved.Teichmuller.OriginalClosedVectorFieldLocalVariation R)
     (g : SmoothSurfaceMetric R.toRiemannSurface) :
     let := R.toRiemannAtlas.toChartedSpace
     let := R.toRiemannAtlas.isRealManifold
@@ -61,38 +60,36 @@ def nativeMetricLieConformalScalar
   let := R.toRiemannAtlas.isRealManifold
   dsimp only
   intro V
-  exact ⟨fun x => (2 : ℝ)⁻¹ * metricTensorTrace R g (nativeMetricLie R hvar g V) x,
-    contMDiff_const.mul (contMDiff_metricTensorTrace R g (nativeMetricLie R hvar g V))⟩
+  exact ⟨fun x => (2 : ℝ)⁻¹ * metricTensorTrace R g (nativeMetricLie R g V) x,
+    contMDiff_const.mul (contMDiff_metricTensorTrace R g (nativeMetricLie R g V))⟩
 
 /-- The same native Lie tensor with its actual conformal trace part removed. -/
 def nativeMetricLieQuadraticPart
-    (hvar : Unproved.Teichmuller.OriginalClosedVectorFieldLocalVariation R)
     (g : SmoothSurfaceMetric R.toRiemannSurface) :
     let := R.toRiemannAtlas.toChartedSpace
     let := R.toRiemannAtlas.isRealManifold
     FormInterior.SmoothVectorField 𝓘(ℝ, ℂ) (M := X) → SmoothSymmetricTwoTensor R := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
-  exact fun V => nativeMetricLie R hvar g V - conformalScaleLinear (R := R) g
-    (nativeMetricLieConformalScalar R hvar g V)
+  exact fun V => nativeMetricLie R g V - conformalScaleLinear (R := R) g
+    (nativeMetricLieConformalScalar R g V)
 
 /-- The removed part lies in the existing space of all smooth conformal directions. -/
 theorem nativeMetricLie_sub_quadraticPart_mem_conformal
-    (hvar : Unproved.Teichmuller.OriginalClosedVectorFieldLocalVariation R)
     (g : SmoothSurfaceMetric R.toRiemannSurface) :
     let := R.toRiemannAtlas.toChartedSpace
     let := R.toRiemannAtlas.isRealManifold
     ∀ V : FormInterior.SmoothVectorField 𝓘(ℝ, ℂ) (M := X),
-      nativeMetricLie R hvar g V - nativeMetricLieQuadraticPart R hvar g V ∈
+      nativeMetricLie R g V - nativeMetricLieQuadraticPart R g V ∈
         conformalVerticalTensors (R := R) g := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   dsimp only
   intro V
-  refine ⟨nativeMetricLieConformalScalar R hvar g V, ?_⟩
-  change conformalScaleLinear (R := R) g (nativeMetricLieConformalScalar R hvar g V) =
-    nativeMetricLie R hvar g V - (nativeMetricLie R hvar g V -
-      conformalScaleLinear (R := R) g (nativeMetricLieConformalScalar R hvar g V))
+  refine ⟨nativeMetricLieConformalScalar R g V, ?_⟩
+  change conformalScaleLinear (R := R) g (nativeMetricLieConformalScalar R g V) =
+    nativeMetricLie R g V - (nativeMetricLie R g V -
+      conformalScaleLinear (R := R) g (nativeMetricLieConformalScalar R g V))
   exact (sub_sub_cancel _ _).symm
 
 private theorem quadratic_lie_real_inner (a b : ℂ) :
@@ -127,19 +124,18 @@ private theorem quadratic_lie_metric_inverse_chart
 
 /-- The actual conformal correction leaves zero whole native trace. -/
 theorem nativeMetricLieQuadraticPart_trace_zero
-    (hvar : Unproved.Teichmuller.OriginalClosedVectorFieldLocalVariation R)
     (G : AtlasInducedMetric R.toRiemannSurface) :
     let := R.toRiemannAtlas.toChartedSpace
     let := R.toRiemannAtlas.isRealManifold
     ∀ (V : FormInterior.SmoothVectorField 𝓘(ℝ, ℂ) (M := X)) (x : X),
-      metricTensorTrace R G.metric (nativeMetricLieQuadraticPart R hvar G.metric V) x = 0 := by
+      metricTensorTrace R G.metric (nativeMetricLieQuadraticPart R G.metric V) x = 0 := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   dsimp only
   intro V x
-  let L := nativeMetricLie R hvar G.metric V
-  let P := nativeMetricLieQuadraticPart R hvar G.metric V
-  let psi := nativeMetricLieConformalScalar R hvar G.metric V
+  let L := nativeMetricLie R G.metric V
+  let P := nativeMetricLieQuadraticPart R G.metric V
+  let psi := nativeMetricLieConformalScalar R G.metric V
   let e : OriginalComplexChart R.toRiemannSurface :=
     ⟨chartAt ℂ x, chart_mem_atlas ℂ x⟩
   have hx : x ∈ e.val.source := mem_chart_source ℂ x
@@ -172,7 +168,6 @@ open scoped Classical in
 /-- The source pure quadratic coefficient, in every original conformal chart.
 The metric density is the coefficient of the metric itself. -/
 theorem nativeMetricLieQuadraticPart_inOriginalChart
-    (hvar : Unproved.Teichmuller.OriginalClosedVectorFieldLocalVariation R)
     (G : AtlasInducedMetric R.toRiemannSurface) :
     let := R.toRiemannAtlas.toChartedSpace
     let := R.toRiemannAtlas.isRealManifold
@@ -192,7 +187,7 @@ theorem nativeMetricLieQuadraticPart_inOriginalChart
           Complex.I * ((fderiv ℝ (fun w => C w 1) z 1 +
             fderiv ℝ (fun w => C w 0) z Complex.I : ℝ) : ℂ))
       ∀ v w : ℂ,
-        (nativeMetricLieQuadraticPart R hvar G.metric V).val x (D.symm v) (D.symm w) =
+        (nativeMetricLieQuadraticPart R G.metric V).val x (D.symm v) (D.symm w) =
           2 * (B * v * w).re := by
   classical
   let := R.toRiemannAtlas.toChartedSpace
@@ -202,9 +197,9 @@ theorem nativeMetricLieQuadraticPart_inOriginalChart
   let x := e.val.symm z
   have hx : x ∈ e.val.source := e.val.map_target hz
   let D := SmoothSurfaceEquiv.originalChartDifferentialEquiv e x hx
-  let L := nativeMetricLie R hvar G.metric V
-  let P := nativeMetricLieQuadraticPart R hvar G.metric V
-  let psi := nativeMetricLieConformalScalar R hvar G.metric V
+  let L := nativeMetricLie R G.metric V
+  let P := nativeMetricLieQuadraticPart R G.metric V
+  let psi := nativeMetricLieConformalScalar R G.metric V
   let b : Fin 2 → ℂ := Complex.basisOneI
   let Gram : ℂ → Fin 2 → Fin 2 → ℝ := fun w i j =>
     metricGramInChart G.metric e (e.val.symm w) (b i) (b j)
@@ -253,7 +248,7 @@ theorem nativeMetricLieQuadraticPart_inOriginalChart
           (C z k * fderiv ℝ (fun w => Gram w i j) z (b k) +
             Gram z i k * fderiv ℝ (fun w => C w k) z (b j) +
             Gram z j k * fderiv ℝ (fun w => C w k) z (b i)) :=
-    nativeMetricLie_hasOriginalCoordinates R hvar G.metric V e z hz i j
+    nativeMetricLie_hasOriginalCoordinates R G.metric V e z hz i j
   let T := C z 0 * fderiv ℝ (fun w => Gram w 0 0) z 1 +
     C z 1 * fderiv ℝ (fun w => Gram w 0 0) z Complex.I
   have h00 : L.val x (D.symm 1) (D.symm 1) =
@@ -300,7 +295,7 @@ theorem nativeMetricLieQuadraticPart_inOriginalChart
   have hP11 : P.val x (D.symm Complex.I) (D.symm Complex.I) =
       -P.val x (D.symm 1) (D.symm 1) :=
     (metricTensorTrace_eq_zero_iff_conformal_frame R G P e x hx).mp
-      (nativeMetricLieQuadraticPart_trace_zero R hvar G V x)
+      (nativeMetricLieQuadraticPart_trace_zero R G V x)
   have hsymm := P.property
   change ∀ (y : X) (a c : RealSurfaceTangent R.toRiemannSurface y),
     P.val y a c = P.val y c a at hsymm
@@ -350,42 +345,41 @@ theorem nativeMetricLieQuadraticPart_inOriginalChart
 /-- Adding all conformal directions gives the same source vertical span
 whether the full Lie tensors or their pure quadratic representatives are used. -/
 theorem conformal_sup_span_nativeMetricLie_eq_quadraticPart
-    (hvar : Unproved.Teichmuller.OriginalClosedVectorFieldLocalVariation R)
     (g : SmoothSurfaceMetric R.toRiemannSurface) :
     let := R.toRiemannAtlas.toChartedSpace
     let := R.toRiemannAtlas.isRealManifold
     conformalVerticalTensors (R := R) g ⊔
-        Submodule.span ℝ (Set.range (nativeMetricLie R hvar g)) =
+        Submodule.span ℝ (Set.range (nativeMetricLie R g)) =
       conformalVerticalTensors (R := R) g ⊔
-        Submodule.span ℝ (Set.range (nativeMetricLieQuadraticPart R hvar g)) := by
+        Submodule.span ℝ (Set.range (nativeMetricLieQuadraticPart R g)) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   dsimp only
   let C := conformalVerticalTensors (R := R) g
-  let A := Submodule.span ℝ (Set.range (nativeMetricLie R hvar g))
-  let B := Submodule.span ℝ (Set.range (nativeMetricLieQuadraticPart R hvar g))
+  let A := Submodule.span ℝ (Set.range (nativeMetricLie R g))
+  let B := Submodule.span ℝ (Set.range (nativeMetricLieQuadraticPart R g))
   change C ⊔ A = C ⊔ B
   apply le_antisymm
   · apply sup_le le_sup_left
     apply Submodule.span_le.mpr
     rintro L ⟨V, rfl⟩
-    have hc : nativeMetricLie R hvar g V - nativeMetricLieQuadraticPart R hvar g V ∈ C :=
-      nativeMetricLie_sub_quadraticPart_mem_conformal R hvar g V
-    have hp : nativeMetricLieQuadraticPart R hvar g V ∈ B :=
+    have hc : nativeMetricLie R g V - nativeMetricLieQuadraticPart R g V ∈ C :=
+      nativeMetricLie_sub_quadraticPart_mem_conformal R g V
+    have hp : nativeMetricLieQuadraticPart R g V ∈ B :=
       Submodule.subset_span ⟨V, rfl⟩
-    have hsum : (nativeMetricLie R hvar g V - nativeMetricLieQuadraticPart R hvar g V) +
-        nativeMetricLieQuadraticPart R hvar g V ∈ C ⊔ B :=
+    have hsum : (nativeMetricLie R g V - nativeMetricLieQuadraticPart R g V) +
+        nativeMetricLieQuadraticPart R g V ∈ C ⊔ B :=
       (C ⊔ B).add_mem (Submodule.mem_sup_left hc) (Submodule.mem_sup_right hp)
     rw [sub_add_cancel] at hsum
     exact hsum
   · apply sup_le le_sup_left
     apply Submodule.span_le.mpr
     rintro P ⟨V, rfl⟩
-    have hc : nativeMetricLie R hvar g V - nativeMetricLieQuadraticPart R hvar g V ∈ C :=
-      nativeMetricLie_sub_quadraticPart_mem_conformal R hvar g V
-    have hl : nativeMetricLie R hvar g V ∈ A := Submodule.subset_span ⟨V, rfl⟩
-    have hsub : nativeMetricLie R hvar g V -
-        (nativeMetricLie R hvar g V - nativeMetricLieQuadraticPart R hvar g V) ∈ C ⊔ A :=
+    have hc : nativeMetricLie R g V - nativeMetricLieQuadraticPart R g V ∈ C :=
+      nativeMetricLie_sub_quadraticPart_mem_conformal R g V
+    have hl : nativeMetricLie R g V ∈ A := Submodule.subset_span ⟨V, rfl⟩
+    have hsub : nativeMetricLie R g V -
+        (nativeMetricLie R g V - nativeMetricLieQuadraticPart R g V) ∈ C ⊔ A :=
       (C ⊔ A).sub_mem (Submodule.mem_sup_right hl) (Submodule.mem_sup_left hc)
     rw [sub_sub_cancel] at hsub
     exact hsub

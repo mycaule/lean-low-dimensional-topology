@@ -1,6 +1,10 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalSmoothMetricAreaMeasure
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalSmoothMetricAreaMeasure
+public import LowDimensionalTopology.Geometry.Teichmuller.RawMetricGramSmooth
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricTensorPairing
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
@@ -22,10 +26,9 @@ universe u
 /-- Integrate the actual contraction against the uniquely prescribed native metric area. -/
 def metricTensorL2Pairing {X : Type u} [TopologicalSpace X]
     (R : ClosedRiemannSurface X) (g : SmoothSurfaceMetric R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R g)
     (ξ η : SmoothSymmetricTwoTensor R) : ℝ := by
   letI : MeasurableSpace X := borel X
-  let μ : Measure X := harea.exists.choose
+  let μ : Measure X := (originalSmoothMetricAreaMeasure R g).exists.choose
   exact ∫ x : X, metricTensorPointwisePairing R g ξ η x ∂μ
 
 end LowDimensionalTopology.Geometry.Teichmuller

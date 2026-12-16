@@ -13,7 +13,7 @@ open Set
 open scoped UpperHalfPlane MatrixGroups unitInterval
 
 namespace LowDimensionalTopology.Geometry.Surfaces
-open Hyperbolic Fuchsian Teichmuller.AngularTwist
+open Hyperbolic LowDimensionalTopology.Geometry.Fuchsian Teichmuller.AngularTwist
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The original integer annular twist has the actual intersection slope,
@@ -21,26 +21,25 @@ with a uniform error in both fixed twist directions. -/
 theorem OriginalClosedGeodesic.dehn_pow_length_error_of_intersection_pos
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
     {M : HyperbolicSurfaceModel R.toRiemannSurface}
     (q r : OriginalClosedGeodesic M)
     (hq : Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X))
     (hr : Function.Injective (r.periodic.lift : AddCircle (1 : ℝ) → X))
     (c d : EssentialSimpleCircle X) (hc : range c.val = range q.curve)
     (hd : range d.val = range r.curve)
-    (hi : 0 < geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass)
+    (hi : 0 < geometricIntersectionNumber R hg hR c.freeClass d.freeClass)
     (B : Circle × I → X) (he : Topology.IsClosedEmbedding B)
     (ho : IsOpen (B '' {p : Circle × I | 0 < (p.2 : ℝ) ∧ (p.2 : ℝ) < 1}))
     (a : I) (ha : 0 < (a : ℝ) ∧ (a : ℝ) < 1)
     (hcore : range (fun z => B (z, a)) = range q.curve) {k : ℕ} (hk : 0 < k) :
     let T := (dehnAmbientHomeomorph B he ho) ^ k
-    |mappedLoopFreeLength M r.toLoop T - (k : ℝ) * (geometricIntersectionNumber R hg hR hGeom c.freeClass
+    |mappedLoopFreeLength M r.toLoop T - (k : ℝ) * (geometricIntersectionNumber R hg hR c.freeClass
       d.freeClass : ℝ) * q.length.toReal| ≤
-        r.length.toReal + (geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass : ℝ) * (2 *
+        r.length.toReal + (geometricIntersectionNumber R hg hR c.freeClass d.freeClass : ℝ) * (2 *
       q.length.toReal + 4) ∧
-      |mappedLoopFreeLength M r.toLoop T.symm - (k : ℝ) * (geometricIntersectionNumber R hg hR hGeom c.freeClass
+      |mappedLoopFreeLength M r.toLoop T.symm - (k : ℝ) * (geometricIntersectionNumber R hg hR c.freeClass
       d.freeClass : ℝ) * q.length.toReal| ≤
-        r.length.toReal + (geometricIntersectionNumber R hg hR hGeom c.freeClass d.freeClass : ℝ) * (2 *
+        r.length.toReal + (geometricIntersectionNumber R hg hR c.freeClass d.freeClass : ℝ) * (2 *
       q.length.toReal + 4) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := R.t2Space
@@ -54,7 +53,7 @@ theorem OriginalClosedGeodesic.dehn_pow_length_error_of_intersection_pos
   obtain ⟨A, hAΓ, hcov, hA, htA⟩ := q.exists_actual_hyperbolic_cover hp
   obtain ⟨Q, s, hs, hQA⟩ := realSLMobius_hyperbolic_positive_log_normal_form A
     ((realSLMobius_hyperbolic_iff A hA).mpr htA)
-  obtain ⟨n, hn, ⟨D⟩⟩ := exists_original_ordered_geodesic_crossings R hg hR hGeom M hp Q
+  obtain ⟨n, hn, ⟨D⟩⟩ := exists_original_ordered_geodesic_crossings R hg hR M hp Q
     q r hq hr hne c d hc hd (q.trace_eq_normalized_vertical_image hp A Q s hs hAΓ hcov hQA)
   subst n
   have hpQ := LiZhongQC.adjustProjection_isUniformization hp Q

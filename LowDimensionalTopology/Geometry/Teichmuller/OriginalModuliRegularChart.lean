@@ -30,16 +30,13 @@ local notation "Q" => CompactGenusModuliSpace g
 local notation "hfree" =>
   @LiZhongQC.s27g_actsFreely X inferInstance R.toRiemannAtlas.toChartedSpace Γ p hp
 local notation "Bers" => TeichmullerSpace.bersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
-
+  hΓ hfree hp
 
 open TeichmullerSpace
 local notation "G" => gammaBersCoordinates R hg hgenus hΓ hfree hp
 local notation "D" => Set.range Bers
 
 local notation "π" => originalModuliAmbientProjection R hg hgenus hΓ hp
-
-
 
 private def quotientHomeomorph {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
     (f : A → B) (h : IsOpenQuotientMap f) (hi : Function.Injective f) : A ≃ₜ B :=

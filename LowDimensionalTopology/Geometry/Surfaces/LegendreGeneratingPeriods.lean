@@ -1,6 +1,8 @@
 module
 
-public import LowDimensionalTopology.Geometry.Surfaces.OriginalLegendreAlgebraicProof
+public import LowDimensionalTopology.Geometry.Surfaces.OriginalLegendreIntegral
+public import LowDimensionalTopology.Geometry.Surfaces.LegendreCompactRealization
+public import LowDimensionalTopology.Geometry.Surfaces.LegendreReciprocal
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.TorusFundamentalGroup
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 
@@ -74,15 +76,14 @@ theorem exists_legendre_generating_periods {l : LegendreParameter}
 /-- The original elliptic integral has two actual generating cycles;
 every original period is exactly an integer combination of their integrals. -/
 theorem exists_originalLegendre_generating_periods (l : LegendreParameter) :
-    let h := originalLegendreAlgebraicRealization_proved
     ∃ a b : Path (∞ : LegendreCompactCurve l) ∞,
       Subgroup.closure ({FundamentalGroup.fromPath ⟦a⟧, FundamentalGroup.fromPath ⟦b⟧} :
         Set (FundamentalGroup (LegendreCompactCurve l) ∞)) = ⊤ ∧
-      ∀ z : ℂ, z ∈ originalEllipticPeriods h l ↔
-        ∃ m n : ℤ, m • originalEllipticIntegral h l a + n • originalEllipticIntegral h l b = z := by
-  let D := originalLegendreRealization originalLegendreAlgebraicRealization_proved l
+      ∀ z : ℂ, z ∈ originalEllipticPeriods l ↔
+        ∃ m n : ℤ, m • originalEllipticIntegral l a + n • originalEllipticIntegral l b = z := by
+  let D := originalLegendreRealization l
   obtain ⟨a, b, hgen⟩ := exists_two_generating_loops_of_genus_one D.genus_one (∞ : LegendreCompactCurve l)
   exact ⟨a, b, hgen, fun z => mem_originalEllipticPeriods_iff_integer_combination
-    originalLegendreAlgebraicRealization_proved l a b hgen z⟩
+    l a b hgen z⟩
 
 end LowDimensionalTopology.Geometry.Surfaces

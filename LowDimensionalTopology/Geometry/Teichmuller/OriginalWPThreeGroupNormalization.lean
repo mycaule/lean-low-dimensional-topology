@@ -27,10 +27,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3 * g - 3) → ℂ
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
 /-- The three original grouped products converge in their original order.
 The same actual full-four integral has factor twelve when those three
@@ -71,12 +70,12 @@ theorem nativeWeilPetersson_three_groups_integral_eq_half_four
     dsimp only [D, K, A, c, SourceKernel.four]
     ring
   have hA := nativeWeilPetersson_bilinear_product_integrable
-    R hp hg hgenus hΓ hfree hsmooth ν P F hF u v w s
+    R hp hg hgenus hΓ hfree ν P F hF u v w s
   have hA' := nativeWeilPetersson_bilinear_product_integrable
-    R hp hg hgenus hΓ hfree hsmooth ν P F hF w v u s
+    R hp hg hgenus hΓ hfree ν P F hF w v u s
   change Integrable (A u w) ((flatArea.restrict F).prod flatArea) at hA
   change Integrable (A w u) ((flatArea.restrict F).prod flatArea) at hA'
-  have hK := nativeWeilPetersson_four_integrable R hp hg hgenus hΓ hfree hsmooth
+  have hK := nativeWeilPetersson_four_integrable R hp hg hgenus hΓ hfree
     ν P F hF u v w s
   change (∀ ζ : ℍ, Integrable (K ζ) flatArea) ∧
     IntegrableOn (fun ζ => ∫ z : ℍ, K ζ z ∂flatArea) F flatArea at hK
@@ -107,18 +106,18 @@ theorem nativeWeilPetersson_three_groups_integral_eq_half_four
   have hswap (ζ z : ℍ) : A u w (z, ζ) = A w u (ζ, z) := by
     dsimp only [A]
     rw [nativeWeilPetersson_bilinear_transpose
-      R hp hg hgenus hΓ hfree hsmooth ν P F hF u w z ζ,
+      R hp hg hgenus hΓ hfree ν P F hF u w z ζ,
       nativeWeilPetersson_bilinear_transpose
-        R hp hg hgenus hΓ hfree hsmooth ν P F hF v s z ζ,
+        R hp hg hgenus hΓ hfree ν P F hF v s z ζ,
       nativeWeilPetersson_bilinear_transpose
-        R hp hg hgenus hΓ hfree hsmooth ν P F hF s v z ζ,
+        R hp hg hgenus hΓ hfree ν P F hF s v z ζ,
       add_comm]
   have hexchange : (∫ ζ in F, ∫ z : ℍ, A u w (ζ, z) ∂flatArea ∂flatArea) =
       ∫ ζ in F, ∫ z : ℍ, A w u (ζ, z) ∂flatArea ∂flatArea := by
     calc
       _ = ∫ ζ in F, ∫ z : ℍ, A u w (z, ζ) ∂flatArea ∂flatArea :=
         nativeWeilPetersson_bilinear_product_domain_exchange
-          R hp hg hgenus hΓ hfree hsmooth ν P F hF u v w s
+          R hp hg hgenus hΓ hfree ν P F hF u v w s
       _ = _ := integral_congr_ae (Eventually.of_forall fun ζ =>
         integral_congr_ae (Eventually.of_forall fun z => hswap ζ z))
   refine ⟨hinner, houter, ?_⟩

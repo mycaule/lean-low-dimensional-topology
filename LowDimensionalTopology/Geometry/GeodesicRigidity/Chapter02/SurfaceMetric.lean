@@ -1,6 +1,6 @@
 module
 
-public import LowDimensionalTopology.External.TauCeti.Topology.MetricSpace.Orbit.Quotient
+public import TauCeti.Topology.MetricSpace.OrbitQuotient
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.Closed
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.HalfPlaneUniformization
 public import Mathlib.Topology.ContinuousMap.Basic

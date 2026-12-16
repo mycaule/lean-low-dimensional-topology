@@ -9,10 +9,10 @@ public import LowDimensionalTopology.External.PaperLib.AlgebraicTopology.Fundame
 public import LowDimensionalTopology.External.PaperLib.GroupTheory.Automorphism.Outer
 public import LowDimensionalTopology.External.PaperLib.GroupTheory.HyperbolicProjectionHierarchy.SurfaceTopology.Annulus
 public import LowDimensionalTopology.External.PaperLib.GroupTheory.HyperbolicProjectionHierarchy.SurfaceTopology.Defs
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.LocalHomology.Degree
-public import LowDimensionalTopology.External.TauCeti.Topology.Homeomorph.Congr
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Degree
+public import TauCeti.Topology.Homeomorph.Congr
 
-import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.AmbientIsotopyConj
+import TauCeti.Topology.Homotopy.AmbientIsotopyConj
 
 /-!
 # Extended and Oriented Mapping Class Groups, Orientation Characters, and Outer Actions

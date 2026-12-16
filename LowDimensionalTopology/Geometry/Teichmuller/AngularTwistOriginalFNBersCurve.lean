@@ -31,16 +31,14 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
 variable {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
+
 variable (D₀ : OriginalFNRealization M inc)
 
 /-- The same signed original FN curve is the actual compatible coefficient
 projection, so its weighted Bers derivative is the native derivative on
 the same given infinitesimal class. -/
 theorem exists_same_originalSignedAngularTwist_bers_curve
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -50,10 +48,6 @@ theorem exists_same_originalSignedAngularTwist_bers_curve
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun x => Θ x j) = fun x => φ x j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
     {Γ : Subgroup Deck}
     (hp : let := R.toRiemannAtlas.toChartedSpace
       LiZhongQC.IsUniformization Γ M.halfPlaneCover)
@@ -62,11 +56,6 @@ theorem exists_same_originalSignedAngularTwist_bers_curve
     (hcov : LiZhongQC.Covers M.halfPlaneCover A (D₀.cuff j).toLoop)
     (hQA : Hyperbolic.realSLMobius (Q * A * Q⁻¹) =
       Hyperbolic.realSLMobius (Fuchsian.hLogDilationSL s))
-    (hGeom : Unproved.Teichmuller.OriginalSignedAngularTwistMarkingRealization
-      R hg hgenus hA hAlt D₀ φ Θ hφ hΘ
-      (originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA hAlt D₀
-        hU φ Θ hφ hΘ hRigid hRealize)
-      hp j A Q s hs hAΓ hcov hQA)
     (ν : GammaMeasurableBeltrami.Space (Γ.map (MulAut.conj Q).toMonoidHom))
     (hν : (ν.val : ℍ → ℂ) =ᵐ[volume]
       (fun z : ℍ => rightCosetInfinitesimalSum (canonicalBandWidth s hs)
@@ -88,17 +77,16 @@ theorem exists_same_originalSignedAngularTwist_bers_curve
     let hpQ := LiZhongQC.adjustProjection_isUniformization hp Q
     let hΓQ : LiZhongQC.IsFuchsian ΓQ := LiZhongQC.utm_x_isFuchsian hpQ
     let hfreeQ : LiZhongQC.ActsFreely ΓQ := LiZhongQC.s27g_actsFreely hpQ
-    let hP := canonicalHandleGroupPresentation g
     let θ := canonicalBandWidth s hs
-    let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-    let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+    let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+    let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
     let lengths₀ := (F x₀).1
     let angles₀ := (F x₀).2
     let πQ := TeichmullerSpace.coefficientProjectionBall
-      R hg hgenus hP hΓQ hfreeQ hpQ
+      R hg hgenus hΓQ hfreeQ hpQ
     let BCQ := TeichmullerSpace.bersCoordinates
-      R hg hgenus hP hΓQ hfreeQ hpQ
-    let WQ := TeichmullerSpace.weightedLinearBersCoordinates R hg hgenus hP hΓQ hpQ
+      R hg hgenus hΓQ hfreeQ hpQ
+    let WQ := TeichmullerSpace.weightedLinearBersCoordinates R hg hgenus hΓQ hpQ
     let := NormedSpace.restrictScalars ℝ ℂ (GammaMeasurableBeltrami.Space ΓQ)
     let := NormedSpace.restrictScalars ℝ ℂ (BersWeighted.Automorphic ΓQ)
     let := IsScalarTower.restrictScalars ℝ ℂ (GammaMeasurableBeltrami.Space ΓQ)
@@ -106,7 +94,7 @@ theorem exists_same_originalSignedAngularTwist_bers_curve
     let : ContinuousSMul ℝ (BersWeighted.Automorphic ΓQ) := IsScalarTower.continuousSMul ℂ
     ∃ γ : C(ℝ, TeichmullerSpace.{0, 0} R),
       (∀ ξ : ℝ,
-        F (nativeFrickeHomeomorph hA hAlt (γ ξ)) =
+        F (nativeFrickeHomeomorph hA (γ ξ)) =
           (lengths₀, Function.update angles₀ j ξ)) ∧
       ∃ (b : Fin 2) (v : C(I, ℍ)),
         (∀ u : I, pQ (v u) =
@@ -148,24 +136,23 @@ theorem exists_same_originalSignedAngularTwist_bers_curve
   let hpQ := LiZhongQC.adjustProjection_isUniformization hp Q
   let hΓQ : LiZhongQC.IsFuchsian ΓQ := LiZhongQC.utm_x_isFuchsian hpQ
   let hfreeQ : LiZhongQC.ActsFreely ΓQ := LiZhongQC.s27g_actsFreely hpQ
-  let hP := canonicalHandleGroupPresentation g
   let θ := canonicalBandWidth s hs
-  let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-  let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+  let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+  let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
   let lengths₀ := (F x₀).1
   let angles₀ := (F x₀).2
   let πQ := TeichmullerSpace.coefficientProjectionBall
-    R hg hgenus hP hΓQ hfreeQ hpQ
-  let BCQ := TeichmullerSpace.bersCoordinates R hg hgenus hP hΓQ hfreeQ hpQ
-  let WQ := TeichmullerSpace.weightedLinearBersCoordinates R hg hgenus hP hΓQ hpQ
+    R hg hgenus hΓQ hfreeQ hpQ
+  let BCQ := TeichmullerSpace.bersCoordinates R hg hgenus hΓQ hfreeQ hpQ
+  let WQ := TeichmullerSpace.weightedLinearBersCoordinates R hg hgenus hΓQ hpQ
   let := NormedSpace.restrictScalars ℝ ℂ (GammaMeasurableBeltrami.Space ΓQ)
   let := NormedSpace.restrictScalars ℝ ℂ (BersWeighted.Automorphic ΓQ)
   let := IsScalarTower.restrictScalars ℝ ℂ (GammaMeasurableBeltrami.Space ΓQ)
   let := IsScalarTower.restrictScalars ℝ ℂ (BersWeighted.Automorphic ΓQ)
   let : ContinuousSMul ℝ (BersWeighted.Automorphic ΓQ) := IsScalarTower.continuousSMul ℂ
   obtain ⟨γ, hγ, b, v, hv, haxis, hleft, m, hmclass, hmcoeff⟩ :=
-    exists_originalSignedAngularTwistMarkedCurve R hg hgenus hA hAlt D₀
-      hU φ Θ hφ hΘ hRigid hRealize hp j A Q s hs hAΓ hcov hQA hGeom
+    exists_originalSignedAngularTwistMarkedCurve R hg hgenus hA D₀
+      φ Θ hφ hΘ hp j A Q s hs hAΓ hcov hQA
   obtain ⟨μG, hsame, hclass, hzero, hderiv, hBcurve⟩ :=
     exists_same_canonical_gamma_curve θ ΓQ s hΓQ ν hν μP hμP
   let sideSign : ℝ := if b = 0 then 1 else -1
@@ -176,20 +163,20 @@ theorem exists_same_originalSignedAngularTwist_bers_curve
   have hnative (t : ℝ) : πQ (μG t) = γ (ξ t) := by
     apply TeichmullerSpace.toSource_injective R
     exact (TeichmullerSpace.coefficientProjectionBall_realization
-      R hg hgenus hP hΓQ hfreeQ hpQ (μG t) (m t)
+      R hg hgenus hΓQ hfreeQ hpQ (μG t) (m t)
       ((hmcoeff t).trans (hrawG t).symm)).trans (hmclass t)
   have horigin : γ (angles₀ j) = TeichmullerSpace.basePoint R := by
-    apply (nativeFrickeHomeomorph hA hAlt).injective
-    apply ((originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA hAlt D₀
-      hU φ Θ hφ hΘ hRigid hRealize).homeomorph F).injective
-    change F (nativeFrickeHomeomorph hA hAlt (γ (angles₀ j))) = F x₀
+    apply (nativeFrickeHomeomorph hA).injective
+    apply ((originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA D₀
+      φ Θ hφ hΘ).homeomorph F).injective
+    change F (nativeFrickeHomeomorph hA (γ (angles₀ j))) = F x₀
     exact ((hγ (angles₀ j)).trans
       (congrArg (fun a => (lengths₀, a)) (Function.update_eq_self j angles₀))).trans
         (Prod.eta (F x₀))
   have hcoord (t : ℝ) : WQ.symm (BCQ (γ (ξ t))) =
       BersWeighted.automorphicProjection hΓQ (μG t).val := by
     have hc := TeichmullerSpace.coefficientProjectionBall_coordinates
-      R hg hgenus hP hΓQ hfreeQ hpQ (μG t)
+      R hg hgenus hΓQ hfreeQ hpQ (μG t)
     exact (congrArg WQ.symm ((congrArg BCQ (hnative t)).symm.trans hc)).trans
       (WQ.symm_apply_apply _)
   refine ⟨γ, hγ, b, v, hv, haxis, hleft, m, μG, hmclass, hmcoeff, hsame,

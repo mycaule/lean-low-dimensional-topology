@@ -281,7 +281,6 @@ theorem actual_reflected_inner_input_jointly_measurable
 spatial variables. Each Hilbert value is obtained from its genuine radial
 principal value, with no point evaluation of an Lp equivalence class. -/
 theorem canonicalMixedKernelThreeTermIntegrand_measurable
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     {Γ : Subgroup Deck}
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
     (q qtest : HolomorphicQuadraticDifferential R.toRiemannAtlas) :
@@ -298,7 +297,7 @@ theorem canonicalMixedKernelThreeTermIntegrand_measurable
   have hOuterPV (z x : ℍ) : SourceKernel.PrincipalValueExists
       (SourceKernel.upperExtension (fun η : ℍ => harmonicPlane R p q η *
         conj (hilbertHSmooth (canonicalPassiveWeightedKernelInput R p q η 0) z))) x :=
-    (canonicalBiparameterKernel_mixed_ordered_principal_values_of_commutator R p hcomm hp q z).2.2.1 x
+    (canonicalBiparameterKernel_mixed_ordered_principal_values_of_commutator R p hp q z).2.2.1 x
   simpa only [canonicalMixedKernelThreeTermIntegrand, canonicalMixedKernelThreeTerms,
     mixedThreeTermsInput] using
     mixedThreeTermsInput_measurable
@@ -346,7 +345,6 @@ private theorem actual_mixed_derivative_jointly_measurable
 mixed kernel equals its three-term expression on a joint full-measure set.
 The resulting section identity holds for almost every original outer point. -/
 theorem canonicalBiparameterKernelIntegrand_mixed_three_terms_joint_ae
-    (hcomm : LowDimensionalTopology.Unproved.Quasiconformal.ConformalCauchyCommutatorDifferentiation)
     {Γ : Subgroup Deck}
     (hp : let := R.toRiemannAtlas.toChartedSpace; IsUniformization Γ p)
     (q qtest : HolomorphicQuadraticDifferential R.toRiemannAtlas) :
@@ -361,10 +359,10 @@ theorem canonicalBiparameterKernelIntegrand_mixed_three_terms_joint_ae
   have hm : Measurable (fun v : ℍ × ℍ => M v.1 v.2) :=
     actual_mixed_derivative_jointly_measurable R p hp q qtest
   have hb : Measurable (fun v : ℍ × ℍ => B v.1 v.2) :=
-    canonicalMixedKernelThreeTermIntegrand_measurable R p hcomm hp q qtest
+    canonicalMixedKernelThreeTermIntegrand_measurable R p hp q qtest
   have hfixed (z : ℍ) : ∀ᵐ x : ℍ ∂flatArea, M x z = B x z := by
     obtain ⟨_, _, _, hsource⟩ :=
-      canonicalBiparameterKernelIntegrand_mixed_three_terms_of_commutator R p hcomm hp q qtest z
+      canonicalBiparameterKernelIntegrand_mixed_three_terms_of_commutator R p hp q qtest z
     filter_upwards [hsource] with x hx
     have horder := canonicalBiparameterKernelIntegrand_mixed_parameter_order R p hp q qtest x z
     have hvalue := horder.deriv.trans hx.2.2.deriv

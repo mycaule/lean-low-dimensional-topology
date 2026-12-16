@@ -1,6 +1,9 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalSmoothMetricAreaMeasure
+public import LowDimensionalTopology.Geometry.Teichmuller.RawMetricGramSmooth
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricChartArea
 public import LowDimensionalTopology.Geometry.Auxiliary.Measure.CompatibleMeasure
 
@@ -29,7 +32,19 @@ universe u
 Borel area measure, with the same Gram density in every preferred chart. -/
 theorem originalSmoothMetricAreaMeasure {X : Type u} [TopologicalSpace X]
     (R : ClosedRiemannSurface X) (g : SmoothSurfaceMetric R.toRiemannSurface) :
-    LowDimensionalTopology.Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R g := by
+    letI := R.toRiemannAtlas.toChartedSpace
+    letI : MeasurableSpace X := borel X
+    ∃! μ : Measure X,
+      IsFiniteMeasure μ ∧
+      ∀ p : X,
+        let e : OriginalComplexChart R.toRiemannSurface :=
+          ⟨chartAt ℂ p, chart_mem_atlas ℂ p⟩
+        let B : ℂ → ℂ →L[ℝ] ℂ →L[ℝ] ℝ :=
+          fun z => metricGramInChart g e (e.val.symm z)
+        Measure.map (e.val : X → ℂ) (μ.restrict e.val.source) =
+          ((volume : Measure ℂ).withDensity (fun z =>
+            ENNReal.ofReal (Real.sqrt
+              (B z 1 1 * B z Complex.I Complex.I - (B z 1 Complex.I) ^ 2)))).restrict e.val.target := by
   let := R.toRiemannAtlas.toChartedSpace
   let : MeasurableSpace X := borel X
   let : BorelSpace X := ⟨rfl⟩

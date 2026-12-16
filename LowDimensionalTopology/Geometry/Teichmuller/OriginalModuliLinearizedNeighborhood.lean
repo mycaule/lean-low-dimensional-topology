@@ -32,18 +32,15 @@ local notation "Q" => CompactGenusModuliSpace g
 local notation "hfree" =>
   @LiZhongQC.s27g_actsFreely X inferInstance R.toRiemannAtlas.toChartedSpace Γ p hp
 local notation "Bers" => TeichmullerSpace.bersCoordinates R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp
-
+  hΓ hfree hp
 
 open TeichmullerSpace
-local notation "hP" => canonicalHandleGroupPresentation g
 local notation "G" => gammaBersCoordinates R hg hgenus hΓ hfree hp
 local notation "D" => Set.range Bers
-local notation "B" => (Equiv.ofInjective Bers (bersCoordinates_injective R hg hgenus hP hΓ hfree hp))
+local notation "B" => (Equiv.ofInjective Bers (bersCoordinates_injective R hg hgenus hΓ hfree hp))
 
 local notation "ρ" => originalModuliBersAction R hg hgenus hΓ hp
 local notation "π" => originalModuliAmbientProjection R hg hgenus hΓ hp
-
 
 variable (a : TeichmullerSpace.{0,0} R)
 local notation "H" => MulAction.stabilizer (MappingClassGroup R) a
@@ -60,7 +57,7 @@ theorem exists_originalModuli_linearized_neighborhood :
   obtain ⟨hfin, U, hU, hu⟩ := originalModuliStabilizer_local_orbit R hg hgenus hΓ hp a
   let := Fintype.ofFinite (H)
   obtain ⟨V, hVU, ho, hv⟩ := mem_nhds_iff.mp hU
-  have hd := isOpen_range_bersCoordinates R hg hgenus hP hΓ hfree hp
+  have hd := isOpen_range_bersCoordinates R hg hgenus hΓ hfree hp
   have hp' : Bers a ∈ V ∩ D := ⟨hv, a, rfl⟩
   obtain ⟨e, ha, hs, h0, he, he', _, hF, hdF⟩ :=
     FiniteAnalytic.exists_invariant_analytic_linearization F (V ∩ D) (ho.inter hd)

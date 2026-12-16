@@ -1,7 +1,9 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonLocalCoefficientSmoothnessProof
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonCoordinateExpressions
-public import LowDimensionalTopology.Statements.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonLocalCoefficients
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
@@ -23,14 +25,13 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 local notation "I" => Fin (3*g-3)
 local notation "E" => I → ℂ
 local notation "Dz" => nativeWeilPeterssonCoordinateDz (g := g)
-local notation "H" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree hsmooth
-local notation "G" => nativeWeilPeterssonChristoffelExpression R hp hg hgenus hΓ hfree hsmooth
-local notation "M" => nativeWeilPeterssonCoefficientMatrix R hp hg hgenus hΓ hfree hsmooth
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
+local notation "H" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree
+local notation "G" => nativeWeilPeterssonChristoffelExpression R hp hg hgenus hΓ hfree
+local notation "M" => nativeWeilPeterssonCoefficientMatrix R hp hg hgenus hΓ hfree
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
 
 private theorem coordinateDz_mul (f₁ f₂ : E → ℂ) (r : I) (t : E)
     (h₁ : DifferentiableAt ℝ f₁ t) (h₂ : DifferentiableAt ℝ f₂ t) :
@@ -82,8 +83,6 @@ private theorem coordinateDz_comm (f : E → ℂ) (t : E)
 /-- Differentiating the actual first-linear metric equation and cancelling its
 actual positive coefficient matrix gives the pure holomorphic cancellation. -/
 theorem nativeWeilPeterssonChristoffelExpression_pureHolomorphic_of_differentiable
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
     (a : TeichmullerSpace.{0,0} R) (t : E) (ht : t ∈ (chart a).target)
     (hG : ∀ j k l, DifferentiableAt ℝ (G a j k l) t) (j k l r : I) :
     Dz (G a j k l) r t - Dz (G a j k r) l t +
@@ -91,7 +90,8 @@ theorem nativeWeilPeterssonChristoffelExpression_pureHolomorphic_of_differentiab
       (∑ n, G a j n l t * G a n k r t) = 0 := by
   classical
   have hH (b c : I) : ContDiffAt ℝ 2 (H a b c) t :=
-    ((hWP a b c).contDiffAt ((chart a).open_target.mem_nhds ht)).of_le (by simp)
+    (((TeichmullerSpace.nativeWeilPeterssonLocalCoefficientSmoothness
+      R hp hg hgenus hΓ hfree) a b c).contDiffAt ((chart a).open_target.mem_nhds ht)).of_le (by simp)
   have hdH (b c : I) : DifferentiableAt ℝ (H a b c) t :=
     (hH b c).differentiableAt (by simp)
   have hder (b c q : I) :
@@ -101,7 +101,7 @@ theorem nativeWeilPeterssonChristoffelExpression_pureHolomorphic_of_differentiab
     have hfun : (fun s => ∑ n, G a n k c s * H a n q s) =
         (fun s => Dz (H a k q) c s) :=
       funext (nativeWeilPeterssonChristoffelExpression_contract
-        R hp hg hgenus hΓ hfree hsmooth a k c q)
+        R hp hg hgenus hΓ hfree a k c q)
     calc
       _ = Dz (fun s => ∑ n, G a n k c s * H a n q s) b t := by
         rw [coordinateDz_sum (fun n s => G a n k c s * H a n q s) b t
@@ -148,7 +148,7 @@ theorem nativeWeilPeterssonChristoffelExpression_pureHolomorphic_of_differentiab
       C = (C ᵥ* M a t) ᵥ* (M a t)⁻¹ := by
         rw [Matrix.vecMul_vecMul,
           (nativeWeilPeterssonCoefficientMatrix_inverse_identities
-            R hp hg hgenus hΓ hfree hsmooth a t).2, Matrix.vecMul_one]
+            R hp hg hgenus hΓ hfree a t).2, Matrix.vecMul_one]
       _ = 0 := by rw [hz]; simp
   exact congrArg (fun f : I → ℂ => f j) hC
 

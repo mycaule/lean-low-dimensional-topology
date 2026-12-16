@@ -11,8 +11,8 @@ here is the intrinsic surface boundary and needs no smooth compatibility.
 module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.ClosedPantsManifoldBoundary
-public import LowDimensionalTopology.External.TauCeti.Geometry.Manifold.Boundary.Collar.Brown
-public import LowDimensionalTopology.External.TauCeti.Geometry.Manifold.Boundary.Collar.Retraction
+public import TauCeti.Geometry.Manifold.Boundary.Collar.Brown
+public import LowDimensionalTopology.Geometry.Auxiliary.TauCeti.CollarComplement
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 
@@ -34,7 +34,7 @@ open scoped NNReal
 namespace LowDimensionalTopology.Geometry.Surfaces
 
 open Hyperbolic
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- Intrinsic surface interior is preserved by every actual local chart. -/
 theorem openPartialHomeomorph_isInteriorPoint_iff

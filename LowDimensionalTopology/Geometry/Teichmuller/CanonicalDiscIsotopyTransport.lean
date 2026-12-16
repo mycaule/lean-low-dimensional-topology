@@ -7,8 +7,8 @@ module
 
 public import LowDimensionalTopology.Geometry.Hyperbolic.ModelMaps.CayleyIdealBoundary
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.PlanarSchoenflies
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Isotopy.Restrict
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.AmbientIsotopyConj
+public import TauCeti.Topology.Homotopy.Isotopy.Restrict
+public import TauCeti.Topology.Homotopy.AmbientIsotopyConj
 
 /-! A genuine boundary-fixed closed-disc isotopy restricts to the entire
 open disc and transports through the actual Cayley homeomorphism to an

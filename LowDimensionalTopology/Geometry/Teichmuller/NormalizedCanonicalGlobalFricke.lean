@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.NormalizedCanonicalBookPointCriterion
-public import LowDimensionalTopology.Statements.Teichmuller.CanonicalNormalizedModelsAvailable
+public import LowDimensionalTopology.Geometry.Teichmuller.NormalizedCanonicalFuchsianModel
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Data.Fin.VecNotation
 
@@ -10,7 +10,7 @@ public import Mathlib.Data.Fin.VecNotation
 
 Actual normalized-model availability supplies the coordinate representatives.
 The proved native invariance descends their literal coordinates to the quotient;
-injectivity additionally receives the explicit canonical-axis obligations.
+the proved canonical-axis results give injectivity.
 The finite target preserves the ascending handle and six-entry book order.
 -/
 
@@ -29,27 +29,27 @@ abbrev FirstBookData (g : ℕ) :=
   Fin (g - 1) → (ℝ × ℝ × ℝ) × (ℝ × ℝ × ℝ)
 
 def chosenCanonicalModel
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (m : MarkedRiemannSurface.{0, 0} R) : NormalizedCanonicalFuchsianModel hg e m :=
   Classical.choice (hA m)
 
 /-- Descent uses only the proved native equivalence invariance. -/
 def groupedFrickeCoordinates
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
     TeichmullerSpace.{0, 0} R → FirstBookData g :=
   Quotient.lift (fun m => (chosenCanonicalModel hA m).firstBookCoordinates)
     (fun m n hmn => (chosenCanonicalModel hA m).firstBookCoordinates_eq_of_equivalent
       (chosenCanonicalModel hA n) hmn)
 
 theorem groupedFrickeCoordinates_mk
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (m : MarkedRiemannSurface.{0, 0} R) :
     groupedFrickeCoordinates hA (TeichmullerSpace.mk m) =
       (chosenCanonicalModel hA m).firstBookCoordinates := rfl
 
 /-- Any supplied actual model gives the same coordinates. No alternation is used. -/
 theorem groupedFrickeCoordinates_eq_model
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     {m : MarkedRiemannSurface.{0, 0} R}
     (P : NormalizedCanonicalFuchsianModel hg e m) :
     groupedFrickeCoordinates hA (TeichmullerSpace.mk m) = P.firstBookCoordinates :=
@@ -57,9 +57,7 @@ theorem groupedFrickeCoordinates_eq_model
     (MarkedRiemannSurface.equivalent_refl m)
 
 theorem groupedFrickeCoordinates_injective
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m)) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
     Function.Injective (groupedFrickeCoordinates hA) := by
   intro x y hxy
   induction x using Quotient.inductionOn with
@@ -68,7 +66,7 @@ theorem groupedFrickeCoordinates_injective
     | _ n =>
       exact (TeichmullerSpace.mk_eq_mk_iff m n).mpr
         (((chosenCanonicalModel hA m).firstBookCoordinates_eq_iff_equivalent
-          (chosenCanonicalModel hA n) (hAlt m) (hAlt n)).mp hxy)
+          (chosenCanonicalModel hA n)).mp hxy)
 
 /-- The six retained matrix coefficients in their original order. -/
 def sixBookEntries (v : (ℝ × ℝ × ℝ) × (ℝ × ℝ × ℝ)) : Fin 6 → ℝ :=
@@ -101,18 +99,16 @@ theorem flattenFirstBookData_injective :
 
 /-- The genuine global finite Fricke map on the original native quotient. -/
 def finiteFrickeCoordinates
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
     TeichmullerSpace.{0, 0} R → (Fin (6 * g - 6) → ℝ) :=
   flattenFirstBookData ∘ groupedFrickeCoordinates hA
 
-/-- The full native quotient injectivity conclusion, conditional on concrete
-model availability and the existing pointwise alternation obligations. -/
+/-- The full native quotient injectivity conclusion, using the supplied models
+and the proved pointwise alternation theorem. -/
 theorem finiteFrickeCoordinates_injective
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m)) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
     Function.Injective (finiteFrickeCoordinates hA) :=
-  flattenFirstBookData_injective.comp (groupedFrickeCoordinates_injective hA hAlt)
+  flattenFirstBookData_injective.comp (groupedFrickeCoordinates_injective hA)
 
 end Geometry.Teichmuller
 end LowDimensionalTopology

@@ -7,7 +7,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticDistanceContinuity
 public import LowDimensionalTopology.Geometry.Surfaces.Covering.DeckDisplacementMinimum
-public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticMinimumNormalizationRealization
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticMinimumNormalization
 public import LowDimensionalTopology.Geometry.Hyperbolic.Isometry.Displacement.DisplacementFunctions
 public import LowDimensionalTopology.External.LiZhongQC.Ch08.S30_ModularGroupDiscontinuity
 

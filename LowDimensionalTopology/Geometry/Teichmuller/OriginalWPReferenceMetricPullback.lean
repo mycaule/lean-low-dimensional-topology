@@ -22,29 +22,27 @@ open scoped UpperHalfPlane Manifold ContDiff
 namespace LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace
 
 open Surfaces GammaMeasurableBeltrami NormalizedCoefficientTransport
-open Unproved.Teichmuller
+open Geometry.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "TI" => 𝓘(ℂ, E)
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "BC" => bersCoordinates R hg hgenus hP hΓ hfree hp
-local notation "H" => nativeWeilPeterssonCore R hp hg hgenus hΓ hfree hsmooth
-local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "BC" => bersCoordinates R hg hgenus hΓ hfree hp
+local notation "H" => nativeWeilPeterssonCore R hp hg hgenus hΓ hfree
+local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
 local notation "U" => PartialEquiv.target (PartialHomeomorph.toPartialEquiv
   (OpenPartialHomeomorph.toPartialHomeomorph (chart (basePoint R))))
 local notation "M" => nativeWeilPeterssonCoefficientMatrix
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "pair" => nativeWeilPeterssonRealCoordinatePairing
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 
 variable (ν : Ball Γ)
 
@@ -53,16 +51,16 @@ local notation "hpY" => deformedNativeSurface_uniformization R hgenus hΓ hp ν
 local notation "hY" => deformedNativeSurface_hasGenus R hgenus hΓ hp ν
 local notation "hΔ" => And.left (deformedGroup_spec hΓ ν)
 local notation "hfY" => deformedNativeSurface_actsFreely R hgenus hΓ hp ν
-local notation "CY" => canonicalComplexChartedSpace Y hg hY hP hΔ hfY hpY hsmooth
-local notation "HY" => nativeWeilPeterssonCore Y hpY hg hY hΔ hfY hsmooth
-local notation "KY" => nativeWeilPeterssonCoordinateEquiv Y hpY hg hY hΔ hfY hsmooth
-local notation "chartY" => nativeWeilPeterssonCoordinateChart Y hpY hg hY hΔ hfY hsmooth
+local notation "CY" => canonicalComplexChartedSpace Y hg hY hΔ hfY hpY
+local notation "HY" => nativeWeilPeterssonCore Y hpY hg hY hΔ hfY
+local notation "KY" => nativeWeilPeterssonCoordinateEquiv Y hpY hg hY hΔ hfY
+local notation "chartY" => nativeWeilPeterssonCoordinateChart Y hpY hg hY hΔ hfY
 local notation "UY" => PartialEquiv.target (PartialHomeomorph.toPartialEquiv
   (OpenPartialHomeomorph.toPartialHomeomorph (chartY (basePoint Y))))
 local notation "MY" => nativeWeilPeterssonCoefficientMatrix
-  Y hpY hg hY hΔ hfY hsmooth (basePoint Y)
+  Y hpY hg hY hΔ hfY (basePoint Y)
 local notation "pairY" => nativeWeilPeterssonRealCoordinatePairing
-  Y hpY hg hY hΔ hfY hsmooth (basePoint Y)
+  Y hpY hg hY hΔ hfY (basePoint Y)
 local notation "A" => deformedReferenceChangeEquiv R hp hg hgenus hΓ ν
 local notation "f" => deformedReferenceWeilPeterssonCoordinateMap R hp hg hgenus hΓ ν
 local notation "q" => deformedReferenceWeilPeterssonInverseCoordinateMap R hp hg hgenus hΓ ν
@@ -90,9 +88,9 @@ theorem nativeWeilPeterssonDeformedReference_metric_pullback
     apply (KY (A a)).injective
     simpa only [ContinuousLinearEquiv.apply_symm_apply] using
       deformedReferenceWeilPeterssonCoordinateMap_tangent
-        R hp hg hgenus hΓ hfree hsmooth ν a ((K a).symm z)
+        R hp hg hgenus hΓ hfree ν a ((K a).symm z)
   have hcore := nativeWeilPeterssonCore_deformedReference_allPoints_pullback
-    R hp hg hgenus hΓ hfree hsmooth ν a ((K a).symm u) ((K a).symm v)
+    R hp hg hgenus hΓ hfree ν a ((K a).symm u) ((K a).symm v)
   rw [hframe, hframe] at hcore
   have hpair : pair u v (BC a) =
       pairY (fderiv ℝ f (BC a) u) (fderiv ℝ f (BC a) v) (f (BC a)) := by
@@ -102,7 +100,7 @@ theorem nativeWeilPeterssonDeformedReference_metric_pullback
   simpa only [nativeWeilPeterssonClassicalMetric_eq_operator,
     nativeWeilPeterssonRealCoordinateOperator_apply] using hpair
 
-include hfree hsmooth in
+include hfree in
 /-- The actual reference Jacobian and actual inverse Jacobian are two-sided
 inverses throughout the genuine original coordinate domain. -/
 theorem deformedReferenceWeilPeterssonCoordinateMap_inverse_derivatives
@@ -110,9 +108,9 @@ theorem deformedReferenceWeilPeterssonCoordinateMap_inverse_derivatives
     (fderiv ℝ q (f t)).comp (fderiv ℝ f t) = ContinuousLinearMap.id ℝ E ∧
       (fderiv ℝ f t).comp (fderiv ℝ q (f t)) = ContinuousLinearMap.id ℝ E := by
   have ha := deformedReferenceWeilPeterssonCoordinateMap_analytic
-    R hp hg hgenus hΓ hfree hsmooth ν
+    R hp hg hgenus hΓ hfree ν
   obtain ⟨hfU, _, hqf, hfq⟩ := deformedReferenceWeilPeterssonCoordinateMap_domains
-    R hp hg hgenus hΓ hfree hsmooth ν
+    R hp hg hgenus hΓ hfree ν
   have hleft : (fun z => q (f z)) =ᶠ[𝓝 t] id := by
     filter_upwards [(chart (basePoint R)).open_target.mem_nhds ht] with z hz
     exact hqf z hz

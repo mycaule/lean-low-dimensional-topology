@@ -33,18 +33,16 @@ theorem originalGeodesic_exists_same_signedFN_original_series
     {M : HyperbolicSurfaceModel R.toRiemannSurface}
     (q : OriginalClosedGeodesic M)
     (hcircle : Function.Injective (q.periodic.lift : AddCircle (1 : ℝ) → X))
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     {Γ : Subgroup Deck}
     (hp : let := R.toRiemannAtlas.toChartedSpace
       LiZhongQC.IsUniformization Γ M.halfPlaneCover)
     (hReference : Unproved.Teichmuller.OriginalFNReferenceContainingGeodesic R g M q) :
     ∃ (inc : OriginalFNCuffIncidence g) (D0 : OriginalFNRealization M inc)
-      (j : Fin (3 * g - 3)) (hC : D0.cuff j = q),
-      ∃ (A Q : Deck) (s : ℝ) (hs : 0 < s) (hAΓ : A ∈ Γ)
-        (hcov : LiZhongQC.Covers M.halfPlaneCover A q.toLoop)
-        (hQA : Hyperbolic.realSLMobius (Q * A * Q⁻¹) =
+      (j : Fin (3 * g - 3)) (_hC : D0.cuff j = q),
+      ∃ (A Q : Deck) (s : ℝ) (hs : 0 < s) (_hAΓ : A ∈ Γ)
+        (_hcov : LiZhongQC.Covers M.halfPlaneCover A q.toLoop)
+        (_hQA : Hyperbolic.realSLMobius (Q * A * Q⁻¹) =
           Hyperbolic.realSLMobius (Fuchsian.hLogDilationSL s)),
         let ΓQ := Γ.map (MulAut.conj Q).toMonoidHom
         let θ := canonicalBandWidth s hs
@@ -60,25 +58,15 @@ theorem originalGeodesic_exists_same_signedFN_original_series
                 rightCosetInfinitesimalZeroExtension θ ΓQ s u ζ ≠ 0 →
                 rightCosetInfinitesimalZeroExtension θ ΓQ s v ζ ≠ 0 → u = v) ∧
             ∀
-              (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D0)
               (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
               (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
-              (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
+              (_hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
                 (N : HyperbolicSurfaceModel m.surface.toRiemannSurface)
                 (D : OriginalFNRealization N inc) (_transport : OriginalFNMarkedTransport D0 m D)
                 (j : Fin (3 * g - 3)),
                 φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
                   ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D.phase j)
-              (hΘ : ∀ j, Circle.exp ∘ (fun x => Θ x j) = fun x => φ x j)
-              (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-                R hg hgenus hA hAlt D0 φ Θ)
-              (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-                R hg hgenus hA hAlt D0 φ Θ)
-              (hGeom : Unproved.Teichmuller.OriginalSignedAngularTwistMarkingRealization
-                R hg hgenus hA hAlt D0 φ Θ hφ hΘ
-                (originalFNRealCoordinateMap_isHomeomorph R hg hgenus hA hAlt D0
-                  hU φ Θ hφ hΘ hRigid hRealize)
-                hp j A Q s hs hAΓ (by simpa only [hC] using hcov) hQA),
+              (_hΘ : ∀ j, Circle.exp ∘ (fun x => Θ x j) = fun x => φ x j),
               let := R.toRiemannAtlas.toChartedSpace
               let := R.toRiemannAtlas.isManifold
               let := R.t2Space
@@ -93,19 +81,18 @@ theorem originalGeodesic_exists_same_signedFN_original_series
               let hΓ := LiZhongQC.utm_x_isFuchsian hp
               let hΓQ : LiZhongQC.IsFuchsian ΓQ := LiZhongQC.utm_x_isFuchsian hpQ
               let hfree := LiZhongQC.s27g_actsFreely hp
-              let hP := canonicalHandleGroupPresentation g
               let θ := canonicalBandWidth s hs
               let CQ := Quotient (QuotientGroup.rightRel (projectiveDilationSubgroup ΓQ s))
               let mQ : ΓQ → ℂ → ℂ := fun δ => LiZhongQC.h36p_m δ.val
-              let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D0 Θ
-              let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+              let F := originalFNRealCoordinateMap R hg hgenus hA D0 Θ
+              let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
               let lengths₀ := (F x₀).1
               let angles₀ := (F x₀).2
               let πOriginal := TeichmullerSpace.coefficientProjectionBall
-                R hg hgenus hP hΓ hfree hp
+                R hg hgenus hΓ hfree hp
               let BCOriginal := TeichmullerSpace.bersCoordinates
-                R hg hgenus hP hΓ hfree hp
-              let WOriginal := TeichmullerSpace.weightedLinearBersCoordinates R hg hgenus hP hΓ hp
+                R hg hgenus hΓ hfree hp
+              let WOriginal := TeichmullerSpace.weightedLinearBersCoordinates R hg hgenus hΓ hp
               let coefficientIso := coefficientRealMobiusIsometry Γ Q
               let U := BersWeighted.automorphicRealMobiusIsometry Γ Q
               let νOriginal := coefficientIso ν
@@ -124,7 +111,7 @@ theorem originalGeodesic_exists_same_signedFN_original_series
               ∃ (hNontrivial : Hyperbolic.realSLMobius A ≠ 1)
                 (hTrace : 4 < (Matrix.trace A.val) ^ 2),
                 ∃ γ : C(ℝ, TeichmullerSpace.{0, 0} R),
-                  (∀ ξ : ℝ, F (nativeFrickeHomeomorph hA hAlt (γ ξ)) =
+                  (∀ ξ : ℝ, F (nativeFrickeHomeomorph hA (γ ξ)) =
                     (lengths₀, Function.update angles₀ j ξ)) ∧
                   ∃ (b : Fin 2) (v : C(I, ℍ)),
                     (∀ u : I, pQ (v u) =
@@ -215,9 +202,9 @@ theorem originalGeodesic_exists_same_signedFN_original_series
   obtain ⟨_v, μP, _ε, _hv, _hvnorm, hμP, _hdecomp, _hε, _hzero, _hvar, _hderiv⟩ :=
     exists_rightCosetCoefficientSum_canonical_variation θ ΓQ s hsep
   refine ⟨ν, hν, hνnorm, μP, hμP, hsep, ?_⟩
-  intro hU φ Θ hφ hΘ hRigid hRealize hGeom
-  exact given_originalGeodesic_same_signed_curve_original_series R hg hgenus hA hAlt D0
-    hU φ Θ hφ hΘ hRigid hRealize hp j q hC A Q s hs hAΓ hcov hQA hGeom
+  intro φ Θ hφ hΘ
+  exact given_originalGeodesic_same_signed_curve_original_series R hg hgenus hA D0
+    φ Θ hφ hΘ hp j q hC A Q s hs hAΓ hcov hQA
     ν hν μP hμP hsep
 
 end LowDimensionalTopology.Geometry.Teichmuller.AngularTwist

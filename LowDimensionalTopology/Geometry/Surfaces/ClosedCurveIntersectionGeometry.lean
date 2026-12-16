@@ -55,7 +55,19 @@ no crossing-partner, tameness, or extra smoothness hypothesis. -/
 theorem closedCurveIntersectionGeometry
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g) :
-    LowDimensionalTopology.Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus :=
+    (∀ a b : EssentialSimpleFreeClass X,
+      ∃ c d : EssentialSimpleCircle X,
+        c.freeClass = a ∧ d.freeClass = b ∧
+          (Set.range c.val ∩ Set.range d.val).Finite) ∧
+    (∀ a : EssentialSimpleFreeClass X,
+      ∃ c d : EssentialSimpleCircle X,
+        c.freeClass = a ∧ d.freeClass = a ∧
+          Disjoint (Set.range c.val) (Set.range d.val)) ∧
+    ∀ a : EssentialSimpleFreeClass X,
+      ∃ b : EssentialSimpleFreeClass X,
+        ∀ c d : EssentialSimpleCircle X,
+          c.freeClass = a → d.freeClass = b →
+            (Set.range c.val ∩ Set.range d.val).Nonempty :=
   (closedCurveIntersectionGeometry_iff_unavoidable_duals R hg hgenus).mpr
     (exists_unavoidable_dual_of_genus R hg hgenus)
 

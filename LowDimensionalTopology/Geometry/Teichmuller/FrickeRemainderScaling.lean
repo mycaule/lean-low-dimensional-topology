@@ -23,24 +23,19 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 local notation "P₀" => ProjectiveNonnegativeSpectrum X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hgenus hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA
+local notation "B₀" => originalThurstonBoundary R hg hgenus
 local notation "V₀" => NonzeroNonnegativeSpectrum X
 local notation "W₀" => Ioi (0 : ℝ)
 local notation "π₀" => projectivizeNonnegativeSpectrum (X := X)
-local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA
 
 /-- Simultaneous approximation of any representative by a single nontrivial
 filter of rescaled marked spectra. The common factor necessarily tends to zero. -/
@@ -50,7 +45,7 @@ theorem exists_fricke_remainder_scaled_limit (a₀ : A₀) (v : V₀)
       Tendsto (fun z => z.1.val) l (𝓝 (0 : ℝ)) ∧
       ∀ a : A₀, Tendsto (fun z => z.1.val * (L₀ z.2 a : ℝ)) l (𝓝 (v.val a : ℝ)) := by
   let := nativeFrickeTopology hA
-  let f := fun y => nonzeroMarkedLengthSpectrum R hg hgenus a₀ ((nativeFrickeHomeomorph hA hAlt).symm y)
+  let f := fun y => nonzeroMarkedLengthSpectrum R hg hgenus a₀ ((nativeFrickeHomeomorph hA).symm y)
   let k := fun z : W₀ × nativeFrickeImage hA => scaleNonzeroNonnegativeSpectrumPositive z.1 (f z.2)
   have hmem : v ∈ closure (range k) := (mem_closure_scaled_range_iff f v).mpr hv.1
   let l := comap k (𝓝 v)
@@ -61,10 +56,10 @@ theorem exists_fricke_remainder_scaled_limit (a₀ : A₀) (v : V₀)
     exact ⟨z, hy⟩
   have hlim : Tendsto k l (𝓝 v) := tendsto_comap
   have hGeom' := closedCurveIntersectionGeometry R hg hgenus
-  obtain ⟨F, hfill⟩ := exists_finite_intersection_filling_system R hg hgenus hGeom'
+  obtain ⟨F, hfill⟩ := exists_finite_intersection_filling_system R hg hgenus
   refine ⟨l, hn, tendsto_zero_scale_of_compact_mass f F
-    (isCompact_fricke_filling_length_sublevel R hg hgenus hA hAlt hGeom' F hfill)
-    (isEmbedding_frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt a₀).continuous
+    (isCompact_fricke_filling_length_sublevel R hg hgenus hA F hfill)
+    (isEmbedding_frickeProjectiveMarkedLengthSpectrum R hg hgenus hA a₀).continuous
     hv.2 hlim, ?_⟩
   intro a
   exact tendsto_subtype_rng.mp (tendsto_pi_nhds.mp (tendsto_subtype_rng.mp hlim) a)

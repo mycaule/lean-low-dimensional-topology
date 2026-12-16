@@ -71,7 +71,7 @@ theorem IsHyperbolicPairOfPants.exists_peripheral_monodromy_words
     (e.symm pantsPlanarBasepoint)
   have hbase : e (pantsOriginalLiftProjection M P z hP u) = pantsPlanarBasepoint := by
     rw [hu, e.apply_symm_apply]
-  let E := TauCeti.FundamentalGroup.homeomorphMulEquivOfEq e hbase
+  let E := _root_.FundamentalGroup.homeomorphMulEquivOfEq e hbase
   let K := (pantsOriginalLiftFundamentalGroupEquiv M P z hP u).trans
     (MulEquiv.inv' (pantsNielsenStabilizer M P z)).symm
   let G := E.symm.trans K
@@ -89,7 +89,7 @@ theorem IsHyperbolicPairOfPants.exists_peripheral_monodromy_words
   let a := fun i => FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (γ i))
   have hE (i : Fin 3) : E (a i) =
       FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (pantsPlanarPeripheralLoop i)) := by
-    rw [TauCeti.FundamentalGroup.homeomorphMulEquivOfEq_apply,
+    rw [_root_.FundamentalGroup.homeomorphMulEquivOfEq_apply,
       fundamentalGroup_mapOfEq_fromPath, hloop]
   have hEin (i : Fin 2) : E (a i.castSucc) = pantsAnnularInclusionGenerator i := by
     rw [hE]

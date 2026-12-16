@@ -7,7 +7,7 @@ module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.StandardPantsSphereCapComplement
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.PairOfPantsEndNeighborhoods
-public import LowDimensionalTopology.External.LeanPool.GraphMinor.Surface.SphereDisc
+public import LeanPool.GraphMinor.Surface.SphereDisc
 
 /-! The literal closed spherical caps are genuine closed discs. Slightly
 enlarging their given charts gives open neighbourhoods whose pants portions

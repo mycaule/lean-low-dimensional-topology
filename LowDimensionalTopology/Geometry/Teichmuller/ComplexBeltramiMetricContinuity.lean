@@ -322,14 +322,13 @@ theorem beta_fromQCDistance_le_log_relative
 
 /-- The actual coefficient projection is continuous into the explicit QC metric
  topology. This does not silently replace its separately defined quotient topology. -/
-theorem continuous_beta_fromQCMetric {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hPresentation : Unproved.HandleGroupPresentation g) :
+theorem continuous_beta_fromQCMetric {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) :
     @Continuous (RealizedBeltramiCoefficients.{u, u} R) (TeichmullerSpace.{u, u} R)
       inferInstance
       ((TeichmullerSpace.fromQCMetricSpace R hg hgenus
-          hPresentation).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace)
+         ).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace)
       beta := by
-  let m := TeichmullerSpace.fromQCMetricSpace R hg hgenus hPresentation
+  let m := TeichmullerSpace.fromQCMetricSpace R hg hgenus
   let : TopologicalSpace (TeichmullerSpace.{u, u} R) :=
     m.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
   let : MetricSpace (TeichmullerSpace.{u, u} R) := m

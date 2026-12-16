@@ -3,7 +3,9 @@ module
 public import LowDimensionalTopology.Geometry.Teichmuller.SelfTeichmullerIrreducible
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalHyperbolicSelfTeichmuller
 public import LowDimensionalTopology.Geometry.Teichmuller.EllipticPeriodicRepresentative
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalReducibleModularDichotomy
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeModularDisplacementTypes
+public import LowDimensionalTopology.Geometry.Surfaces.AdmissibleReduction
+public import Mathlib.GroupTheory.OrderOfElement
 
 /-! The original reducible nonperiodic modular dichotomy from actual quadratic dynamics. -/
 
@@ -14,7 +16,6 @@ open scoped Manifold ContDiff
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
 open Surfaces LiZhongQC NativeMinimizers
-open LowDimensionalTopology.Unproved.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 
@@ -41,7 +42,17 @@ theorem not_isHyperbolic_of_isReducible
 /-- The exact original reducible nonperiodic dichotomy, for all original
 positive homeomorphisms and every genuine QC representative of their class. -/
 theorem originalReducibleModularDichotomy_proved (g : ℕ) :
-    OriginalReducibleModularDichotomy R g := by
+    1 < g → R.HasGenus g →
+      let := R.toRiemannAtlas.toChartedSpace
+      let := R.toRiemannAtlas.isManifold
+      ∀ f : X ≃ₜ X, LiZhongQC.IsOrientationPreservingRS f → IsReducible f →
+        (¬ ∃ h : X ≃ₜ X,
+          LiZhongQC.IsOrientationPreservingRS h ∧ IsOfFinOrder h ∧
+            ContinuousMap.Homotopic (ContinuousMap.ofClass f) (ContinuousMap.ofClass h)) →
+        ∀ q : SourceQCModular.Aut X,
+          ContinuousMap.Homotopic (ContinuousMap.ofClass f) (SourceQCModular.continuousMap q) →
+          NativeMinimizers.IsParabolic R (SourceQCModular.mk q) ∨
+            NativeMinimizers.IsPseudoHyperbolic R (SourceQCModular.mk q) := by
   intro hg hgenus
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold

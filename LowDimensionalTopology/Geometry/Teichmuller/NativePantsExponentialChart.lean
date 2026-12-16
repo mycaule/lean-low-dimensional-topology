@@ -22,31 +22,26 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 local notation "P₀" => ProjectiveNonnegativeSpectrum X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hgenus hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA
+local notation "B₀" => originalThurstonBoundary R hg hgenus
 local notation "V₀" => NonzeroNonnegativeSpectrum X
 local notation "W₀" => Ioi (0 : ℝ)
 local notation "π₀" => projectivizeNonnegativeSpectrum (X := X)
-local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA
 
 variable {κ : Type*} [Fintype κ] [Nonempty κ] (L : κ → EssentialSimpleCircle X)
-local notation "D₁" => nativeNonnegativeLengthImage R hg hgenus hA hAlt
-local notation "U₁" => pantsIntersectionSpectrumDomain R hg hgenus hGeom L
-local notation "D₀" => nativePantsThickProjectiveDomain R hg hgenus hA hAlt L
-local notation "W₁" => nativePantsBoundaryDomain R hg hgenus L hGeom
-local notation "T₀" => nativePantsThickFrickeDomain R hg hgenus hA hAlt L
+local notation "D₁" => nativeNonnegativeLengthImage R hg hgenus hA
+local notation "U₁" => pantsIntersectionSpectrumDomain R hg hgenus L
+local notation "D₀" => nativePantsThickProjectiveDomain R hg hgenus hA L
+local notation "W₁" => nativePantsBoundaryDomain R hg hgenus L
+local notation "T₀" => nativePantsThickFrickeDomain R hg hgenus hA L
 
 variable (τ₀ τ₁ : κ → EssentialSimpleFreeClass X)
 
@@ -72,7 +67,7 @@ theorem exists_nativePants_exponential_embedding (q : D₁ ≃ₜ U₁)
       IsEmbedding φ ∧
       (∀ w : W₁, φ ⟨w.val, Or.inr w.property⟩ = (w, ⟨0, le_rfl, zero_lt_one⟩)) ∧
       ∀ x : D₀ a₀,
-        let y := q (nativePantsProjectiveLengthRestriction R hg hgenus hA hAlt L a₀ x).val
+        let y := q (nativePantsProjectiveLengthRestriction R hg hgenus hA L a₀ x).val
         let p := φ ⟨x.val, Or.inl x.property⟩
         p.1.val = π₀ ⟨y.val, y.property.1.2⟩ ∧
           p.2.val = Real.exp (-pantsThreeBlockSum L τ₀ τ₁ y.val) := by
@@ -93,8 +88,8 @@ theorem exists_nativePants_exponential_embedding (q : D₁ ≃ₜ U₁)
     have hn (b : κ → EssentialSimpleFreeClass X) : 0 ≤ testMass Finset.univ b (σ w).val :=
       Finset.sum_nonneg fun j _ => ((σ w).val (b j)).property
     exact add_pos_of_pos_of_nonneg (add_pos_of_pos_of_nonneg hpos (hn τ₀)) (hn τ₁)
-  let e := nativePantsProjectiveInteriorChart R hg hgenus hA hAlt L hGeom q hq a₀
-  obtain ⟨H, h₁, h₂⟩ := exists_nativePantsBoundaryCollar R hg hgenus hA hAlt hGeom L q hq hb a₀
+  let e := nativePantsProjectiveInteriorChart R hg hgenus hA L q hq a₀
+  obtain ⟨H, h₁, h₂⟩ := exists_nativePantsBoundaryCollar R hg hgenus hA L q hq hb a₀
   refine ⟨exponentialCollarHeight m ∘ H, (isEmbedding_exponentialCollarHeight m hm hp).comp
     H.isEmbedding, ?_, ?_⟩
   · intro w
@@ -103,9 +98,9 @@ theorem exists_nativePants_exponential_embedding (q : D₁ ≃ₜ U₁)
   intro x
   dsimp only
   rw [Function.comp_apply, h₁]
-  have hx := nativePantsProjectiveInteriorChart_inverse_q_val R hg hgenus hA hAlt L hGeom
+  have hx := nativePantsProjectiveInteriorChart_inverse_q_val R hg hgenus hA L
     q hq a₀ (e x).1 (e x).2
-  rw [Prod.mk.eta, show nativePantsProjectiveInteriorChart R hg hgenus hA hAlt L hGeom q hq a₀ = e
+  rw [Prod.mk.eta, show nativePantsProjectiveInteriorChart R hg hgenus hA L q hq a₀ = e
     from rfl, e.symm_apply_apply] at hx
   constructor
   · have hy := projectivize_finiteSpectrumMinSection Finset.univ Finset.univ_nonempty a

@@ -30,9 +30,7 @@ theorem OriginalFNRealization.exists_prescribed_angular_path_at_target
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ n : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA n))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -55,14 +53,14 @@ theorem OriginalFNRealization.exists_prescribed_angular_path_at_target
     let := R.toRiemannAtlas.toChartedSpace
     let := m.surface.toRiemannAtlas.toChartedSpace
     let := nativeFrickeTopology hA
-    let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-    let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.mk m)
+    let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+    let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.mk m)
     let Δ := Γ.map (MulAut.conj Q).toMonoidHom
     ∃ b : Fin 2, OriginalFNCopyLeftGerm D₁ j b ∧
       let a : ℝ := (if b = 0 then 1 else -1) * (2 * Real.pi / (D₁.cuff j).length.toReal)
       ∃ (δ : C(ℝ, TeichmullerSpace.{0, 0} R)) (μ : ℝ → LiZhongQC.MarkedRS m.carrier),
         δ 0 = TeichmullerSpace.mk m ∧
-        (∀ t, F (nativeFrickeHomeomorph hA hAlt (δ t)) =
+        (∀ t, F (nativeFrickeHomeomorph hA (δ t)) =
           ((F x₀).1, Function.update (F x₀).2 j ((F x₀).2 j + a * t))) ∧
         (∀ t, ∃ n : MarkedRiemannSurface.{0, 0} m.surface,
           TeichmullerSpace.mk (originalFNComposedMarkedSurface m n) = δ t ∧
@@ -118,7 +116,7 @@ theorem OriginalFNRealization.exists_prescribed_angular_path_at_target
   have hnδ (t : ℝ) : TeichmullerSpace.mk (originalFNComposedMarkedSurface m (n t)) = δ t :=
     hδclass t (n t) (hnγ t)
   refine ⟨b, hb, δ, μ, hδ₀, ?_, fun t => ⟨n t, hnδ t, hclass t⟩, fun t => (hMH t).2.2.2⟩
-  exact originalFN_coordinates_of_target_pants_path_at_marked_target R hg hgenus hA hAlt D₀
+  exact originalFN_coordinates_of_target_pants_path_at_marked_target R hg hgenus hA D₀
       φ Θ hφ hΘ m D₁ j a δ hδ₀ (fun t => originalFNComposedMarkedSurface m (n t))
       N E (fun t => t₀₁.comp (u t)) hnδ hlength hphase
 
@@ -132,9 +130,7 @@ theorem OriginalFNRealization.exists_constructed_angular_coordinate_path_at_targ
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ n : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA n))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -149,11 +145,11 @@ theorem OriginalFNRealization.exists_constructed_angular_coordinate_path_at_targ
     {N₁ : HyperbolicSurfaceModel m.surface.toRiemannSurface} (D₁ : OriginalFNRealization N₁ inc)
     (t₀₁ : OriginalFNMarkedTransport D₀ m D₁) (j : Fin (3 * g - 3)) :
     let := nativeFrickeTopology hA
-    let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-    let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.mk m)
+    let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+    let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.mk m)
     ∃ (a : ℝ), a ≠ 0 ∧ ∃ δ : C(ℝ, TeichmullerSpace.{0, 0} R),
       δ 0 = TeichmullerSpace.mk m ∧
-      ∀ t, F (nativeFrickeHomeomorph hA hAlt (δ t)) =
+      ∀ t, F (nativeFrickeHomeomorph hA (δ t)) =
         ((F x₀).1, Function.update (F x₀).2 j ((F x₀).2 j + a * t)) := by
   let := R.toRiemannAtlas.toChartedSpace
   let := m.surface.toRiemannAtlas.toChartedSpace
@@ -163,7 +159,7 @@ theorem OriginalFNRealization.exists_constructed_angular_coordinate_path_at_targ
   obtain ⟨Q, s, hs, hQA⟩ := realSLMobius_hyperbolic_positive_log_normal_form A
     ((realSLMobius_hyperbolic_iff A hAne).mpr htA)
   obtain ⟨b, _, δ, _, hzero, hcoord, _, _⟩ :=
-    OriginalFNRealization.exists_prescribed_angular_path_at_target R hg hgenus hA hAlt
+    OriginalFNRealization.exists_prescribed_angular_path_at_target R hg hgenus hA
       D₀ φ Θ hφ hΘ m D₁ t₀₁ hp j A Q s hs hAΓ hcov hQA
   refine ⟨_, ?_, δ, hzero, hcoord⟩
   apply mul_ne_zero

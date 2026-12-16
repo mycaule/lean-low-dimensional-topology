@@ -35,7 +35,7 @@ theorem coefficientProjectionBall_eq_mk_deformed
       (deformedNativeSurface R hgenus hΓ hp ν).toRiemannAtlas F.toHomeomorph)
     (hhom : ContinuousMap.Homotopic (ContinuousMap.ofClass F.toHomeomorph)
       (ContinuousMap.ofClass (deformedTargetMarking R hgenus hΓ hp ν))) :
-    coefficientProjectionBall R hg hgenus (canonicalHandleGroupPresentation g) hΓ hfree hp ν =
+    coefficientProjectionBall R hg hgenus hΓ hfree hp ν =
       mk ({ carrier := (deformedTargetSource R hgenus hΓ hp ν).carrier
             topology := inferInstance
             surface := deformedNativeSurface R hgenus hΓ hp ν
@@ -48,7 +48,7 @@ theorem coefficientProjectionBall_eq_mk_deformed
   let eY := deformedTargetMarking R hgenus hΓ hp ν
   let hqc := deformedTargetMarking_nativeQC R hp hgenus hΓ ν
   let a := coefficientProjectionBall R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp ν
+    hΓ hfree hp ν
   let B := deformedReferenceChangeEquiv R hp hg hgenus hΓ ν
   obtain ⟨K, hK⟩ := hqc
   let m : MarkedRiemannSurface.{0, 0} R :=

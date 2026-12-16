@@ -33,27 +33,25 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "T" => TeichmullerSpace R
 local notation "B" => Space Γ
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "TI" => 𝓘(ℂ, E)
 local notation "RI" => 𝓘(ℝ, E)
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "BC" => bersCoordinates R hg hgenus hP hΓ hfree hp
-local notation "W" => weightedLinearBersCoordinates R hg hgenus hP hΓ hp
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "BC" => bersCoordinates R hg hgenus hΓ hfree hp
+local notation "W" => weightedLinearBersCoordinates R hg hgenus hΓ hp
 local notation "b" => basePoint R
-local notation "c" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth b
+local notation "c" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree b
 local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv
-  R hp hg hgenus hΓ hfree hsmooth
-local notation "r" => nativeRealComplexTangentEquiv R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
+local notation "r" => nativeRealComplexTangentEquiv R hp hg hgenus hΓ hfree
 local notation "lengthOf" => markedGeodesicLength R (Nat.succ_le_of_lt hg) hgenus
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   (I := RI) (n := ω)
-  (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hP hΓ hfree hp hsmooth)
+  (canonicalBersCoordinates_isOpenEmbedding R hg hgenus hΓ hfree hp)
 
 /-- The same original projection derivative, viewed as a real tangent, has
 exactly its proved original weighted Bers coordinates. -/
@@ -62,7 +60,7 @@ theorem nativeRealCoefficientTangent_coordinates (μ : B) :
     D b ((r b).symm (mfderiv 𝓘(ℂ, B) TI β 0 μ)) =
       W (BersWeighted.automorphicIntegralOperator hΓ μ) := by
   let := C
-  change W (canonicalBaseTangentEquiv R hg hgenus hP hΓ hfree hp hsmooth
+  change W (canonicalBaseTangentEquiv R hg hgenus hΓ hfree hp
     (mfderiv 𝓘(ℂ, B) TI β 0 μ)) = _
   rw [canonicalBaseTangentEquiv_mfderiv_coefficientProjection]
 
@@ -97,7 +95,7 @@ theorem marked_length_mfderiv_coefficient_direction
   have hleft : (c).symm (c b) = b := (c).left_inv hsource
   have hDsymm : (D b).symm.toContinuousLinearMap = mfderiv RI RI (c).symm (c b) := by
     rw [← nativeWeilPeterssonRealTangentCoordinateEquiv_symmL
-      R hp hg hgenus hΓ hfree hsmooth b b]
+      R hp hg hgenus hΓ hfree b b]
     have h := TangentBundle.symmL_trivializationAt (I := RI)
       (x₀ := b) (x := b) hsource
     simpa only [nativeWeilPeterssonCoordinateChart, extChartAt_coe_symm, extChartAt_coe,
@@ -131,7 +129,7 @@ theorem marked_length_mfderiv_coefficient_direction
   have hcurve : HasDerivAt (fun t : ℝ => BC (β ((t : ℂ) • μ)))
       (W (BersWeighted.automorphicIntegralOperator hΓ μ)) 0 := by
     have h := (hasFDerivAt_coefficientProjection_coordinates
-      R hg hgenus hP hΓ hfree hp).comp_hasDerivAt_of_eq
+      R hg hgenus hΓ hfree hp).comp_hasDerivAt_of_eq
         (0 : ℂ) hline (by simp only [zero_smul])
     apply hasDerivAt_pi.mpr
     intro k
@@ -152,7 +150,7 @@ theorem marked_length_mfderiv_coefficient_direction
     rw [zero_smul, coefficientProjection_zero] at h
     apply h.congr_of_eventuallyEq
     exact Eventually.of_forall fun t => congrArg (lengthOf α)
-      (coefficientProjection_eq_chartSymm R hg hgenus hP hΓ hfree hp hsmooth ((t : ℂ) • μ))
+      (coefficientProjection_eq_chartSymm R hg hgenus hΓ hfree hp ((t : ℂ) • μ))
   have hvariation := marked_length_hasDerivAt_general_endpoint_petersson
     R hg hgenus hΓ hp α A hAΓ hcov hA ht μ ρ hρ F hF
   have he := hd.unique hvariation

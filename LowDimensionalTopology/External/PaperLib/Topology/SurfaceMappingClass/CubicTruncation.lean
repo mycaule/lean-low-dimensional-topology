@@ -7,8 +7,8 @@ module
 
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.SurfaceGraph
 
-import LowDimensionalTopology.External.TauCeti.Topology.Circle.Arc
-import LowDimensionalTopology.External.TauCeti.Topology.JordanCurve.Separation
+import TauCeti.Topology.Circle.Arc
+import TauCeti.Topology.JordanCurve.Separation
 
 /-!
 # Enhanced Surface Graphs and Vertex-Crossing Primitive for Cubic Truncation

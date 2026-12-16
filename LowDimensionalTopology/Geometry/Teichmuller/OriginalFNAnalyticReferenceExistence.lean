@@ -30,30 +30,28 @@ theorem exists_original_fn_analytic_reference_coordinates
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (M : HyperbolicSurfaceModel R.toRiemannSurface) {e : X ≃ₜ PolygonQuotient g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (t₀ : nativeFrickeImage hA) :
     ∃ (inc : OriginalFNCuffIncidence g) (D₀ : OriginalFNRealization M inc),
     ∃ (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
       (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ)),
-      (∀ j, (originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ t₀).2 j =
+      (∀ j, (originalFNRealCoordinateMap R hg hgenus hA D₀ Θ t₀).2 j =
         Complex.arg (φ t₀ j)) ∧
       (∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j) ∧
-      AnalyticOnNhd ℝ (originalFNRealCoordinateZeroExtension R hg hgenus hA hAlt D₀ Θ)
+      AnalyticOnNhd ℝ (originalFNRealCoordinateZeroExtension R hg hgenus hA D₀ Θ)
         (nativeFrickeImage hA) ∧
       ∀ (m : MarkedRiemannSurface.{0, 0} R)
         (N : HyperbolicSurfaceModel m.surface.toRiemannSurface)
         (D : OriginalFNRealization N inc) (_transport : OriginalFNMarkedTransport D₀ m D)
         (j : Fin (3 * g - 3)),
-        ((originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+        ((originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
           ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
             ⟨TeichmullerSpace.mk m, rfl⟩⟩).1 j : ℝ) = (D.cuff j).length.toReal ∧
-        Circle.exp ((originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+        Circle.exp ((originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
           ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
             ⟨TeichmullerSpace.mk m, rfl⟩⟩).2 j) = D.phase j := by
   obtain ⟨inc, ⟨D₀⟩⟩ := exists_original_fn_realization R hg hgenus M
   exact ⟨inc, D₀, exists_originalFNAnalyticRealCoordinates_from_reference
-    R hg hgenus hA hAlt D₀ t₀⟩
+    R hg hgenus hA D₀ t₀⟩
 
 end LowDimensionalTopology.Geometry.Teichmuller

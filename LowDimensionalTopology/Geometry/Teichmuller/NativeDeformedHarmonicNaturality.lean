@@ -37,9 +37,9 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
     (ν ν' : Ball Γ)
     (hpoint : TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν =
+        hΓ hfree hp ν =
       TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν')
+        hΓ hfree hp ν')
 
 /-- The literal section commutes with the genuine same-point identity identifications. -/
 theorem nativePointDeformedCoefficientEquiv_ahlforsWeill

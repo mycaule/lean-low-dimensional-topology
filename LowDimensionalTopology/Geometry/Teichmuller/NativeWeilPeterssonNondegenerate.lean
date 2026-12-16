@@ -24,17 +24,16 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "T" => TeichmullerSpace R
 local notation "E" => Fin (3*g-3) → ℂ
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
-local notation "coord" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
+  hΓ hfree hp
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
+local notation "coord" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
 local notation "Omega" => nativeWeilPeterssonFundamentalRealCoordinateForm
-  R hp hg hgenus hΓ hfree hsmooth
-local notation "metric" => nativeWeilPeterssonRealBilinForm R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
+local notation "metric" => nativeWeilPeterssonRealBilinForm R hp hg hgenus hΓ hfree
 
 /-- The same actual two-form separates vectors in every native real Bers
 coordinate fibre, by testing the complex rotation of a nonzero vector. -/
@@ -50,7 +49,7 @@ theorem nativeWeilPeterssonFundamentalRealCoordinateForm_nondegenerate
     have hh := congrArg (coord q) h
     simpa only [u, ContinuousLinearEquiv.apply_symm_apply, map_zero] using hh
   have hpos : 0 < metric q (Complex.I • u) (Complex.I • u) :=
-    nativeWeilPeterssonRealBilinForm_pos R hp hg hgenus hΓ hfree hsmooth q _
+    nativeWeilPeterssonRealBilinForm_pos R hp hg hgenus hΓ hfree q _
       (smul_ne_zero Complex.I_ne_zero hu)
   have hcoordinates : Omega a t ![v, Complex.I • v] =
       metric q (Complex.I • u) (Complex.I • u) := by

@@ -1,6 +1,9 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalGenusOnePeriodCoordinates
+public import LowDimensionalTopology.Geometry.Teichmuller.GenusOnePeriodInverse
+public import LowDimensionalTopology.Geometry.Teichmuller.GenusOneSmoothPeriodMarking
+public import LowDimensionalTopology.Geometry.Teichmuller.RealizedBeltrami
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 public import LowDimensionalTopology.Geometry.Teichmuller.GenusOnePeriodBeltramiDerivative
 
 /-!
@@ -21,12 +24,11 @@ namespace LowDimensionalTopology.Geometry.Teichmuller.GenusOne
 open Surfaces
 
 /-- The period chart on the original quotient and its existing topology. -/
-def nativePeriodChart (τ₀ : ℍ)
-    (hperiod : Unproved.Teichmuller.OriginalGenusOnePeriodCoordinates τ₀) :
+def nativePeriodChart (τ₀ : ℍ) :
     OpenPartialHomeomorph
       (TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀)) ℂ :=
   let E : ℍ ≃ₜ TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀) :=
-    Classical.choose hperiod
+    Classical.choose (GenusOne.originalGenusOnePeriodCoordinates τ₀)
   let f : TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀) → ℂ :=
     fun q => (E.symm q : ℂ)
   let hf : Topology.IsOpenEmbedding f := by
@@ -34,27 +36,27 @@ def nativePeriodChart (τ₀ : ℍ)
     exact UpperHalfPlane.isOpenEmbedding_coe.comp E.symm.isOpenEmbedding
   hf.toOpenPartialHomeomorph f
 
-theorem nativePeriodChart_source (τ₀ : ℍ)
-    (hperiod : Unproved.Teichmuller.OriginalGenusOnePeriodCoordinates τ₀) :
-    (nativePeriodChart τ₀ hperiod).source = univ := by
+theorem nativePeriodChart_source (τ₀ : ℍ) :
+    (nativePeriodChart τ₀).source = univ := by
   rfl
 
 /-- The actual period family has precisely its specified period coordinate. -/
 theorem nativePeriodChart_normalizedFamilyPoint (τ₀ : ℍ)
-    (hperiod : Unproved.Teichmuller.OriginalGenusOnePeriodCoordinates τ₀) (σ : ℍ) :
-    nativePeriodChart τ₀ hperiod (normalizedFamilyPoint τ₀ σ) = (σ : ℂ) := by
+    (σ : ℍ) :
+    nativePeriodChart τ₀ (normalizedFamilyPoint τ₀ σ) = (σ : ℂ) := by
   let E : ℍ ≃ₜ TeichmullerSpace.{0, 0} (normalizedClosedTorus τ₀) :=
-    Classical.choose hperiod
-  have hE : E σ = normalizedFamilyPoint τ₀ σ := (Classical.choose_spec hperiod) σ
+    Classical.choose (GenusOne.originalGenusOnePeriodCoordinates τ₀)
+  have hE : E σ = normalizedFamilyPoint τ₀ σ :=
+    (Classical.choose_spec (GenusOne.originalGenusOnePeriodCoordinates τ₀)) σ
   change (E.symm (normalizedFamilyPoint τ₀ σ) : ℂ) = (σ : ℂ)
   rw [← hE, E.symm_apply_apply]
 
 /-- The original marked-family curve has unit derivative in its actual period
 coordinate. No tensor derivative or tangent-space identification is assumed. -/
 theorem hasDerivAt_nativePeriodChart_nearbyFamily (τ₀ : ℍ)
-    (hperiod : Unproved.Teichmuller.OriginalGenusOnePeriodCoordinates τ₀) (τ : ℍ) :
+    (τ : ℍ) :
     HasDerivAt
-      (fun t : ℂ => nativePeriodChart τ₀ hperiod
+      (fun t : ℂ => nativePeriodChart τ₀
         (normalizedFamilyPoint τ₀ (nearbyPeriod τ t))) 1 0 := by
   have hcont : ContinuousAt (fun t : ℂ => ((τ : ℂ) + t).im) 0 :=
     (Complex.continuous_im.comp (continuous_const.add continuous_id)).continuousAt

@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalSmoothMetricAreaMeasure
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalTensorL2Pairing
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalSymmetricTensorGram
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
@@ -172,16 +173,15 @@ theorem continuous_metricTensorPointwisePairing
 metric-area measure chosen by the explicit area existence input. -/
 theorem integrable_metricTensorPointwisePairing
     (g : SmoothSurfaceMetric R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R g)
     (h k : SmoothSymmetricTwoTensor R) :
     letI : MeasurableSpace X := borel X
-    let μ : Measure X := harea.exists.choose
+    let μ : Measure X := (originalSmoothMetricAreaMeasure R g).exists.choose
     Integrable (metricTensorPointwisePairing R g h k) μ := by
   let : MeasurableSpace X := borel X
   let : OpensMeasurableSpace X := ⟨le_rfl⟩
-  let μ : Measure X := harea.exists.choose
+  let μ : Measure X := (originalSmoothMetricAreaMeasure R g).exists.choose
   let : CompactSpace X := R.compactSpace
-  let : IsFiniteMeasure μ := harea.exists.choose_spec.1
+  let : IsFiniteMeasure μ := (originalSmoothMetricAreaMeasure R g).exists.choose_spec.1
   change Integrable (metricTensorPointwisePairing R g h k) μ
   have hc := continuous_metricTensorPointwisePairing R g h k
   have hi : IntegrableOn (metricTensorPointwisePairing R g h k) Set.univ μ :=

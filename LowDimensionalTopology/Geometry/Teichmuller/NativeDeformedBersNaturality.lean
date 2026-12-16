@@ -175,9 +175,9 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 /-- Actual original marked-surface point equality gives the identity isometric Bers identification. -/
 def nativePointDeformedBersEquiv (ν ν' : Ball Γ)
     (hpoint : TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν =
+        hΓ hfree hp ν =
       TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν') :
+        hΓ hfree hp ν') :
     BersWeighted.Automorphic (deformedGroup hΓ ν) ≃L[ℂ]
       BersWeighted.Automorphic (deformedGroup hΓ ν') :=
   deformedBersEquiv hΓ (native_fixedPoints_dense R hp) ν ν'
@@ -185,9 +185,9 @@ def nativePointDeformedBersEquiv (ν ν' : Ball Γ)
 
 @[simp] theorem nativePointDeformedBersEquiv_val (ν ν' : Ball Γ)
     (hpoint : TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν =
+        hΓ hfree hp ν =
       TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν')
+        hΓ hfree hp ν')
     (φ : BersWeighted.Automorphic (deformedGroup hΓ ν)) :
     (nativePointDeformedBersEquiv R hp hg hgenus hΓ hfree ν ν' hpoint φ).val = φ.val :=
   deformedBersEquiv_val hΓ (native_fixedPoints_dense R hp) ν ν' _ φ
@@ -195,9 +195,9 @@ def nativePointDeformedBersEquiv (ν ν' : Ball Γ)
 /-- The original-point identification preserves the actual weighted norm. -/
 theorem norm_nativePointDeformedBersEquiv (ν ν' : Ball Γ)
     (hpoint : TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν =
+        hΓ hfree hp ν =
       TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν')
+        hΓ hfree hp ν')
     (φ : BersWeighted.Automorphic (deformedGroup hΓ ν)) :
     ‖nativePointDeformedBersEquiv R hp hg hgenus hΓ hfree ν ν' hpoint φ‖ = ‖φ‖ :=
   norm_deformedBersEquiv hΓ (native_fixedPoints_dense R hp) ν ν' _ φ
@@ -205,9 +205,9 @@ theorem norm_nativePointDeformedBersEquiv (ν ν' : Ball Γ)
 /-- Same original marked-surface point gives naturality for every original Bers input. -/
 theorem nativePointDeformedBersEquiv_bersTranslation (ν ν' : Ball Γ)
     (hpoint : TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν =
+        hΓ hfree hp ν =
       TeichmullerSpace.coefficientProjectionBall R hg hgenus
-        (canonicalHandleGroupPresentation g) hΓ hfree hp ν')
+        hΓ hfree hp ν')
     (φ : BersWeighted.Automorphic Γ) :
     nativePointDeformedBersEquiv R hp hg hgenus hΓ hfree ν ν' hpoint
         (bersTranslation hΓ ν φ) =

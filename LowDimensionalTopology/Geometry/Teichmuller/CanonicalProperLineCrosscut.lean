@@ -6,8 +6,8 @@ Authors: The gpt-lean-low-dimensional-topology authors
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.CanonicalAxisJordanClosure
-public import LowDimensionalTopology.External.TauCeti.Topology.Path.Extend.Ioo
-public import LowDimensionalTopology.External.TauCeti.Order.Interval.Set.Injective
+public import TauCeti.Topology.Path.Extend.Ioo
+public import TauCeti.Order.Interval.Set.Injective
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-! An actual injective line in the open unit disc with its two specified

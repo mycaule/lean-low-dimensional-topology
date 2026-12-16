@@ -32,6 +32,6 @@ theorem rectangle_unique_extremal_unconditional
     ENNReal.ofReal (s / r) ≤ maxDilatation h (rectangle r 1) ∧
       (maxDilatation h (rectangle r 1) = ENNReal.ofReal (s / r) ↔
         EqOn H (OnePoint.map (affineStretch r s)) (closure (toExt (rectangle r 1)))) :=
-  rectangle_unique_extremal rectangleExtremalBeltrami hr hrs hqc himg hH hv
+  rectangle_unique_extremal hr hrs hqc himg hH hv
 
 end LowDimensionalTopology.Geometry.Teichmuller

@@ -24,9 +24,8 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
 variable {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
+
 variable (D₀ : OriginalFNRealization M inc)
 
 /-- Actual transported target realizations with the stated full BV
@@ -43,11 +42,11 @@ theorem originalFN_class_path_eq_inverse_of_target_pants
       φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ k = D.phase k)
     (hΘ : ∀ k, Circle.exp ∘ (fun x => Θ x k) = fun x => φ x k)
-    (hF : IsHomeomorph (originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ))
+    (hF : IsHomeomorph (originalFNRealCoordinateMap R hg hgenus hA D₀ Θ))
     (j : Fin (3 * g - 3)) (a : ℝ) :
     let := nativeFrickeTopology hA
-    let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-    let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+    let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+    let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
     ∀ (δ γ : C(ℝ, TeichmullerSpace.{0, 0} R)),
       δ 0 = TeichmullerSpace.basePoint R →
       ∀ (m : ℝ → MarkedRiemannSurface.{0, 0} R)
@@ -58,26 +57,26 @@ theorem originalFN_class_path_eq_inverse_of_target_pants
         (∀ (t : ℝ) (k : Fin (3 * g - 3)), ((D t).cuff k).length = (D₀.cuff k).length) →
         (∀ (t : ℝ) (k : Fin (3 * g - 3)), (D t).phase k =
           if k = j then D₀.phase k * Circle.exp (a * t) else D₀.phase k) →
-        (∀ ξ : ℝ, F (nativeFrickeHomeomorph hA hAlt (γ ξ)) =
+        (∀ ξ : ℝ, F (nativeFrickeHomeomorph hA (γ ξ)) =
           ((F x₀).1, Function.update (F x₀).2 j ξ)) →
         ∀ t : ℝ, δ t = γ ((F x₀).2 j + a * t) := by
   let := nativeFrickeTopology hA
-  let F := originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
-  let x₀ := nativeFrickeHomeomorph hA hAlt (TeichmullerSpace.basePoint R)
+  let F := originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
+  let x₀ := nativeFrickeHomeomorph hA (TeichmullerSpace.basePoint R)
   dsimp only
   intro δ γ hδ₀ m N D transport hm hlength hphase hγ
   have hcoordinates := originalFNRealCoordinateMap_analytic_and_coordinates_from_reference
-    R hg hgenus hA hAlt D₀ φ Θ hφ hΘ
-  have hx (t : ℝ) : nativeFrickeHomeomorph hA hAlt (δ t) =
+    R hg hgenus hA D₀ φ Θ hφ hΘ
+  have hx (t : ℝ) : nativeFrickeHomeomorph hA (δ t) =
       ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk (m t)),
         ⟨TeichmullerSpace.mk (m t), rfl⟩⟩ :=
     Subtype.ext (congrArg (finiteFrickeCoordinates hA) (hm t).symm)
   have hlen (t : ℝ) (k : Fin (3 * g - 3)) :
-      ((F (nativeFrickeHomeomorph hA hAlt (δ t))).1 k : ℝ) = ((D t).cuff k).length.toReal := by
+      ((F (nativeFrickeHomeomorph hA (δ t))).1 k : ℝ) = ((D t).cuff k).length.toReal := by
     rw [hx t]
     exact (hcoordinates.2 (m t) (N t) (D t) (transport t) k).1
   have hph (t : ℝ) (k : Fin (3 * g - 3)) :
-      φ (nativeFrickeHomeomorph hA hAlt (δ t)) k = (D t).phase k := by
+      φ (nativeFrickeHomeomorph hA (δ t)) k = (D t).phase k := by
     rw [hx t]
     exact hφ (m t) (N t) (D t) (transport t) k
   have hbaseLen (k : Fin (3 * g - 3)) : ((F x₀).1 k : ℝ) = (D₀.cuff k).length.toReal := by
@@ -91,7 +90,7 @@ theorem originalFN_class_path_eq_inverse_of_target_pants
     simp only [mul_zero, Circle.exp_zero, mul_one, ite_self] at hp₀
     exact hh.trans hp₀
   apply originalFN_class_path_eq_inverse_of_circle_phases
-    R hg hgenus hA hAlt D₀ φ Θ hΘ hF j a δ γ hδ₀
+    R hg hgenus hA D₀ φ Θ hΘ hF j a δ γ hδ₀
   · intro t
     funext k
     apply Subtype.ext

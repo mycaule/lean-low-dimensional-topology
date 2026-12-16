@@ -133,9 +133,7 @@ theorem OriginalFNRealization.exists_all_adjacent_pants_comparisons_of_coordinat
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -149,10 +147,10 @@ theorem OriginalFNRealization.exists_all_adjacent_pants_comparisons_of_coordinat
     (m n : MarkedRiemannSurface.{0, 0} R)
     (P : NormalizedCanonicalFuchsianModel hg e m) (Q : NormalizedCanonicalFuchsianModel hg e n)
     (hcoord :
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
           ⟨TeichmullerSpace.mk m, rfl⟩⟩ =
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk n),
           ⟨TeichmullerSpace.mk n, rfl⟩⟩) :
 
@@ -174,7 +172,7 @@ theorem OriginalFNRealization.exists_all_adjacent_pants_comparisons_of_coordinat
   obtain ⟨ρ, hρ, D, _E, tD, _tE, perm, pairWords, joinWords, w, reverse,
     hP, htP, _hQ, _htQ, dataP, _dataQ, V, b, C, hperm, hcov, _hraw, hpair, hocc, hjoined⟩ :=
     D₀.exists_simultaneous_marked_pants_comparisons_of_coordinates
-      R hg hgenus hA hAlt φ Θ hφ hΘ m n P Q hcoord
+      R hg hgenus hA φ Θ hφ hΘ m n P Q hcoord
   refine ⟨ρ, hρ, D, tD, b, C, hpair, ?_⟩
   exact original_fn_actual_joined_comparisons_adjacent P Q D ρ hρ perm pairWords joinWords w reverse
     hP htP dataP hperm (fun j => (hcov j).1) V b C hpair hocc hjoined
@@ -188,9 +186,7 @@ theorem OriginalFNRealization.exists_marking_deck_conjugacy_of_coordinates
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
@@ -204,10 +200,10 @@ theorem OriginalFNRealization.exists_marking_deck_conjugacy_of_coordinates
     (m n : MarkedRiemannSurface.{0, 0} R)
     (P : NormalizedCanonicalFuchsianModel hg e m) (Q : NormalizedCanonicalFuchsianModel hg e n)
     (hcoord :
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
           ⟨TeichmullerSpace.mk m, rfl⟩⟩ =
-      originalFNRealCoordinateMap R hg hgenus hA hAlt D₀ Θ
+      originalFNRealCoordinateMap R hg hgenus hA D₀ Θ
         ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk n),
           ⟨TeichmullerSpace.mk n, rfl⟩⟩) :
 
@@ -217,7 +213,7 @@ theorem OriginalFNRealization.exists_marking_deck_conjugacy_of_coordinates
     ∃ A : complexMobiusGroup, ∀ γ : P.model.group, A * γ.val * A⁻¹ = (ρ γ).val := by
   obtain ⟨ρ, hρ, D, _tD, b, C, hpair, hadj⟩ :=
     D₀.exists_all_adjacent_pants_comparisons_of_coordinates
-      R hg hgenus hA hAlt φ Θ hφ hΘ m n P Q hcoord
+      R hg hgenus hA φ Θ hφ hΘ m n P Q hcoord
   let τ : P.model.group →* complexMobiusGroup := Q.model.group.subtype.comp ρ.toMonoidHom
   obtain ⟨A, _hA, hconj⟩ := D.exists_full_deck_conjugacy_of_adjacent_pants_comparisons
     hg b τ C hpair hadj

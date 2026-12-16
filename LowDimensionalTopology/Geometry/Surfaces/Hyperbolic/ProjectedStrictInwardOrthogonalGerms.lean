@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.ProjectedInwardOrthogonalGerms
-public import LowDimensionalTopology.Statements.Surfaces.OriginalPantsReflection
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.RegularOrthogonalInwardGerms
 
 /-! Regular projected endpoint germs retain membership in the open segment. -/
 

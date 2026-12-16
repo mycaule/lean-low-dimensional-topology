@@ -20,39 +20,32 @@ open Surfaces Surfaces.HandlePresentation
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 variable {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
 variable {e : X ≃ₜ PolygonQuotient g}
-variable (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R
-  (Nat.lt_of_succ_le hg) e)
-variable (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-  Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
+variable (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 local notation "P₀" => ProjectiveNonnegativeSpectrum X
-local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA hAlt
-local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA hAlt
-local notation "B₀" => originalThurstonBoundary R hg hgenus hGeom
+local notation "C₀" => frickeMarkedLengthSpectrumProjectiveClosure R hg hgenus hA
+local notation "I₀" => frickeProjectiveMarkedLengthSpectrum R hg hgenus hA
+local notation "B₀" => originalThurstonBoundary R hg hgenus
 local notation "V₀" => NonzeroNonnegativeSpectrum X
 local notation "W₀" => Ioi (0 : ℝ)
 local notation "π₀" => projectivizeNonnegativeSpectrum (X := X)
-local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA hAlt
+local notation "L₀" => frickeMarkedLengthSpectrum R hg hgenus hA
 
 local notation "J₀" => Fin (3 * g - 3)
 local notation "L₁" => J₀ → EssentialSimpleCircle X
 
-local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus hGeom
+local notation "j₀" => projectiveIntersectionSpectrum R hg hgenus
 local notation "K₀" => (fun a₀ => C₀ a₀ \ range (I₀ a₀))
 
-
 local notation "N₀" => NonnegativeSpectrum X
-local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA hAlt
-local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA hAlt
+local notation "D₀" => nativeNonnegativeLengthImage R hg hgenus hA
+local notation "Y₀" => nativeNonnegativeLengthHomeomorph R hg hgenus hA
 
 local notation "M₁" => ClosedHyperbolicSurface.model (ClosedRiemannSurface.hyperbolicOfGenusGeTwo R hg hgenus)
 local notation "P₁" => (J₀ → Ioi (0 : ℝ)) × (J₀ → ℝ)
-
 
 set_option quotPrecheck false in
 local notation "T₁" => TeichmullerSpace.{0,0} R
@@ -70,7 +63,7 @@ theorem eventually_disjoint_of_short_and_bounded (t : ℕ → T₁) (c : ℕ →
       (Real.continuous_sinh.continuousAt.tendsto.comp (h.div_const 2)).mul_const (Real.sinh (B/2))
   filter_upwards [hh.eventually (gt_mem_nhds zero_lt_one),hb] with n hn hB
   by_contra hne
-  have hp := markedLengthSpectrum_collar_product R hg hgenus hGeom (c n) b
+  have hp := markedLengthSpectrum_collar_product R hg hgenus (c n) b
     (Nat.pos_of_ne_zero hne) (t n)
   exact hn.not_ge (hp.trans (mul_le_mul_of_nonneg_left
     (Real.sinh_le_sinh.mpr (by linarith))
@@ -85,7 +78,7 @@ theorem discrete_remainder_pinches_fixed_curve (a₀ : A₀) (f : V₀) (hf : π
       ∀ a, (f.val a : ℝ) = 0 → ∃ B : ℝ, ∀ᶠ n in atTop, (ℓ (y n) a : ℝ) ≤ B := by
   classical
   let hGeom' := closedCurveIntersectionGeometry R hg hgenus
-  obtain ⟨t,ht,hs⟩ := exists_discrete_thin_ray R hg hgenus hA hAlt a₀ f hf hd
+  obtain ⟨t,ht,hs⟩ := exists_discrete_thin_ray R hg hgenus hA a₀ f hf hd
   let δ := fun n : ℕ => 1 / ((n : ℝ) + 1)
   have hδ : Tendsto δ atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
   have aux (n : ℕ) : ∃ r : W₀, (n : ℝ) ≤ r.val ∧
@@ -101,13 +94,13 @@ theorem discrete_remainder_pinches_fixed_curve (a₀ : A₀) (f : V₀) (hf : π
   have hs' : Tendsto (fun n => (ℓ (t (r n)) (c n) : ℝ)) atTop (𝓝 0) :=
     tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hδ
       (fun n => (ℓ (t (r n)) (c n)).property.le) hc
-  obtain ⟨S,hS,_,hmax⟩ := exists_maximal_disjoint_zero_classes R hg hgenus hGeom' f.val
-  have hh : ∀ᶠ n in atTop, ∀ a : S, geometricIntersectionNumber R hg hgenus hGeom'
+  obtain ⟨S,hS,_,hmax⟩ := exists_maximal_disjoint_zero_classes R hg hgenus f.val
+  have hh : ∀ᶠ n in atTop, ∀ a : S, geometricIntersectionNumber R hg hgenus
       (c n) a.val = 0 := by
     apply eventually_all.mpr
     intro a
     obtain ⟨B,hB⟩ := ht a.val (hS a.val a.property)
-    exact eventually_disjoint_of_short_and_bounded R hg hgenus hGeom' _ c hs' _ B (htend.eventually hB)
+    exact eventually_disjoint_of_short_and_bounded R hg hgenus _ c hs' _ B (htend.eventually hB)
   have hmem : ∀ᶠ n in atTop, c n ∈ S :=
     hh.mono fun n h => hmax _ (hz n) (fun a ha => h ⟨a,ha⟩)
   have hex : ∃ b : S, ∃ᶠ n in atTop, c n = b.val := by

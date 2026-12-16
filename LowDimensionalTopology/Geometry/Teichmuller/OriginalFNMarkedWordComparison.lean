@@ -29,9 +29,7 @@ between the two simultaneous peripheral-word comparisons. -/
 theorem OriginalFNRealization.given_fixed_word_comparisons_eq_of_full_angle
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
     (D₀ : OriginalFNRealization M inc) (hgenus : R.HasGenus g)
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ n : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA n))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (n : MarkedRiemannSurface.{0, 0} R)
@@ -75,7 +73,7 @@ theorem OriginalFNRealization.given_fixed_word_comparisons_eq_of_full_angle
   classical
   obtain ⟨ψ, k, _hψa, _hψexp, _hshift, heq, hformula⟩ :=
     D₀.exists_fixed_word_real_twist_compatible_branch_of_geometry
-      hgenus hA hAlt φ Θ hφ hΘ j w v hgeometry
+      hgenus hA φ Θ hφ hΘ j w v hgeometry
   let S := FreeGroup.lift (fun s => P.matrices ((edgeLabelEquiv g).symm s)) w
   let T := FreeGroup.lift (fun s => Q.matrices ((edgeLabelEquiv g).symm s)) w
   let B := fun c : Fin 2 => FreeGroup.lift (fun s => P.matrices ((edgeLabelEquiv g).symm s)) (v c)
@@ -85,10 +83,10 @@ theorem OriginalFNRealization.given_fixed_word_comparisons_eq_of_full_angle
   choose hB htB u z N _hu _hne ho hbo haxes using hfeetS
   choose hD htD _ut _zt _Nt _hut _hnet _hot _hbot haxesT using hfeetT
   obtain ⟨ε, W, E, hε, _hW, _hE, _hC, _hL, hnear⟩ :=
-    exists_canonicalLocal_analytic_all_word_parameters P P.canonicalLastPairAxisAlternation w htS
+    exists_canonicalLocal_analytic_all_word_parameters P w htS
   let x := flattenFirstBookData P.firstBookCoordinates
   have hn := hnear.self_of_nhds
-  obtain ⟨q₀, hq₀, hraw⟩ := hn.2.2.2 μ P P.canonicalLastPairAxisAlternation rfl w
+  obtain ⟨q₀, hq₀, hraw⟩ := hn.2.2.2 μ P rfl w
   let q := ε * q₀
   let p := rawHyperbolicEigenPlus (ε • W x w)
   let m := rawHyperbolicEigenMinus (ε • W x w)

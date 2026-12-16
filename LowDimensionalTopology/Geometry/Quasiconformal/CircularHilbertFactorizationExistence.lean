@@ -20,8 +20,6 @@ open scoped ENNReal ContDiff
 
 namespace LowDimensionalTopology.Geometry.Quasiconformal
 
-open LowDimensionalTopology.Unproved.Quasiconformal
-
 /-- There are actual same-plane Lp operators with the
 original norm bounds, compact-test extension, genuine radial limits,
 and factorization on the original compact smooth test classes. -/

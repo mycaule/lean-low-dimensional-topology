@@ -1,7 +1,11 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalSmoothMetricAreaMeasure
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalMetricTensorPairing
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalSmoothMetricAreaMeasure
+public import LowDimensionalTopology.Geometry.Teichmuller.RawMetricGramSmooth
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.NormNum
@@ -148,12 +152,11 @@ metric density in each preferred original chart, with both restrictions retained
 theorem originalMetricArea_isothermal_preferred_chart
     {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (G : AtlasInducedMetric R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R G.metric)
     (p : X) :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isRealManifold
     letI : MeasurableSpace X := borel X
-    let mu : Measure X := harea.exists.choose
+    let mu : Measure X := (originalSmoothMetricAreaMeasure R G.metric).exists.choose
     let e : OriginalComplexChart R.toRiemannSurface :=
       ⟨chartAt ℂ p, chart_mem_atlas ℂ p⟩
     Measure.map (e.val : X → ℂ) (mu.restrict e.val.source) =
@@ -162,7 +165,7 @@ theorem originalMetricArea_isothermal_preferred_chart
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   let : MeasurableSpace X := borel X
-  let mu : Measure X := harea.exists.choose
+  let mu : Measure X := (originalSmoothMetricAreaMeasure R G.metric).exists.choose
   let e : OriginalComplexChart R.toRiemannSurface :=
     ⟨chartAt ℂ p, chart_mem_atlas ℂ p⟩
   let B : ℂ → ℂ →L[ℝ] ℂ →L[ℝ] ℝ :=
@@ -171,7 +174,7 @@ theorem originalMetricArea_isothermal_preferred_chart
       ((volume : Measure ℂ).withDensity (fun z =>
         ENNReal.ofReal (Real.sqrt
           (B z 1 1 * B z Complex.I Complex.I - (B z 1 Complex.I) ^ 2)))).restrict
-            e.val.target := (harea.exists.choose_spec).2 p
+            e.val.target := ((originalSmoothMetricAreaMeasure R G.metric).exists.choose_spec).2 p
   have hdensity (z : ℂ) (hz : z ∈ e.val.target) :
       Real.sqrt (B z 1 1 * B z Complex.I Complex.I - (B z 1 Complex.I) ^ 2) =
         G.density e (e.val.symm z) := by

@@ -29,7 +29,6 @@ open Surfaces
 universe u
 variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hPresentation : Unproved.HandleGroupPresentation g)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)}
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
     {p : UpperHalfPlane → X}
@@ -42,105 +41,103 @@ local notation "E" => Fin (3 * g - 3) → ℂ
 has the derivative obtained from the proved weighted Banach derivative. -/
 theorem hasFDerivAt_coefficientProjection_coordinates :
     HasFDerivAt
-      (fun μ : B => bersCoordinates R hg hgenus hPresentation hΓ hfree hp
-        (coefficientProjection R hg hgenus hPresentation hΓ hfree hp μ))
-      ((weightedLinearBersCoordinates R hg hgenus hPresentation hΓ hp).toContinuousLinearMap.comp
+      (fun μ : B => bersCoordinates R hg hgenus hΓ hfree hp
+        (coefficientProjection R hg hgenus hΓ hfree hp μ))
+      ((weightedLinearBersCoordinates R hg hgenus hΓ hp).toContinuousLinearMap.comp
         (BersWeighted.automorphicIntegralOperator hΓ)) 0 := by
-  let e := (weightedLinearBersCoordinates R hg hgenus hPresentation hΓ hp).toContinuousLinearMap
+  let e := (weightedLinearBersCoordinates R hg hgenus hΓ hp).toContinuousLinearMap
   have hd := e.hasFDerivAt.comp 0 (BersWeighted.hasFDerivAt_automorphicProjection hΓ)
   apply hd.congr_of_eventuallyEq
   exact Eventually.of_forall fun μ =>
-    coefficientProjection_coordinates R hg hgenus hPresentation hΓ hfree hp μ
-
-variable (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{u})
+    coefficientProjection_coordinates R hg hgenus hΓ hfree hp μ
 
 /-- Inverting the actual chart recovers the independently defined quotient
 projection. This is a proved identity of maps, not its definition. -/
 theorem coefficientProjection_eq_chartSymm (μ : B) :
-    letI := canonicalComplexChartedSpace R hg hgenus hPresentation hΓ hfree hp hsmooth
-    coefficientProjection R hg hgenus hPresentation hΓ hfree hp μ =
+    letI := canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+    coefficientProjection R hg hgenus hΓ hfree hp μ =
       (chartAt E (basePoint R)).symm
-        (bersCoordinates R hg hgenus hPresentation hΓ hfree hp
-          (coefficientProjection R hg hgenus hPresentation hΓ hfree hp μ)) := by
-  let := canonicalComplexChartedSpace R hg hgenus hPresentation hΓ hfree hp hsmooth
-  change coefficientProjection R hg hgenus hPresentation hΓ hfree hp μ =
+        (bersCoordinates R hg hgenus hΓ hfree hp
+          (coefficientProjection R hg hgenus hΓ hfree hp μ)) := by
+  let := canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+  change coefficientProjection R hg hgenus hΓ hfree hp μ =
     (chartAt E (basePoint R)).symm
       ((chartAt E (basePoint R))
-        (coefficientProjection R hg hgenus hPresentation hΓ hfree hp μ))
+        (coefficientProjection R hg hgenus hΓ hfree hp μ))
   apply Eq.symm
   apply (chartAt E (basePoint R)).left_inv
-  change coefficientProjection R hg hgenus hPresentation hΓ hfree hp μ ∈ (univ : Set _)
+  change coefficientProjection R hg hgenus hΓ hfree hp μ ∈ (univ : Set _)
   trivial
 
 /-- The actual compatible-coefficient projection is manifold differentiable
 at the zero coefficient for the original canonical quotient topology. -/
 theorem mdifferentiableAt_coefficientProjection_zero :
-    letI := canonicalComplexChartedSpace R hg hgenus hPresentation hΓ hfree hp hsmooth
+    letI := canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
     MDifferentiableAt 𝓘(ℂ, B) 𝓘(ℂ, E)
-      (coefficientProjection R hg hgenus hPresentation hΓ hfree hp) 0 := by
-  let := canonicalComplexChartedSpace R hg hgenus hPresentation hΓ hfree hp hsmooth
+      (coefficientProjection R hg hgenus hΓ hfree hp) 0 := by
+  let := canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
   let : IsManifold 𝓘(ℂ, E) ω (TeichmullerSpace.{u, u} R) :=
-    canonicalComplex_isManifold R hg hgenus hPresentation hΓ hfree hp hsmooth
-  have hf := (hasFDerivAt_coefficientProjection_coordinates R hg hgenus hPresentation
+    canonicalComplex_isManifold R hg hgenus hΓ hfree hp
+  have hf := (hasFDerivAt_coefficientProjection_coordinates R hg hgenus
     hΓ hfree hp).differentiableAt.mdifferentiableAt
   have hc := (mdifferentiable_chart (I := 𝓘(ℂ, E)) (basePoint R)).symm.mdifferentiableAt
     ((chartAt E (basePoint R)).map_source (mem_chart_source E (basePoint R)))
-  have hzero : bersCoordinates R hg hgenus hPresentation hΓ hfree hp
-      (coefficientProjection R hg hgenus hPresentation hΓ hfree hp (0 : B)) =
+  have hzero : bersCoordinates R hg hgenus hΓ hfree hp
+      (coefficientProjection R hg hgenus hΓ hfree hp (0 : B)) =
       (chartAt E (basePoint R)) (basePoint R) := by
     rw [coefficientProjection_zero]; rfl
   have hcomp := hc.comp_of_eq 0 hf hzero
   apply hcomp.congr_of_eventuallyEq
   exact Eventually.of_forall fun μ =>
-    coefficientProjection_eq_chartSymm R hg hgenus hPresentation hΓ hfree hp hsmooth μ
+    coefficientProjection_eq_chartSymm R hg hgenus hΓ hfree hp μ
 
 /-- The genuine manifold derivative, in the genuine Bers tangent frame, is
 exactly the original bounded Bers integral operator. -/
 theorem canonicalBaseTangentEquiv_mfderiv_coefficientProjection (μ : B) :
-    letI := canonicalComplexChartedSpace R hg hgenus hPresentation hΓ hfree hp hsmooth
-    canonicalBaseTangentEquiv R hg hgenus hPresentation hΓ hfree hp hsmooth
+    letI := canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+    canonicalBaseTangentEquiv R hg hgenus hΓ hfree hp
       (mfderiv 𝓘(ℂ, B) 𝓘(ℂ, E)
-        (coefficientProjection R hg hgenus hPresentation hΓ hfree hp) 0 μ) =
+        (coefficientProjection R hg hgenus hΓ hfree hp) 0 μ) =
       BersWeighted.automorphicIntegralOperator hΓ μ := by
-  let := canonicalComplexChartedSpace R hg hgenus hPresentation hΓ hfree hp hsmooth
+  let := canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
   let : IsManifold 𝓘(ℂ, E) ω (TeichmullerSpace.{u, u} R) :=
-    canonicalComplex_isManifold R hg hgenus hPresentation hΓ hfree hp hsmooth
-  have hpj := mdifferentiableAt_coefficientProjection_zero R hg hgenus hPresentation
-    hΓ hfree hp hsmooth
+    canonicalComplex_isManifold R hg hgenus hΓ hfree hp
+  have hpj := mdifferentiableAt_coefficientProjection_zero R hg hgenus
+    hΓ hfree hp
   have hchart : MDifferentiableAt 𝓘(ℂ, E) 𝓘(ℂ, E)
       (chartAt E (basePoint R))
-      (coefficientProjection R hg hgenus hPresentation hΓ hfree hp (0 : B)) := by
+      (coefficientProjection R hg hgenus hΓ hfree hp (0 : B)) := by
     rw [coefficientProjection_zero]
     exact (mdifferentiable_chart (I := 𝓘(ℂ, E)) (basePoint R)).mdifferentiableAt
       (mem_chart_source E (basePoint R))
   have hchain := mfderiv_comp_apply 0 hchart hpj μ
-  have hd := (hasFDerivAt_coefficientProjection_coordinates R hg hgenus hPresentation
+  have hd := (hasFDerivAt_coefficientProjection_coordinates R hg hgenus
     hΓ hfree hp).hasMFDerivAt
   change mfderiv 𝓘(ℂ, B) 𝓘(ℂ, E)
-      (fun ν => bersCoordinates R hg hgenus hPresentation hΓ hfree hp
-        (coefficientProjection R hg hgenus hPresentation hΓ hfree hp ν)) 0 μ = _ at hchain
+      (fun ν => bersCoordinates R hg hgenus hΓ hfree hp
+        (coefficientProjection R hg hgenus hΓ hfree hp ν)) 0 μ = _ at hchain
   rw [hd.mfderiv, coefficientProjection_zero] at hchain
-  have hframe := canonicalBersTangentEquiv_coordinate_apply R hg hgenus hPresentation
-    hΓ hfree hp hsmooth (basePoint R)
+  have hframe := canonicalBersTangentEquiv_coordinate_apply R hg hgenus
+    hΓ hfree hp (basePoint R)
     (mfderiv 𝓘(ℂ, B) 𝓘(ℂ, E)
-      (coefficientProjection R hg hgenus hPresentation hΓ hfree hp) 0 μ)
-  apply (weightedLinearBersCoordinates R hg hgenus hPresentation hΓ hp).injective
+      (coefficientProjection R hg hgenus hΓ hfree hp) 0 μ)
+  apply (weightedLinearBersCoordinates R hg hgenus hΓ hp).injective
   exact hframe.trans hchain.symm
 
 /-- The canonical quotient tangent vector is the actual derivative of the
 actual marked-surface coefficient projection at the original identity point. -/
 theorem mfderiv_coefficientProjection_eq_quotient (μ : B) :
-    letI := canonicalComplexChartedSpace R hg hgenus hPresentation hΓ hfree hp hsmooth
+    letI := canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
     mfderiv 𝓘(ℂ, B) 𝓘(ℂ, E)
-        (coefficientProjection R hg hgenus hPresentation hΓ hfree hp) 0 μ =
-      canonicalDerivativeQuotientTangentEquiv R hg hgenus hPresentation hΓ hfree hp hsmooth
+        (coefficientProjection R hg hgenus hΓ hfree hp) 0 μ =
+      canonicalDerivativeQuotientTangentEquiv R hg hgenus hΓ hfree hp
         (Submodule.Quotient.mk μ) := by
-  let := canonicalComplexChartedSpace R hg hgenus hPresentation hΓ hfree hp hsmooth
-  apply (canonicalBaseTangentEquiv R hg hgenus hPresentation hΓ hfree hp hsmooth).injective
+  let := canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+  apply (canonicalBaseTangentEquiv R hg hgenus hΓ hfree hp).injective
   rw [canonicalBaseTangentEquiv_mfderiv_coefficientProjection]
   change BersWeighted.automorphicIntegralOperator hΓ μ =
-    (canonicalBaseTangentEquiv R hg hgenus hPresentation hΓ hfree hp hsmooth)
-      ((canonicalBaseTangentEquiv R hg hgenus hPresentation hΓ hfree hp hsmooth).symm
+    (canonicalBaseTangentEquiv R hg hgenus hΓ hfree hp)
+      ((canonicalBaseTangentEquiv R hg hgenus hΓ hfree hp).symm
         (BersWeighted.derivativeQuotientEquiv R p hp hΓ (Submodule.Quotient.mk μ)))
   rw [ContinuousLinearEquiv.apply_symm_apply, BersWeighted.derivativeQuotientEquiv_apply_mk]
 
@@ -150,17 +147,17 @@ theorem canonicalBasePeterssonDuality_mfderiv_coefficientProjection
     (P : Fuchsian.HalfPlaneFuchsianGroup (Γ.map Hyperbolic.realSLMobius))
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F)
     (μ : B) (q : NativePetersson.Space R P p hp F hF) :
-    letI := canonicalComplexChartedSpace R hg hgenus hPresentation hΓ hfree hp hsmooth
-    canonicalBasePeterssonDuality R hg hgenus hPresentation hΓ hfree hp hsmooth P F hF
+    letI := canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+    canonicalBasePeterssonDuality R hg hgenus hΓ hfree hp P F hF
       (mfderiv 𝓘(ℂ, B) 𝓘(ℂ, E)
-        (coefficientProjection R hg hgenus hPresentation hΓ hfree hp) 0 μ) q =
+        (coefficientProjection R hg hgenus hΓ hfree hp) 0 μ) q =
       ∫ z in UpperHalfPlane.coe '' F,
         GammaMeasurableBeltrami.planeRepresentative μ.val z *
           QuadraticBergman.uniformizedQuadratic R p
             (NativePetersson.toQuadratic R P p hp F hF q) z := by
-  let := canonicalComplexChartedSpace R hg hgenus hPresentation hΓ hfree hp hsmooth
+  let := canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
   rw [mfderiv_coefficientProjection_eq_quotient]
-  exact canonicalBasePeterssonDuality_apply_quotient R hg hgenus hPresentation hΓ hfree hp
-    hsmooth P F hF μ q
+  exact canonicalBasePeterssonDuality_apply_quotient R hg hgenus hΓ hfree hp
+    P F hF μ q
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

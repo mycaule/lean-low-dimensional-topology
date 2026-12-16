@@ -8,7 +8,8 @@ module
 public import LowDimensionalTopology.Geometry.Auxiliary.Analysis.SensePreservingDenseLocalWinding
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.PositiveAnnularCoordinateCharts
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.PositiveAnnularFullTurnShear
-public import LowDimensionalTopology.Statements.Surfaces.OriginalDehnTwistGeometry
+public import LowDimensionalTopology.Geometry.Surfaces.Topology.OriginalPositiveDehnTwist
+public import LowDimensionalTopology.External.LiZhongQC.Ch06.S24_QuasiFuchsian
 
 /-!
 # Orientation of the original positive annular full turn
@@ -144,7 +145,12 @@ private theorem annularFullTurn_localWinding_exterior
 preserves the original orientation, including both fixed boundary circles. -/
 theorem positiveAnnularFullTurnOrientation
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X) :
-    LowDimensionalTopology.Unproved.Surfaces.PositiveAnnularFullTurnOrientation R := by
+    ∀ (e : Circle × unitInterval → X) (he : Topology.IsClosedEmbedding e)
+      (hopen : IsOpen (e '' {p : Circle × unitInterval |
+        0 < (p.2 : ℝ) ∧ (p.2 : ℝ) < 1})),
+      IsOriginalPositiveAnnularChart R e →
+        letI := R.toRiemannAtlas.toChartedSpace
+        LiZhongQC.IsOrientationPreservingRS (dehnAmbientHomeomorph e he hopen) := by
   intro e he hopen hpos
   let := R.toRiemannAtlas.toChartedSpace
   intro x

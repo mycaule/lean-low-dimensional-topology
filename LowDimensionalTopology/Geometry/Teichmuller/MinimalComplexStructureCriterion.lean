@@ -28,20 +28,6 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 periodic homotopy or irreducible cases, with the independent inputs explicit. -/
 theorem exists_minimalComplexStructure_iff_periodic_or_irreducible
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
-    (hD : LowDimensionalTopology.Unproved.Teichmuller.OriginalReducibleModularDichotomy R g)
-    (hNielsen : LowDimensionalTopology.Unproved.Teichmuller.FiniteCyclicNielsenRealization R)
-    (hSimple : ∀ σ : PositiveComplexStructure R,
-      LowDimensionalTopology.Unproved.Surfaces.SimpleClosedGeodesicRepresentatives
-        σ.surface g (σ.marked.geodesicLengthModel R (Nat.succ_le_of_lt hg) hgenus))
-    (hCard : ∀ σ : PositiveComplexStructure R,
-      LowDimensionalTopology.Unproved.Surfaces.ClosedDecomposingSystemCardinalities
-        σ.surface (Nat.succ_le_of_lt hg) hgenus
-        (σ.marked.geodesicLengthModel R (Nat.succ_le_of_lt hg) hgenus))
-    (hCircle : LowDimensionalTopology.Unproved.Topology.CircleHomeomorphHomotopyDichotomy)
-    (hStraight : LowDimensionalTopology.Unproved.Surfaces.SimultaneousAdmissibleCurveStraightening
-      R g)
-    (hMumford : LowDimensionalTopology.Unproved.Teichmuller.NativeMumfordSequentialCompactness
-      R hg hgenus)
     (f : X ≃ₜ X)
     (hf : letI := R.toRiemannAtlas.toChartedSpace
       letI := R.toRiemannAtlas.isManifold
@@ -56,14 +42,14 @@ theorem exists_minimalComplexStructure_iff_periodic_or_irreducible
   let := R.toRiemannAtlas.isManifold
   constructor
   · exact periodic_or_irreducible_of_minimalComplexStructure_of_reducibleDichotomy
-      R hg hgenus hD f hf
+      R hg hgenus f hf
   · rintro (hperiodic | hirred)
     · exact exists_minimalComplexStructure_of_homotopic_positive_periodic_of_nielsen
-        R hg hgenus hNielsen f hf hperiodic
+        R hg hgenus f hf hperiodic
     · obtain ⟨a, ha, _hcomparison, hexists⟩ :=
         originalHomeomorph_minimizer_comparison R hg hgenus f hf
       exact hexists.mpr
         (elliptic_or_hyperbolic_of_irreducible_originalHomeomorph_of_mumford
-          R hg hgenus hSimple hCard hCircle hStraight hMumford f hf hirred a ha)
+          R hg hgenus f hf hirred a ha)
 
 end LowDimensionalTopology.Geometry.Teichmuller.NativeMinimizers

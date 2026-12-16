@@ -20,8 +20,6 @@ open scoped ComplexConjugate
 
 namespace LowDimensionalTopology.Geometry.Quasiconformal
 
-open LowDimensionalTopology.Unproved.Quasiconformal
-
 /-- Localization transfers the compact C1 identity and both actual derivative
 integrability statements to the original function near the bounded domain. -/
 theorem finiteBoundary_green_dzbar {D : Set ℂ} (hD : IsOpen D)
@@ -77,7 +75,22 @@ theorem jordanLoopIntegralDz_conj (γ : PiecewiseC1JordanLoop) (f : ℂ → ℂ)
 /-- The exact registered finite-boundary Green proposition, including every
 boundary integrability obligation and both signed identities. -/
 theorem finiteBoundaryGreenFormula :
-    LowDimensionalTopology.Unproved.Quasiconformal.FiniteBoundaryGreenFormula := by
+    ∀ (D : Set ℂ), IsOpen D → Bornology.IsBounded D →
+      ∀ (m : ℕ) (γ : Fin m → PiecewiseC1JordanLoop),
+        IsPositiveFiniteJordanBoundary D γ →
+        ∀ (U : Set ℂ), IsOpen U → closure D ⊆ U →
+          ∀ (f : ℂ → ℂ), ContDiffOn ℝ 1 f U →
+            (∀ (j : Fin m) (i : Fin (γ j).pieceCount),
+              IntervalIntegrable (jordanLoopDzIntegrand (γ j) f i) volume
+                  ((γ j).partition i.castSucc) ((γ j).partition i.succ) ∧
+                IntervalIntegrable (jordanLoopDbarIntegrand (γ j) f i) volume
+                  ((γ j).partition i.castSucc) ((γ j).partition i.succ)) ∧
+            IntegrableOn (LiZhongQC.dzbar f) D (volume : Measure ℂ) ∧
+            IntegrableOn (LiZhongQC.dz f) D (volume : Measure ℂ) ∧
+            (2 * Complex.I) * (∫ z in D, LiZhongQC.dzbar f z) =
+              (∑ j : Fin m, jordanLoopIntegralDz (γ j) f) ∧
+            (-2 * Complex.I) * (∫ z in D, LiZhongQC.dz f z) =
+              (∑ j : Fin m, jordanLoopIntegralDbar (γ j) f) := by
   intro D hD hDb m γ hb U hU hDU f hf
   obtain ⟨hbar, hz, hfirst⟩ := finiteBoundary_green_dzbar hD hDb hb hU hDU hf
   refine ⟨fun j i => finiteBoundary_integrands_integrable hb hDU hf.continuousOn j i,

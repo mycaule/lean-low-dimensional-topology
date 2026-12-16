@@ -1,7 +1,7 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.AtlasMetricGaussianCurvature
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalSmoothMetricGaussianCurvature
+public import LowDimensionalTopology.Geometry.Teichmuller.MetricGaussianCurvatureCoordinates
 
 /-!
 # Gaussian curvature of the same original smooth metric
@@ -26,11 +26,16 @@ open Surfaces
 arbitrary metric and the actual isothermal realization appearing in its
 registered contract. -/
 theorem originalSmoothMetricGaussianCurvature :
-    LowDimensionalTopology.Unproved.Teichmuller.OriginalSmoothMetricGaussianCurvature.{u} := by
-  intro X _ R hreg g
-  let S := rawMetricIsothermalSurface R.toRiemannSurface hreg g
-  let f := rawMetricIsothermalMarking R.toRiemannSurface hreg g
-  let G := rawMetricIsothermalTargetMetric R.toRiemannSurface hreg g
+    ∀ (X : Type u) [TopologicalSpace X] (R : ClosedRiemannSurface X)
+        (g : SmoothSurfaceMetric R.toRiemannSurface),
+      letI := R.toRiemannAtlas.toChartedSpace
+      letI := R.toRiemannAtlas.isRealManifold
+      ∃ K : X → ℝ,
+        ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ) ∞ K ∧ HasMetricGaussianCurvatureCoordinates R g K := by
+  intro X _ R g
+  let S := rawMetricIsothermalSurface R.toRiemannSurface g
+  let f := rawMetricIsothermalMarking R.toRiemannSurface g
+  let G := rawMetricIsothermalTargetMetric R.toRiemannSurface g
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isRealManifold
   let := S.toRiemannAtlas.toChartedSpace

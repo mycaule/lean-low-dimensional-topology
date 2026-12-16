@@ -4,12 +4,12 @@ Original file: PaperLib/Analysis/Complex/Fuchsian/Sanov.lean
 Local adaptation: project-local import paths; original declarations retained. -/
 module
 
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Fuchsian.Covolume
+public import TauCeti.Analysis.Complex.Fuchsian.Covolume
 
 import Mathlib.Analysis.SpecialFunctions.Arcosh
 import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Fuchsian.Arithmetic
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
+import TauCeti.Analysis.Complex.Fuchsian.Arithmetic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
 
 /-!
 # The Sanov Subgroup of `PSL(2, ℝ)`

@@ -26,7 +26,7 @@ open scoped ENNReal
 
 namespace LowDimensionalTopology.Geometry.Surfaces
 open Hyperbolic Teichmuller
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 /-- A genuine original closed model supplies an actual finite multicurve
 whose literal Hubbard pieces all have their full original metric completion

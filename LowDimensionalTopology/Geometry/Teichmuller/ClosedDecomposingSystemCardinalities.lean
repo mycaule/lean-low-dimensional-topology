@@ -10,7 +10,9 @@ public import LowDimensionalTopology.Geometry.Fuchsian.NielsenPeripheralGenusZer
 public import LowDimensionalTopology.Geometry.Fuchsian.NielsenSphericalPeripheralCapCount
 public import LowDimensionalTopology.Geometry.Fuchsian.PantsCoreClassification
 public import LowDimensionalTopology.Geometry.Teichmuller.ClosedPantsCardinalitiesOfPants
-public import LowDimensionalTopology.Statements.Surfaces.ClosedDecomposingSystemCardinalities
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.GeodesicPantsDecomposition
+public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.Closed
+public import Mathlib.Data.Set.Card
 
 /-! Every component of every actual maximal original geodesic cut is
 a hyperbolic pair of pants. The exact original curve and component counts
@@ -72,7 +74,9 @@ theorem closedDecomposingSystemCardinalities_proved
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X) {g : ℕ}
     (hg : 2 ≤ g) (hgenus : R.HasGenus g)
     (M : HyperbolicSurfaceModel R.toRiemannSurface) :
-    LowDimensionalTopology.Unproved.Surfaces.ClosedDecomposingSystemCardinalities R hg hgenus M := by
+    ∀ L : Set (Set X), IsGeodesicDecomposingSystem M L →
+      L.Finite ∧ (geodesicComplementComponents L).Finite ∧
+        L.ncard = 3 * g - 3 ∧ (geodesicComplementComponents L).ncard = 2 * g - 2 := by
   intro L hL
   exact original_closed_geodesicCut_cardinalities_of_pants R hg hgenus hL.1
     (fun P hP => hL.isHyperbolicPairOfPants_of_mem R hg hgenus P hP)

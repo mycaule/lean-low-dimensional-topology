@@ -7,13 +7,13 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import LowDimensionalTopology.External.PaperLib.Topology.JordanCurve.Enclosure
 public import LowDimensionalTopology.External.PaperLib.Topology.SurfaceMappingClass.AnnularCut
-public import LowDimensionalTopology.External.TauCeti.Analysis.Normed.Module.Ball.Radial.Cone
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Isotopy.Basic
-public import LowDimensionalTopology.External.TauCeti.Topology.JordanCurve.Basic
+public import TauCeti.Analysis.Normed.Module.Ball.Radial.Cone
+public import TauCeti.Topology.Homotopy.Isotopy.Basic
+public import TauCeti.Topology.JordanCurve.Basic
 import LowDimensionalTopology.External.PaperLib.Topology.Homeomorph.Gluing
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Conformal.Jordan.Schoenflies
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Basic
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.JordanCurve
+import TauCeti.Analysis.Complex.Conformal.Jordan.Schoenflies
+import TauCeti.Analysis.Complex.PlaneSeparation.Basic
+import TauCeti.Analysis.Complex.PlaneSeparation.JordanCurve
 
 /-!
 # The 2D Annulus Theorem and Piecewise-Linear Radial Isotopies

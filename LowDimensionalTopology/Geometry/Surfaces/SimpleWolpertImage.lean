@@ -1,6 +1,10 @@
 module
 
-public import LowDimensionalTopology.Statements.Surfaces.SimpleClosedGeodesicRepresentatives
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.SimpleClosedGeodesicRepresentatives
+public import LowDimensionalTopology.Geometry.Surfaces.EssentialSimpleFreeClasses
+public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalClosedGeodesicExistence
+public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.Closed
+public import LowDimensionalTopology.Geometry.Teichmuller.CircleRepresentativeLoops
 public import LowDimensionalTopology.Geometry.Surfaces.EssentialSimpleClassHomeomorph
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalWolpert
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.OriginalClosedLengthSpectrum
@@ -27,7 +31,6 @@ theorem EssentialSimpleCircle.exists_simple_wolpert_image
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hgenus : R.HasGenus g)
     (M : HyperbolicSurfaceModel R.toRiemannSurface)
-    (hSimple : LowDimensionalTopology.Unproved.Surfaces.SimpleClosedGeodesicRepresentatives R g M)
     (c : EssentialSimpleCircle X) (q : OriginalClosedGeodesic M)
     (hq : LiZhongQC.FreelyHomotopic (circleRepresentativeLoop c.val) q.toLoop)
     (f : X ≃ₜ X) {K : ℝ}
@@ -40,7 +43,7 @@ theorem EssentialSimpleCircle.exists_simple_wolpert_image
   let := R.toRiemannAtlas.toChartedSpace
   let := R.compactSpace
   obtain ⟨s, hfs, _hlower, hupper⟩ := q.exists_wolpert_image M f hf
-  obtain ⟨r, hr, hri⟩ := hSimple hg hgenus (c.mapHomeomorph f)
+  obtain ⟨r, hr, hri⟩ := (simpleClosedGeodesicRepresentatives R g M) hg hgenus (c.mapHomeomorph f)
   have hrs : LiZhongQC.FreelyHomotopic r.toLoop s.toLoop := by
     change LiZhongQC.FreelyHomotopic
       ⟨f (circleRepresentativeLoop c.val).1,

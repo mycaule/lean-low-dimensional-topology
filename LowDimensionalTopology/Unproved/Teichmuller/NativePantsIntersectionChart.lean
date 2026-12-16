@@ -3,7 +3,7 @@ module
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.GeodesicDecomposingSystem
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.Closed
 public import LowDimensionalTopology.Geometry.Teichmuller.MarkedLengthSpectrum
-public import LowDimensionalTopology.Statements.Surfaces.WeightedIntersectionClosureSmallValues
+public import LowDimensionalTopology.Geometry.Surfaces.WeightedIntersectionClosure
 public import Mathlib.Topology.Homeomorph.Defs
 
 /-!
@@ -37,11 +37,8 @@ The homeomorphism and its simultaneous two properties are unproved. -/
 def NativePantsIntersectionChart
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X) {g : ℕ}
     (hg : 2 ≤ g) (hgenus : R.HasGenus g) {e : X ≃ₜ PolygonQuotient g}
-    (hA : CanonicalNormalizedModelsAvailable R (Nat.lt_of_succ_le hg) e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
-    (hGeom : LowDimensionalTopology.Unproved.Surfaces.ClosedCurveIntersectionGeometry
-      R hg hgenus) : Prop :=
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) (Nat.lt_of_succ_le hg) e m))
+    : Prop :=
   ∀ L : Fin (3 * g - 3) → EssentialSimpleCircle X,
     Function.Injective (fun j => Set.range (L j).val) →
     IsGeodesicDecomposingSystem (R := R) (R.hyperbolicOfGenusGeTwo hg hgenus).model
@@ -49,9 +46,9 @@ def NativePantsIntersectionChart
     let D : Set (NonnegativeSpectrum X) :=
       Set.range (fun t : nativeFrickeImage hA =>
         positiveSpectrumToNonnegative
-          (frickeMarkedLengthSpectrum R hg hgenus hA hAlt t))
+          (frickeMarkedLengthSpectrum R hg hgenus hA t))
     let U : Set (NonnegativeSpectrum X) :=
-      {f | f ∈ nonzeroWeightedIntersectionSpectrumClosure R hg hgenus hGeom ∧
+      {f | f ∈ nonzeroWeightedIntersectionSpectrumClosure R hg hgenus ∧
         ∀ j : Fin (3 * g - 3), 0 < (f (L j).freeClass : ℝ)}
     ∃ q : ↥D ≃ₜ ↥U,
       (∀ (x : ↥D) (j : Fin (3 * g - 3)),

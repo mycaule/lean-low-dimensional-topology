@@ -20,7 +20,8 @@ open Set Topology Filter Metric
 open scoped ENNReal NNReal
 namespace LowDimensionalTopology.Geometry.Teichmuller
 
-open Surfaces Surfaces.HandlePresentation Hyperbolic Fuchsian MeasureTheory
+open Surfaces Surfaces.HandlePresentation Hyperbolic
+  _root_.LowDimensionalTopology.Geometry.Fuchsian MeasureTheory
 open scoped UpperHalfPlane MatrixGroups
 open AngularTwist
 local notation "Deck" => SL(2, ℝ)
@@ -36,10 +37,9 @@ variable (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformizatio
 variable (A Q : Deck) (s : ℝ) (hs : 0 < s) (hAΓ : A ∈ Γ)
 variable (hcov : LiZhongQC.Covers M.halfPlaneCover A q.toLoop)
 variable (hQA : realSLMobius (Q * A * Q⁻¹) = realSLMobius (hLogDilationSL s))
-variable (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hgenus)
 
 local notation "A₀" => EssentialSimpleFreeClass X
-local notation "ι" => geometricIntersectionNumber R hg hgenus hGeom
+local notation "ι" => geometricIntersectionNumber R hg hgenus
 
 include hq in
 theorem markedLengthSpectrum_eq_of_simple_trace
@@ -83,9 +83,9 @@ theorem exists_marked_twist_coordinates (c : EssentialSimpleCircle X) (hc : rang
   by_cases he : range q.curve = range r.curve
   · left
     rw [← c.freeClass_eq_of_range_eq d (hc.trans (he.trans hd.symm))]
-    exact ⟨geometricIntersectionNumber_self R hg hgenus hGeom _, q.length.toReal,
+    exact ⟨geometricIntersectionNumber_self R hg hgenus _, q.length.toReal,
       fun t => (markedLengthSpectrum_eq_of_simple_trace R hg hgenus q hq c hc (T t)).trans (hcore t)⟩
-  have hn := q.intersection_ncard_eq_geometricIntersectionNumber R hg hgenus hGeom r hq hr he c d hc hd
+  have hn := q.intersection_ncard_eq_geometricIntersectionNumber R hg hgenus r hq hr he c d hc hd
   have hcoord := markedLengthSpectrum_eq_of_simple_trace R hg hgenus r hr d hd
   by_cases hzero : ι c.freeClass d.freeClass = 0
   · have hdis : Disjoint (range q.curve) (range r.curve) :=
@@ -93,7 +93,7 @@ theorem exists_marked_twist_coordinates (c : EssentialSimpleCircle X) (hc : rang
         ((Set.ncard_eq_zero (q.finite_inter_of_trace_ne r he)).mp (hn.trans hzero))
     exact Or.inl ⟨hzero, r.length.toReal, fun t => (hcoord (T t)).trans (hoff r hr hdis t)⟩
   right
-  obtain ⟨n, rfl', ⟨D⟩⟩ := exists_original_ordered_geodesic_crossings R hg hgenus hGeom M
+  obtain ⟨n, rfl', ⟨D⟩⟩ := exists_original_ordered_geodesic_crossings R hg hgenus M
     hp Q q r hq hr he c d hc hd (q.trace_eq_normalized_vertical_image hp A Q s hs hAΓ hcov hQA)
   subst n
   refine ⟨Nat.pos_of_ne_zero hzero, r.toLoop, r.length.toReal, D, ?_⟩

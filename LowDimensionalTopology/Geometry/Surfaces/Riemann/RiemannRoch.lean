@@ -1,6 +1,8 @@
 module
 
-public import LowDimensionalTopology.Statements.Surfaces.GenusComparison
+public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.HandleGenusBridge
+public import LowDimensionalTopology.Geometry.Surfaces.Topology.Genus.Closed
+public import LowDimensionalTopology.External.Jacobians.Forms.Genus
 public import LowDimensionalTopology.External.Jacobians.RiemannRoch
 public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.LinearAlgebra.Quotient.Defs
@@ -9,8 +11,8 @@ public import Mathlib.LinearAlgebra.Quotient.Defs
 # Riemann–Roch for closed Riemann surfaces
 
 The analytic theorem gives a genuine canonical divisor on the original complex
-atlas. Its formulation with the topological handle genus explicitly requires
-the outstanding comparison between analytic and topological genus.
+atlas. Its handle-genus formulation takes the comparison between analytic and
+topological genus as an argument, supplied by `ClosedRiemannSurface.genusComparison`.
 -/
 
 @[expose] public section
@@ -99,7 +101,7 @@ theorem riemannRoch_of_isCanonicalDivisor_analytic (R : ClosedRiemannSurface X)
 and its analytic comparison supplied explicitly. -/
 theorem riemannRoch_of_isCanonicalDivisor (R : ClosedRiemannSurface X)
     {K : Jacobians.Divisor X} (hK : R.IsCanonicalDivisor K) {g : ℕ}
-    (hcomparison : Unproved.Surfaces.GenusComparison R g) (hgenus : R.HasGenus g) :
+    (hgenus : R.HasGenus g) :
     let := R.t2Space
     let := R.compactSpace
     let := R.connectedSpace
@@ -113,7 +115,7 @@ theorem riemannRoch_of_isCanonicalDivisor (R : ClosedRiemannSurface X)
   let := R.connectedSpace
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
-  have hg : _root_.genus X = g := hcomparison hgenus
+  have hg : _root_.genus X = g := (Geometry.Surfaces.ClosedRiemannSurface.genusComparison R g) hgenus
   simpa only [hg] using R.riemannRoch_of_isCanonicalDivisor_analytic hK
 
 /-- Every actual canonical divisor has degree twice the analytic genus minus
@@ -139,7 +141,7 @@ theorem degree_of_isCanonicalDivisor_analytic (R : ClosedRiemannSurface X)
 comparison to the topological handle genus supplied explicitly. -/
 theorem degree_of_isCanonicalDivisor (R : ClosedRiemannSurface X)
     {K : Jacobians.Divisor X} (hK : R.IsCanonicalDivisor K) {g : ℕ}
-    (hcomparison : Unproved.Surfaces.GenusComparison R g) (hgenus : R.HasGenus g) :
+    (hgenus : R.HasGenus g) :
     let := R.t2Space
     let := R.compactSpace
     let := R.connectedSpace
@@ -151,13 +153,13 @@ theorem degree_of_isCanonicalDivisor (R : ClosedRiemannSurface X)
   let := R.connectedSpace
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
-  have hg : _root_.genus X = g := hcomparison hgenus
+  have hg : _root_.genus X = g := (Geometry.Surfaces.ClosedRiemannSurface.genusComparison R g) hgenus
   simpa only [hg] using R.degree_of_isCanonicalDivisor_analytic hK
 
 /-- Riemann–Roch with topological genus, conditional only on its comparison with
 analytic genus. The divisor returned is that of an actual nonzero meromorphic form. -/
 theorem exists_canonical_divisor_riemannRoch (R : ClosedRiemannSurface X) {g : ℕ}
-    (hcomparison : Unproved.Surfaces.GenusComparison R g) (hgenus : R.HasGenus g) :
+    (hgenus : R.HasGenus g) :
     let := R.t2Space
     let := R.compactSpace
     let := R.connectedSpace
@@ -171,7 +173,7 @@ theorem exists_canonical_divisor_riemannRoch (R : ClosedRiemannSurface X) {g : �
   let := R.connectedSpace
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
-  have hg : _root_.genus X = g := hcomparison hgenus
+  have hg : _root_.genus X = g := (Geometry.Surfaces.ClosedRiemannSurface.genusComparison R g) hgenus
   obtain ⟨data, hRR⟩ := R.exists_canonicalData_riemannRoch
   refine ⟨data.K, ⟨data.ω₀, data.nontrivial, data.order_eq⟩, fun D => ?_⟩
   simpa only [hg] using hRR D
@@ -199,7 +201,7 @@ theorem exists_canonical_divisor_degree_analytic (R : ClosedRiemannSurface X) :
 /-- The canonical degree and dimension stated with the actual topological handle
 genus, with its comparison to analytic genus supplied explicitly. -/
 theorem exists_canonical_divisor_degree (R : ClosedRiemannSurface X) {g : ℕ}
-    (hcomparison : Unproved.Surfaces.GenusComparison R g) (hgenus : R.HasGenus g) :
+    (hgenus : R.HasGenus g) :
     let := R.t2Space
     let := R.compactSpace
     let := R.connectedSpace
@@ -212,7 +214,7 @@ theorem exists_canonical_divisor_degree (R : ClosedRiemannSurface X) {g : ℕ}
   let := R.connectedSpace
   let := R.toRiemannAtlas.toChartedSpace
   let := R.toRiemannAtlas.isManifold
-  have hg : _root_.genus X = g := hcomparison hgenus
+  have hg : _root_.genus X = g := (Geometry.Surfaces.ClosedRiemannSurface.genusComparison R g) hgenus
   simpa only [hg] using R.exists_canonical_divisor_degree_analytic
 
 /-- A linear system of negative degree contains only functions whose meromorphic

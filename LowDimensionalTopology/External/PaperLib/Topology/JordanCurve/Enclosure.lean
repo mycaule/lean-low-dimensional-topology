@@ -6,13 +6,13 @@ See the adjacent LICENSE and source notices for attribution. -/
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Conformal.Jordan.Domain
+public import TauCeti.Analysis.Complex.Conformal.Jordan.Domain
 
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Conformal.Jordan.Schoenflies
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Area
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
-import LowDimensionalTopology.External.TauCeti.Topology.ConnectedComponents
+import TauCeti.Analysis.Complex.Conformal.Jordan.Schoenflies
+import TauCeti.Analysis.Complex.PlaneSeparation.Area
+import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+import TauCeti.Topology.ConnectedComponents
 
 /-!
 # Planar Jordan Enclosure, Tripartition, and Nested Jordan Annuli

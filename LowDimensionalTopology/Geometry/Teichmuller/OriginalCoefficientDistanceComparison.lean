@@ -60,8 +60,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
 
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "π" => coefficientProjection R hg hgenus hP hΓ hfree hp
+local notation "π" => coefficientProjection R hg hgenus hΓ hfree hp
 
 /-- The full-log original distance is locally bounded by the actual coefficient norm. -/
 theorem fromQCDistance_coefficient_norm_bound (μ ν : Space Γ) {k : ℝ}
@@ -74,21 +73,21 @@ theorem fromQCDistance_coefficient_norm_bound (μ ν : Space Γ) {k : ℝ}
   let νB : Ball Γ := ⟨ν, mem_ball_zero_iff.mpr hν1⟩
   let a : LiZhongQC.TeichGamma Γ := Quotient.mk _ (toSourceGamma μB)
   let b : LiZhongQC.TeichGamma Γ := Quotient.mk _ (toSourceGamma νB)
-  have hpm : π μ = coefficientProjectionBall R hg hgenus hP hΓ hfree hp μB := by
+  have hpm : π μ = coefficientProjectionBall R hg hgenus hΓ hfree hp μB := by
     unfold coefficientProjection
     rw [dite_eq_left hμ1]
-  have hpn : π ν = coefficientProjectionBall R hg hgenus hP hΓ hfree hp νB := by
+  have hpn : π ν = coefficientProjectionBall R hg hgenus hΓ hfree hp νB := by
     unfold coefficientProjection
     rw [dite_eq_left hν1]
   have hd : fromQCDistance R (π μ) (π ν) = 2 * LiZhongQC.teichDistanceGamma a b := by
-    rw [hpm, hpn, fromQCDistance_eq_two_mul_gamma R hg hgenus hP hΓ hfree hp]
+    rw [hpm, hpn, fromQCDistance_eq_two_mul_gamma R hg hgenus hΓ hfree hp]
     change 2 * LiZhongQC.teichDistanceGamma
-      ((gammaEquiv R hg hgenus hP hΓ hfree hp)
-        ((gammaEquiv R hg hgenus hP hΓ hfree hp).symm a))
-      ((gammaEquiv R hg hgenus hP hΓ hfree hp)
-        ((gammaEquiv R hg hgenus hP hΓ hfree hp).symm b)) = _
-    rw [(gammaEquiv R hg hgenus hP hΓ hfree hp).apply_symm_apply,
-      (gammaEquiv R hg hgenus hP hΓ hfree hp).apply_symm_apply]
+      ((gammaEquiv R hg hgenus hΓ hfree hp)
+        ((gammaEquiv R hg hgenus hΓ hfree hp).symm a))
+      ((gammaEquiv R hg hgenus hΓ hfree hp)
+        ((gammaEquiv R hg hgenus hΓ hfree hp).symm b)) = _
+    rw [(gammaEquiv R hg hgenus hΓ hfree hp).apply_symm_apply,
+      (gammaEquiv R hg hgenus hΓ hfree hp).apply_symm_apply]
   have hδ : LiZhongQC.teichDeltaGamma a b ≤
       LiZhongQC.UniversalTeichmuller.dilatationDiffNorm
         (planeRepresentative μ.val) (planeRepresentative ν.val) := by

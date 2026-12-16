@@ -5,15 +5,15 @@ Local adaptation: project-local import paths; original mathematical declarations
 See the adjacent LICENSE and source notices for attribution. -/
 module
 
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.DiscCoordinate
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Ray
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
+public import TauCeti.Analysis.Complex.UpperHalfPlane.DiscCoordinate
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Ray
 
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Compactification.OnePoint.Basic
 import Mathlib.Topology.Homeomorph.Lemmas
-import LowDimensionalTopology.External.TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
+import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
 
 /-!
 # Cayley Ideal Boundary and the Discrete Hyperbolic Morse Lemma

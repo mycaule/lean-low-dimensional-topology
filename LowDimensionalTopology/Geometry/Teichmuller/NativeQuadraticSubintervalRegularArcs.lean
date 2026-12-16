@@ -2,8 +2,8 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticLocalPolygonSubdivision
-public import LowDimensionalTopology.Geometry.Teichmuller.NativeSmoothQuadraticLocalGlobal
-import all LowDimensionalTopology.Geometry.Teichmuller.NativeSmoothQuadraticLocalGlobal
+public import LowDimensionalTopology.Geometry.Teichmuller.QuadraticGeodesicSubpath
+import all LowDimensionalTopology.Geometry.Teichmuller.QuadraticGeodesicSubpath
 
 /-! Affine restriction of the actual local geodesic retains literal regular
 sides and the original parameter interval. The existing private affine

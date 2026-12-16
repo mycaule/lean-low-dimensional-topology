@@ -87,15 +87,15 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
 /-- Real analyticity at zero concerns the original `hA` coordinate map
 evaluated on the actual harmonic coefficient projection. -/
 theorem finiteFrickeCoordinates_harmonic_contDiffAt_zero
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e) :
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m)) :
     ContDiffAt ℝ ω (fun t : Fin (3 * g - 3) → ℂ =>
       finiteFrickeCoordinates hA
-        (coefficientProjection R hg hgenus (canonicalHandleGroupPresentation g) hΓ hfree hp
+        (coefficientProjection R hg hgenus hΓ hfree hp
           (BersWeighted.ahlforsWeill
             ((weightedLinearBersCoordinates R hg hgenus
-              (canonicalHandleGroupPresentation g) hΓ hp).symm t)))) 0 := by
+              hΓ hp).symm t)))) 0 := by
   let L := weightedLinearBersCoordinates R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hp
+    hΓ hp
   let f := nativeFiniteHarmonicBoundaryValue R hp hg hgenus hΓ
   apply contDiffAt_of_ambientFirstBookTriple
   intro i b
@@ -139,12 +139,12 @@ theorem finiteFrickeCoordinates_harmonic_contDiffAt_zero
     norm_num
   filter_upwards [hopen.mem_nhds hzero] with t ht
   let ν := nativeWeilPeterssonHarmonicParameter R hp hg hgenus hΓ t ht
-  have hproj : coefficientProjection R hg hgenus (canonicalHandleGroupPresentation g)
+  have hproj : coefficientProjection R hg hgenus
       hΓ hfree hp (BersWeighted.ahlforsWeill (L.symm t)) =
-      coefficientProjectionBall R hg hgenus (canonicalHandleGroupPresentation g)
+      coefficientProjectionBall R hg hgenus
         hΓ hfree hp ν := coefficientProjection_ball R hg hgenus hΓ hfree hp ν
   change ambientFirstBookTriple (finiteFrickeCoordinates hA
-    (coefficientProjection R hg hgenus (canonicalHandleGroupPresentation g)
+    (coefficientProjection R hg hgenus
       hΓ hfree hp (BersWeighted.ahlforsWeill (L.symm t)))) i b = _
   rw [hproj, finiteFrickeCoordinates_coefficient_boundary R hg hgenus P hΓ hfree hp
     hA ν i b u v huv hu hv]

@@ -20,8 +20,6 @@ open Set MeasureTheory Filter Topology Complex
 
 namespace LowDimensionalTopology.Geometry.Quasiconformal
 
-open LowDimensionalTopology.Unproved.Quasiconformal
-
 /-- The compact Cauchy–Pompeiu formula with the boundary-variable sign. -/
 theorem compact_cauchy_representation {f : ℂ → ℂ}
     (hf : ContDiff ℝ 1 f) (hc : HasCompactSupport f) (w : ℂ) :

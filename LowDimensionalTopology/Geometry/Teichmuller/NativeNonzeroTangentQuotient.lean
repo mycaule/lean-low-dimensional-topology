@@ -105,38 +105,37 @@ variable {X : Type u} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
     (ν : GammaMeasurableBeltrami.Ball Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{u})
 
 /-- The genuine original quotient identifies with the tangent at the actual original marked point. -/
 def nonzeroDerivativeQuotientTangentEquiv :
-    letI := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-      hΓ hfree hp hsmooth
+    letI := canonicalComplexChartedSpace R hg hgenus
+      hΓ hfree hp
     NonzeroTangentQuotient R hp hg hgenus hΓ ν ≃L[ℂ]
       TangentSpace 𝓘(ℂ, Fin (3 * g - 3) → ℂ)
-        (coefficientProjection R hg hgenus (canonicalHandleGroupPresentation g) hΓ hfree hp ν.val) :=
+        (coefficientProjection R hg hgenus hΓ hfree hp ν.val) :=
   (nonzeroDerivativeQuotientEquiv R hp hg hgenus hΓ ν).trans
-    (canonicalBersTangentEquiv R hg hgenus (canonicalHandleGroupPresentation g)
-      hΓ hfree hp hsmooth
-      (coefficientProjection R hg hgenus (canonicalHandleGroupPresentation g) hΓ hfree hp ν.val)).symm
+    (canonicalBersTangentEquiv R hg hgenus
+      hΓ hfree hp
+      (coefficientProjection R hg hgenus hΓ hfree hp ν.val)).symm
 
 /-- This tangent identification is induced by the actual original projection derivative. -/
 theorem nonzeroDerivativeQuotientTangentEquiv_apply_mk (μ : GammaMeasurableBeltrami.Space Γ) :
-    letI := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-      hΓ hfree hp hsmooth
-    nonzeroDerivativeQuotientTangentEquiv R hp hg hgenus hΓ hfree ν hsmooth
+    letI := canonicalComplexChartedSpace R hg hgenus
+      hΓ hfree hp
+    nonzeroDerivativeQuotientTangentEquiv R hp hg hgenus hΓ hfree ν
         (Submodule.Quotient.mk μ) =
       mfderiv 𝓘(ℂ, GammaMeasurableBeltrami.Space Γ) 𝓘(ℂ, Fin (3 * g - 3) → ℂ)
-        (coefficientProjection R hg hgenus (canonicalHandleGroupPresentation g) hΓ hfree hp) ν.val μ := by
-  let := canonicalComplexChartedSpace R hg hgenus (canonicalHandleGroupPresentation g)
-    hΓ hfree hp hsmooth
-  let e := canonicalBersTangentEquiv R hg hgenus (canonicalHandleGroupPresentation g)
-    hΓ hfree hp hsmooth
-    (coefficientProjection R hg hgenus (canonicalHandleGroupPresentation g) hΓ hfree hp ν.val)
+        (coefficientProjection R hg hgenus hΓ hfree hp) ν.val μ := by
+  let := canonicalComplexChartedSpace R hg hgenus
+    hΓ hfree hp
+  let e := canonicalBersTangentEquiv R hg hgenus
+    hΓ hfree hp
+    (coefficientProjection R hg hgenus hΓ hfree hp ν.val)
   apply e.injective
   change e (e.symm (nonzeroDerivativeQuotientEquiv R hp hg hgenus hΓ ν
     (Submodule.Quotient.mk μ))) = _
   rw [e.apply_symm_apply, nonzeroDerivativeQuotientEquiv_apply_mk]
   exact (canonicalBersTangentEquiv_mfderiv_coefficientProjection_nonzero R hg hgenus
-    hΓ hfree hp hsmooth ν μ).symm
+    hΓ hfree hp ν μ).symm
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

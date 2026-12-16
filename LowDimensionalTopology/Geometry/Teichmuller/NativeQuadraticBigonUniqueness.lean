@@ -1,6 +1,8 @@
 module
 
-public import LowDimensionalTopology.Statements.Teichmuller.QuadraticGeodesicBigonInput
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticBigonExtractionProof
+public import LowDimensionalTopology.Geometry.Teichmuller.NativeQuadraticLocalAngleBound
+public import LowDimensionalTopology.Geometry.Teichmuller.ActualPolygonCorner
 public import Mathlib.Data.Set.Card
 public import Mathlib.Tactic.FunProp
 public import Mathlib.Tactic.NormNum
@@ -21,16 +23,14 @@ open Set
 open scoped UpperHalfPlane Real ENNReal NNReal
 
 namespace LowDimensionalTopology.Geometry.Teichmuller
-open Surfaces LiZhongQC LowDimensionalTopology.Unproved.Teichmuller
+open Surfaces LiZhongQC
 
 /-- The source's actual argument-principle contradiction proves equality
 of the two original local-geodesic traces, from finite geometry only. -/
 theorem native_quadratic_geodesic_range_eq_of_bigon_inputs
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (q : HolomorphicQuadraticDifferential R.toRiemannAtlas) (hq : q ≠ 0)
-    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : ℍ → X}
-    (hbigon : QuadraticGeodesicBigonExtraction R q hq (Γ := Γ) (p := p))
-    (hangle : QuadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p := p)) :
+    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)} {p : ℍ → X} :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := R.toRiemannAtlas.isManifold
     ∀ hp : IsUniformization Γ p,
@@ -50,7 +50,8 @@ theorem native_quadratic_geodesic_range_eq_of_bigon_inputs
   dsimp only
   intro a b α β hab hα hβ
   by_contra hne
-  obtain ⟨c, r, hr, hmap, n, hn, hdata⟩ := hbigon hp α β hab hα hβ hne
+  obtain ⟨c, r, hr, hmap, n, hn, hdata⟩ := (quadraticGeodesicBigonExtraction_proved R q hq (Γ :=
+    Γ) (p := p)) hp α β hab hα hβ hne
   let := hn
   obtain ⟨P, E, _htrace, hE, hcorners⟩ := hdata
   let φ : ℂ → ℂ := fun w => (r : ℂ) ^ 2 * ψ (c + (r : ℂ) * w)
@@ -74,9 +75,9 @@ theorem native_quadratic_geodesic_range_eq_of_bigon_inputs
     by_contra hjE
     obtain ⟨m, hm, hsmall⟩ := hj
     obtain hc | hc := hcorners j hjE
-    · have hlarge := hangle hp α hα c r hr hmap n P j 0 1 hc m hm
+    · have hlarge := (quadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p := p)) hp α hα c r hr hmap n P j 0 1 hc m hm
       exact (not_lt_of_ge hlarge) hsmall
-    · have hlarge := hangle hp β hβ c r hr hmap n P j 0 1 hc m hm
+    · have hlarge := (quadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p := p)) hp β hβ c r hr hmap n P j 0 1 hc m hm
       exact (not_lt_of_ge hlarge) hsmall
   have hupper : S.ncard ≤ 2 := by
     calc S.ncard ≤ (E : Set (Fin n)).ncard := Set.ncard_le_ncard hsub

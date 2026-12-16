@@ -61,7 +61,6 @@ private theorem coefficient_real_bilinear
 part recovers the same tensor on every pair of original tangent vectors. -/
 theorem differentiableAt_native_tracefree_coefficient
     (G : AtlasInducedMetric R.toRiemannSurface)
-    (hdiv : Unproved.Teichmuller.OriginalSmoothMetricTensorDivergence.{u})
     (h : SmoothSymmetricTwoTensor R)
     (e : OriginalComplexChart R.toRiemannSurface) (z : ℂ) (hz : z ∈ e.val.target) :
     letI := R.toRiemannAtlas.toChartedSpace
@@ -74,7 +73,7 @@ theorem differentiableAt_native_tracefree_coefficient
       symmetricTensorGramInChart R h e (e.val.symm w) 1 Complex.I
     let coefficient : ℂ → ℂ := fun w => (a w : ℂ) - Complex.I * (b w : ℂ)
     (∀ᶠ w in 𝓝 z, metricTensorTrace R G.metric h (e.val.symm w) = 0) →
-    (metricTensorDivergence R G.metric hdiv h).toFun x = 0 →
+    (metricTensorDivergence R G.metric h).toFun x = 0 →
       DifferentiableAt ℂ coefficient z ∧
       ∀ (v w : RealSurfaceTangent R.toRiemannSurface x),
         h.val.toFun x v w = (coefficient z * D v * D w).re := by
@@ -109,7 +108,7 @@ theorem differentiableAt_native_tracefree_coefficient
   have hB : HasFDerivAt (fun w => (b w : ℂ)) B z :=
     Complex.ofRealCLM.hasFDerivAt.comp z hb.hasFDerivAt
   have hcoefficient : HasFDerivAt coefficient K z := hA.sub (hB.const_mul Complex.I)
-  have hcr := metricTensorDivergence_local_isothermal_cr R G hdiv h e z hz htrace
+  have hcr := metricTensorDivergence_local_isothermal_cr R G h e z hz htrace
   have hscalar : fderiv ℝ a z 1 + fderiv ℝ b z Complex.I = 0 ∧
       fderiv ℝ b z 1 - fderiv ℝ a z Complex.I = 0 := hcr.2.2.mp hzero
   have hK : K Complex.I = Complex.I • K 1 := by

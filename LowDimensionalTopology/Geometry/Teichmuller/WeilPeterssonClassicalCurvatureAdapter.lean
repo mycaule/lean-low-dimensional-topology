@@ -1,7 +1,9 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.ClassicalFiniteKahlerCoordinateCurvature
+public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonLocalCoefficientSmoothnessProof
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonChristoffelTorsion
-public import LowDimensionalTopology.Statements.Teichmuller.FiniteKahlerCoordinateCurvature
+public import LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinates
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-!
@@ -20,46 +22,43 @@ open scoped UpperHalfPlane Manifold ContDiff ComplexConjugate ComplexOrder Matri
 
 namespace LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace
 open Surfaces GammaMeasurableBeltrami NormalizedCoefficientTransport
-open LowDimensionalTopology.Unproved.Teichmuller
+open LowDimensionalTopology.Geometry.Teichmuller
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3*g-3)
 local notation "E" => I → ℂ
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
 local notation "H" => nativeWeilPeterssonLocalCoefficient
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "M" => nativeWeilPeterssonCoefficientMatrix
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "Ω" => nativeWeilPeterssonFundamentalRealCoordinateForm
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "G" => nativeWeilPeterssonChristoffelExpression
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "U" => nativeWeilPeterssonMixedCurvatureExpression
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 
 /-- The actual entire coefficient matrix is smooth on its genuine chart target. -/
-theorem contDiffOn_nativeWeilPeterssonClassicalMatrix
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth) :
+theorem contDiffOn_nativeWeilPeterssonClassicalMatrix :
     ContDiffOn ℝ ∞ M (chart (basePoint R)).target := by
   apply contDiffOn_pi.mpr
   intro j
   apply contDiffOn_pi.mpr
   intro k
-  exact hWP (basePoint R) j k
+  exact (TeichmullerSpace.nativeWeilPeterssonLocalCoefficientSmoothness R hp hg hgenus hΓ hfree) (basePoint R) j k
 
 /-- The classical contract's fundamental form is exactly the original Ω,
 including its first-linear order and the English factor two. -/
 theorem nativeWeilPeterssonClassicalOmega_eq (x u v : E) :
     FiniteKahlerCoordinateContract.omega M x u v = Ω x ![u,v] := by
   rw [nativeWeilPeterssonCoordinateForm_eq_finiteRealPairing
-    R hp hg hgenus hΓ hfree hsmooth u v x]
+    R hp hg hgenus hΓ hfree u v x]
   unfold FiniteKahlerCoordinateContract.omega FiniteKahlerCoordinateContract.metric
     FiniteKahlerCoordinateContract.hermitian
   apply congrArg (fun z : ℂ => 2 * z.re)
@@ -100,13 +99,11 @@ theorem nativeWeilPeterssonClassicalMixed_eq (j k l m : I) (x : E) :
     FiniteKahlerCoordinateContract.mixed M x j k l m = U j k l m x := by
   have hf : (fun t : E => FiniteKahlerCoordinateContract.gamma M t j k l) =
       (fun t : E => G j k l t) :=
-    funext fun t => nativeWeilPeterssonClassicalGamma_eq R hp hg hgenus hΓ hfree hsmooth j k l t
+    funext fun t => nativeWeilPeterssonClassicalGamma_eq R hp hg hgenus hΓ hfree j k l t
   unfold FiniteKahlerCoordinateContract.mixed nativeWeilPeterssonMixedCurvatureExpression
   rw [hf, wp_classical_dbar_eq]
 
 theorem wp_classical_cyclic_of_closed
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
     (x : E) (hx : x ∈ (chart (basePoint R)).target)
     (hc : extDerivWithin Ω (chart (basePoint R)).target x = 0) (u v w : E) :
     fderiv ℝ (fun t => FiniteKahlerCoordinateContract.omega M t v w) x u -
@@ -114,14 +111,14 @@ theorem wp_classical_cyclic_of_closed
       fderiv ℝ (fun t => FiniteKahlerCoordinateContract.omega M t u v) x w = 0 := by
   have hd : DifferentiableAt ℝ Ω x :=
     ((contDiffOn_nativeWeilPeterssonFundamentalRealCoordinateForm_of_localSmoothness
-      R hp hg hgenus hΓ hfree hsmooth hWP (basePoint R)).contDiffAt
+      R hp hg hgenus hΓ hfree (basePoint R)).contDiffAt
         ((chart (basePoint R)).open_target.mem_nhds hx)).differentiableAt (by simp)
   have he : extDeriv Ω x = 0 := by
     simpa only [extDerivWithin,
       fderivWithin_of_isOpen (chart (basePoint R)).open_target hx, extDeriv] using hc
   have hf (a b : E) : (fun t : E => FiniteKahlerCoordinateContract.omega M t a b) =
       (fun t : E => Ω t ![a,b]) :=
-    funext fun t => nativeWeilPeterssonClassicalOmega_eq R hp hg hgenus hΓ hfree hsmooth t a b
+    funext fun t => nativeWeilPeterssonClassicalOmega_eq R hp hg hgenus hΓ hfree t a b
   simpa only [hf, fderiv_continuousAlternatingMap_apply_const_apply hd] using
     coordinateClosedTwoForm_cyclic hd he u v w
 
@@ -129,30 +126,21 @@ theorem wp_classical_cyclic_of_closed
 has the full three-direction formula in the actual native mixed coefficient.
 Only the independent classical comparison is added to the old analytic inputs. -/
 theorem nativeWeilPeterssonRealCurvature_eq_nativeMixed_of_classical
-    (hclassical : FiniteKahlerCoordinateContract.ClassicalFiniteKahlerCoordinateCurvature)
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
-    (hvariation : ∀ ν : Ball Γ, Unproved.Teichmuller.WeilPeterssonHarmonicIntegralFirstVariation
-      (deformedNativeSurface R hgenus hΓ hp ν)
-      (deformedNativeSurface_uniformization R hgenus hΓ hp ν) hg
-      (deformedNativeSurface_hasGenus R hgenus hΓ hp ν) (deformedGroup_spec hΓ ν).1
-      (deformedNativeSurface_actsFreely R hgenus hΓ hp ν) hsmooth)
-    (hjets : Unproved.Teichmuller.CanonicalHarmonicEichlerJets.{0})
     (x : E) (hx : x ∈ (chart (basePoint R)).target) (u v w : E) (j : I) :
     FiniteKahlerCoordinateContract.realCurvature M x u v w j =
       ∑ k, ∑ l, ∑ m, U j k l m x * w k *
         (u l * conj (v m) - v l * conj (u m)) := by
   have hbook := nativeWeilPeterssonIsBookKahler_of_harmonicVariation
-    R hp hg hgenus hΓ hfree hsmooth hWP hvariation hjets
+    R hp hg hgenus hΓ hfree
   have hcyclic (t : E) (ht : t ∈ (chart (basePoint R)).target) (a b c : E) :=
-    wp_classical_cyclic_of_closed R hp hg hgenus hΓ hfree hsmooth hWP t ht
+    wp_classical_cyclic_of_closed R hp hg hgenus hΓ hfree t ht
       (hbook.2.2.2.2.2.2.2 t ht) a b c
-  have h := hclassical (3*g-3) (chart (basePoint R)).target M
+  have h := classicalFiniteKahlerCoordinateCurvature (3*g-3) (chart (basePoint R)).target M
     (chart (basePoint R)).open_target
-    (contDiffOn_nativeWeilPeterssonClassicalMatrix R hp hg hgenus hΓ hfree hsmooth hWP)
+    (contDiffOn_nativeWeilPeterssonClassicalMatrix R hp hg hgenus hΓ hfree)
     (fun t _ => nativeWeilPeterssonCoefficientMatrix_posDef
-      R hp hg hgenus hΓ hfree hsmooth (basePoint R) t) hcyclic
+      R hp hg hgenus hΓ hfree (basePoint R) t) hcyclic
   have hcurv := (h.2 x hx).2.2.2.2.1 u v w j
-  simpa only [nativeWeilPeterssonClassicalMixed_eq R hp hg hgenus hΓ hfree hsmooth] using hcurv
+  simpa only [nativeWeilPeterssonClassicalMixed_eq R hp hg hgenus hΓ hfree] using hcurv
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

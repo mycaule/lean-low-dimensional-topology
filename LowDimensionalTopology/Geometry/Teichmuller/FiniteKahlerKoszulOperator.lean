@@ -17,7 +17,7 @@ set_option autoImplicit false
 open Set Filter Topology
 open scoped ContDiff ComplexConjugate Matrix Matrix.Norms.Elementwise
 
-namespace LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+namespace LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract
 
 local instance {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
@@ -173,4 +173,4 @@ theorem contDiffOn_koszulOperator {n : ℕ} (H : Coeff n) (s : Set (E n))
   exact ((ContinuousLinearMap.compL ℝ (E n) (E n →L[ℝ] ℝ) (E n)).contDiff.comp_contDiffOn
     (contDiffOn_sharpOperator H s hH hu)).clm_comp hc
 
-end LowDimensionalTopology.Unproved.Teichmuller.FiniteKahlerCoordinateContract
+end LowDimensionalTopology.Geometry.Teichmuller.FiniteKahlerCoordinateContract

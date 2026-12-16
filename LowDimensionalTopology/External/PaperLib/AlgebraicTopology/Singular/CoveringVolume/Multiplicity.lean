@@ -5,9 +5,9 @@ Local adaptation: project-local import paths; original mathematical declarations
 See the adjacent LICENSE and source notices for attribution. -/
 module
 
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.LocalHomology.LocalIndex
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.LocalHomology.SimplicialVolume
-public import LowDimensionalTopology.External.TauCeti.AlgebraicTopology.Singular.Transfer.Basic
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.LocalIndex
+public import TauCeti.AlgebraicTopology.Singular.LocalHomology.SimplicialVolume
+public import TauCeti.AlgebraicTopology.Singular.Transfer.Basic
 
 import LowDimensionalTopology.External.PaperLib.AlgebraicTopology.Singular.CoveringVolume.LocalTransfer
 import LowDimensionalTopology.External.PaperLib.AlgebraicTopology.Singular.CoveringVolume.Pullback

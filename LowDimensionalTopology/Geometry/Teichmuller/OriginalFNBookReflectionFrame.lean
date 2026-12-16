@@ -27,12 +27,9 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {Γ : Subgroup Deck} {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g) (hΓ : LiZhongQC.IsFuchsian Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
     {e : X ≃ₜ PolygonQuotient g}
     {M : HyperbolicSurfaceModel R.toRiemannSurface} {inc : OriginalFNCuffIncidence g}
-    (hA : Unproved.Teichmuller.CanonicalNormalizedModelsAvailable R hg e)
-    (hAlt : ∀ m : MarkedRiemannSurface.{0, 0} R,
-      Unproved.Teichmuller.CanonicalLastPairAxisAlternation (chosenCanonicalModel hA m))
+    (hA : ∀ m, Nonempty (NormalizedCanonicalFuchsianModel (R := R) hg e m))
     (D₀ : OriginalFNRealization M inc) (J : X ≃ₜ X)
     (hJ : @LiZhongQC.IsAnticonformalInvolution X inferInstance
       R.toRiemannAtlas.toChartedSpace J)
@@ -47,15 +44,14 @@ local notation "RI" => 𝓘(ℝ, E)
 local notation "FI" => 𝓘(ℝ, F)
 local notation "hfree" => closedUniformization_deckActsFreely R hp
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   («I» := RI) (n := ω)
   (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 local notation "rN" => originalNativeTeichmullerReflection R hg hgenus J hJ
 
 variable
-    (hU : Unproved.Teichmuller.OriginalFNTwistPhaseAnalytic R hg hgenus hA hAlt D₀)
     (φ : C(nativeFrickeImage hA, Fin (3 * g - 3) → Circle))
     (Θ : C(nativeFrickeImage hA, Fin (3 * g - 3) → ℝ))
     (hφ : ∀ (m : MarkedRiemannSurface.{0, 0} R)
@@ -64,16 +60,11 @@ variable
       (j : Fin (3 * g - 3)), φ ⟨finiteFrickeCoordinates hA (TeichmullerSpace.mk m),
         ⟨TeichmullerSpace.mk m, rfl⟩⟩ j = D₁.phase j)
     (hΘ : ∀ j, Circle.exp ∘ (fun t => Θ t j) = fun t => φ t j)
-    (hRigid : Unproved.Teichmuller.OriginalFNMarkedCoordinateRigidity
-      R hg hgenus hA hAlt D₀ φ Θ)
-    (hRealize : Unproved.Teichmuller.OriginalFNMarkedGluingRealization
-      R hg hgenus hA hAlt D₀ φ Θ)
     (left : Fin (3 * g - 3) → Fin 2)
 
-local notation "Nraw" => originalFNNativeRescaledCoordinateMap R hg hgenus hA hAlt D₀ Θ
-local notation "Nbook" => originalFNBookNativeCoordinateMap R hg hgenus hA hAlt D₀ Θ left
-local notation "Compat" => Unproved.Teichmuller.OriginalFNNativeSmoothInverse
-  R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize
+local notation "Nraw" => originalFNNativeRescaledCoordinateMap R hg hgenus hA D₀ Θ
+local notation "Nbook" => originalFNBookNativeCoordinateMap R hg hgenus hA D₀ Θ left
+
 local notation "b" => (fun a : I ⊕ I => match a with
   | Sum.inl j => (Pi.single (M := fun _ => ℝ) j (1 : ℝ), (0 : I → ℝ))
   | Sum.inr j => ((0 : I → ℝ), Pi.single (M := fun _ => ℝ) j (1 : ℝ)))
@@ -82,13 +73,10 @@ local notation "L" => (fun (j : I) (q : T) => VectorField.mpullback RI FI Nbook
 local notation "V" => (fun (j : I) (q : T) => VectorField.mpullback RI FI Nbook
   (fun y : F => (ContinuousLinearEquiv.symm (NormedSpace.fromTangentSpace (𝕜 := ℝ) y)) (b (Sum.inr j))) q)
 
-include left in
+include left hJcuffs hJpants hφ hΘ in
 /-- The derived raw reflection geometry gives an actual book integer and
 reflection law on the literal book length/twist coordinate pullbacks. -/
-theorem exists_originalFNBookReflection_native_frame
-    (hCompat : Compat)
-    (hGeom : Unproved.Teichmuller.OriginalFNMarkedReflectionPhaseGeometry
-      R hg hgenus hA hAlt D₀ J hJ hJcuffs hJpants) :
+theorem exists_originalFNBookReflection_native_frame :
     letI := R.toRiemannAtlas.toChartedSpace
     letI := C
     letI : IsManifold RI ω T := realManifold
@@ -103,14 +91,14 @@ theorem exists_originalFNBookReflection_native_frame
   dsimp only
   obtain ⟨n, frame, hpb, hunit, _hcov, hL, hV⟩ :=
     exists_originalFNReflection_native_covectors_and_frame
-      R hp hg hgenus hΓ hsmooth hA hAlt D₀ J hJ hJcuffs hJpants
-      hU φ Θ hφ hΘ hRigid hRealize hCompat hGeom
+      R hp hg hgenus hΓ hA D₀ J hJ hJcuffs hJpants
+      φ Θ hφ hΘ
   have hbook := sameOriginalFN_book_tangent_expansion
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat left
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left
   let S := originalFNBookCoordinateSignEquiv left
-  have heq := originalFNBookNativeCoordinateMap_eq R hg hgenus hA hAlt D₀ Θ left
+  have heq := originalFNBookNativeCoordinateMap_eq R hg hgenus hA D₀ Θ left
   have hraw := sameOriginalFN_native_regular_and_isInvertible
-    R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat
+    R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ
   have hchain (q : T) : mvfderiv RI Nbook q =
       S.toContinuousLinearMap.comp (mvfderiv RI Nraw q) := by
     rw [heq]
@@ -141,7 +129,7 @@ theorem exists_originalFNBookReflection_native_frame
       originalFNBookSideSign (left j) • frame (Sum.inr j) q := by
     rw [hpb (Sum.inr j) q]
     exact sameOriginalFN_book_twistVector_eq
-      R hp hg hgenus hΓ hfree hsmooth hA hAlt D₀ hU φ Θ hφ hΘ hRigid hRealize hCompat left j q
+      R hp hg hgenus hΓ hfree hA D₀ φ Θ hφ hΘ left j q
   dsimp only at hLraw hVraw
   let nbook : I → ℤ := fun j => if left j = 0 then n j else -n j
   have hnscale (j : I) : ((nbook j : ℝ) / 2) * originalFNBookSideSign (left j) =

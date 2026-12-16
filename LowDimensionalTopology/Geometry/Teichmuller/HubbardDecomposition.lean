@@ -36,7 +36,7 @@ set_option autoImplicit false
 open Set Topology
 open scoped unitInterval ENNReal
 
-namespace LowDimensionalTopology.Unproved.Teichmuller
+namespace LowDimensionalTopology.Geometry.Teichmuller
 
 open Geometry.Surfaces Geometry.Hyperbolic Geometry.Mobius Geometry.Fuchsian
 
@@ -225,4 +225,4 @@ def HubbardFinitePrescribedDecomposition (M : HyperbolicSurfaceModel R) : Prop :
       ∃ Y : Set (EssentialSimpleCircle X), F ⊆ Y ∧
         Maximal (IsGeodesicMulticurve M) Y ∧ HubbardDecompositionBody M Y
 
-end LowDimensionalTopology.Unproved.Teichmuller
+end LowDimensionalTopology.Geometry.Teichmuller

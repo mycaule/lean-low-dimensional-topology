@@ -25,8 +25,6 @@ namespace LowDimensionalTopology.Geometry.Teichmuller
 open Surfaces LiZhongQC Filter
 open scoped ENNReal NNReal
 
-open LowDimensionalTopology.Unproved.Teichmuller
-
 theorem native_sourceSmooth_lifted_geodesic_exists_unique_minimum_proved
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (g : ℕ) (hg : 2 ≤ g) (hgenus : R.HasGenus g)
@@ -45,7 +43,6 @@ theorem native_sourceSmooth_lifted_geodesic_exists_unique_minimum_proved
           Set.range δ = Set.range η :=
   native_sourceSmooth_lifted_geodesic_exists_unique_minimum_of_geometry
     R g hg hgenus q hq
-    (quadraticGeodesicBigonExtraction_proved R q hq (Γ := Γ) (p := p))
 
 theorem native_sourceSmooth_segment_uniqueGlobalMinimizer_proved
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
@@ -66,8 +63,6 @@ theorem native_sourceSmooth_segment_uniqueGlobalMinimizer_proved
             Set.range δ = Set.range L :=
   native_sourceSmooth_segment_uniqueGlobalMinimizer_of_extraction
     R g hg hgenus q hq
-    (quadraticGeodesicBigonExtraction_proved R q hq (Γ := Γ) (p := p))
-    (quadraticGeodesicFinitePolygonExtraction_proved R q hq (Γ := Γ) (p := p))
 
 theorem native_sourceSmooth_isPhiGeodesic_iff_globalMinimizer_proved
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
@@ -87,8 +82,6 @@ theorem native_sourceSmooth_isPhiGeodesic_iff_globalMinimizer_proved
             NativeQuadraticPathClock L) :=
   native_sourceSmooth_isPhiGeodesic_iff_globalMinimizer_of_geometry
     R g hg hgenus q hq
-    (quadraticGeodesicBigonExtraction_proved R q hq (Γ := Γ) (p := p))
-    (quadraticGeodesicFinitePolygonExtraction_proved R q hq (Γ := Γ) (p := p))
 
 theorem nativeQuadraticGeodesic_loop_constant_proved
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
@@ -104,8 +97,6 @@ theorem nativeQuadraticGeodesic_loop_constant_proved
         IsNativeQuadraticLocalGeodesic (qH : UpperHalfPlane → ℂ → ℂ) δ → ∀ u, δ u = z :=
   nativeQuadraticGeodesic_loop_constant_of_polygon_inputs
     R q hq
-    (quadraticGeodesicFinitePolygonExtraction_proved R q hq (Γ := Γ) (p := p))
-    (quadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p := p))
 
 theorem native_horizontal_leaf_loop_false_proved
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
@@ -116,11 +107,8 @@ theorem native_horizontal_leaf_loop_false_proved
     ∀ _hp : IsUniformization Γ p,
       ∀ {a : UpperHalfPlane} (C : Path a a),
         IsActualHorizontalLeafLoop (utm_liftQD (q : X → ℂ → ℂ) p) C → False :=
-  native_horizontal_leaf_loop_false nativeQuadraticZeroEndpointRay
+  native_horizontal_leaf_loop_false
     R q hq
-    (quadraticGeodesicFinitePolygonExtraction_proved R q hq (Γ := Γ) (p := p))
-    (quadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p := p))
-    (nativeFiniteHorizontalCycleCarrier_proved R q hq (Γ := Γ) (p := p))
 
 theorem native_thetaArc_phase_eq_of_zero_endpoints_without_injective_proved
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
@@ -144,8 +132,6 @@ theorem native_thetaArc_phase_eq_of_zero_endpoints_without_injective_proved
           Complex.exp ((θβ : ℂ) * Complex.I) :=
   native_thetaArc_phase_eq_of_zero_endpoints_without_injective
     R g hg hgenus q hq
-    (quadraticGeodesicBigonExtraction_proved R q hq (Γ := Γ) (p := p))
-    (quadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p := p))
 
 theorem phiGeodesic_range_eq_of_homotopic_proved
     {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
@@ -161,9 +147,5 @@ theorem phiGeodesic_range_eq_of_homotopic_proved
         α.Homotopic β → Set.range α = Set.range β :=
   phiGeodesic_range_eq_of_homotopic_of_polygon_inputs
     R g hg hgenus q hq
-    (quadraticGeodesicBigonExtraction_proved R q hq (Γ := Γ) (p := p))
-    (quadraticGeodesicFinitePolygonExtraction_proved R q hq (Γ := Γ) (p := p))
-    (quadraticGeodesicLocalAngleBound R q hq (Γ := Γ) (p := p))
-
 
 end LowDimensionalTopology.Geometry.Teichmuller

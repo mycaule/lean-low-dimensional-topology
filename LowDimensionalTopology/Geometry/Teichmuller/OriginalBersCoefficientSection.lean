@@ -96,8 +96,7 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {p : ℍ → X}
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
 
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "π" => coefficientProjection R hg hgenus hP hΓ hfree hp
+local notation "π" => coefficientProjection R hg hgenus hΓ hfree hp
 
 /-- Near any coefficient of the same original Bers point, the same fixed
 section recovers precisely the actual marked-surface projection. -/
@@ -113,8 +112,8 @@ theorem coefficientProjection_originalBersCoefficientSection_eventually
     exact hbase ▸ h
   filter_upwards [ht.eventually
     (automorphicProjection_originalBersCoefficientSection_eventually hΓ ν)] with μ hμ
-  apply bersCoordinates_injective R hg hgenus hP hΓ hfree hp
+  apply bersCoordinates_injective R hg hgenus hΓ hfree hp
   rw [coefficientProjection_coordinates, coefficientProjection_coordinates]
-  exact congrArg (weightedLinearBersCoordinates R hg hgenus hP hΓ hp) hμ
+  exact congrArg (weightedLinearBersCoordinates R hg hgenus hΓ hp) hμ
 
 end LowDimensionalTopology.Geometry.Teichmuller.TeichmullerSpace

@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalSmoothMetricAreaMeasure
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalDiscCoverMetricArea
 public import LowDimensionalTopology.Geometry.Surfaces.Hyperbolic.HalfPlaneUniformization
 public import LowDimensionalTopology.Geometry.Fuchsian.FundamentalDomain.HalfPlaneMeasure
@@ -210,8 +211,6 @@ theorem halfPlaneCover_fundamentalRegion_area_eq_intrinsic
 both to its intrinsic area and to its prescribed native metric area. -/
 theorem halfPlaneCover_fundamentalRegion_area_eq_selected
     (M : HyperbolicSurfaceModel R.toRiemannSurface)
-    (harea : Unproved.Teichmuller.OriginalSmoothMetricAreaMeasure R
-      (discCoverAtlasInducedMetric M).metric)
     {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ)}
     (hp : letI := R.toRiemannAtlas.toChartedSpace;
       LiZhongQC.IsUniformization Γ M.halfPlaneCover)
@@ -221,11 +220,12 @@ theorem halfPlaneCover_fundamentalRegion_area_eq_selected
     letI : MeasurableSpace X := borel X
     letI : BorelSpace X := ⟨rfl⟩
     Measure.map M.halfPlaneCover ((volume : Measure ℍ).restrict F) = M.areaMeasure ∧
-    Measure.map M.halfPlaneCover ((volume : Measure ℍ).restrict F) = harea.exists.choose := by
+    Measure.map M.halfPlaneCover ((volume : Measure ℍ).restrict F) =
+      (originalSmoothMetricAreaMeasure R (discCoverAtlasInducedMetric M).metric).exists.choose := by
   let := R.toRiemannAtlas.toChartedSpace
   let : MeasurableSpace X := borel X
   let : BorelSpace X := ⟨rfl⟩
   have hi := halfPlaneCover_fundamentalRegion_area_eq_intrinsic R M hp P hF
-  exact ⟨hi, hi.trans (originalMetricArea_discCover_eq_intrinsic R M harea).symm⟩
+  exact ⟨hi, hi.trans (originalMetricArea_discCover_eq_intrinsic R M).symm⟩
 
 end LowDimensionalTopology.Geometry.Teichmuller

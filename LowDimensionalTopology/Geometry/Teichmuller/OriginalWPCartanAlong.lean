@@ -2,7 +2,9 @@ module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalWPCartanFlowCalculus
 public import LowDimensionalTopology.Geometry.Teichmuller.OriginalWPCartanNativeCoordinates
-public import LowDimensionalTopology.Statements.Teichmuller.OriginalWeilPeterssonFormCartan
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalWeilPeterssonFormLieDerivative
+public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 
 /-!
 # Cartan's identity along the given original WP flow
@@ -26,35 +28,32 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "T" => TeichmullerSpace R
 local notation "E" => Fin (3*g-3) → ℂ
 local notation "RI" => 𝓘(ℝ, E)
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
+  hΓ hfree hp
 local notation "c" => nativeWeilPeterssonCoordinateChart
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "D" => nativeWeilPeterssonRealTangentCoordinateEquiv
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "Ω" => nativeWeilPeterssonFundamentalRealCoordinateForm
-  R hp hg hgenus hΓ hfree hsmooth (basePoint R)
+  R hp hg hgenus hΓ hfree (basePoint R)
 local notation "Ψ" => nativeWeilPeterssonFormFlowCoordinates
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "Along" => nativeWeilPeterssonFormLieDerivativeAlong
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "ωWP" => nativeWeilPeterssonRealFundamentalForm
-  R hp hg hgenus hΓ hfree hsmooth
+  R hp hg hgenus hΓ hfree
 local notation "realManifold" => Topology.IsOpenEmbedding.isManifold_singleton
   (I := RI) (n := ω)
   (canonicalBersCoordinates_isOpenEmbedding R hg hgenus
-    (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth)
+    hΓ hfree hp)
 
 /-- Both original Cartan identities hold for every given actual smooth flow
-of the supplied native field, under the original coefficient smoothness input. -/
+of the supplied native field on the smooth native WP manifold. -/
 theorem originalWeilPeterssonFormCartanAlong
-    (hWP : Unproved.Teichmuller.WeilPeterssonLocalCoefficientSmoothness
-      R hp hg hgenus hΓ hfree hsmooth)
     (V : TopologicalSpace.Opens T) (ε : ℝ) (hε : 0 < ε) (Φ : ℝ → T → T)
     (W Y Z : letI := C
       letI : IsManifold RI ω T := realManifold
@@ -71,8 +70,21 @@ theorem originalWeilPeterssonFormCartanAlong
       ∀ t ∈ Ioo (-ε) ε, ∀ r ∈ V,
         mfderiv 𝓘(ℝ) RI (fun s : ℝ => Φ s r) t
           ((NormedSpace.fromTangentSpace (𝕜 := ℝ) t).symm 1) = W (Φ t r)) :
-    LowDimensionalTopology.Unproved.Teichmuller.OriginalWeilPeterssonFormCartanAlong
-      R hp hg hgenus hΓ hfree hsmooth hWP V ε hε Φ W Y Z hzero hflow hΦ hgen := by
+    let := C
+    let : IsManifold RI ω T := realManifold
+    let Lie := fun (q : T) (hq : q ∈ V) =>
+      Along q V hq ε hε Φ W hzero hflow hΦ hgen
+    let ξ := fun z : E => D ((c).symm z) (W ((c).symm z))
+    let η := fun z : E => (Ω z).curryLeft (ξ z)
+    (∀ (q : T) (hq : q ∈ V) (a b : TangentSpace RI q),
+      Lie q hq ![a,b] =
+        extDerivWithin η (c).target (c q) ![D q a,D q b] +
+        extDerivWithin Ω (c).target (c q) ![D q (W q),D q a,D q b]) ∧
+    (∀ (q : T) (hq : q ∈ V),
+      Lie q hq ![Y q,Z q] =
+        mvfderiv RI (fun r => ωWP r ![Y r,Z r]) q (W q) -
+          ωWP q ![VectorField.mlieBracket RI W Y q,Z q] -
+          ωWP q ![Y q,VectorField.mlieBracket RI W Z q]) := by
   let := C
   let : IsManifold RI ω T := realManifold
   let ξ : E → E := fun z => D ((c).symm z) (W ((c).symm z))
@@ -131,7 +143,7 @@ theorem originalWeilPeterssonFormCartanAlong
       ((hchart (Φ 0 r)).comp 0 hcurve).contDiffAt
     have hD (s : T) (v : TangentSpace RI s) : mvfderiv RI c s v = D s v :=
       (nativeWeilPeterssonRealTangentCoordinateEquiv_apply
-        R hp hg hgenus hΓ hfree hsmooth s v).symm
+        R hp hg hgenus hΓ hfree s v).symm
     have h := mvfderiv_comp_apply (I := RI) (I' := 𝓘(ℝ))
       (f := fun t => Φ t r) (g := c) (0 : ℝ)
       ((hchart (Φ 0 r)).mdifferentiableAt (by simp))
@@ -145,10 +157,10 @@ theorem originalWeilPeterssonFormCartanAlong
     exact hcoord.differentiableAt (by simp) |>.hasDerivAt.congr_deriv hder
   have hΩ (q : T) : DifferentiableAt ℝ Ω (c q) :=
     ((contDiffOn_nativeWeilPeterssonFundamentalRealCoordinateForm_of_localSmoothness
-      R hp hg hgenus hΓ hfree hsmooth hWP (basePoint R)).contDiffAt
+      R hp hg hgenus hΓ hfree (basePoint R)).contDiffAt
         ((c).open_target.mem_nhds (htarget q))).differentiableAt (by simp)
   have hξ (q : T) : DifferentiableAt ℝ ξ (c q) :=
-    ((nativeWP_vectorFieldCoordinates_contDiffOn R hp hg hgenus hΓ hfree hsmooth W).contDiffAt
+    ((nativeWP_vectorFieldCoordinates_contDiffOn R hp hg hgenus hΓ hfree W).contDiffAt
       ((c).open_target.mem_nhds (htarget q))).differentiableAt (by simp)
   have hexp (q : T) (hq : q ∈ V) (a b : TangentSpace RI q) :
       Along q V hq ε hε Φ W hzero hflow hΦ hgen ![a,b] =
@@ -180,16 +192,16 @@ theorem originalWeilPeterssonFormCartanAlong
     simpa only [hξvalue q] using h.symm
   · intro q hq
     rw [hexp q hq (Y q) (Z q),
-      nativeWP_form_evaluation_mvfderiv_coordinates R hp hg hgenus hΓ hfree hsmooth hWP,
-      nativeWP_form_apply_coordinates R hp hg hgenus hΓ hfree hsmooth,
-      nativeWP_form_apply_coordinates R hp hg hgenus hΓ hfree hsmooth,
-      nativeWP_lieBracket_coordinates R hp hg hgenus hΓ hfree hsmooth,
-      nativeWP_lieBracket_coordinates R hp hg hgenus hΓ hfree hsmooth]
+      nativeWP_form_evaluation_mvfderiv_coordinates R hp hg hgenus hΓ hfree,
+      nativeWP_form_apply_coordinates R hp hg hgenus hΓ hfree,
+      nativeWP_form_apply_coordinates R hp hg hgenus hΓ hfree,
+      nativeWP_lieBracket_coordinates R hp hg hgenus hΓ hfree,
+      nativeWP_lieBracket_coordinates R hp hg hgenus hΓ hfree]
     have hυ : DifferentiableAt ℝ υ (c q) :=
-      ((nativeWP_vectorFieldCoordinates_contDiffOn R hp hg hgenus hΓ hfree hsmooth Y).contDiffAt
+      ((nativeWP_vectorFieldCoordinates_contDiffOn R hp hg hgenus hΓ hfree Y).contDiffAt
         ((c).open_target.mem_nhds (htarget q))).differentiableAt (by simp)
     have hζ : DifferentiableAt ℝ ζ (c q) :=
-      ((nativeWP_vectorFieldCoordinates_contDiffOn R hp hg hgenus hΓ hfree hsmooth Z).contDiffAt
+      ((nativeWP_vectorFieldCoordinates_contDiffOn R hp hg hgenus hΓ hfree Z).contDiffAt
         ((c).open_target.mem_nhds (htarget q))).differentiableAt (by simp)
     have h := OriginalWPCartanCalculus.evaluation_twoForm_apply
       (W := ξ) (hΩ q) hυ hζ

@@ -32,12 +32,11 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "I" => Fin (3*g-3)
 local notation "E" => I → ℂ
-local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree hsmooth
-local notation "M" => nativeWeilPeterssonCoefficientMatrix R hp hg hgenus hΓ hfree hsmooth
+local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree
+local notation "M" => nativeWeilPeterssonCoefficientMatrix R hp hg hgenus hΓ hfree
 
 /-- The holomorphic coordinate slot, defined from the real Frechet derivative.
 This is a total function; genuine differentiability is a separate assertion. -/
@@ -73,7 +72,7 @@ theorem nativeWeilPeterssonCoefficientDz_conj
     conj (Dz (coeff a j k) l t) = Dbar (coeff a k j) l t := by
   have hfun : (fun s => conj (coeff a j k s)) = coeff a k j :=
     funext (nativeWeilPeterssonLocalCoefficient_conj
-      R hp hg hgenus hΓ hfree hsmooth a j k)
+      R hp hg hgenus hΓ hfree a j k)
   rw [← hfun]
   exact (coordinateDbar_conj (coeff a j k) l t).symm
 
@@ -84,7 +83,7 @@ def nativeWeilPeterssonRaisedInverseCoefficient
   (M a t)⁻¹ m j
 
 local notation "raised" =>
-  nativeWeilPeterssonRaisedInverseCoefficient R hp hg hgenus hΓ hfree hsmooth
+  nativeWeilPeterssonRaisedInverseCoefficient R hp hg hgenus hΓ hfree
 
 /-- The explicit conversion between raised tensor indices and array indices. -/
 @[simp] theorem nativeWeilPeterssonRaisedInverseCoefficient_eq
@@ -96,7 +95,7 @@ theorem nativeWeilPeterssonRaisedInverseCoefficient_conj
     (a : TeichmullerSpace.{0,0} R) (j m : I) (t : E) :
     conj (raised a j m t) = raised a m j t := by
   have h := (nativeWeilPeterssonCoefficientMatrix_inverse_posDef
-    R hp hg hgenus hΓ hfree hsmooth a t).isHermitian.apply j m
+    R hp hg hgenus hΓ hfree a t).isHermitian.apply j m
   simpa only [nativeWeilPeterssonRaisedInverseCoefficient, RCLike.star_def] using h
 
 /-- This contraction fixes the raised-index convention against the unchanged
@@ -106,7 +105,7 @@ theorem nativeWeilPeterssonRaisedInverseCoefficient_contract
     (∑ j, raised a j m t * coeff a j k t) = (1 : Matrix I I ℂ) m k := by
   change ((M a t)⁻¹ * M a t) m k = _
   rw [(nativeWeilPeterssonCoefficientMatrix_inverse_identities
-    R hp hg hgenus hΓ hfree hsmooth a t).1]
+    R hp hg hgenus hΓ hfree a t).1]
 
 /-- The other contraction follows from the genuine two-sided inverse. -/
 theorem nativeWeilPeterssonRaisedInverseCoefficient_contract_right
@@ -114,7 +113,7 @@ theorem nativeWeilPeterssonRaisedInverseCoefficient_contract_right
     (∑ m, coeff a j m t * raised a k m t) = (1 : Matrix I I ℂ) j k := by
   change (M a t * (M a t)⁻¹) j k = _
   rw [(nativeWeilPeterssonCoefficientMatrix_inverse_identities
-    R hp hg hgenus hΓ hfree hsmooth a t).2]
+    R hp hg hgenus hΓ hfree a t).2]
 
 /-- The Hermitian coordinate Christoffel expression with a raised tensor
 index. Identifying it with a connection requires the geometric bridge. -/
@@ -123,7 +122,7 @@ def nativeWeilPeterssonChristoffelExpression
   ∑ m, raised a j m t * Dz (coeff a k m) l t
 
 local notation "G" =>
-  nativeWeilPeterssonChristoffelExpression R hp hg hgenus hΓ hfree hsmooth
+  nativeWeilPeterssonChristoffelExpression R hp hg hgenus hΓ hfree
 
 /-- The raised-index expression solves the actual first-linear coefficient
 equation; the ordinary inverse is contracted on its correct side. -/
@@ -138,7 +137,7 @@ theorem nativeWeilPeterssonChristoffelExpression_contract
   change ((fun j => G a j k l t) ᵥ* M a t) r = d r
   rw [hG, Matrix.vecMul_vecMul,
     (nativeWeilPeterssonCoefficientMatrix_inverse_identities
-      R hp hg hgenus hΓ hfree hsmooth a t).1, Matrix.vecMul_one]
+      R hp hg hgenus hΓ hfree a t).1, Matrix.vecMul_one]
 
 /-- The mixed coordinate expression with its final antiholomorphic slot.
 This definition alone does not assert that it is geometric WP curvature. -/
@@ -147,7 +146,7 @@ def nativeWeilPeterssonMixedCurvatureExpression
   -Dbar (G a j k l) m t
 
 local notation "U" =>
-  nativeWeilPeterssonMixedCurvatureExpression R hp hg hgenus hΓ hfree hsmooth
+  nativeWeilPeterssonMixedCurvatureExpression R hp hg hgenus hΓ hfree
 
 /-- The fully lowered coordinate expression. Conjugation applies to the entire
 mixed coefficient, whose last two lower slots have been interchanged. -/
@@ -156,7 +155,7 @@ def nativeWeilPeterssonLoweredCurvatureExpression
   -∑ n, coeff a j n t * conj (U a n k m l t)
 
 local notation "L" =>
-  nativeWeilPeterssonLoweredCurvatureExpression R hp hg hgenus hΓ hfree hsmooth
+  nativeWeilPeterssonLoweredCurvatureExpression R hp hg hgenus hΓ hfree
 
 /-- Raising the lowered expression recovers exactly the negative conjugate
 mixed coefficient, including the interchange of its last two slots. -/
@@ -170,7 +169,7 @@ theorem nativeWeilPeterssonLoweredCurvatureExpression_raise
   change ((M a t)⁻¹ *ᵥ (fun j => L a j k l m t)) r = -(v r)
   simp only [hL, Matrix.mulVec_neg, Matrix.mulVec_mulVec,
     (nativeWeilPeterssonCoefficientMatrix_inverse_identities
-      R hp hg hgenus hΓ hfree hsmooth a t).1, Matrix.one_mulVec, Pi.neg_apply]
+      R hp hg hgenus hΓ hfree a t).1, Matrix.one_mulVec, Pi.neg_apply]
 
 /-- The coordinate Ricci contraction of the mixed expression. -/
 def nativeWeilPeterssonRicciExpression
@@ -178,7 +177,7 @@ def nativeWeilPeterssonRicciExpression
   ∑ l, U a l j l k t
 
 local notation "Ric" =>
-  nativeWeilPeterssonRicciExpression R hp hg hgenus hΓ hfree hsmooth
+  nativeWeilPeterssonRicciExpression R hp hg hgenus hΓ hfree
 
 /-- The two coordinate Ricci contractions agree by actual inverse-matrix
 cancellation. This does not use or presume any curvature negativity. -/

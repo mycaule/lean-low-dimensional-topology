@@ -5,7 +5,7 @@ Authors: The gpt-lean-low-dimensional-topology authors
 -/
 module
 public import LowDimensionalTopology.Geometry.Surfaces.Topology.PairOfPantsAnnularGenerators
-public import LowDimensionalTopology.External.TauCeti.Topology.Homotopy.Path
+public import TauCeti.Topology.Homotopy.Path
 public import Mathlib.Topology.Subpath
 
 /-!

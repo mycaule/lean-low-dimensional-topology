@@ -2,9 +2,9 @@
 module
 
 public import LowDimensionalTopology.Geometry.Teichmuller.RegularCornerLoopOrientation
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.Conformal.Jordan.Domain
-public import LowDimensionalTopology.External.TauCeti.Analysis.Complex.PlaneSeparation.Inside
-public import LowDimensionalTopology.External.TauCeti.Topology.JordanCurve.Basic
+public import TauCeti.Analysis.Complex.Conformal.Jordan.Domain
+public import TauCeti.Analysis.Complex.PlaneSeparation.Inside
+public import TauCeti.Topology.JordanCurve.Basic
 
 /-! Genuine Jordan interiors and positively oriented quadratic polygons.
 The bounded Jordan region and the cyclic orientation are constructed from

@@ -19,7 +19,6 @@ open Teichmuller Teichmuller.AngularTwist
 
 variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     {g : ℕ} (hg : 2 ≤ g) (hR : R.HasGenus g)
-    (hGeom : Unproved.Surfaces.ClosedCurveIntersectionGeometry R hg hR)
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 800000 in
@@ -27,12 +26,12 @@ set_option maxHeartbeats 800000 in
 every member already positive, including those disjoint from its core. -/
 theorem exists_oriented_smooth_twist_making_finite_positive
     (f : NonzeroNonnegativeSpectrum X)
-    (hfixed : ZeroIntersectionDehnClassesFixed R hg hR hGeom)
-    (hgrowth : PositiveBoundaryDehnGrowth R hg hR hGeom f)
+    (hfixed : ZeroIntersectionDehnClassesFixed R hg hR)
+    (hgrowth : PositiveBoundaryDehnGrowth R hg hR f)
     (a₀ : EssentialSimpleFreeClass X) (ha₀ : 0 < (f.val a₀ : ℝ))
     (F : Finset (EssentialSimpleFreeClass X))
     (hF : ∀ b ∈ F, 0 < (f.val b : ℝ) ∨
-      0 < geometricIntersectionNumber R hg hR hGeom a₀ b) :
+      0 < geometricIntersectionNumber R hg hR a₀ b) :
     ∃ φ : OrientedSurfaceAut R, ∀ b ∈ F,
       0 < (f.val (essentialSimpleFreeClassEquiv φ.toHomeomorph b) : ℝ) := by
   classical
@@ -53,14 +52,14 @@ theorem exists_oriented_smooth_twist_making_finite_positive
   have ha : 0 < (angularCoreHeight : ℝ) ∧ (angularCoreHeight : ℝ) < 1 := by
     constructor <;> norm_num [angularCoreHeight]
   let N (b : EssentialSimpleFreeClass X) : ℕ :=
-    if hb : 0 < geometricIntersectionNumber R hg hR hGeom c.freeClass b then
+    if hb : 0 < geometricIntersectionNumber R hg hR c.freeClass b then
       Classical.choose (hgrowth c A hA hAo angularCoreHeight ha hAc b hb hfc)
     else 0
   let n : ℕ := max 1 (F.sup N)
   have hn : 0 < n := lt_of_lt_of_le Nat.zero_lt_one (le_max_left _ _)
   have hpositive (b : EssentialSimpleFreeClass X) (hb : b ∈ F) :
       0 < (f.val (essentialSimpleFreeClassEquiv ((dehnAmbientHomeomorph A hA hAo) ^ n) b) : ℝ) := by
-    by_cases hbi : 0 < geometricIntersectionNumber R hg hR hGeom c.freeClass b
+    by_cases hbi : 0 < geometricIntersectionNumber R hg hR c.freeClass b
     · have hN := Classical.choose_spec (hgrowth c A hA hAo angularCoreHeight ha hAc b hbi hfc)
       have hbn : N b ≤ n := (Finset.le_sup hb).trans (le_max_right _ _)
       dsimp only [N] at hbn
@@ -83,9 +82,9 @@ made positive by one actual positive smooth automorphism, provided the
 three separate geometric twist inputs hold. -/
 theorem exists_oriented_smooth_making_finite_positive
     (f : NonzeroNonnegativeSpectrum X)
-    (hpartner : HasPositiveCrossingPartners R hg hR hGeom f)
-    (hfixed : ZeroIntersectionDehnClassesFixed R hg hR hGeom)
-    (hgrowth : PositiveBoundaryDehnGrowth R hg hR hGeom f)
+    (hpartner : HasPositiveCrossingPartners R hg hR f)
+    (hfixed : ZeroIntersectionDehnClassesFixed R hg hR)
+    (hgrowth : PositiveBoundaryDehnGrowth R hg hR f)
     (F : Finset (EssentialSimpleFreeClass X)) :
     ∃ φ : OrientedSurfaceAut R, ∀ b ∈ F,
       0 < (f.val (essentialSimpleFreeClassEquiv φ.toHomeomorph b) : ℝ) := by
@@ -98,14 +97,14 @@ theorem exists_oriented_smooth_making_finite_positive
       obtain ⟨c, hc, hca⟩ := hpartner (essentialSimpleFreeClassEquiv φ.toHomeomorph a)
       let F' := (insert a F).image (essentialSimpleFreeClassEquiv φ.toHomeomorph)
       have hF' : ∀ b ∈ F', 0 < (f.val b : ℝ) ∨
-          0 < geometricIntersectionNumber R hg hR hGeom c b := by
+          0 < geometricIntersectionNumber R hg hR c b := by
         intro b hb
         obtain ⟨d, hd, rfl⟩ := Finset.mem_image.mp hb
         rcases Finset.mem_insert.mp hd with rfl | hd
         · exact Or.inr hca
         · exact Or.inl (hφ d hd)
       obtain ⟨ψ, hψ⟩ := exists_oriented_smooth_twist_making_finite_positive
-        R hg hR hGeom f hfixed hgrowth c hc F' hF'
+        R hg hR f hfixed hgrowth c hc F' hF'
       refine ⟨ψ * φ, fun b hb => ?_⟩
       change 0 < (f.val (essentialSimpleFreeClassEquiv (φ.toHomeomorph.trans ψ.toHomeomorph) b) : ℝ)
       rw [essentialSimpleFreeClassEquiv_trans_apply]
@@ -115,14 +114,14 @@ theorem exists_oriented_smooth_making_finite_positive
 actual finite indexed circle family. -/
 theorem exists_oriented_smooth_making_finite_circles_positive
     (f : NonzeroNonnegativeSpectrum X)
-    (hpartner : HasPositiveCrossingPartners R hg hR hGeom f)
-    (hfixed : ZeroIntersectionDehnClassesFixed R hg hR hGeom)
-    (hgrowth : PositiveBoundaryDehnGrowth R hg hR hGeom f)
+    (hpartner : HasPositiveCrossingPartners R hg hR f)
+    (hfixed : ZeroIntersectionDehnClassesFixed R hg hR)
+    (hgrowth : PositiveBoundaryDehnGrowth R hg hR f)
     {κ : Type*} [Fintype κ] (L : κ → EssentialSimpleCircle X) :
     ∃ φ : OrientedSurfaceAut R, ∀ j : κ,
       0 < (f.val ((L j).mapHomeomorph φ.toHomeomorph).freeClass : ℝ) := by
   classical
-  obtain ⟨φ, hφ⟩ := exists_oriented_smooth_making_finite_positive R hg hR hGeom f
+  obtain ⟨φ, hφ⟩ := exists_oriented_smooth_making_finite_positive R hg hR f
     hpartner hfixed hgrowth (Finset.univ.image fun j => (L j).freeClass)
   exact ⟨φ, fun j => hφ _ (Finset.mem_image.mpr ⟨j, Finset.mem_univ _, rfl⟩)⟩
 

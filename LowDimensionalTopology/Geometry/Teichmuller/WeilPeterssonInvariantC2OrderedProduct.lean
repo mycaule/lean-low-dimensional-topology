@@ -45,12 +45,11 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3 * g - 3) → ℂ
 local notation "C" => canonicalComplexChartedSpace R hg hgenus
-  (canonicalHandleGroupPresentation g) hΓ hfree hp hsmooth
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+  hΓ hfree hp
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 
 /-- The original inner exclusion removes the upper cut first, with the
 positive lower cut fixed. The outer lower cut is then removed on the same
@@ -83,7 +82,7 @@ theorem nativeWeilPetersson_second_upper_first_invariant_ordered_tendsto
     SourceKernel.invariantBilinear (μ ν P F hF a) (μ ν P F hF b) e q.1 q.2
   let cylinderMeasure := (flatArea.restrict F).prod flatArea
   have h := nativeWeilPetersson_invariant_bilinear_product_ordered_tendsto
-    R hp hg hgenus hΓ hfree hsmooth ν P F hF v u s w false
+    R hp hg hgenus hΓ hfree ν P F hF v u s w false
   dsimp only [Bool.false_eq_true, ↓reduceIte, id_eq] at h
   have hfinite (e t : ℝ) (he : 0 < e) (he16 : e < 1 / 16)
       (ht : 0 < t) (ht16 : t < 1 / 16) :

@@ -1,5 +1,6 @@
 module
 
+public import LowDimensionalTopology.Geometry.Teichmuller.OriginalQuasiconformalSmoothing
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeHarmonicCayleyIdentification
 public import LowDimensionalTopology.Geometry.Teichmuller.NativeWeilPeterssonCayleyIntegral
 public import LowDimensionalTopology.Geometry.Teichmuller.WeilPeterssonCayleyIntegrability
@@ -23,18 +24,16 @@ variable {X : Type} [TopologicalSpace X] (R : ClosedRiemannSurface X)
     (hp : let := R.toRiemannAtlas.toChartedSpace; LiZhongQC.IsUniformization Γ p)
     {g : ℕ} (hg : 1 < g) (hgenus : R.HasGenus g)
     (hΓ : LiZhongQC.IsFuchsian Γ) (hfree : LiZhongQC.ActsFreely Γ)
-    (hsmooth : Unproved.Teichmuller.QuasiconformalSmoothing.{0})
 
 local notation "E" => Fin (3*g-3) → ℂ
 local notation "TI" => 𝓘(ℂ, E)
-local notation "hP" => canonicalHandleGroupPresentation g
-local notation "C" => canonicalComplexChartedSpace R hg hgenus hP hΓ hfree hp hsmooth
-local notation "β" => coefficientProjection R hg hgenus hP hΓ hfree hp
-local notation "core" => nativeWeilPeterssonCore R hp hg hgenus hΓ hfree hsmooth
-local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree hsmooth
-local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree hsmooth
-local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree hsmooth
-local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "C" => canonicalComplexChartedSpace R hg hgenus hΓ hfree hp
+local notation "β" => coefficientProjection R hg hgenus hΓ hfree hp
+local notation "core" => nativeWeilPeterssonCore R hp hg hgenus hΓ hfree
+local notation "K" => nativeWeilPeterssonCoordinateEquiv R hp hg hgenus hΓ hfree
+local notation "chart" => nativeWeilPeterssonCoordinateChart R hp hg hgenus hΓ hfree
+local notation "coeff" => nativeWeilPeterssonLocalCoefficient R hp hg hgenus hΓ hfree
+local notation "μ" => nativeWeilPeterssonSourceDirection R hp hg hgenus hΓ hfree
 local notation "TH" => nonzeroTangentHarmonicEquiv R hp hg hgenus hΓ hfree
 local notation "Y" => deformedNativeSurface R hgenus hΓ hp
 local notation "pY" => deformedTargetCover R hgenus hΓ hp
@@ -47,11 +46,11 @@ def nativeWeilPeterssonSourceQuadratic (ν : Ball Γ)
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F) (v : E) :
     HolomorphicQuadraticDifferential (Y ν).toRiemannAtlas := by
   letI := C
-  let η := TH ν P F hF hsmooth ((K (β ν.val)).symm v)
+  let η := TH ν P F hF ((K (β ν.val)).symm v)
   exact toQuadratic (Y ν) P (pY ν) (hpY ν) F hF
     (rieszQuadratic (Y ν) P (pY ν) (hpY ν) F hF η.val)
 
-local notation "Q" => nativeWeilPeterssonSourceQuadratic R hp hg hgenus hΓ hfree hsmooth
+local notation "Q" => nativeWeilPeterssonSourceQuadratic R hp hg hgenus hΓ hfree
 
 /-- The arbitrary L-infinity representative and this pointwise harmonic
 coefficient agree for flat area, preserving the literal source direction. -/
@@ -61,7 +60,7 @@ theorem nativeWeilPeterssonSourceQuadratic_ae (ν : Ball Γ)
     μ ν P F hF v =ᵐ[flatArea]
       NativeHarmonicBeltrami.coefficient (Y ν) (pY ν) (Q ν P F hF v) := by
   let := C
-  let η := TH ν P F hF hsmooth ((K (β ν.val)).symm v)
+  let η := TH ν P F hF ((K (β ν.val)).symm v)
   have hη := (mem_harmonicSubmodule_iff (Y ν) P (pY ν) (hpY ν) F hF η.val).mp η.property
   have hclass : NativeHarmonicBeltrami.ofQuadratic (Y ν) (pY ν) (hpY ν)
       (Q ν P F hF v) = η.val :=
@@ -77,7 +76,7 @@ def nativeWeilPeterssonDiscSourceDirection (ν : Ball Γ)
     (F : Set ℍ) (hF : Fuchsian.IsHalfPlaneFundamentalRegion P F) (v : E) : ℂ → ℂ :=
   cayleyBeltrami (NativeHarmonicBeltrami.coefficient (Y ν) (pY ν) (Q ν P F hF v))
 
-local notation "μD" => nativeWeilPeterssonDiscSourceDirection R hp hg hgenus hΓ hfree hsmooth
+local notation "μD" => nativeWeilPeterssonDiscSourceDirection R hp hg hgenus hΓ hfree
 
 /-- These actual moving directions satisfy the unchanged source hypothesis. -/
 theorem nativeWeilPeterssonDiscSourceDirection_isHarmonicD (ν : Ball Γ)
@@ -109,21 +108,21 @@ theorem nativeWeilPeterssonLocalCoefficient_disc_harmonic_integral
         μD ν P F hF (Pi.single j 1) z * conj (μD ν P F hF (Pi.single k 1) z) := by
   let := C
   have hpoint : (chart a).symm ((chart a) (β ν.val)) = β ν.val :=
-    (coefficientProjection_eq_chartSymm_at R hg hgenus hΓ hfree hp hsmooth a ν.val).symm
+    (coefficientProjection_eq_chartSymm_at R hg hgenus hΓ hfree hp a ν.val).symm
   have hcoeff : coeff a j k ((chart a) (β ν.val)) =
       beltramiPairing F (μ ν P F hF (Pi.single j 1)) (μ ν P F hF (Pi.single k 1)) := by
     unfold nativeWeilPeterssonLocalCoefficient
     dsimp only
     rw [hpoint]
-    exact nativeWeilPeterssonCore_integral R hp hg hgenus hΓ hfree hsmooth ν P F hF
+    exact nativeWeilPeterssonCore_integral R hp hg hgenus hΓ hfree ν P F hF
       ((K (β ν.val)).symm (Pi.single j 1)) ((K (β ν.val)).symm (Pi.single k 1))
   refine hcoeff.trans (Eq.trans ?_ (beltramiPairing_eq_cayley_integral F hF.1.measurableSet _ _))
   unfold beltramiPairing weightedPairing
   apply integral_congr_ae
   filter_upwards
-    [ae_restrict_of_ae (nativeWeilPeterssonSourceQuadratic_ae R hp hg hgenus hΓ hfree hsmooth
+    [ae_restrict_of_ae (nativeWeilPeterssonSourceQuadratic_ae R hp hg hgenus hΓ hfree
       ν P F hF (Pi.single j 1)),
-    ae_restrict_of_ae (nativeWeilPeterssonSourceQuadratic_ae R hp hg hgenus hΓ hfree hsmooth
+    ae_restrict_of_ae (nativeWeilPeterssonSourceQuadratic_ae R hp hg hgenus hΓ hfree
       ν P F hF (Pi.single k 1))] with z hj hk
   rw [hj, hk]
 
